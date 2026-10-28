@@ -105,7 +105,7 @@ def xvr_intrinsics_to_ours(intr: dict, crop: int = CROP) -> Intrinsics:
     )
 
 
-def preprocess_xray(raw: torch.Tensor, mode: str = "neglog", crop: int = CROP) -> torch.Tensor:
+def preprocess_xray(raw: torch.Tensor, mode: str = "xvr", crop: int = CROP) -> torch.Tensor:
     """Crop collimation and log-linearise a raw DeepFluoro image (1, 1, 1536, 1536) -> (1, 1, H, W).
 
     mode="xvr": exactly xvr's read_xray(crop, linearize=True): min-max to [0, 1], then
@@ -155,7 +155,7 @@ class DeepFluoroSubject:
     fiducials: torch.Tensor  # (14, 3) RAS mm
     view_ids: list[int] = field(default_factory=list)
 
-    def view(self, view_id: int, mode: str = "neglog", load_masks: bool = True) -> DeepFluoroView:
+    def view(self, view_id: int, mode: str = "xvr", load_masks: bool = True) -> DeepFluoroView:
         return load_view(self, view_id, mode=mode, load_masks=load_masks)
 
     def ct_image(self, voxel_shift=VOXEL_SHIFT) -> ScalarImage:
@@ -179,7 +179,7 @@ def load_subject(subject_id: int, root: Path | str = DEFAULT_ROOT) -> DeepFluoro
     return DeepFluoroSubject(subject_id, sdir, volume_path, mask_path, center, fid + center, view_ids)
 
 
-def load_view(subject: DeepFluoroSubject, view_id: int, mode: str = "neglog", load_masks: bool = True) -> DeepFluoroView:
+def load_view(subject: DeepFluoroSubject, view_id: int, mode: str = "xvr", load_masks: bool = True) -> DeepFluoroView:
     xdir = subject.root / "xrays"
     meta = torch.load(xdir / f"{view_id:03d}.pt", weights_only=True)
     ds = dcmread(xdir / f"{view_id:03d}.dcm")

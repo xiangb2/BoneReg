@@ -10,7 +10,7 @@ Source of truth for goals and milestones: `docs/PROJECT_BRIEF.md`. Progress: `pr
   (pipe through `tr -d '\0'` to strip NULs from wsl output).
 - GPU: local RTX 5070, 12 GB, sm_120 (Blackwell). Needs CUDA ≥ 12.8 builds; cu130 wheels work.
 - Package sources to read before using an API: `~/miniforge3/envs/x1/lib/python3.11/site-packages/{nanodrr,diffdrr,xvr}`.
-- `deepdrr-env`: not created yet (DeepDRR is GPLv3: separate env, file I/O only via `tools/deepdrr_render.py`).
+- `deepdrr-env` (`~/miniforge3/envs/deepdrr-env`, Python 3.10): deepdrr 1.2.2, cupy-cuda12x, **cuda-python 12.x (13.x removed `cuda.cudart` → ImportError)**, **torch from the cu128 index** (PyPI torch is cu130 and needs cuda-bindings ≥ 13), numba (undeclared dependency), numpy < 2. Freeze: `progress/env_deepdrr_freeze.txt`. GPLv3: never import from x1nbv; exchange files only via `tools/deepdrr_render.py`. Imports verified; rendering not yet tested (M4).
 
 ## Units and conventions
 - Lengths in **mm**, angles in **radians** inside our code (nanodrr's `make_rt_inv` takes **degrees**, ZXY Euler — convert at the boundary).
@@ -30,14 +30,19 @@ Source of truth for goals and milestones: `docs/PROJECT_BRIEF.md`. Progress: `pr
 - Fused kernel limits: one volume per call, int32 indexing (`numel < 2^31`). Batch of poses is fine.
 - NCC metrics in `nanodrr.metrics`: `NormalizedCrossCorrelation2d(patch_size)`, `MultiscaleNormalizedCrossCorrelation2d(patch_sizes, patch_weights)`, `GradientNormalizedCrossCorrelation2d(patch_size, sigma=1.0)` (Gaussian blur σ then Sobel; output 2 channels). Uses population variance (`correction=0`) and `eps` inside the sqrt.
 
-## xvr-data DeepFluoro contents (inspected 2026-10-27; frames NOT yet verified — M1)
-- `volume.nii.gz`: float32, 1 mm isotropic, voxel axes (L, P, S); affine diag(−1, −1, 1) + offset (world is RAS per nibabel/torchio).
-- `mask.nii.gz`: labels 0–7. Per the dataset README's bit order: 1 L-hemipelvis, 2 R-hemipelvis, 3 vertebrae, 4 upper sacrum, 5 L-femur, 6 R-femur, 7 lower sacrum (to confirm visually).
-- `fiducials.pt`: tensor (1, 14, 3), world mm (frame to verify).
-- `xrays/NNN.pt`: `pose` (1, 4, 4) float32 — a diffdrr camera pose (convention to verify against nanodrr), `intrinsics` = {sdd 1020, delx = dely = 0.194, x0 = y0 = −0.097, height = width = 1436}.
-- `segmentations/NNN.pt`: (1536, 1536) uint8 label image (uncropped detector); `segmentations_multichannel/` packs overlapping labels as bits.
-- `warp.txt`: an ITK rigid transform (purpose to determine; likely relates this volume to the original DeepFluoro HDF5 frame).
-- 2D landmarks and femur poses are NOT in xvr-data; they need the original HDF5.
+## DeepFluoro conventions (VERIFIED in M1 — read `x1nbv/io/deepfluoro_xvr.py` + `deepfluoro_h5.py` docstrings)
+Always load through `x1nbv.io.deepfluoro_xvr` / `deepfluoro_h5`; never re-derive. Summary:
+- World = xvr-data NIfTI affine A as stored (torchio). Its translation reuses the HDF5 LPS origin numbers unconverted — harmless, everything is relative.
+- Camera: `rt_inv = T(c) @ E @ R_PA @ diag(1,1,-1)` with E the xvr-data diffdrr pose, c = torchio centre of the volume. Proper (det +1), source posterior, beam anterior. diffdrr's camera faces AWAY from the volume (its renderer integrates the whole line, so it never notices).
+- Real images, 2D masks, 2D landmarks: **rows flipped** vs the DICOM (DICOM rows mirror a proper camera). Crop 50 px per side (1536 → 1436).
+- Principal point **x0 = y0 = 0** (HDF5 K has cx = cy = 767.5 integer-centred). xvr-data's −0.097 mm is wrong by half a pixel.
+- **CT rendered at A' = A @ T_vox(+0.5,+0.5,+0.5)** (`VOXEL_SHIFT`): with A as stored, GT renders are offset 4–6 px from real images; poses+landmarks agree exactly. Femur/pelvis renders use the same shifted CT.
+- Fiducials (14) = HDF5 vol-landmarks exactly, order `FIDUCIAL_NAMES` (ASIS-l, ASIS-r, FH-l, FH-r, GSN, IOF, MOF, IPS, SPS; l before r). Projections reproduce HDF5 2D landmarks to < 0.003 px.
+- Mask labels: 1 L-hemipelvis, 2 R-hemipelvis, 3 vertebrae, 4 upper sacrum, 5 L-femur, 6 R-femur, 7 lower sacrum (label 7 check: Dice vs 2D seg channel 7 in `results/m1_geometry_vs0.5/summary.json`).
+- xvr subject ↔ HDF5 specimen: 01 17-1882, 02 18-1109, 03 18-0725, 04 18-2799, 05 18-2800, 06 17-1905. DICOM = HDF5 image rotated 180° when `rot-180-for-up` = 1.
+- Femur displacement relative to pelvis in our world: `D = M P inv(F) inv(M)`, M = A inv(L) (LPS → world). Render femur with camera `inv(D) @ rt_inv`. Only on `*-femur-good-fov` views.
+- xvr questionable views (exclude): subject01 003, 050; subject04 002, 004.
+- `warp.txt` is not needed (xvr's initializer reframing).
 
 ## xvr 0.1.0 facts
 - Built on **diffdrr**, not nanodrr (pose classes are `diffdrr.pose.RigidTransform`).
@@ -46,7 +51,11 @@ Source of truth for goals and milestones: `docs/PROJECT_BRIEF.md`. Progress: `pr
 ## Data
 - See `data/README.md`. Never commit data or derived images. `.pt` files from downloads: load with `torch.load(..., weights_only=True)`.
 - `data/xvr-data/deepfluoro/subjectNN/` (HF `eigenvivek/xvr-data`, CC BY-NC-ND 4.0).
-- `data/pengwin/` (Zenodo 10927452).
+- `data/deepfluoro_h5/ipcai_2020_full_res_data.h5` (original DeepFluoro, CC BY-NC 4.0).
+- `data/pengwin/{images,labels}/NNN.mha` (Zenodo 10927452; 100 cases; checksums verified). Loader `x1nbv.io.pengwin`.
+
+## Provenance
+- Every experiment script calls `x1nbv.runlog.start_run(out, config)` first (writes config.yaml + meta.json with commit, dirty flag, seed, timestamp) and `finish_run(out, summary)` last. Commit before launching runs whose numbers will be reported.
 
 ## Gotchas
 - `wsl ... bash -lc '...'` output contains NUL bytes; strip with `tr -d '\0'`.

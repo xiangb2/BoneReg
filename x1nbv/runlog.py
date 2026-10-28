@@ -24,9 +24,13 @@ def _git(*args: str) -> str:
 
 def run_metadata(seed: int | None = None) -> dict[str, Any]:
     dirty = _git("status", "--porcelain", "--untracked-files=no")
+    dirty_files = [line[3:] for line in dirty.splitlines()] if dirty not in ("", "unknown") else []
+    code_dirty = [f for f in dirty_files if f.endswith((".py", ".yaml", ".yml", ".toml"))]
     return {
         "commit": _git("rev-parse", "HEAD"),
         "dirty": bool(dirty) if dirty != "unknown" else None,
+        "dirty_files": dirty_files,
+        "code_dirty": bool(code_dirty),
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "seed": seed,
         "host": platform.node(),

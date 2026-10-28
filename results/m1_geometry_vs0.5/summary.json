@@ -1,0 +1,223 @@
+{
+  "voxel_shift": 0.5,
+  "n_views": 366,
+  "n_questionable": 4,
+  "ncc_neglog_median": 0.9210840463638306,
+  "ncc_xvr_median": 0.9305235743522644,
+  "ncc_neglog_vflip_median": 0.43292516469955444,
+  "frac_views_xvr_better": 0.9005524861878453,
+  "img_shift_px_median": [
+    0.0,
+    0.0
+  ],
+  "img_shift_norm_px_median": 0.5,
+  "img_shift_norm_px_p90": 1.5,
+  "seg_offset_px_median": [
+    0.4046998334784855,
+    0.2164819068001282
+  ],
+  "seg_offset_norm_px_median": 0.5752868278321706,
+  "dice_median_per_label": {
+    "left_hemipelvis": 0.9956940314777283,
+    "right_hemipelvis": 0.9956791420402124,
+    "vertebrae": 0.9962413919002557,
+    "upper_sacrum": 0.9964017664590499,
+    "left_femur": 0.9610924994271844,
+    "right_femur": 0.9648988030880707,
+    "lower_sacrum": 0.9940197252421592
+  },
+  "dice_p10_per_label": {
+    "left_hemipelvis": 0.9879695201833241,
+    "right_hemipelvis": 0.990765487392623,
+    "vertebrae": 0.9934520644415914,
+    "upper_sacrum": 0.9935557111081249,
+    "left_femur": 0.9176197701638943,
+    "right_femur": 0.9152640860390419,
+    "lower_sacrum": 0.9890061192973278
+  },
+  "note": "seg offsets and LSQ use pelvis labels only (1,2,3,4,7); femur Dice reflects femur motion relative to the pelvis GT pose",
+  "min_fiducial_depth_mm": 437.7249776898525,
+  "landmark_reproj_n": 3427,
+  "landmark_reproj_px_median": 0.0008908338649803676,
+  "landmark_reproj_px_max": 0.0032133048715506565,
+  "landmark_reproj_mm_at_detector_median": 0.00017282176980619132,
+  "femur_femurpose_dice_n": 217,
+  "femur_femurpose_dice_median": 0.9974423626559606,
+  "femur_femurpose_dice_p10": 0.9969913646313979,
+  "per_subject": [
+    {
+      "subject": 1,
+      "lsq_img_t_mm": [
+        -0.001,
+        0.006,
+        0.099
+      ],
+      "lsq_img_t_vox": [
+        0.001,
+        -0.006,
+        0.099
+      ],
+      "lsq_img_median_px_before": 1.0,
+      "lsq_img_median_px_after": 0.6619918950042032,
+      "lsq_img_n": 109,
+      "lsq_seg_t_mm": [
+        0.082,
+        -0.113,
+        0.021
+      ],
+      "lsq_seg_t_vox": [
+        -0.082,
+        0.113,
+        0.021
+      ],
+      "lsq_seg_median_px_before": 0.8057853377905637,
+      "lsq_seg_median_px_after": 0.30936454339314584,
+      "lsq_seg_n": 70
+    },
+    {
+      "subject": 2,
+      "lsq_img_t_mm": [
+        0.022,
+        0.135,
+        0.037
+      ],
+      "lsq_img_t_vox": [
+        -0.022,
+        -0.135,
+        0.037
+      ],
+      "lsq_img_median_px_before": 0.5,
+      "lsq_img_median_px_after": 0.5519003615074007,
+      "lsq_img_n": 104,
+      "lsq_seg_t_mm": [
+        0.066,
+        -0.747,
+        0.029
+      ],
+      "lsq_seg_t_vox": [
+        -0.066,
+        0.747,
+        0.029
+      ],
+      "lsq_seg_median_px_before": 0.8640495150769959,
+      "lsq_seg_median_px_after": 0.06938603605879361,
+      "lsq_seg_n": 5
+    },
+    {
+      "subject": 3,
+      "lsq_img_t_mm": [
+        -0.005,
+        0.188,
+        -0.001
+      ],
+      "lsq_img_t_vox": [
+        0.005,
+        -0.188,
+        -0.001
+      ],
+      "lsq_img_median_px_before": 0.0,
+      "lsq_img_median_px_after": 0.2111138614570927,
+      "lsq_img_n": 24,
+      "lsq_seg_t_mm": [
+        0.102,
+        -0.007,
+        -0.009
+      ],
+      "lsq_seg_t_vox": [
+        -0.102,
+        0.007,
+        -0.009
+      ],
+      "lsq_seg_median_px_before": 0.8908015167233914,
+      "lsq_seg_median_px_after": 4.553442605056512e-16,
+      "lsq_seg_n": 1
+    },
+    {
+      "subject": 4,
+      "lsq_img_t_mm": [
+        -0.044,
+        0.136,
+        0.037
+      ],
+      "lsq_img_t_vox": [
+        0.044,
+        -0.136,
+        0.037
+      ],
+      "lsq_img_median_px_before": 0.5,
+      "lsq_img_median_px_after": 0.5048638751785629,
+      "lsq_img_n": 46,
+      "lsq_seg_t_mm": [
+        0.094,
+        -0.241,
+        -0.022
+      ],
+      "lsq_seg_t_vox": [
+        -0.094,
+        0.241,
+        -0.022
+      ],
+      "lsq_seg_median_px_before": 0.7267917343784764,
+      "lsq_seg_median_px_after": 0.5520317963975893,
+      "lsq_seg_n": 23
+    },
+    {
+      "subject": 5,
+      "lsq_img_t_mm": [
+        0.026,
+        0.005,
+        0.015
+      ],
+      "lsq_img_t_vox": [
+        -0.026,
+        -0.005,
+        0.015
+      ],
+      "lsq_img_median_px_before": 0.0,
+      "lsq_img_median_px_after": 0.2147227846576339,
+      "lsq_img_n": 55,
+      "lsq_seg_t_mm": [
+        0.082,
+        -0.023,
+        0.013
+      ],
+      "lsq_seg_t_vox": [
+        -0.082,
+        0.023,
+        0.013
+      ],
+      "lsq_seg_median_px_before": 0.7624728312777592,
+      "lsq_seg_median_px_after": 0.352730581198105,
+      "lsq_seg_n": 57
+    },
+    {
+      "subject": 6,
+      "lsq_img_t_mm": [
+        0.036,
+        0.279,
+        0.086
+      ],
+      "lsq_img_t_vox": [
+        -0.036,
+        -0.279,
+        0.086
+      ],
+      "lsq_img_median_px_before": 0.8535533905932737,
+      "lsq_img_median_px_after": 0.8121461728768653,
+      "lsq_img_n": 24,
+      "lsq_seg_t_mm": [
+        -0.013,
+        0.231,
+        0.133
+      ],
+      "lsq_seg_t_vox": [
+        0.013,
+        -0.231,
+        0.133
+      ],
+      "lsq_seg_median_px_before": 0.840232262852689,
+      "lsq_seg_median_px_after": 0.22408711226414965,
+      "lsq_seg_n": 14
+    }
+  ]
+}

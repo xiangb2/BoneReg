@@ -1,0 +1,41 @@
+{
+  "n_cases": 100,
+  "all_same_grid": true,
+  "orientations": {
+    "LPS": 66,
+    "RAS": 34
+  },
+  "spacing_xy_range_mm": [
+    0.6582,
+    1.22
+  ],
+  "spacing_z_range_mm": [
+    0.625,
+    1.25
+  ],
+  "labels_per_case_median": 6.0,
+  "fragments_ge_min_per_case_hist": {
+    "3": 1,
+    "4": 14,
+    "5": 35,
+    "6": 29,
+    "7": 19,
+    "8": 2
+  },
+  "moving_fragments_ge_min_total": 457,
+  "cases_with_ge1_moving_fragment": 100,
+  "non_main_fragment_volume_cm3_quantiles": {
+    "0.1": 2.6059569885253917,
+    "0.25": 10.74274093913068,
+    "0.5": 22.18323046875,
+    "0.75": 38.44036707496643,
+    "0.9": 69.94904386074779
+  },
+  "n_non_main_fragments": 275,
+  "n_non_main_fragments_below_min": 18,
+  "main_fragment_volume_cm3_median": {
+    "sacrum": 175.60263285307963,
+    "left_hip": 262.1053433825086,
+    "right_hip": 266.1812140022789
+  }
+}
