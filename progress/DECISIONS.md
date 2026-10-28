@@ -24,6 +24,13 @@ Each entry: date, decision, reason. Scientific decisions that change the paper's
 - Survey (`results/m1_pengwin_survey`): 3–8 bodies ≥ 2 cm³ per case (three main bones + fragments), 4.6 moving bodies per case on average if every non-anchor body moves. Only 18 of 275 minor fragments are < 2 cm³.
 - Open: whether an uninjured contralateral hip bone should move relative to the sacral anchor (SI joint intact) or be merged with the anchor. Affects K and the realism of the displacement model; to be decided with the human before M4 (scientific choice).
 
+## 2026-10-28 — PENGWIN anchor and moving bodies **[human]**
+- Decision (human sign-off 2026-10-28): the anchor is the main sacral piece merged with the main piece of the least-injured hip bone, held fixed. Every other piece ≥ 2 cm³ moves, including the other hip bone's main piece even when it is not fractured (models SI-joint / pelvic-ring disruption). Ablation: "all bodies move" (anchor = main sacral piece only).
+- Main piece of a group = its largest label by volume (PENGWIN annotates 1/11/21 as main; disagreements are logged).
+- Least-injured hip: the hip group with fewer pieces ≥ 2 cm³; tie → the group whose main piece holds the larger fraction of the group volume; tie → left (logged).
+- Pieces < 2 cm³ (brief 4.2: "merge or ignore"): merged into the labelled piece they share the most face-adjacent voxels with; if they touch no other piece they stay static in the background. Counts are logged per case.
+- Reason: an uninjured hip bone attached to the sacrum through an intact SI joint does not move independently; moving it would add unrealistic bodies. The anchor follows the brief's "largest piece of the least injured side".
+
 ## TODO (open)
 - [ ] Justify displacement ranges (rotation 0–10°, translation 0–15 mm) from fracture-displacement literature (Section 4.3).
 - [ ] Justify C-arm repositioning error (1–2°, 2–5 mm) from literature.
