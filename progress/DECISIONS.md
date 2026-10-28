@@ -87,6 +87,7 @@ Each entry: date, decision, reason. Scientific decisions that change the paper's
 - Also fixed (bookkeeping only): `replicates.csv` of the MC runs wrote the final loss value into the `loss` column (dict merge); now `loss_value`. Older files are read by row order, which the script fixes and the uncertainty script checks.
 
 ## TODO (open)
+- [ ] M5: choose the planner's error predictor. M3: the gmNCC sandwich (noise-aware) matches MC without inflation, while the CRB under-predicts gmNCC by 1.9–3.3x (trace), 1.6–4.5x per body, so one scalar alpha (brief 5.6) would leave per-body miscalibration. Compute both on the calibration cases and decide there (sandwich main, CRB x alpha as the brief's baseline is the default); the human decides if it changes the paper's framing ("Fisher information" vs "estimator covariance"). Sandwich cost: score matrix by autodiff 67 ms/view, closed form open.
 - [ ] M4: check DeepDRR's voxel-centre convention against nanodrr's before using it for measurements (a half-voxel offset would masquerade as registration error, as in M1).
 - [ ] Justify displacement ranges (rotation 0–10°, translation 0–15 mm) from fracture-displacement literature (Section 4.3).
 - [ ] Justify C-arm repositioning error (1–2°, 2–5 mm) from literature.
