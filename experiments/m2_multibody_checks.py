@@ -2,8 +2,11 @@
 
 (a) identity: background + bodies vs the full single-volume render (relative L2 < 1e-3).
 (b) motion: bodies moved by random displacements (4.3 prior) vs a CT physically resampled with the
-    bodies moved (trilinear, on the CT grid padded by --pad-mm), rendered as one volume (NRMSE = RMSE / range < 1%). One extra draw per
-    case uses whole-voxel translations only (resampling exact), isolating the renderer's own error.
+    bodies moved (trilinear, on the CT grid padded by --pad-mm), rendered as one volume
+    (NRMSE = RMSE / range < 1%). One extra draw per case uses whole-voxel translations only
+    (resampling exact), isolating the renderer's own error; and one body is compared against
+    references resampled on the CT grid and on a 2x finer grid (b_refine1/2) to show the remaining
+    prior-draw residual is the reference's trilinear blur.
 (c) pose gradient of the loss 1 - gmNCC (summed over 2 views) vs central finite differences,
     with the Triton backend (float32) and the torch backend (float64).
 Cases: a seeded sample of PENGWIN CTs (anchor = sacrum + least-injured hip) and DeepFluoro
@@ -30,7 +33,8 @@ from x1nbv.runlog import finish_run, start_run
 from x1nbv.scene.carm import carm_rt_inv
 from x1nbv.scene.cases import bone_centroid, deepfluoro_case, pengwin_case
 from x1nbv.scene.fracture_sim import sample_displacements
-from x1nbv.scene.fragments import decompose, explicit_body_plan, pengwin_body_plan, resample_moved
+from x1nbv.scene.fragments import decompose, explicit_body_plan, pengwin_body_plan, resample_moved, sample_moved
+from x1nbv.scene.volume import Volume
 
 DEV = torch.device("cuda")
 PENGWIN_INTR = Intrinsics(sdd=1020.0, delx=0.194, dely=0.194, x0=0.0, y0=0.0, height=1436, width=1436)
@@ -52,6 +56,22 @@ def timed(fn, reps: int = 10) -> float:
         fn()
     torch.cuda.synchronize()
     return (time.perf_counter() - t) / reps
+
+
+def refined_moved(frag: Volume, T: np.ndarray, grid_affine: np.ndarray, s: int, max_voxels: int = 150_000_000):
+    """Moved crop resampled on the CT-aligned grid refined s times (coarse nodes kept); None if too big."""
+    inv = np.linalg.inv(grid_affine)
+    corners = frag.corners() @ T[:3, :3].T + T[:3, 3]
+    idx = corners @ inv[:3, :3].T + inv[:3, 3]
+    lo = np.floor(idx.min(0)).astype(int) - 1
+    hi = np.ceil(idx.max(0)).astype(int) + 2
+    shape = (hi - lo) * s
+    if np.prod(shape) > max_voxels:
+        return None
+    A = grid_affine.copy()
+    A[:3, :3] = grid_affine[:3, :3] / s
+    A[:3, 3] = grid_affine[:3, :3] @ lo + grid_affine[:3, 3]
+    return Volume(sample_moved(frag, T, A, np.zeros(3, dtype=int), shape, order=1), A)
 
 
 def grad_check(r: MultiBodyRenderer, rt: torch.Tensor, T_true: torch.Tensor, xi0: torch.Tensor, h: tuple[float, float]):
@@ -172,6 +192,28 @@ def check_case(name, vol, labels, plan, rt, intr, rng, args, do_grad: bool, rows
                     max_trans_mm=float(np.linalg.norm(xi[:, 3:], axis=1).max()),
                 )
             del moved
+
+        # (b') where the prior-draw residual comes from: one body alone vs its moved copy resampled on
+        # the CT grid (refine 1) and on a 2x finer CT-aligned grid (refine 2). Renderer error would not
+        # shrink with the reference grid; trilinear resampling blur of the reference shrinks ~4x.
+        k = int(np.argmin([np.prod(f.excess.shape) for f in dec.fragments]))
+        T0 = fragment_poses(torch.from_numpy(draws[0][1]), torch.from_numpy(dec.pivots()))[k]
+        mb_k = r.render_fragment(k, rt, T0.to(DEV))
+        mb_k0 = r.render_fragment(k, rt)
+        for s in (1, 2):
+            fv = refined_moved(dec.fragments[k].excess, T0.numpy(), vol.affine, s)
+            if fv is None:
+                break
+            ref_k = render_volume(fv, intr_r, rt, step_mm=step / s, device=DEV)
+            for v in range(rt.shape[0]):
+                add(
+                    f"b_refine{s}",
+                    v,
+                    body=dec.fragments[k].name,
+                    rel_l2=rel(mb_k[v], ref_k[v]),
+                    rel_motion=float((mb_k[v] - ref_k[v]).norm() / (ref_k[v] - mb_k0[v]).norm()),
+                )
+            del fv
     torch.cuda.empty_cache()
 
     # (c) gradient check
@@ -275,6 +317,8 @@ def main() -> None:
         "b_prior_rel_motion": stat("b_motion_prior", "rel_motion"),
         "b_whole_voxel_nrmse": stat("b_motion_whole_voxel", "nrmse"),
         "b_whole_voxel_rel_motion": stat("b_motion_whole_voxel", "rel_motion"),
+        "b_refine1_rel_motion": stat("b_refine1", "rel_motion"),
+        "b_refine2_rel_motion": stat("b_refine2", "rel_motion"),
         "c_triton_rel_err": stat("c_grad_triton_f32", "rel_err"),
         "c_triton_min_body_cos": stat("c_grad_triton_f32", "min_body_cos"),
         "c_torch64_rel_err": stat("c_grad_torch_f64", "rel_err"),
