@@ -1,0 +1,993 @@
+{
+  "pengwin002": {
+    "n_moving": 4,
+    "bodies": [
+      "sacrum:2",
+      "right_hip:21",
+      "right_hip:22",
+      "right_hip:23"
+    ],
+    "body_volumes_cm3": [
+      21.24,
+      255.7,
+      8.29,
+      10.4
+    ],
+    "ring_voxels": [
+      9085,
+      111378,
+      5842,
+      8286
+    ],
+    "touches_edge": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.019962001591920853,
+      "p25": 0.01860480010509491,
+      "p75": 0.021105000749230385,
+      "n_voxels": 559924
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 2,
+        "left_hip": 1,
+        "right_hip": 3
+      },
+      "least_injured_hip": "left_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 2.9072512849999725,
+    "n_samples_bg": 613,
+    "n_samples_frag": [
+      147,
+      381,
+      137,
+      140
+    ],
+    "spacing": [
+      0.82421875,
+      0.82421875,
+      0.800000011920929
+    ],
+    "shape": [
+      413,
+      276,
+      337
+    ],
+    "t_render_mb_ms": 2.6332005000028857,
+    "t_render_full_ms": 0.8122652999986713
+  },
+  "pengwin004": {
+    "n_moving": 4,
+    "bodies": [
+      "sacrum:2",
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "body_volumes_cm3": [
+      30.04,
+      204.58,
+      20.52,
+      10.15
+    ],
+    "ring_voxels": [
+      14599,
+      82807,
+      13780,
+      6826
+    ],
+    "touches_edge": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.02019060030579567,
+      "p25": 0.018835201859474182,
+      "p75": 0.02133360132575035,
+      "n_voxels": 423496
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 2,
+        "left_hip": 2,
+        "right_hip": 2
+      },
+      "least_injured_hip": "right_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 1.8406347860000096,
+    "n_samples_bg": 533,
+    "n_samples_frag": [
+      160,
+      342,
+      178,
+      127
+    ],
+    "spacing": [
+      0.84375,
+      0.84375,
+      1.0
+    ],
+    "shape": [
+      386,
+      254,
+      224
+    ],
+    "t_render_mb_ms": 1.9847582000011244,
+    "t_render_full_ms": 0.7163147000028403
+  },
+  "pengwin008": {
+    "n_moving": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "body_volumes_cm3": [
+      168.24,
+      22.91,
+      70.44
+    ],
+    "ring_voxels": [
+      97279,
+      21055,
+      44259
+    ],
+    "touches_edge": [
+      false,
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.02011440135538578,
+      "p25": 0.018835201859474182,
+      "p75": 0.021143101155757904,
+      "n_voxels": 769737
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 3,
+        "right_hip": 1
+      },
+      "least_injured_hip": "right_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 3.996707919999949,
+    "n_samples_bg": 810,
+    "n_samples_frag": [
+      398,
+      205,
+      247
+    ],
+    "spacing": [
+      0.7421875,
+      0.7421875,
+      0.800000011920929
+    ],
+    "shape": [
+      512,
+      512,
+      335
+    ],
+    "t_render_mb_ms": 1.65025119999882,
+    "t_render_full_ms": 0.9062716000016735
+  },
+  "pengwin018": {
+    "n_moving": 2,
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "body_volumes_cm3": [
+      257.91,
+      107.89
+    ],
+    "ring_voxels": [
+      113439,
+      57893
+    ],
+    "touches_edge": [
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.02019060030579567,
+      "p25": 0.018662400543689728,
+      "p75": 0.02129550091922283,
+      "n_voxels": 723171
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 1,
+        "right_hip": 2
+      },
+      "least_injured_hip": "left_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 3.8630105189999995,
+    "n_samples_bg": 820,
+    "n_samples_frag": [
+      416,
+      315
+    ],
+    "spacing": [
+      0.78125,
+      0.78125,
+      0.800000011920929
+    ],
+    "shape": [
+      512,
+      512,
+      375
+    ],
+    "t_render_mb_ms": 1.6515803000004325,
+    "t_render_full_ms": 1.2775916000009602
+  },
+  "pengwin026": {
+    "n_moving": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "body_volumes_cm3": [
+      176.25,
+      31.19,
+      89.96
+    ],
+    "ring_voxels": [
+      65677,
+      18630,
+      38869
+    ],
+    "touches_edge": [
+      false,
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.019657200202345848,
+      "p25": 0.018508801236748695,
+      "p75": 0.02072400040924549,
+      "n_voxels": 529995
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 3,
+        "right_hip": 1
+      },
+      "least_injured_hip": "right_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 2.966252212000029,
+    "n_samples_bg": 802,
+    "n_samples_frag": [
+      348,
+      209,
+      257
+    ],
+    "spacing": [
+      0.814453125,
+      0.814453125,
+      1.0
+    ],
+    "shape": [
+      512,
+      512,
+      279
+    ],
+    "t_render_mb_ms": 1.6447485000014694,
+    "t_render_full_ms": 0.9587029999977403
+  },
+  "pengwin030": {
+    "n_moving": 4,
+    "bodies": [
+      "left_hip:12",
+      "right_hip:21",
+      "right_hip:22",
+      "right_hip:23"
+    ],
+    "body_volumes_cm3": [
+      18.83,
+      279.2,
+      9.85,
+      84.93
+    ],
+    "ring_voxels": [
+      14949,
+      104857,
+      9123,
+      41663
+    ],
+    "touches_edge": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.020457301288843155,
+      "p25": 0.01902720145881176,
+      "p75": 0.02137170173227787,
+      "n_voxels": 648065
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 2,
+        "right_hip": 3
+      },
+      "least_injured_hip": "left_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 4.100073366000004,
+    "n_samples_bg": 813,
+    "n_samples_frag": [
+      179,
+      405,
+      151,
+      290
+    ],
+    "spacing": [
+      0.771484375,
+      0.771484375,
+      1.0
+    ],
+    "shape": [
+      512,
+      512,
+      285
+    ],
+    "t_render_mb_ms": 1.9661983999981203,
+    "t_render_full_ms": 0.9376484000028995
+  },
+  "pengwin048": {
+    "n_moving": 2,
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "body_volumes_cm3": [
+      260.71,
+      15.57
+    ],
+    "ring_voxels": [
+      108887,
+      10669
+    ],
+    "touches_edge": [
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.019923901185393333,
+      "p25": 0.018432000651955605,
+      "p75": 0.02209560014307499,
+      "n_voxels": 490955
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 1,
+        "right_hip": 2
+      },
+      "least_injured_hip": "left_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 3.0192305819999774,
+    "n_samples_bg": 900,
+    "n_samples_frag": [
+      383,
+      165
+    ],
+    "spacing": [
+      0.8828125,
+      0.8828125,
+      0.800000011920929
+    ],
+    "shape": [
+      512,
+      512,
+      414
+    ],
+    "t_render_mb_ms": 1.2106470999981411,
+    "t_render_full_ms": 0.941986300000508
+  },
+  "pengwin059": {
+    "n_moving": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "body_volumes_cm3": [
+      222.87,
+      81.47,
+      21.25
+    ],
+    "ring_voxels": [
+      91283,
+      36047,
+      14342
+    ],
+    "touches_edge": [
+      false,
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.02072400040924549,
+      "p25": 0.019314300268888474,
+      "p75": 0.021600300446152687,
+      "n_voxels": 575478
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 2,
+        "right_hip": 2
+      },
+      "least_injured_hip": "right_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 3.4292560029999777,
+    "n_samples_bg": 858,
+    "n_samples_frag": [
+      379,
+      242,
+      185
+    ],
+    "spacing": [
+      0.873046875,
+      0.873046875,
+      0.7999801635742188
+    ],
+    "shape": [
+      512,
+      512,
+      332
+    ],
+    "t_render_mb_ms": 1.637453099999675,
+    "t_render_full_ms": 0.9333744000059596
+  },
+  "pengwin078": {
+    "n_moving": 2,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12"
+    ],
+    "body_volumes_cm3": [
+      266.12,
+      59.21
+    ],
+    "ring_voxels": [
+      100857,
+      31961
+    ],
+    "touches_edge": [
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.019771501421928406,
+      "p25": 0.018700800836086273,
+      "p75": 0.020685900002717972,
+      "n_voxels": 593651
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 2,
+        "right_hip": 1
+      },
+      "least_injured_hip": "right_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 2.306022617999929,
+    "n_samples_bg": 673,
+    "n_samples_frag": [
+      377,
+      226
+    ],
+    "spacing": [
+      0.8429999947547913,
+      0.8429999947547913,
+      0.7999267578125
+    ],
+    "shape": [
+      458,
+      249,
+      388
+    ],
+    "t_render_mb_ms": 1.2090136999972856,
+    "t_render_full_ms": 0.7867150999913974
+  },
+  "pengwin082": {
+    "n_moving": 2,
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "body_volumes_cm3": [
+      275.47,
+      17.63
+    ],
+    "ring_voxels": [
+      104254,
+      12416
+    ],
+    "touches_edge": [
+      false,
+      false
+    ],
+    "soft": {
+      "value": 0.02080020122230053,
+      "p25": 0.019733401015400887,
+      "p75": 0.021562200039625168,
+      "n_voxels": 517012
+    },
+    "plan_info": {
+      "main_label": {
+        "sacrum": 1,
+        "left_hip": 11,
+        "right_hip": 21
+      },
+      "main_label_is_annotated_main": {
+        "sacrum": true,
+        "left_hip": true,
+        "right_hip": true
+      },
+      "n_big_per_group": {
+        "sacrum": 1,
+        "left_hip": 1,
+        "right_hip": 2
+      },
+      "least_injured_hip": "left_hip",
+      "hip_tie": false,
+      "n_small_merged": 0,
+      "n_small_static": 0
+    },
+    "decompose_s": 2.159093073000008,
+    "n_samples_bg": 709,
+    "n_samples_frag": [
+      390,
+      173
+    ],
+    "spacing": [
+      0.8125,
+      0.8125,
+      1.0
+    ],
+    "shape": [
+      512,
+      305,
+      312
+    ],
+    "t_render_mb_ms": 1.2066445000073145,
+    "t_render_full_ms": 0.8012104000044928
+  },
+  "deepfluoro01": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "body_volumes_cm3": [
+      186.95,
+      196.82
+    ],
+    "ring_voxels": [
+      34622,
+      36778
+    ],
+    "touches_edge": [
+      true,
+      true
+    ],
+    "soft": {
+      "value": 0.02050122432410717,
+      "p25": 0.019127728417515755,
+      "p75": 0.021648801863193512,
+      "n_voxels": 571678
+    },
+    "plan_info": {},
+    "decompose_s": 1.714301649000049,
+    "n_samples_bg": 560,
+    "n_samples_frag": [
+      200,
+      212
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "shape": [
+      398,
+      197,
+      341
+    ],
+    "t_render_mb_ms": 1.1977602000001752,
+    "t_render_full_ms": 0.838392200000726,
+    "views": [
+      0,
+      28,
+      56,
+      83,
+      110
+    ]
+  },
+  "deepfluoro02": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "body_volumes_cm3": [
+      192.87,
+      180.63
+    ],
+    "ring_voxels": [
+      41317,
+      38911
+    ],
+    "touches_edge": [
+      true,
+      true
+    ],
+    "soft": {
+      "value": 0.020110487937927246,
+      "p25": 0.018783461302518845,
+      "p75": 0.021444333717226982,
+      "n_voxels": 553624
+    },
+    "plan_info": {},
+    "decompose_s": 2.1116817070000025,
+    "n_samples_bg": 537,
+    "n_samples_frag": [
+      279,
+      261
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "shape": [
+      292,
+      184,
+      411
+    ],
+    "t_render_mb_ms": 1.2043349000009584,
+    "t_render_full_ms": 0.723256699996,
+    "views": [
+      0,
+      26,
+      52,
+      77,
+      103
+    ]
+  },
+  "deepfluoro03": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "body_volumes_cm3": [
+      344.74,
+      317.23
+    ],
+    "ring_voxels": [
+      61519,
+      56360
+    ],
+    "touches_edge": [
+      true,
+      true
+    ],
+    "soft": {
+      "value": 0.020263517275452614,
+      "p25": 0.019044382497668266,
+      "p75": 0.02167445980012417,
+      "n_voxels": 664861
+    },
+    "plan_info": {},
+    "decompose_s": 3.102069574999973,
+    "n_samples_bg": 593,
+    "n_samples_frag": [
+      340,
+      307
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "shape": [
+      337,
+      204,
+      442
+    ],
+    "t_render_mb_ms": 1.184338099994875,
+    "t_render_full_ms": 0.7447656000067582,
+    "views": [
+      0,
+      6,
+      12,
+      17,
+      23
+    ]
+  },
+  "deepfluoro04": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "body_volumes_cm3": [
+      228.04,
+      200.09
+    ],
+    "ring_voxels": [
+      46606,
+      39360
+    ],
+    "touches_edge": [
+      true,
+      true
+    ],
+    "soft": {
+      "value": 0.019700411707162857,
+      "p25": 0.01847279816865921,
+      "p75": 0.021232226863503456,
+      "n_voxels": 674296
+    },
+    "plan_info": {},
+    "decompose_s": 3.17144457400002,
+    "n_samples_bg": 641,
+    "n_samples_frag": [
+      294,
+      265
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "shape": [
+      408,
+      215,
+      444
+    ],
+    "t_render_mb_ms": 2.022855100005927,
+    "t_render_full_ms": 1.238208899997062,
+    "views": [
+      0,
+      13,
+      24,
+      36,
+      47
+    ]
+  },
+  "deepfluoro05": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "body_volumes_cm3": [
+      233.55,
+      246.62
+    ],
+    "ring_voxels": [
+      43521,
+      45143
+    ],
+    "touches_edge": [
+      true,
+      true
+    ],
+    "soft": {
+      "value": 0.0202580988407135,
+      "p25": 0.01888265274465084,
+      "p75": 0.0215341504663229,
+      "n_voxels": 656433
+    },
+    "plan_info": {},
+    "decompose_s": 2.5123910540000907,
+    "n_samples_bg": 611,
+    "n_samples_frag": [
+      247,
+      255
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "shape": [
+      381,
+      199,
+      433
+    ],
+    "t_render_mb_ms": 1.370662799990896,
+    "t_render_full_ms": 0.7280997999941974,
+    "views": [
+      0,
+      14,
+      27,
+      40,
+      54
+    ]
+  },
+  "deepfluoro06": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "body_volumes_cm3": [
+      176.85,
+      165.24
+    ],
+    "ring_voxels": [
+      33157,
+      30829
+    ],
+    "touches_edge": [
+      true,
+      true
+    ],
+    "soft": {
+      "value": 0.020407898351550102,
+      "p25": 0.01904841884970665,
+      "p75": 0.0216494332998991,
+      "n_voxels": 511147
+    },
+    "plan_info": {},
+    "decompose_s": 1.426187364000043,
+    "n_samples_bg": 486,
+    "n_samples_frag": [
+      188,
+      184
+    ],
+    "spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "shape": [
+      353,
+      194,
+      271
+    ],
+    "t_render_mb_ms": 1.3753342999962115,
+    "t_render_full_ms": 1.1463015000003907,
+    "views": [
+      0,
+      6,
+      12,
+      17,
+      23
+    ]
+  }
+}

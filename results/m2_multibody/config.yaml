@@ -1,0 +1,42 @@
+out: results/m2_multibody
+seed: 0
+n_pengwin: 10
+deepfluoro:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+res: 256
+step_factor: 1.0
+draws: 3
+pad_mm: 40.0
+rot_deg:
+- 0.0
+- 10.0
+trans_mm:
+- 0.0
+- 15.0
+views: 0,0;30,0;-30,0;0,30;0,-30
+sid: 769.1883809383519
+grad_cases: 3
+grad_views: 2
+grad_res: 128
+grad_res64: 64
+grad_rot_sigma_deg: 1.0
+grad_trans_sigma_mm: 2.0
+fd_rot: 0.001
+fd_trans: 0.1
+fd64: 1.0e-05
+pengwin_cases:
+- 2
+- 4
+- 8
+- 18
+- 26
+- 30
+- 48
+- 59
+- 78
+- 82

@@ -7,7 +7,7 @@ Rule: before any job longer than 30 min, write an estimate here (from a small be
 ## Running totals
 | Machine | GPU-hours used |
 |---|---|
-| Local RTX 5070 (WSL2) | 0.01 |
+| Local RTX 5070 (WSL2) | 0.07 logged (plus untimed development runs: tests, dry runs, diagnostics) |
 | Rented | 0 |
 
 ## Benchmarks
@@ -50,3 +50,5 @@ Takeaways: Triton is 5–10x faster than torch for forward and 2–100x for fwd+
 ## Jobs
 | Date | Job | Machine | Estimate (h) | Actual (h) | Notes |
 |---|---|---|---|---|---|
+| 2026-10-28 | M2 gate `results/m2_multibody` (10 PENGWIN + 6 DeepFluoro; checks a, b, c) | Local RTX 5070 | 0.5 (from a 1+1-case dry run) | 0.06 (03:10:01–03:13:40) | Multi-body render at 256 px, 1 view: median 1.5 ms vs 0.9 ms for the single full CT (`summary.json`, `t_render_*`). |
+| 2026-10-28 | M2 body plans `results/m2_pengwin_bodies` (100 label maps) | Local CPU | — | 0.04 (CPU only) | Not counted as GPU time. |

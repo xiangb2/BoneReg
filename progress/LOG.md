@@ -42,3 +42,37 @@ PENGWIN survey (`results/m1_pengwin_survey`, commit acf2d82): 100 cases, image/l
 
 Other: `deepdrr-env` installed and imports (rendering untested until M4). Open question for the human before M4: should an uninjured hip bone move relative to the sacral anchor (DECISIONS.md)?
 
+## 2026-10-28 — M2 Multi-body renderer: PASS
+Human decision recorded (DECISIONS.md): anchor = main sacral piece + main piece of the least-injured hip; every other piece ≥ 2 cm³ moves; all-bodies-move is an ablation.
+
+Code: `x1nbv/scene/{volume,fragments,cases,carm,fracture_sim}.py`, `x1nbv/render/multibody.py`, `x1nbv/reg/{pose,losses}.py`. Tests: 33 pass (19 new: exact voxelwise decomposition, ring and soft-value rules, body plans, Rodrigues vs roma, pivot parameterization, gmNCC equal to xvr's to 1e-5, multi-body vs single-volume render on an oblique phantom, motion direction of the projected centroid, float64 loss gradient vs FD < 1e-4, Triton vs torch backend).
+
+Gate run `results/m2_multibody` (commit 9f309c0; seed 0): 10 PENGWIN cases (seeded sample, 2–4 moving bodies each) and 6 DeepFluoro specimens (Protocol A: femurs move), 5 views each (PENGWIN: synthetic C-arm at SID 769 mm; DeepFluoro: real GT cameras), 256 px, step = min CT spacing. Derived statistics: `results/m2_multibody/analysis.json` (`experiments/m2_summarize.py`, commit 558aeb9).
+| Check | Criterion | Result |
+|---|---|---|
+| (a) identity: background + bodies vs full render, relative L2 | < 1e-3 | median 2.7e-5, max 9.1e-5 (80 views); full 1436 px max 9.0e-5; 4× finer step max 3.0e-6 |
+| (b) random displacements (0–10°, 0–15 mm) vs physically resampled CT, NRMSE | < 1% | median 0.062%, max 0.23% (240 views, 3 draws per case) |
+| (b) whole-voxel translations (resampling exact), NRMSE | — | median 0.0068%, max 0.053% (80 views) |
+| (c) loss gradient vs central FD, float64 torch, relative error | < 1e-3 | 2.5e-4 to 7.1e-4 (3 PENGWIN cases, 2 views, 64 px) |
+| (c) loss gradient vs FD, Triton float32, relative error | < 5% | 0.22% to 0.95%; per-body cosine ≥ 0.99995 (128 px) |
+Pass/fail flags in `summary.json`: a, b, c all true.
+
+Motion fidelity, error relative to the motion-induced image change (visible bodies only, signal ≥ 1e-3 of the image):
+- whole-voxel moves: median 0.44%, p90 0.96%, max 3.5% (78 of 80 views; the other 2 are DeepFluoro views with the femur outside the detector, motion signal at the noise floor).
+- random moves: median 3.0%, max 17%. This residual comes from the trilinear blur of the resampled reference, not from the renderer: for one body per case, a 2× finer reference grid cuts it by a median factor of 3.5 (p90 4.2; 66 view pairs), as expected for O(h²) interpolation error. An unlogged development diagnostic also showed that a 4× finer ray step leaves it unchanged.
+
+Other results:
+- PENGWIN body plans for all 100 cases (`results/m2_pengwin_bodies`): 357 moving bodies (1–6 per case, mean 3.57); ablation 457.
+- Synthetic SID 769 mm from DeepFluoro GT (`results/m2_carm_geometry`); DeepFluoro rays share no single isocenter (DECISIONS.md).
+- Soft-tissue value (median μ 3–5 mm from bone): 0.0197–0.0208 /mm across the 16 cases (`cases.json`).
+- All 12 DeepFluoro femurs reach the CT grid edge (`touches_edge`); none of the 29 bodies in the 10 PENGWIN cases do.
+- Speed: multi-body render at 256 px, one view, median 1.5 ms vs 0.9 ms for the single full CT.
+
+Issues found and fixed during M2:
+- Moved femurs were cut at the CT edge in the resampled reference (DeepFluoro femurs reach the field-of-view boundary): reference grid padded by 40 mm; `Fragment.touches_edge` flags such bodies.
+- A full-resolution refined-grid diagnostic exhausted WSL memory (crash, `wsl --shutdown`): `sample_moved` now works in slabs.
+- Background jobs detached with `&` died when WSL stopped the idle distro: long jobs now use tracked background sessions (CLAUDE.md).
+- `runlog` mis-parsed dirty file names (stripped the leading porcelain space): fixed in 558aeb9. Only affected the `dirty_files` text of `results/m2_multibody/meta.json` ("LAUDE.md" = CLAUDE.md, docs only; code_dirty false).
+
+Open for later milestones: DeepDRR voxel-centre convention (M4); detector field of view ≈ 210 mm at the isocenter, so peripheral fragments can be out of view (M4/M6).
+

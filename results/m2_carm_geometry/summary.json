@@ -1,0 +1,118 @@
+{
+  "per_subject": {
+    "1": {
+      "n_views": 109,
+      "sid_to_ls_isocenter_median": 656.1607344400767,
+      "sid_to_ls_isocenter_range": [
+        541.6957886913591,
+        737.2103052316554
+      ],
+      "ray_miss_distance_median": 45.73989753481441,
+      "source_to_fiducial_centroid_median": 814.9975700949717,
+      "ls_isocenter_to_fiducial_centroid": 165.66830993644217,
+      "source_to_pelvis_centroid_median": 792.3738692069252,
+      "source_to_pelvis_centroid_p10_p90": [
+        722.1088317182301,
+        820.8689707258657
+      ],
+      "pelvis_centroid_to_fiducial_centroid": 82.00733741301931
+    },
+    "2": {
+      "n_views": 104,
+      "sid_to_ls_isocenter_median": 621.2606558577924,
+      "sid_to_ls_isocenter_range": [
+        585.4764437739224,
+        699.8163846469217
+      ],
+      "ray_miss_distance_median": 67.09732479650036,
+      "source_to_fiducial_centroid_median": 725.9379359954659,
+      "ls_isocenter_to_fiducial_centroid": 111.74727863885714,
+      "source_to_pelvis_centroid_median": 697.7862549929707,
+      "source_to_pelvis_centroid_p10_p90": [
+        670.3311500113246,
+        746.770801154719
+      ],
+      "pelvis_centroid_to_fiducial_centroid": 82.74359994812077
+    },
+    "3": {
+      "n_views": 24,
+      "sid_to_ls_isocenter_median": 790.8210692776523,
+      "sid_to_ls_isocenter_range": [
+        775.7470348835667,
+        793.3947641747576
+      ],
+      "ray_miss_distance_median": 48.87579854082946,
+      "source_to_fiducial_centroid_median": 689.9460029741913,
+      "ls_isocenter_to_fiducial_centroid": 119.43818528956538,
+      "source_to_pelvis_centroid_median": 675.3259332857255,
+      "source_to_pelvis_centroid_p10_p90": [
+        672.8554608391066,
+        676.7124850938118
+      ],
+      "pelvis_centroid_to_fiducial_centroid": 76.79972866498888
+    },
+    "4": {
+      "n_views": 46,
+      "sid_to_ls_isocenter_median": 592.041440783968,
+      "sid_to_ls_isocenter_range": [
+        520.6349570303303,
+        659.7461869299913
+      ],
+      "ray_miss_distance_median": 57.721362320464536,
+      "source_to_fiducial_centroid_median": 772.1228929288825,
+      "ls_isocenter_to_fiducial_centroid": 185.3398375411376,
+      "source_to_pelvis_centroid_median": 768.588971096525,
+      "source_to_pelvis_centroid_p10_p90": [
+        716.5782534673825,
+        799.7542214276452
+      ],
+      "pelvis_centroid_to_fiducial_centroid": 86.17180313239518
+    },
+    "5": {
+      "n_views": 55,
+      "sid_to_ls_isocenter_median": 648.6507336787251,
+      "sid_to_ls_isocenter_range": [
+        567.6412641909366,
+        734.8634981087991
+      ],
+      "ray_miss_distance_median": 32.77842870143999,
+      "source_to_fiducial_centroid_median": 796.4112767192418,
+      "ls_isocenter_to_fiducial_centroid": 152.19714767347574,
+      "source_to_pelvis_centroid_median": 769.7877907801786,
+      "source_to_pelvis_centroid_p10_p90": [
+        711.0541426245321,
+        813.3204121028547
+      ],
+      "pelvis_centroid_to_fiducial_centroid": 89.67919572996725
+    },
+    "6": {
+      "n_views": 24,
+      "sid_to_ls_isocenter_median": 708.9060872170678,
+      "sid_to_ls_isocenter_range": [
+        422.52491412235963,
+        783.4743156979405
+      ],
+      "ray_miss_distance_median": 32.84874593916173,
+      "source_to_fiducial_centroid_median": 776.8012117126902,
+      "ls_isocenter_to_fiducial_centroid": 81.98620252768501,
+      "source_to_pelvis_centroid_median": 777.7772764406642,
+      "source_to_pelvis_centroid_p10_p90": [
+        465.9788354102067,
+        804.9144856345877
+      ],
+      "pelvis_centroid_to_fiducial_centroid": 70.83339559710777
+    }
+  },
+  "sid_to_ls_isocenter_median_all_views": 635.8537768309104,
+  "source_to_fiducial_centroid_median_all_views": 765.953829485435,
+  "source_to_pelvis_centroid_median_all_views": 747.2173078940394,
+  "source_to_pelvis_centroid_p10_p90_all_views": [
+    673.6108430093909,
+    806.061802445904
+  ],
+  "per_subject_median_of_source_to_pelvis_centroid": 769.1883809383519,
+  "sdd_values": [
+    1020.0
+  ],
+  "n_views": 362
+}

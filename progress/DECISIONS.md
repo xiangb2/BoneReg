@@ -31,6 +31,20 @@ Each entry: date, decision, reason. Scientific decisions that change the paper's
 - Pieces < 2 cm³ (brief 4.2: "merge or ignore"): merged into the labelled piece they share the most face-adjacent voxels with; if they touch no other piece they stay static in the background. Counts are logged per case.
 - Reason: an uninjured hip bone attached to the sacrum through an intact SI joint does not move independently; moving it would add unrealistic bodies. The anchor follows the brief's "largest piece of the least injured side".
 
+- Outcome on all 100 cases (`results/m2_pengwin_bodies`, commit 9f309c0): 357 moving bodies (mean 3.57 per case; histogram 1:1, 2:14, 3:35, 4:29, 5:19, 6:2); ablation 457. Least-injured hip: left 50, right 50 (4 ties on piece count, broken by main-piece fraction). Small pieces: 11 merged into a touching piece, 7 left static. The largest piece of every group is the annotated main label (1/11/21) in all cases.
+
+## 2026-10-28 — Synthetic C-arm source-to-isocenter distance: 769 mm
+- Decision: synthetic scenes use SID = 769.2 mm (median over the 6 DeepFluoro specimens of each specimen's median source-to-pelvis-centroid distance; pelvis = labels 1, 2, 3, 4, 7), isocenter = centroid of all labelled bone, SDD 1020 mm, 1436 px at 0.194 mm (`x1nbv.scene.carm`).
+- Reason: brief 4.3. DeepFluoro principal rays do not meet at one isocenter (median miss distance 33–58 mm per specimen around the least-squares point), so the mechanical isocenter is not recoverable; the source-to-pelvis distance is what sets magnification. All views: median 747 mm, p10–p90 674–806 mm (`results/m2_carm_geometry`, commit 9f309c0).
+- Consequence: magnification 1.33; the 1436 px detector covers about 210 mm at the isocenter, so peripheral fragments can fall outside some views (seen in an M2 development check: a 2 cm³ piece 116 mm inferior to the bone centroid projected at or beyond the detector edge in most of 5 views). Revisit in M4/M6 (FOV-aware candidates or isocenter shifts) if this limits certification.
+
+## 2026-10-28 — Renderer settings and M2 check thresholds
+- Ray sampling: n_samples per volume = ceil(box diagonal / step), step = min CT spacing. At this step the identity check error is ≤ 9e-5 (relative L2); a 4× finer step brings it to ≤ 3e-6, so the residual is quadrature (`results/m2_multibody`).
+- Moved-CT reference: the brief asks for NRMSE < 1% vs a physically resampled CT. We also report the error relative to the motion-induced change, only where the moved bodies are visible (signal ≥ 1e-3 of the image; `experiments/m2_summarize.py`), because that ratio is meaningless for bodies outside the detector.
+- Gradient check (brief gives no number): float64 torch backend vs central FD (h = 1e-5) relative error < 1e-3; Triton float32 vs FD (h = 1e-3 rad, 0.1 mm) relative error < 5%.
+- Physically moved volumes (M2 reference, DeepDRR input in M4) are resampled trilinearly onto the CT grid padded by 40 mm, so bones cut by the CT field of view (DeepFluoro femurs) are not truncated when moved.
+
 ## TODO (open)
+- [ ] M4: check DeepDRR's voxel-centre convention against nanodrr's before using it for measurements (a half-voxel offset would masquerade as registration error, as in M1).
 - [ ] Justify displacement ranges (rotation 0–10°, translation 0–15 mm) from fracture-displacement literature (Section 4.3).
 - [ ] Justify C-arm repositioning error (1–2°, 2–5 mm) from literature.
