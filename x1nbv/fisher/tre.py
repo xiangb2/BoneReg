@@ -54,6 +54,12 @@ def rms_tre(sigma_kk: torch.Tensor, q: torch.Tensor, c: torch.Tensor) -> torch.T
     return torch.diagonal(target_covariances(sigma_kk, q, c), dim1=-2, dim2=-1).sum(-1).sqrt()
 
 
+def pose_tre(T_est: torch.Tensor, T_true: torch.Tensor, q: torch.Tensor) -> torch.Tensor:
+    """Exact TRE per target, |T_est q - T_true q|: (4, 4), (4, 4), (M, 3) reference-frame targets -> (M,)."""
+    D = (T_est - T_true).to(q)
+    return (q @ D[:3, :3].T + D[:3, 3]).norm(dim=-1)
+
+
 def displacement(xi: torch.Tensor, q: torch.Tensor, c: torch.Tensor) -> torch.Tensor:
     """Exact displacement of targets under xi about c: (..., 6), (M, 3), (3,) -> (..., M, 3)."""
     T = pivot_transform(xi[..., :3], xi[..., 3:], c.to(xi))  # (..., 4, 4)

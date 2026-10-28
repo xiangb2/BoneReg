@@ -16,6 +16,19 @@ import numpy as np
 
 R0 = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, -1.0, 0.0]])  # columns: x_cam, y_cam, z_cam in RAS
 
+# Standard pelvic-ring views as (orbital, angular) in degrees for this C-arm (source posterior).
+# Inlet: the classic radiograph has the tube anterior, tilted about 25 deg caudally, i.e. the ray line
+# runs anterior-superior to posterior-inferior. With the source posterior the same line needs the
+# detector tilted toward the head: angular > 0. Outlet (about 40 deg cephalad tube): the line runs
+# anterior-inferior to posterior-superior, detector toward the feet: angular < 0. The views are the
+# radiographs' mirror images (source on the other side); the line integrals are the same.
+CLINICAL_VIEWS = {"AP": (0.0, 0.0), "inlet": (0.0, 25.0), "outlet": (0.0, -40.0)}
+
+
+def beam_direction(orbital_deg: float, angular_deg: float) -> np.ndarray:
+    """Unit beam direction (source -> detector) in world RAS."""
+    return (_rot(2, orbital_deg) @ _rot(0, angular_deg) @ R0)[:, 2]
+
 
 def _rot(axis: int, deg: float) -> np.ndarray:
     a = np.deg2rad(deg)

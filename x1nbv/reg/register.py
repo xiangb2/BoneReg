@@ -1,16 +1,39 @@
 """Multi-body 2D/3D registration (brief Section 5.3).
 
-M3 provides the local step: `refine_lbfgs` minimizes sum_v (1 - similarity(R_v(xi), y_v)) over the
-moving bodies' perturbations xi (K, 6) about their current poses, with the background fixed. The
-multiscale, multi-start and camera-refinement layers come in M4.
+Loss: sum over views of (1 - similarity(R_v, y_v)) with the background (anchor, static bodies, soft
+tissue) fixed and known (tracked C-arm). Poses are world transforms T_k (K, 4, 4); every stage
+optimizes a perturbation xi (K, 6) = (omega rad, t mm) about the current poses, pivoting about each
+body's current centroid (x1nbv.reg.pose, x1nbv.fisher.jacobian.body_poses).
+
+- `refine_newton` (M3): quasi-Newton from a given metric with Armijo backtracking, run to a zero
+  gradient. Used as the final "polish" so that the estimate is the loss's stationary point, which the
+  covariance predictions (x1nbv.fisher) describe.
+- `refine_lbfgs` (M3): L-BFGS reference (stops early in flat valleys).
+- `adam_stage` + `register` (M4): coarse to fine over `RegConfig.scales` with Adam (brief: lr 1e-2 rad
+  and 1 mm, reduce-on-plateau by 0.1, at most 2 reductions), multi-start (the initial pose plus
+  perturbations along the weakest directions of the loss's Gauss-Newton Hessian at the start,
+  measured in TRE: generalized eigenvectors of (H, M) with M the mean-squared-TRE metric), keep the
+  start with the lowest final loss, then polish with `refine_newton` in float64. Optional
+  (`search_cycles`): at the coarsest scale, before Adam, an exhaustive grid search of each body's
+  translation with the others fixed (`translation_search`; most visible body first), which extends
+  the capture range of small bodies whose start does not overlap their true projection.
 """
 
 from __future__ import annotations
 
+import math
+import time
+from dataclasses import asdict, dataclass
+
 import torch
 
-from ..fisher.jacobian import body_poses
+from ..fisher.fisher import flat, loss_hessian
+from ..fisher.jacobian import body_poses, current_pivots, jacobian_fd
+from ..fisher.tre import tre_metric
+from ..geometry import Intrinsics, apply
 from ..render.multibody import MultiBodyRenderer
+
+f64 = torch.float64
 
 
 def multibody_image(r: MultiBodyRenderer, rt_inv: torch.Tensor, xi: torch.Tensor, base: torch.Tensor | None, bg: torch.Tensor) -> torch.Tensor:
@@ -158,3 +181,259 @@ def refine_lbfgs(
         "n_iter": int(opt.state[opt._params[0]]["n_iter"]),
     }
     return (z / scale).detach(), info
+
+
+# ----------------------------------------------------------------------------------------------
+# M4: coarse-to-fine, multi-start registration
+# ----------------------------------------------------------------------------------------------
+
+
+@dataclass
+class RegConfig:
+    scales: tuple[int, ...] = (32, 64, 128)  # working resolutions (px), coarse to fine
+    lr_rot: float = 1e-2  # Adam step size for rotations (rad)
+    lr_trans: float = 1.0  # Adam step size for translations (mm)
+    max_iter: int = 300  # Adam iterations per scale (upper bound)
+    patience: int = 10  # iterations without relative improvement > rel_tol before a plateau
+    factor: float = 0.1  # learning-rate reduction at a plateau
+    max_plateaus: int = 2  # the stage stops at the plateau after this many reductions
+    rel_tol: float = 1e-4
+    n_starts: int = 4
+    start_rms_mm: float = 5.0  # RMS TRE (mean over bodies of msTRE, square-rooted) of each start offset
+    polish: bool = True
+    polish_tol_mm: float = 1e-4
+    polish_max_iter: int = 100
+    rot_scale: float = 50.0
+    search_cycles: int = 0  # per-body translation grid search cycles at the coarsest scale (0 = off)
+    search_half_mm: float = 30.0  # grid half-width per axis (world axes, about the body's current pose)
+    search_step_mm: float = 5.0
+    search_chunk: int = 256  # candidates per batched render
+
+    def to_dict(self) -> dict:
+        d = asdict(self)
+        d["scales"] = list(self.scales)
+        return d
+
+
+def adam_stage(
+    r: MultiBodyRenderer,
+    rt_inv: torch.Tensor,
+    y: torch.Tensor,
+    loss: torch.nn.Module,
+    base: torch.Tensor,
+    cfg: RegConfig,
+    bg: torch.Tensor,
+    lr_scale: float = 1.0,
+) -> tuple[torch.Tensor, dict]:
+    """Adam on xi about `base` (K, 4, 4) at the renderer's current resolution.
+
+    Step sizes are cfg.lr_rot and cfg.lr_trans times `lr_scale` (`register` passes coarsest scale /
+    current scale, so every scale starts with the same step in pixels). Plateau rule as torch's ReduceLROnPlateau (relative threshold): an iteration improves if its loss
+    is below best * (1 - rel_tol); after `patience` iterations without improvement the step sizes are
+    multiplied by `factor`; the stage stops at the plateau after `max_plateaus` reductions or after
+    `max_iter` iterations. Returns the pose of the lowest loss seen and the stage info.
+    """
+    dev = r.device
+    K = r.n_bodies
+    zr = torch.zeros(K, 3, dtype=f64, device=dev, requires_grad=True)
+    zt = torch.zeros(K, 3, dtype=f64, device=dev, requires_grad=True)
+    opt = torch.optim.Adam([{"params": [zr], "lr": cfg.lr_rot * lr_scale}, {"params": [zt], "lr": cfg.lr_trans * lr_scale}])
+    best, best_xi = math.inf, torch.zeros(K, 6, dtype=f64, device=dev)
+    ref, bad, n_plateau, it = math.inf, 0, 0, 0
+    t0 = time.perf_counter()
+    for it in range(1, cfg.max_iter + 1):
+        opt.zero_grad()
+        xi = torch.cat([zr, zt], 1)
+        L = (1.0 - loss(multibody_image(r, rt_inv, xi, base, bg), y)).sum()
+        Lf = float(L.detach())
+        if Lf < best:
+            best, best_xi = Lf, xi.detach().clone()
+        if Lf < ref * (1.0 - cfg.rel_tol):
+            ref, bad = Lf, 0
+        else:
+            bad += 1
+        if bad >= cfg.patience:
+            n_plateau, bad = n_plateau + 1, 0
+            if n_plateau > cfg.max_plateaus:
+                break
+            for g in opt.param_groups:
+                g["lr"] *= cfg.factor
+        L.backward()
+        opt.step()
+    with torch.no_grad():
+        T = body_poses(r, best_xi, base)
+    return T, {"loss": best, "n_iter": it, "n_plateaus": n_plateau, "seconds": time.perf_counter() - t0}
+
+
+def translation_search(
+    r: MultiBodyRenderer,
+    rt_inv: torch.Tensor,
+    y: torch.Tensor,
+    loss: torch.nn.Module,
+    T: torch.Tensor,
+    k: int,
+    bg: torch.Tensor,
+    cfg: RegConfig,
+) -> tuple[torch.Tensor, dict]:
+    """Exhaustive search of body k's translation on a cubic grid (world axes, including 0) with the
+    other bodies fixed at T; returns T with body k moved to the grid point of lowest loss.
+
+    The grid offsets t move body k to [I, t] T_k. Each chunk renders body k at all candidates for all
+    views in one batched call per view block.
+    """
+    dev = r.device
+    V = rt_inv.shape[0]
+    n = int(round(cfg.search_half_mm / cfg.search_step_mm))
+    ax = torch.arange(-n, n + 1, dtype=f64, device=dev) * cfg.search_step_mm
+    offs = torch.cartesian_prod(ax, ax, ax)  # (N, 3), contains 0
+    with torch.no_grad():
+        others = bg.clone()
+        for i in range(r.n_bodies):
+            if i != k:
+                others = others + r.render_fragment(i, rt_inv, T[i])
+        best_val, best_off = math.inf, torch.zeros(3, dtype=f64, device=dev)
+        for c0 in range(0, offs.shape[0], cfg.search_chunk):
+            o = offs[c0 : c0 + cfg.search_chunk]
+            B = o.shape[0]
+            P = T[k].expand(B, 4, 4).clone()
+            P[:, :3, 3] = P[:, :3, 3] + o
+            cams = rt_inv[:, None].expand(V, B, 4, 4).reshape(V * B, 4, 4)
+            poses = P[None].expand(V, B, 4, 4).reshape(V * B, 4, 4)
+            img = r.render_fragment(k, cams, poses).reshape(V, B, 1, r.height, r.width) + others[:, None]
+            yy = y[:, None].expand(V, B, *y.shape[1:])
+            vals = (1.0 - loss(img.reshape(V * B, 1, r.height, r.width), yy.reshape(V * B, *y.shape[1:]))).reshape(V, B).sum(0)
+            j = int(torch.argmin(vals))
+            if float(vals[j]) < best_val:
+                best_val, best_off = float(vals[j]), o[j].clone()
+    T = T.clone()
+    T[k, :3, 3] = T[k, :3, 3] + best_off
+    return T, {"loss": best_val, "offset_mm": best_off.tolist(), "n_candidates": int(offs.shape[0])}
+
+
+def weakest_directions(
+    r: MultiBodyRenderer,
+    rt_inv: torch.Tensor,
+    base: torch.Tensor,
+    loss: torch.nn.Module,
+    targets: list[torch.Tensor],
+    n: int,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """The n least constrained joint perturbations at `base`, measured in TRE.
+
+    H = Gauss-Newton Hessian of the loss at the rendered image (closed form, FD Jacobian; it does not
+    use the measurement), M = block-diag of each body's mean-squared-TRE metric / K, so xi^T M xi is
+    the mean over bodies of the msTRE. Solves H v = lambda M v and returns (n, K, 6) directions with
+    v^T M v = 1 (1 mm RMS TRE) and their eigenvalues, smallest first.
+    """
+    K = r.n_bodies
+    with torch.no_grad():
+        x = r(rt_inv, base)  # (V, 1, H, W)
+    J = flat(jacobian_fd(r, rt_inv, base))
+    H = loss_hessian(J, x[:, 0], loss).sum(0)
+    c = current_pivots(r, base)
+    M = torch.zeros_like(H)
+    for k in range(K):
+        q = apply(base[k], targets[k].to(H))  # targets at the base pose
+        M[6 * k : 6 * k + 6, 6 * k : 6 * k + 6] = tre_metric(q, c[k]) / K
+    Lc = torch.linalg.cholesky(M)
+    A = torch.linalg.solve_triangular(Lc, torch.linalg.solve_triangular(Lc, H, upper=False).T, upper=False)
+    lam, U = torch.linalg.eigh(0.5 * (A + A.T))
+    V = torch.linalg.solve_triangular(Lc.T, U[:, :n], upper=True)  # (p, n)
+    return V.T.reshape(n, K, 6), lam[:n]
+
+
+def register(
+    r: MultiBodyRenderer,
+    intr_full: Intrinsics,
+    rt_inv: torch.Tensor,
+    pyramid: dict[int, torch.Tensor],
+    T0: torch.Tensor,
+    loss: torch.nn.Module,
+    cfg: RegConfig,
+    targets: list[torch.Tensor],
+    r_polish: MultiBodyRenderer | None = None,
+) -> tuple[torch.Tensor, dict]:
+    """Coarse-to-fine multi-start registration of every moving body; returns T_hat (K, 4, 4) float64.
+
+    Args:
+        r: float32 renderer (Triton); its resolution is switched to each scale.
+        intr_full: full-detector intrinsics (each scale is `intr_full.resized(s)`).
+        rt_inv: (V, 4, 4) camera-to-world of the views.
+        pyramid: {scale: (V, 1, s, s)} measured images (every scale in cfg.scales).
+        T0: (K, 4, 4) initial body poses.
+        targets: per body (M_k, 3) TRE targets in the body's reference (CT) frame, for the start
+            directions only.
+        r_polish: float64 renderer at the finest scale for the final `refine_newton` (cfg.polish).
+    """
+    dev = r.device
+    rt_inv = rt_inv.to(dev, f64)
+    T0 = T0.to(dev, f64)
+    fine = cfg.scales[-1]
+    bgs = {}
+    with torch.no_grad():
+        for s in cfg.scales:
+            r.set_intrinsics(intr_full.resized(s))
+            bgs[s] = r.render_background(rt_inv)
+    starts, start_lams = [T0], []
+    if cfg.n_starts > 1:
+        r.set_intrinsics(intr_full.resized(fine))
+        n_dir = math.ceil((cfg.n_starts - 1) / 2)
+        D, lam = weakest_directions(r, rt_inv, T0, loss, targets, n_dir)
+        start_lams = lam.tolist()
+        for i in range(cfg.n_starts - 1):
+            d = (1.0 if i % 2 == 0 else -1.0) * cfg.start_rms_mm * D[i // 2]
+            with torch.no_grad():
+                starts.append(body_poses(r, d, T0))
+    runs = []
+    s0 = cfg.scales[0]
+    for T in starts:
+        stages = []
+        # coarsest scale: (translation search per body, then Adam) x search_cycles, or Adam alone
+        for cyc in range(max(1, cfg.search_cycles)):
+            r.set_intrinsics(intr_full.resized(s0))
+            y0 = pyramid[s0].to(dev, r.dtype)
+            if cfg.search_cycles > 0:
+                t0 = time.perf_counter()
+                with torch.no_grad():
+                    signal = [float(r.render_fragment(k, rt_inv, T[k]).clamp(min=0).sum()) for k in range(r.n_bodies)]
+                found = []
+                for k in sorted(range(r.n_bodies), key=lambda i: -signal[i]):  # most visible body first
+                    T, sinfo = translation_search(r, rt_inv, y0, loss, T, k, bgs[s0], cfg)
+                    found.append({"body": k, **sinfo})
+                stages.append({"scale": s0, "search": found, "seconds": time.perf_counter() - t0})
+            T, info = adam_stage(r, rt_inv, y0, loss, T, cfg, bgs[s0])
+            stages.append({"scale": s0, **info})
+        for s in cfg.scales[1:]:
+            r.set_intrinsics(intr_full.resized(s))
+            T, info = adam_stage(r, rt_inv, pyramid[s].to(dev, r.dtype), loss, T, cfg, bgs[s], lr_scale=s0 / s)
+            stages.append({"scale": s, **info})
+        runs.append({"T": T, "loss": stages[-1]["loss"], "stages": stages})
+    best = min(range(len(runs)), key=lambda i: runs[i]["loss"])
+    T_hat = runs[best]["T"]
+    info: dict = {
+        "best_start": best,
+        "start_eigenvalues": start_lams,
+        "starts": [{"loss": u["loss"], "stages": u["stages"]} for u in runs],
+        "start_poses": [u["T"].cpu() for u in runs],
+        "adam_seconds": sum(st["seconds"] for u in runs for st in u["stages"] if "search" not in st),
+        "search_seconds": sum(st["seconds"] for u in runs for st in u["stages"] if "search" in st),
+    }
+    if cfg.polish and r_polish is not None:
+        t0 = time.perf_counter()
+        r.set_intrinsics(intr_full.resized(fine))
+        with torch.no_grad():
+            x = r(rt_inv, T_hat)
+        H = loss_hessian(flat(jacobian_fd(r, rt_inv, T_hat)), x[:, 0], loss).sum(0)
+        # the metric only sets the convergence rate; a tiny ridge keeps it invertible when a body
+        # has no signal (e.g. it left the detector), which then simply does not move
+        H = H + 1e-6 * torch.diagonal(H).mean() * torch.eye(H.shape[0], dtype=H.dtype, device=H.device)
+        xi, pinfo = refine_newton(
+            r_polish, rt_inv, pyramid[fine].to(dev, r_polish.dtype), loss, H, base=T_hat,
+            max_iter=cfg.polish_max_iter, tol_step=cfg.polish_tol_mm, rot_scale=cfg.rot_scale,
+        )
+        with torch.no_grad():
+            T_hat = body_poses(r_polish, xi, T_hat)
+        scale = torch.tensor([cfg.rot_scale] * 3 + [1.0] * 3, dtype=f64, device=dev)
+        info["polish"] = {**pinfo, "seconds": time.perf_counter() - t0, "step_norm_mm": float((xi * scale).norm())}
+    r.set_intrinsics(intr_full.resized(fine))
+    return T_hat, info

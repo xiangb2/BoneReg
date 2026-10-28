@@ -71,6 +71,13 @@ Always load through `x1nbv.io.deepfluoro_xvr` / `deepfluoro_h5`; never re-derive
 - TRE helpers: `fisher.tre.tre_metric` (msTRE = xi^T M xi), `mean_square_tre_rel_se` (MC sampling error of an n-draw msTRE). MC `replicates.csv` from runs before the fix has the final loss value in its `loss` column; read by row order (`experiments/m3_mc_uncertainty.py`).
 - **Field of view matters for depth**: DeepFluoro's detector shows only part of each femur (often < 50% of its projected signal, the contralateral femur often none); a truncated second view adds little depth information (`results/m3_depth_diagnostic`). Check (e)'s `visibility` is relative to the strongest body in the view, not the on-detector fraction. For elongated bones, a second view rotated about the long (S-I) axis gives about 3x the depth gain of one rotated about L-R.
 
+## Synthetic scenes, measurements, registration (M4; read module docstrings)
+- **Case split** `configs/splits/pengwin.yaml`: dev = the 10 M2/M3 cases (all tuning/pilots), calib = 30 (M4 gate, M5), test = 60 (untouched until M7). Never tune on calib/test.
+- `x1nbv.scene.synth.build_pengwin_scene`: views from `scene.carm.CLINICAL_VIEWS` (AP (0,0), inlet (0,+25), outlet (0,-40); angular > 0 = detector toward the head), isocenter = bbox centre of moving bodies, bodies < 50% on the detector in < 2 views are made static (not displaced). GT T_k = fragment_poses(xi_gt, CT centroid). `initial_poses`: GT + s * prior draw (5 deg, 10 mm per axis).
+- `x1nbv.render.measure_sim`: measured images are rendered at the FULL detector (1436 px) and area-averaged **in intensity** (`neglog_pyramid`, exact area weights) to each working size, then -log. `light_counts` = brief's light simulator. Never build "measured" images with the registration renderer except as the labelled inverse-crime check.
+- DeepDRR: only through `x1nbv.render.deepdrr_bridge` (files + subprocess to `tools/deepdrr_render.py`, GPLv3). DeepDRR 1.2.2 has no scatter (deprecated): scatter is our SPR x blurred-primary model, added before Poisson noise.
+- `x1nbv.reg.register.register`: coarse to fine (32, 64, 128 px; Adam step sizes scaled by pixel size per scale), multi-start along the weakest TRE-scaled Hessian directions, optional per-body translation grid search at the coarsest scale, float64 Newton polish (`refine_newton`, torch backend) so the estimate is the loss's stationary point. State = world poses T (K,4,4); every stage perturbs about the current poses.
+
 ## Data
 - See `data/README.md`. Never commit data or derived images. `.pt` files from downloads: load with `torch.load(..., weights_only=True)`.
 - `data/xvr-data/deepfluoro/subjectNN/` (HF `eigenvivek/xvr-data`, CC BY-NC-ND 4.0).
