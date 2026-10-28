@@ -30,6 +30,15 @@ Source of truth for goals and milestones: `docs/PROJECT_BRIEF.md`. Progress: `pr
 - Fused kernel limits: one volume per call, int32 indexing (`numel < 2^31`). Batch of poses is fine.
 - NCC metrics in `nanodrr.metrics`: `NormalizedCrossCorrelation2d(patch_size)`, `MultiscaleNormalizedCrossCorrelation2d(patch_sizes, patch_weights)`, `GradientNormalizedCrossCorrelation2d(patch_size, sigma=1.0)` (Gaussian blur σ then Sobel; output 2 channels). Uses population variance (`correction=0`) and `eps` inside the sqrt.
 
+## xvr-data DeepFluoro contents (inspected 2026-10-27; frames NOT yet verified — M1)
+- `volume.nii.gz`: float32, 1 mm isotropic, voxel axes (L, P, S); affine diag(−1, −1, 1) + offset (world is RAS per nibabel/torchio).
+- `mask.nii.gz`: labels 0–7. Per the dataset README's bit order: 1 L-hemipelvis, 2 R-hemipelvis, 3 vertebrae, 4 upper sacrum, 5 L-femur, 6 R-femur, 7 lower sacrum (to confirm visually).
+- `fiducials.pt`: tensor (1, 14, 3), world mm (frame to verify).
+- `xrays/NNN.pt`: `pose` (1, 4, 4) float32 — a diffdrr camera pose (convention to verify against nanodrr), `intrinsics` = {sdd 1020, delx = dely = 0.194, x0 = y0 = −0.097, height = width = 1436}.
+- `segmentations/NNN.pt`: (1536, 1536) uint8 label image (uncropped detector); `segmentations_multichannel/` packs overlapping labels as bits.
+- `warp.txt`: an ITK rigid transform (purpose to determine; likely relates this volume to the original DeepFluoro HDF5 frame).
+- 2D landmarks and femur poses are NOT in xvr-data; they need the original HDF5.
+
 ## xvr 0.1.0 facts
 - Built on **diffdrr**, not nanodrr (pose classes are `diffdrr.pose.RigidTransform`).
 - `read_xray(filename, crop, subtract_background=False, linearize=True, reducefn="max")`: center-crops `crop` px total, rescales to [0,1], linearize = `log(max+1) − log(img+1)`; flips columns when DICOM `PatientOrientation == ['P','F']` and `PositionerPrimaryAngle < 0`.
@@ -41,4 +50,6 @@ Source of truth for goals and milestones: `docs/PROJECT_BRIEF.md`. Progress: `pr
 
 ## Gotchas
 - `wsl ... bash -lc '...'` output contains NUL bytes; strip with `tr -d '\0'`.
+- Windows-native `python` (3.12, used only for quick text munging) defaults to cp1252 and CRLF. Always pass `encoding="utf-8", newline="\n"` when writing, or do the work in WSL Python. Repo files are UTF-8 + LF.
+- Run all repo scripts from WSL; git in WSL needs `git config --global --add safe.directory /mnt/c/BoneReg` (done).
 - Python reading downloaded data: run with `-I` from a directory that is not inside `data/`.

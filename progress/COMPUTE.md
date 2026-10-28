@@ -7,10 +7,45 @@ Rule: before any job longer than 30 min, write an estimate here (from a small be
 ## Running totals
 | Machine | GPU-hours used |
 |---|---|
-| Local RTX 5070 (WSL2) | 0 |
+| Local RTX 5070 (WSL2) | 0.01 |
 | Rented | 0 |
 
 ## Benchmarks
+
+### M0 render benchmark (2026-10-27, local RTX 5070, WSL2)
+Detector downsampled from 1436 px; SDD 1020 mm; PA view of subject01. fwd+bwd = gradient of a scalar image loss w.r.t. a 6-DoF pose perturbation (nanodrr `Registration`). Timings are noisy across runs (±30%); B=1 fwd+bwd is dominated by fixed per-call overhead.
+
+Source: results/m0_benchmark/benchmark.json (commit 0a062d9, 2026-10-27T23:03:11, NVIDIA GeForce RTX 5070, torch 2.14.1+cu130). Volume subject01 [341, 197, 398] (D,H,W).
+
+| px | n_samples | batch | backend | fwd img/s | fwd+bwd img/s | peak MiB |
+|---|---|---|---|---|---|---|
+| 128 | 250 | 1 | torch | 1251 | 136 | 514 |
+| 128 | 250 | 1 | triton | 3171 | 263 | 371 |
+| 128 | 250 | 8 | torch | 2607 | 628 | 1517 |
+| 128 | 250 | 8 | triton | 24487 | 1780 | 375 |
+| 128 | 500 | 1 | torch | 898 | 147 | 654 |
+| 128 | 500 | 1 | triton | 5254 | 274 | 371 |
+| 128 | 500 | 8 | torch | 1495 | 361 | 2639 |
+| 128 | 500 | 8 | triton | 14773 | 2366 | 375 |
+| 200 | 250 | 1 | torch | 836 | 162 | 720 |
+| 200 | 250 | 1 | triton | 5253 | 314 | 373 |
+| 200 | 250 | 8 | torch | 1219 | 304 | 3165 |
+| 200 | 250 | 8 | triton | 12028 | 2232 | 382 |
+| 200 | 500 | 1 | torch | 488 | 119 | 1064 |
+| 200 | 500 | 1 | triton | 5111 | 301 | 373 |
+| 200 | 500 | 8 | torch | 663 | 17 | 5913 |
+| 200 | 500 | 8 | triton | 5963 | 1803 | 382 |
+| 256 | 250 | 1 | torch | 601 | 96 | 945 |
+| 256 | 250 | 1 | triton | 4218 | 229 | 373 |
+| 256 | 250 | 8 | torch | 769 | 23 | 4946 |
+| 256 | 250 | 8 | triton | 3629 | 1476 | 389 |
+| 256 | 500 | 1 | torch | 250 | 58 | 1510 |
+| 256 | 500 | 1 | triton | 2173 | 225 | 373 |
+| 256 | 500 | 8 | torch | 13 | 3 | 9446 |
+| 256 | 500 | 8 | triton | 3636 | 1181 | 389 |
+
+Takeaways: Triton is 5–10x faster than torch for forward and 2–100x for fwd+bwd, with flat memory (~0.4 GB). The torch backend thrashes past ~5 GB on this 12 GB card (B=8 at 256 px). Use Triton for registration and Jacobians; torch only for double-backward and small tests.
+
 
 ## Jobs
 | Date | Job | Machine | Estimate (h) | Actual (h) | Notes |
