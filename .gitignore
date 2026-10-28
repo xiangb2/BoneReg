@@ -1,0 +1,43 @@
+# Data and derived images: never commit (DeepFluoro CC BY-NC, PENGWIN CC BY-NC-SA)
+data/*
+!data/README.md
+results/**/*.npy
+results/**/*.npz
+results/**/*.nii.gz
+results/**/*.pt
+results/**/*.h5
+results/**/*.tif
+results/**/*.tiff
+scenes/
+cache/
+figures/sanity/
+*.nii
+*.nii.gz
+*.mha
+*.dcm
+*.h5
+*.hdf5
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Images may contain patient-derived data (DRRs, X-rays, overlays): never commit.
+# Paper figures are regenerated from results/ by experiments/figures.py.
+results/**/*.png
+results/**/*.jpg
+results/**/*.pdf
+results/**/*.gif
+figures/**
+!figures/.gitkeep

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x1nbv"
+version = "0.0.1"
+description = "Where to Shoot Next: identifiability-driven C-arm view planning for multi-fragment 2D/3D registration"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["x1nbv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a CUDA GPU",
+    "data: needs downloaded datasets under data/",
+    "slow: takes more than ~30 s",
+]

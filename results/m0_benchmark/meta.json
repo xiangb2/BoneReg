@@ -1,0 +1,19 @@
+{
+  "volume": "data/xvr-data/deepfluoro/subject01/volume.nii.gz",
+  "volume_shape": [
+    1,
+    1,
+    341,
+    197,
+    398
+  ],
+  "seed": 0,
+  "commit": "no-commit",
+  "timestamp": "2026-10-27T23:00:07",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "host": "A",
+  "torch_vs_triton_rel_l2_200px": 2.2836476887277968e-07,
+  "sid_placeholder": 800.0
+}
