@@ -76,3 +76,48 @@ Issues found and fixed during M2:
 
 Open for later milestones: DeepDRR voxel-centre convention (M4); detector field of view ≈ 210 mm at the isocenter, so peripheral fragments can be out of view (M4/M6).
 
+## 2026-10-28 — M3 Jacobians, Fisher information, covariance prediction: PASS on the brief's criteria (two stricter checks I added each failed once in a logged run; a diagnostic and a confirmation run explain both)
+Code: `x1nbv/fisher/{jacobian,fisher,tre}.py`, `x1nbv/scene/targets.py`, `x1nbv/reg/register.py`; `reg/losses.py` (standardized gmNCC, NCC, noise-aware y-side variance), `render/multibody.py` (detector supersampling), `scene/fragments.restrict_plan`. Tests: 62 pass (28 new: msTRE sampling error vs simulation; closed-form NCC/gmNCC Hessians vs autodiff to 1e-9, standardization Jacobian, profiled information = gain/offset Schur complement, NCC sandwich = CRB, Schur invariances, autocorrelation area, box filters, noise-aware down-weighting; FD vs jacrev < 1e-5 at tiny steps and < 5% at the brief's; gradient volumes vs FD; camera Jacobian; one-view depth null; TRE propagation vs sampling; surface targets; Newton vs L-BFGS; supersampling = area average; restrict_plan).
+
+Method decisions taken in M3 (DECISIONS.md): gmNCC on globally standardized images; 2×2 detector supersampling; FD as the production Jacobian; noise-aware linearization of the NCC-family loss; gate thresholds fixed before the logged runs.
+
+Gate runs (seed 0 unless stated): `results/m3_fisher_checks` (commit 1b2ea83; 10 PENGWIN cases, synthetic C-arm AP + LAO 30; 6 DeepFluoro specimens, Protocol A, real GT frontal view + the real view closest to 30° from it) and `results/m3_monte_carlo` (commit 1b2ea83), `results/m3_monte_carlo_ext` (commit d0b3ce8), `results/m3_depth_diagnostic` (commit d0b3ce8), `results/m3_mc_uncertainty` and `results/m3_monte_carlo_confirm` (commit 38225ee).
+
+| Check | Criterion | Result |
+|---|---|---|
+| (a) FD (1e-3 rad, 0.1 mm, float64) vs jacrev, 48 px, relative Frobenius | < 5% | median 2.5%, max 3.8% (16 cases); per body max 6.0%; Triton float32 FD at the same steps: max 3.8% too; tiny steps (1e-6 rad, 1e-5 mm) max 0.17% |
+| (a) gradient volumes vs FD, per-column cosine, 128 px | > 0.9 on non-null columns | min 0.921, median 0.994 (473 columns); 256 px min 0.943; 19 near-null columns (< 5% of the strongest) reported apart |
+| (b) closed-form Gauss-Newton Hessian vs FD Hessian of the loss, 64 px | < 5% | gmNCC median 0.34%, max 0.96%; NCC median 0.25%, max 0.74%; generalized eigenvalues 0.87–1.09 (gmNCC), 0.92–1.06 (NCC); at 3× larger FD steps max 4.2% (FD truncation) |
+| (c) Monte Carlo, predicted vs empirical covariance, 5% noise, 200 draws | trace ratio and every body's msTRE ratio in [0.8, 1.2] | trace 0.951–0.995 (3 cases, gmNCC noise-aware and NCC vs CRB); per body 15 of 16 in range; pengwin002 right_hip:21 0.792 (gmNCC), 1.012 in the 1000-draw confirmation (details below) |
+| (d) runtime per candidate view, 128 px (2×2 rays) | logged | render 0.75 ms, FD Jacobian (all bodies) 3.6 ms (max 6.5), gmNCC Hessian 4.6 ms (max 5.8): about 9 ms per view; 256 px about 30 ms |
+| (e) one frontal view, translation information of each visible body | ratio < 1e-2, weakest direction within 10° of the ray | 38 bodies, gmNCC Hessian: ratio median 8.8e-4, max 3.6e-3; angle median 1.0°, max 6.3° (profiled Gaussian: max 4.6e-3, 6.0°) (the weakest direction follows the ray through the body, not the central axis: median 5.7° from it) |
+| (e, added) second view 20–40° away raises the weakest eigenvalue | ≥ 10× | **failed**: 35 of 37 bodies (all 28 PENGWIN ≥ 40×); DeepFluoro 04 femur L 5.8× (gmNCC) / 2.9× (profiled), 05 femur L 5.4× / 5.7× |
+Flags: `m3_fisher_checks/summary.json` a, b true; e false (added part). `m3_monte_carlo`: c_gmncc_noise_aware true, c_ncc_crb true. `m3_monte_carlo_ext`: c_gmncc_noise_aware **false**, c_ncc_crb true. `m3_monte_carlo_confirm`: c_gmncc_noise_aware true (NCC not run).
+
+(e) diagnostic (`results/m3_depth_diagnostic`): the two femurs are mostly off DeepFluoro's detector in the second view (10.8% and 3.8% of their projected signal on it). The same view pairs on a detector twice as wide give ≥ 24.6× for all 10 eligible femurs. With full fields of view, a second view rotated 30° about the S-I axis gives femur gains of median 77–87× and about L-R median 19–33× (min 9.7×): the femurs are elongated along S-I, so the axis of the added view matters. PENGWIN: LAO 30 median 154× vs cranial 30 median 92×.
+
+(c) Monte Carlo: 3 PENGWIN cases, views AP + LAO 30 + cranial 30, 128 px, float64 registrations from the truth. pengwin004 (4 bodies, `m3_monte_carlo`), pengwin002 (2 of 4 bodies move) and pengwin008 (2 of 3) (`m3_monte_carlo_ext`, out-of-view bodies held static; DECISIONS amendment). 200 draws at 5% noise:
+
+| Prediction (5% noise) | Trace ratio (004, 002, 008) | Per-body msTRE ratio | Flag |
+|---|---|---|---|
+| gmNCC, noise-aware sandwich | 0.995, 0.960, 0.976 | 7 of 8 bodies 0.976–1.051; **pengwin002 right_hip:21 0.792** | 004 pass; ext **fail** |
+| NCC vs profiled CRB | 0.951, 0.970, 0.964 | 0.861–0.990 | pass |
+
+Sampling errors (`results/m3_mc_uncertainty`, commit 38225ee; per-draw msTRE rebuilt from the saved poses, reproduces the logged values to 1e-14): standard error of a 200-draw ratio 0.05–0.07. The 7 passing gmNCC bodies are within 0.71 SE of 1; right_hip:21 is at z = −4.2 (bootstrap 95% interval 0.70–0.89), more than sampling alone explains. Convergence is not the cause: every draw stopped on the step rule (largest final gradient 4.0e-6), and Newton matched L-BFGS to 0.18% on draw 0. The deficit sits in the body's A-P translation (its weakest direction); the same body at 2/10/20% noise (fresh draws, 100 each) gives 1.07, 1.07, 0.98. Of all 40 ratios for the predictions used (gmNCC noise-aware at every level, NCC vs CRB), 4 are more than 2 SE from 1, all below: this body and three at z −2.1 to −2.7 (ratios 0.84–0.86).
+
+Confirmation (`results/m3_monte_carlo_confirm`, commit 38225ee; rule fixed in DECISIONS before the run): pengwin002, gmNCC, 5% noise, 1000 fresh draws (`--seed 1`), same surface targets. right_hip:21 msTRE ratio 1.012 (model SE 0.029, z = 0.41), sacrum:2 1.044 (z = 1.35), trace ratio 1.016, max |mean / std| 0.04. The rule is met: the noise-aware prediction holds for this body, and the 200-draw value was an extreme set of draws (the two runs differ only in the noise seed; in the 1000-draw run the per-draw spread matches the Gaussian prediction, se 0.0294 vs 0.0294). On the same draws the plain sandwich gives right_hip:21 0.885 (z = −3.9): the noise-aware correction matters at 5% too. gmNCC vs CRB: trace 2.58.
+
+Other noise levels, gmNCC noise-aware (100 draws): trace 0.980–1.014 (2%), 0.945–1.031 (10%), 0.985–1.080 (20%); per-body msTRE 0.84–1.21. Plain sandwich (linearized at the noise-free image): trace 0.89–0.91 at 5%, 0.77–0.88 at 10%, 0.69–0.82 at 20%; msTRE down to 0.60. Bias: max |mean / std| over parameters 0.25. Newton vs L-BFGS (draw 0): within 0.6% (gmNCC) and 10.7% (NCC; L-BFGS stops early), Newton's loss never higher. 2.3–13.1 s per float64 registration.
+
+Other findings:
+- gmNCC is not efficient under Gaussian noise: its covariance trace is 1.9–3.3× the profiled CRB (msTRE 1.6–4.5× per body, 3 cases, 4 noise levels); global NCC attains the CRB (trace 0.95–0.97). The covariance of the gmNCC estimator, not the CRB, is the right planning quantity.
+- The covariance linearized at the noise-free image ("plain" sandwich) over-predicts, more at higher noise (trace ratio down to 0.69 at 20%; per-body msTRE ratio down to 0.60); the noise-aware linearization stays within 0.945–1.080 (trace) at all levels.
+- Score matrix by autodiff (needed for the gmNCC sandwich) costs 67 ms per view at 128 px; a closed form (as for the Hessian) is open for M4/M5 if the planner needs the sandwich per candidate.
+
+Issues found and fixed during M3:
+- The first full checks run crashed after 1.6 h on DeepFluoro 03 (all 24 views within 9.6° of the frontal one) and had saved nothing: scripts now save after every case; 03 takes the widest view and is excluded from the second-view statistics.
+- The pre-registered MC visibility rule admitted 1 of 10 cases: extension holds out-of-view bodies static (DECISIONS.md).
+- jacrev OOM unchunked (chunk_size 16); single-ray renders aliased the Jacobian (supersampling); L-BFGS stops early in flat valleys (BFGS from the predicted Hessian instead).
+- `replicates.csv` of the MC runs wrote the final loss value into the `loss` column (dict merge); fixed (`loss_value`), older files read by row order (checked in `m3_mc_uncertainty`). Per-body standard errors now in the MC output.
+
+Open: closed-form score covariance (speed); FOV-aware candidate views / isocenter shifts (M4/M6); DeepDRR voxel-centre convention (M4).

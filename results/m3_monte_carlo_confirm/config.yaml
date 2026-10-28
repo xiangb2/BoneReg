@@ -1,0 +1,26 @@
+out: results/m3_monte_carlo_confirm
+seed: 1
+target_seed: 0
+candidates:
+- 2
+n_cases: 1
+views: 0,0;30,0;0,30
+res: 128
+n_rep: 1000
+n_rep_sweep: 100
+tol_rel: 0.001
+etas:
+- 0.05
+losses:
+- gmncc
+ncc_etas:
+- 0.05
+n_lbfgs_check: 1
+supersample: 2
+h_rot: 0.001
+h_trans: 0.1
+n_targets: 300
+fov_margin: 0.1
+sid: 769.1883809383519
+freeze_invisible: true
+min_moving: 2

@@ -1,0 +1,48 @@
+/home/xiangb2/miniforge3/envs/x1/lib/python3.11/site-packages/torch/autograd/graph.py:1072: UserWarning: There is a performance drop because we have not yet implemented the batching rule for aten::unfold_backward. Please file us an issue on GitHub so that we can prioritize its implementation. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/functorch/BatchedFallback.cpp:82.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+pengwin002 gmncc eta=0.05: 4.07 s/reg, noise_aware tr 1.016, plain tr 0.945, crb tr 2.584
+{
+  "levels": {
+    "gmncc_eta0.05_crb": {
+      "trace_ratio": [
+        2.5838
+      ],
+      "mstre_ratio_min": 2.395800594339658,
+      "mstre_ratio_median": 2.665532932708965,
+      "mstre_ratio_max": 2.9352652710782725,
+      "n_bodies": 2,
+      "mstre_ratio_se_model_median": 0.03048056862896718,
+      "mstre_ratio_z_min": 44.41425215727499,
+      "mstre_ratio_z_max": 65.52608063342062
+    },
+    "gmncc_eta0.05_noise_aware": {
+      "trace_ratio": [
+        1.0164
+      ],
+      "mstre_ratio_min": 1.0120153682842155,
+      "mstre_ratio_median": 1.0282278989158913,
+      "mstre_ratio_max": 1.0444404295475669,
+      "n_bodies": 2,
+      "mstre_ratio_se_model_median": 0.03110284838159881,
+      "mstre_ratio_z_min": 0.4091016762169361,
+      "mstre_ratio_z_max": 1.3534234426765737
+    },
+    "gmncc_eta0.05_plain": {
+      "trace_ratio": [
+        0.9454
+      ],
+      "mstre_ratio_min": 0.8850575155745092,
+      "mstre_ratio_median": 0.9496869615962154,
+      "mstre_ratio_max": 1.0143164076179216,
+      "n_bodies": 2,
+      "mstre_ratio_se_model_median": 0.03111898270520235,
+      "mstre_ratio_z_min": -3.9033431114265453,
+      "mstre_ratio_z_max": 0.43659862373110936
+    }
+  },
+  "pass": {
+    "c_gmncc_noise_aware": true,
+    "c_ncc_crb": null
+  },
+  "criterion": "trace ratio tr(S_pred^-1 S_emp)/p and every body's mean-squared-TRE ratio within [0.8, 1.2]"
+}

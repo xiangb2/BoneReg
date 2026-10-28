@@ -1,0 +1,6 @@
+out: results/m3_mc_uncertainty
+runs:
+- results/m3_monte_carlo
+- results/m3_monte_carlo_ext
+n_boot: 10000
+seed: 0

@@ -1,0 +1,224 @@
+{
+  "reconstruction_max_rel_diff_emp_rms": 1.3988810110276972e-14,
+  "logged_ratio_max_rel_diff": 2.8199664825478976e-14,
+  "gmncc_eta0.05_noise_aware": {
+    "n_bodies": 8,
+    "z_min": -4.179222154242848,
+    "z_max": 0.7105501177277709,
+    "se_median": 0.0607619314916205,
+    "bodies": [
+      {
+        "case": "pengwin004",
+        "body_name": "sacrum:2",
+        "n": 200,
+        "ratio": 1.0112,
+        "se": 0.0646,
+        "z": 0.1735,
+        "boot_lo": 0.8893,
+        "boot_hi": 1.141
+      },
+      {
+        "case": "pengwin004",
+        "body_name": "left_hip:11",
+        "n": 200,
+        "ratio": 1.0227,
+        "se": 0.0617,
+        "z": 0.3685,
+        "boot_lo": 0.9084,
+        "boot_hi": 1.1483
+      },
+      {
+        "case": "pengwin004",
+        "body_name": "left_hip:12",
+        "n": 200,
+        "ratio": 1.0012,
+        "se": 0.0598,
+        "z": 0.0201,
+        "boot_lo": 0.8898,
+        "boot_hi": 1.1216
+      },
+      {
+        "case": "pengwin004",
+        "body_name": "right_hip:22",
+        "n": 200,
+        "ratio": 1.0507,
+        "se": 0.0713,
+        "z": 0.7106,
+        "boot_lo": 0.9169,
+        "boot_hi": 1.1964
+      },
+      {
+        "case": "pengwin002",
+        "body_name": "sacrum:2",
+        "n": 200,
+        "ratio": 1.0221,
+        "se": 0.0698,
+        "z": 0.316,
+        "boot_lo": 0.8915,
+        "boot_hi": 1.164
+      },
+      {
+        "case": "pengwin002",
+        "body_name": "right_hip:21",
+        "n": 200,
+        "ratio": 0.7922,
+        "se": 0.0497,
+        "z": -4.1792,
+        "boot_lo": 0.699,
+        "boot_hi": 0.8916
+      },
+      {
+        "case": "pengwin008",
+        "body_name": "left_hip:11",
+        "n": 200,
+        "ratio": 0.976,
+        "se": 0.052,
+        "z": -0.461,
+        "boot_lo": 0.8771,
+        "boot_hi": 1.0817
+      },
+      {
+        "case": "pengwin008",
+        "body_name": "left_hip:13",
+        "n": 200,
+        "ratio": 1.0104,
+        "se": 0.0537,
+        "z": 0.1934,
+        "boot_lo": 0.9107,
+        "boot_hi": 1.1187
+      }
+    ]
+  },
+  "ncc_eta0.05_crb": {
+    "n_bodies": 8,
+    "z_min": -2.5316062987157086,
+    "z_max": -0.1083406797481149,
+    "se_median": 0.05862816553644821,
+    "bodies": [
+      {
+        "case": "pengwin004",
+        "body_name": "sacrum:2",
+        "n": 200,
+        "ratio": 0.8608,
+        "se": 0.055,
+        "z": -2.5316,
+        "boot_lo": 0.7589,
+        "boot_hi": 0.9707
+      },
+      {
+        "case": "pengwin004",
+        "body_name": "left_hip:11",
+        "n": 200,
+        "ratio": 0.9851,
+        "se": 0.0541,
+        "z": -0.2759,
+        "boot_lo": 0.8817,
+        "boot_hi": 1.0927
+      },
+      {
+        "case": "pengwin004",
+        "body_name": "left_hip:12",
+        "n": 200,
+        "ratio": 0.9686,
+        "se": 0.0601,
+        "z": -0.5225,
+        "boot_lo": 0.8563,
+        "boot_hi": 1.0907
+      },
+      {
+        "case": "pengwin004",
+        "body_name": "right_hip:22",
+        "n": 200,
+        "ratio": 0.9929,
+        "se": 0.0655,
+        "z": -0.1083,
+        "boot_lo": 0.871,
+        "boot_hi": 1.1265
+      },
+      {
+        "case": "pengwin002",
+        "body_name": "sacrum:2",
+        "n": 200,
+        "ratio": 0.9176,
+        "se": 0.0691,
+        "z": -1.1913,
+        "boot_lo": 0.7905,
+        "boot_hi": 1.0602
+      },
+      {
+        "case": "pengwin002",
+        "body_name": "right_hip:21",
+        "n": 200,
+        "ratio": 0.9305,
+        "se": 0.0679,
+        "z": -1.0233,
+        "boot_lo": 0.8058,
+        "boot_hi": 1.0723
+      },
+      {
+        "case": "pengwin008",
+        "body_name": "left_hip:11",
+        "n": 200,
+        "ratio": 0.9898,
+        "se": 0.0572,
+        "z": -0.1783,
+        "boot_lo": 0.8808,
+        "boot_hi": 1.1071
+      },
+      {
+        "case": "pengwin008",
+        "body_name": "left_hip:13",
+        "n": 200,
+        "ratio": 0.9425,
+        "se": 0.0521,
+        "z": -1.1024,
+        "boot_lo": 0.8432,
+        "boot_hi": 1.0464
+      }
+    ]
+  },
+  "used_predictions_n_rows": 40,
+  "used_predictions_abs_z_max": 4.179222154242848,
+  "used_predictions_rows_abs_z_gt_2": [
+    {
+      "case": "pengwin004",
+      "loss": "gmncc",
+      "eta": 0.1,
+      "prediction": "noise_aware",
+      "body_name": "left_hip:12",
+      "ratio": 0.8588,
+      "se": 0.0675,
+      "z": -2.0917
+    },
+    {
+      "case": "pengwin004",
+      "loss": "ncc",
+      "eta": 0.05,
+      "prediction": "crb",
+      "body_name": "sacrum:2",
+      "ratio": 0.8608,
+      "se": 0.055,
+      "z": -2.5316
+    },
+    {
+      "case": "pengwin002",
+      "loss": "gmncc",
+      "eta": 0.05,
+      "prediction": "noise_aware",
+      "body_name": "right_hip:21",
+      "ratio": 0.7922,
+      "se": 0.0497,
+      "z": -4.1792
+    },
+    {
+      "case": "pengwin008",
+      "loss": "gmncc",
+      "eta": 0.1,
+      "prediction": "noise_aware",
+      "body_name": "left_hip:11",
+      "ratio": 0.8418,
+      "se": 0.0596,
+      "z": -2.6569
+    }
+  ]
+}
