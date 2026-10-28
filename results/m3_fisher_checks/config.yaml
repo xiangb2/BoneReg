@@ -1,0 +1,38 @@
+out: results/m3_fisher_checks
+seed: 0
+pengwin:
+- 2
+- 4
+- 8
+- 18
+- 26
+- 30
+- 48
+- 59
+- 78
+- 82
+deepfluoro:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+sid: 769.1883809383519
+supersample: 2
+h_rot: 0.001
+h_trans: 0.1
+jacrev_res: 48
+jacrev_chunk: 16
+res:
+- 128
+- 256
+hess_res: 64
+hess_steps:
+- - 0.001
+  - 0.1
+- - 0.003
+  - 0.3
+depth_res: 128
+second_view_deg: 30.0
+timing_views: 16

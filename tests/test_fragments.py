@@ -9,6 +9,7 @@ from x1nbv.scene.fragments import (
     merge_small_pieces,
     pengwin_body_plan,
     resample_moved,
+    restrict_plan,
 )
 from x1nbv.scene.volume import Volume
 
@@ -97,3 +98,17 @@ def test_pengwin_body_plan():
     ab = pengwin_body_plan(lab, 1.0, min_volume_mm3=100.0, anchor="sacrum")
     assert ab.anchor_labels == [1]
     assert ab.names == ["left_hip:11", "left_hip:12", "right_hip:21"]
+
+
+def test_restrict_plan_freezes_bodies():
+    vol, lab = phantom()
+    plan = restrict_plan(PLAN, [2])
+    assert plan.names == ["b3"]
+    assert plan.body_of_label == {1: 0, 2: 0, 3: 1}
+    assert plan.info["frozen_bodies"] == ["b2"]
+    dec = decompose(vol, lab, plan)
+    assert dec.n_moving == 1 and dec.fragments[0].labels == [3]
+    total = dec.background.data.astype(np.float64) + embed(dec.fragments[0].excess, dec.background)
+    assert np.abs(total - vol.data).max() < 1e-7
+    with pytest.raises(ValueError):
+        restrict_plan(PLAN, [3])

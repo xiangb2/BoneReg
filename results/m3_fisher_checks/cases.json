@@ -1,0 +1,266 @@
+{
+  "pengwin002": {
+    "n_moving": 4,
+    "bodies": [
+      "sacrum:2",
+      "right_hip:21",
+      "right_hip:22",
+      "right_hip:23"
+    ],
+    "volumes_cm3": [
+      21.24,
+      255.7,
+      8.29,
+      10.4
+    ],
+    "s_derivative_volumes": 0.026244255999699817
+  },
+  "pengwin004": {
+    "n_moving": 4,
+    "bodies": [
+      "sacrum:2",
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      30.04,
+      204.58,
+      20.52,
+      10.15
+    ],
+    "s_derivative_volumes": 0.019998347001092043
+  },
+  "pengwin008": {
+    "n_moving": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "volumes_cm3": [
+      168.24,
+      22.91,
+      70.44
+    ],
+    "s_derivative_volumes": 0.0227764709998155
+  },
+  "pengwin018": {
+    "n_moving": 2,
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      257.91,
+      107.89
+    ],
+    "s_derivative_volumes": 0.029263550999530707
+  },
+  "pengwin026": {
+    "n_moving": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "volumes_cm3": [
+      176.25,
+      31.19,
+      89.96
+    ],
+    "s_derivative_volumes": 0.02358239500063064
+  },
+  "pengwin030": {
+    "n_moving": 4,
+    "bodies": [
+      "left_hip:12",
+      "right_hip:21",
+      "right_hip:22",
+      "right_hip:23"
+    ],
+    "volumes_cm3": [
+      18.83,
+      279.2,
+      9.85,
+      84.93
+    ],
+    "s_derivative_volumes": 0.03545441800088156
+  },
+  "pengwin048": {
+    "n_moving": 2,
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      260.71,
+      15.57
+    ],
+    "s_derivative_volumes": 0.017611815999771352
+  },
+  "pengwin059": {
+    "n_moving": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      222.87,
+      81.47,
+      21.25
+    ],
+    "s_derivative_volumes": 0.018655759000466787
+  },
+  "pengwin078": {
+    "n_moving": 2,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12"
+    ],
+    "volumes_cm3": [
+      266.12,
+      59.21
+    ],
+    "s_derivative_volumes": 0.014745390999451047
+  },
+  "pengwin082": {
+    "n_moving": 2,
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      275.47,
+      17.63
+    ],
+    "s_derivative_volumes": 0.016740862000006018
+  },
+  "deepfluoro01": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "volumes_cm3": [
+      186.95,
+      196.82
+    ],
+    "s_derivative_volumes": 0.01224380300118355,
+    "views": [
+      107,
+      36
+    ],
+    "second_view_angle_deg": 28.915243478180987,
+    "second_view_min_body_visibility": 0.539589524269104,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9999885715620513
+  },
+  "deepfluoro02": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "volumes_cm3": [
+      192.87,
+      180.63
+    ],
+    "s_derivative_volumes": 0.008700110000063432,
+    "views": [
+      57,
+      98
+    ],
+    "second_view_angle_deg": 39.616572751382506,
+    "second_view_min_body_visibility": 0.14101913571357727,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9996671347548857
+  },
+  "deepfluoro03": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "volumes_cm3": [
+      344.74,
+      317.23
+    ],
+    "s_derivative_volumes": 0.009851525999692967,
+    "views": [
+      17,
+      16
+    ],
+    "second_view_angle_deg": 9.588933060057538,
+    "second_view_min_body_visibility": 0.0,
+    "second_view_fallback": true,
+    "second_view_in_band": false,
+    "frontal_beam_anterior_cos": 0.9991222597932602
+  },
+  "deepfluoro04": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "volumes_cm3": [
+      228.04,
+      200.09
+    ],
+    "s_derivative_volumes": 0.010284936999596539,
+    "views": [
+      45,
+      18
+    ],
+    "second_view_angle_deg": 28.71281020940139,
+    "second_view_min_body_visibility": 0.22664599120616913,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9998579756309962
+  },
+  "deepfluoro05": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "volumes_cm3": [
+      233.55,
+      246.62
+    ],
+    "s_derivative_volumes": 0.013883683999665664,
+    "views": [
+      36,
+      22
+    ],
+    "second_view_angle_deg": 24.612345710790255,
+    "second_view_min_body_visibility": 0.10113781690597534,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9992960682478028
+  },
+  "deepfluoro06": {
+    "n_moving": 2,
+    "bodies": [
+      "femur_L",
+      "femur_R"
+    ],
+    "volumes_cm3": [
+      176.85,
+      165.24
+    ],
+    "s_derivative_volumes": 0.008384790000491193,
+    "views": [
+      10,
+      7
+    ],
+    "second_view_angle_deg": 29.58669048688852,
+    "second_view_min_body_visibility": 0.3846625089645386,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9963245960992079
+  }
+}

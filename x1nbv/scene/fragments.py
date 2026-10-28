@@ -195,6 +195,22 @@ def explicit_body_plan(bodies: dict[str, list[int]], static_labels: list[int]) -
     return BodyPlan(body_of_label, names, sorted(static_labels))
 
 
+def restrict_plan(plan: BodyPlan, moving: list[int]) -> BodyPlan:
+    """The same plan with only bodies `moving` (ids 1..K) still moving; the others become static.
+
+    Used to hold bodies that no view shows well at their true pose. Kept bodies are renumbered
+    1..K' in their original order. The anchor is unchanged; frozen body names go to info.
+    """
+    keep = sorted(set(moving))
+    if any(k < 1 or k > plan.n_moving for k in keep):
+        raise ValueError(f"moving bodies {keep} not in 1..{plan.n_moving}")
+    new_id = {k: i + 1 for i, k in enumerate(keep)}
+    body_of_label = {lab: new_id.get(b, 0) for lab, b in plan.body_of_label.items()}
+    info = dict(plan.info)
+    info["frozen_bodies"] = [plan.names[k - 1] for k in range(1, plan.n_moving + 1) if k not in new_id]
+    return BodyPlan(body_of_label, [plan.names[k - 1] for k in keep], list(plan.anchor_labels), dict(plan.merged_small), info)
+
+
 # ----------------------------------------------------------------------------------------------
 # Decomposition
 # ----------------------------------------------------------------------------------------------

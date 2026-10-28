@@ -13,6 +13,9 @@ Jacobians: production path (Triton float32 FD at the brief's steps). Registratio
 iterations with the predicted Hessian as a fixed metric and a backtracking line search, run to a zero
 gradient; the minimum does not depend on the metric (checked against L-BFGS on the first draws of
 every case and level: L-BFGS stops slightly earlier in flat valleys, never at a lower loss).
+Case selection: by default a case is used only if every moving body's centroid projects inside the
+detector (10% margin) in all views. With --freeze-invisible, bodies failing that are held static
+(part of the background, known) and the case is used if >= --min-moving bodies remain.
 Comparisons: tr(S_pred^{-1} S_emp) / p, per body the ratio of mean squared TRE over 300 surface points
 (exact displacement for the empirical side), per-parameter variance ratios, bias.
 """
@@ -45,7 +48,7 @@ from x1nbv.render.multibody import MultiBodyRenderer
 from x1nbv.runlog import finish_run, start_run
 from x1nbv.scene.carm import carm_rt_inv
 from x1nbv.scene.cases import bone_centroid, pengwin_case
-from x1nbv.scene.fragments import decompose, pengwin_body_plan
+from x1nbv.scene.fragments import decompose, pengwin_body_plan, restrict_plan
 from x1nbv.scene.targets import surface_points
 
 DEV = torch.device("cuda")
@@ -98,6 +101,8 @@ def main() -> None:
     ap.add_argument("--n-targets", type=int, default=300)
     ap.add_argument("--fov-margin", type=float, default=0.1)
     ap.add_argument("--sid", type=float, default=None)
+    ap.add_argument("--freeze-invisible", action="store_true", help="hold bodies outside the margin static")
+    ap.add_argument("--min-moving", type=int, default=2)
     args = ap.parse_args()
     if args.sid is None:
         geo = json.loads(Path("results/m2_carm_geometry/summary.json").read_text(encoding="utf-8"))
@@ -114,10 +119,15 @@ def main() -> None:
         plan = pengwin_body_plan(lab, vol.voxel_volume, anchor="sacrum+hip")
         dec = decompose(vol, lab, plan)
         iso = bone_centroid(vol, lab)
-        del vol, lab
         rt = torch.from_numpy(np.stack([carm_rt_inv(o, a, iso, args.sid) for o, a in angles]))
         vis = [all(body_visible(f.centroid, rt[v], intr, args.fov_margin) for v in range(len(angles))) for f in dec.fragments]
         name = f"pengwin{cid:03d}"
+        frozen = []
+        if args.freeze_invisible and not all(vis) and sum(vis) >= args.min_moving:
+            frozen = [f.name for f, v in zip(dec.fragments, vis) if not v]
+            dec = decompose(vol, lab, restrict_plan(plan, [k + 1 for k, v in enumerate(vis) if v]))
+            vis = [True] * dec.n_moving
+        del vol, lab
         if not all(vis):
             info[name] = {"skipped": "a body centroid projects outside the detector (margin) in some view", "visible": vis}
             print(f"{name}: skipped {vis}", flush=True)
@@ -135,7 +145,7 @@ def main() -> None:
         c = r64.pivots
         sd = x[:, 0].std(dim=(-2, -1), correction=0)
         info[name] = {"bodies": [f.name for f in dec.fragments], "volumes_cm3": [round(f.volume_mm3 / 1e3, 2) for f in dec.fragments],
-                      "image_std": sd.tolist()}
+                      "frozen_bodies": frozen, "image_std": sd.tolist()}
         for lname in args.losses:
             loss = LOSSES[lname]()
             for eta in (args.etas if lname == "gmncc" else args.ncc_etas):

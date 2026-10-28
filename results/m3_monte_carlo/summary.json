@@ -1,0 +1,144 @@
+{
+  "levels": {
+    "gmncc_eta0.02_crb": {
+      "trace_ratio": [
+        2.4614
+      ],
+      "mstre_ratio_min": 1.6750879351640278,
+      "mstre_ratio_median": 2.022336640941395,
+      "mstre_ratio_max": 3.90631267079088,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.02_noise_aware": {
+      "trace_ratio": [
+        1.0144
+      ],
+      "mstre_ratio_min": 0.9230902422070578,
+      "mstre_ratio_median": 0.9946574774712309,
+      "mstre_ratio_max": 1.0494749362173112,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.02_plain": {
+      "trace_ratio": [
+        0.9831
+      ],
+      "mstre_ratio_min": 0.8979057311822234,
+      "mstre_ratio_median": 0.9344971018978463,
+      "mstre_ratio_max": 1.0413569099844213,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.05_crb": {
+      "trace_ratio": [
+        2.137
+      ],
+      "mstre_ratio_min": 1.6366391150776758,
+      "mstre_ratio_median": 1.9825710391695857,
+      "mstre_ratio_max": 3.3637942836183603,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.05_noise_aware": {
+      "trace_ratio": [
+        0.9952
+      ],
+      "mstre_ratio_min": 1.0012026826479694,
+      "mstre_ratio_median": 1.016980068388356,
+      "mstre_ratio_max": 1.0506548810309457,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.05_plain": {
+      "trace_ratio": [
+        0.906
+      ],
+      "mstre_ratio_min": 0.8209923291919967,
+      "mstre_ratio_median": 0.8996161312655471,
+      "mstre_ratio_max": 1.0174543173878423,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.1_crb": {
+      "trace_ratio": [
+        1.9115
+      ],
+      "mstre_ratio_min": 1.5987951774337419,
+      "mstre_ratio_median": 1.7630821834442507,
+      "mstre_ratio_max": 2.4743659463543137,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.1_noise_aware": {
+      "trace_ratio": [
+        0.9916
+      ],
+      "mstre_ratio_min": 0.8587979979039737,
+      "mstre_ratio_median": 0.9670400389700525,
+      "mstre_ratio_max": 1.1354438031921918,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.1_plain": {
+      "trace_ratio": [
+        0.8362
+      ],
+      "mstre_ratio_min": 0.604395000861035,
+      "mstre_ratio_median": 0.7913608470287861,
+      "mstre_ratio_max": 1.0604140000123723,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.2_crb": {
+      "trace_ratio": [
+        1.8637
+      ],
+      "mstre_ratio_min": 1.609640126029681,
+      "mstre_ratio_median": 1.74540285166671,
+      "mstre_ratio_max": 2.722493290584926,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.2_noise_aware": {
+      "trace_ratio": [
+        1.0665
+      ],
+      "mstre_ratio_min": 0.952978748539052,
+      "mstre_ratio_median": 1.1309115937318892,
+      "mstre_ratio_max": 1.2102786353916013,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.2_plain": {
+      "trace_ratio": [
+        0.8215
+      ],
+      "mstre_ratio_min": 0.6245268226871331,
+      "mstre_ratio_median": 0.7932736896735404,
+      "mstre_ratio_max": 1.0864787032044914,
+      "n_bodies": 4
+    },
+    "ncc_eta0.05_crb": {
+      "trace_ratio": [
+        0.9508
+      ],
+      "mstre_ratio_min": 0.8608120134592949,
+      "mstre_ratio_median": 0.9768427926716751,
+      "mstre_ratio_max": 0.9928985280991367,
+      "n_bodies": 4
+    },
+    "ncc_eta0.05_noise_aware": {
+      "trace_ratio": [
+        0.9507
+      ],
+      "mstre_ratio_min": 0.8607947974773824,
+      "mstre_ratio_median": 0.9768232561088668,
+      "mstre_ratio_max": 0.9928786704264886,
+      "n_bodies": 4
+    },
+    "ncc_eta0.05_plain": {
+      "trace_ratio": [
+        0.9507
+      ],
+      "mstre_ratio_min": 0.8607947974773793,
+      "mstre_ratio_median": 0.976823256108869,
+      "mstre_ratio_max": 0.9928786704264885,
+      "n_bodies": 4
+    }
+  },
+  "pass": {
+    "c_gmncc_noise_aware": true,
+    "c_ncc_crb": true
+  },
+  "criterion": "trace ratio tr(S_pred^-1 S_emp)/p and every body's mean-squared-TRE ratio within [0.8, 1.2]"
+}

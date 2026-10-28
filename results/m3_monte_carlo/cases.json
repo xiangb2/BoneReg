@@ -1,0 +1,92 @@
+{
+  "pengwin002": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "pengwin004": {
+    "bodies": [
+      "sacrum:2",
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      30.04,
+      204.58,
+      20.52,
+      10.15
+    ],
+    "image_std": [
+      0.5902833907363968,
+      0.7967755020337882,
+      1.023799933730703
+    ],
+    "s_case": 6641.590180533998
+  },
+  "pengwin008": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      false,
+      true
+    ]
+  },
+  "pengwin018": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      false
+    ]
+  },
+  "pengwin026": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      false,
+      true
+    ]
+  },
+  "pengwin030": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "pengwin048": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      false
+    ]
+  },
+  "pengwin059": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      true,
+      false
+    ]
+  },
+  "pengwin078": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      false
+    ]
+  },
+  "pengwin082": {
+    "skipped": "a body centroid projects outside the detector (margin) in some view",
+    "visible": [
+      true,
+      false
+    ]
+  }
+}
