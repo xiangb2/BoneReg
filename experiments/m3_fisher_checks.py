@@ -80,10 +80,14 @@ def scaled(H: torch.Tensor) -> torch.Tensor:
     return H * d[:, None] * d[None, :]
 
 
-def gen_eig_range(A: torch.Tensor, B: torch.Tensor) -> tuple[float, float]:
-    """Range of the generalized eigenvalues of (A, B), B positive definite."""
-    Lc = torch.linalg.cholesky(B)
-    M = torch.linalg.solve_triangular(Lc, torch.linalg.solve_triangular(Lc, A, upper=False).T, upper=False)
+def gen_eig_range(A: torch.Tensor, B: torch.Tensor, rcond: float = 1e-9) -> tuple[float, float]:
+    """Range of the generalized eigenvalues of (A, B) on the range of B (B symmetric PSD; a body
+    outside every view has a zero block). Matrices compared with rotations scaled by 50 mm."""
+    A, B = scaled(A), scaled(B)
+    lam, V = torch.linalg.eigh(0.5 * (B + B.T))
+    keep = lam > rcond * lam.max()
+    W = V[:, keep] / lam[keep].sqrt()
+    M = W.T @ A @ W
     ev = torch.linalg.eigvalsh(0.5 * (M + M.T))
     return float(ev.min()), float(ev.max())
 
@@ -229,6 +233,45 @@ def check_case(name, dec, rt_all, intr, args, rows, info):
     torch.cuda.empty_cache()
 
 
+def deepfluoro_views(sid: int, dec, args, rng):
+    """Frontal view (beam closest to the world anterior axis), a second view about 30 deg away that
+    shows every femur, and random others for timing. Returns (rt (V, 4, 4), intrinsics, info)."""
+    subj = dfx.load_subject(sid)
+    good = [v for v in subj.view_ids if v not in dfx.QUESTIONABLE.get(sid, set())]
+    metas = {v: torch.load(subj.root / "xrays" / f"{v:03d}.pt", weights_only=True) for v in good}
+    rts = {v: dfx.xvr_pose_to_rt_inv(m["pose"], subj.center) for v, m in metas.items()}
+    # frontal view: beam closest to the world anterior axis; second view: closest to 30 deg from it
+    beams = {v: rt[:3, 2] / rt[:3, 2].norm() for v, rt in rts.items()}
+    v0 = max(good, key=lambda v: abs(float(beams[v][1])))
+    ang = {v: float(np.rad2deg(np.arccos(min(1.0, abs(float(beams[v] @ beams[v0])))))) for v in good}
+    # second view: closest to 30 deg from the frontal one among views that show every femur
+    # (each body's projected signal >= 10% of its maximum over the specimen's views)
+    r_lo = MultiBodyRenderer(dec, dfx.xvr_intrinsics_to_ours(metas[v0]["intrinsics"]).resized(64), device=DEV, backend="triton")
+    with torch.no_grad():
+        allrt = torch.stack([rts[v] for v in good]).to(DEV)
+        sums = torch.stack([r_lo.render_fragment(k, allrt).sum((1, 2, 3)) for k in range(dec.n_moving)], 1)  # (n, K)
+    min_vis = {v: float((sums[i] / sums.amax(0)).min()) for i, v in enumerate(good)}
+    del r_lo
+    band = [v for v in good if v != v0 and abs(ang[v] - args.second_view_deg) <= 10.0]
+    in_band = bool(band)
+    if not in_band:  # e.g. subject 03: every view within 10 deg of the frontal one; take the widest
+        band = [max((v for v in good if v != v0), key=lambda v: ang[v])]
+    cand = [v for v in band if min_vis[v] >= 0.1]
+    fallback = not cand
+    if fallback:  # no view in the angle band shows every femur: the one that shows the weaker femur best
+        cand = [max(band, key=lambda v: min_vis[v])]
+    v1 = min(cand, key=lambda v: abs(ang[v] - args.second_view_deg))
+    rest = [v for v in good if v not in (v0, v1)]
+    pick = [v0, v1] + [rest[i] for i in rng.choice(len(rest), min(len(rest), args.timing_views - 2), replace=False)]
+    rt = torch.stack([rts[v] for v in pick])
+    intr = dfx.xvr_intrinsics_to_ours(metas[v0]["intrinsics"])
+    sel = {"views": [int(v) for v in pick[:2]], "second_view_angle_deg": ang[v1],
+           "second_view_min_body_visibility": min_vis[v1], "second_view_fallback": fallback,
+           "second_view_in_band": in_band,
+           "frontal_beam_anterior_cos": abs(float(beams[v0][1]))}
+    return rt, intr, sel
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/m3_fisher_checks")
@@ -270,6 +313,7 @@ def main() -> None:
         rt = torch.from_numpy(np.stack([carm_rt_inv(o, a, iso, args.sid) for o, a in angles]))
         del vol, lab
         check_case(f"pengwin{cid:03d}", dec, rt, PENGWIN_INTR, args, rows, info)
+        save(out, rows, info)
         print(f"pengwin {cid:03d}: {time.perf_counter() - t:.1f} s", flush=True)
 
     plan_a = explicit_body_plan({"femur_L": [5], "femur_R": [6]}, static_labels=list(dfx.PELVIS_LABELS))
@@ -278,40 +322,25 @@ def main() -> None:
         vol, lab = deepfluoro_case(sid)
         dec = decompose(vol, lab, plan_a)
         del vol, lab
-        subj = dfx.load_subject(sid)
-        good = [v for v in subj.view_ids if v not in dfx.QUESTIONABLE.get(sid, set())]
-        metas = {v: torch.load(subj.root / "xrays" / f"{v:03d}.pt", weights_only=True) for v in good}
-        rts = {v: dfx.xvr_pose_to_rt_inv(m["pose"], subj.center) for v, m in metas.items()}
-        # frontal view: beam closest to the world anterior axis; second view: closest to 30 deg from it
-        beams = {v: rt[:3, 2] / rt[:3, 2].norm() for v, rt in rts.items()}
-        v0 = max(good, key=lambda v: abs(float(beams[v][1])))
-        ang = {v: float(np.rad2deg(np.arccos(min(1.0, abs(float(beams[v] @ beams[v0])))))) for v in good}
-        # second view: closest to 30 deg from the frontal one among views that show every femur
-        # (each body's projected signal >= 10% of its maximum over the specimen's views)
-        r_lo = MultiBodyRenderer(dec, dfx.xvr_intrinsics_to_ours(metas[v0]["intrinsics"]).resized(64), device=DEV, backend="triton")
-        with torch.no_grad():
-            allrt = torch.stack([rts[v] for v in good]).to(DEV)
-            sums = torch.stack([r_lo.render_fragment(k, allrt).sum((1, 2, 3)) for k in range(dec.n_moving)], 1)  # (n, K)
-        shows_all = {v: bool((sums[i] >= 0.1 * sums.amax(0)).all()) for i, v in enumerate(good)}
-        del r_lo
-        v1 = min((v for v in good if v != v0 and shows_all[v]), key=lambda v: abs(ang[v] - args.second_view_deg))
-        rest = [v for v in good if v not in (v0, v1)]
-        pick = [v0, v1] + [rest[i] for i in rng.choice(len(rest), min(len(rest), args.timing_views - 2), replace=False)]
-        rt = torch.stack([rts[v] for v in pick])
-        intr = dfx.xvr_intrinsics_to_ours(metas[v0]["intrinsics"])
+        rt, intr, sel = deepfluoro_views(sid, dec, args, rng)
         name = f"deepfluoro{sid:02d}"
         check_case(name, dec, rt, intr, args, rows, info)
-        info[name]["views"] = [int(v) for v in pick[:2]]
-        info[name]["second_view_angle_deg"] = ang[v1]
-        info[name]["frontal_beam_anterior_cos"] = abs(float(beams[v0][1]))
+        info[name].update(sel)
+        save(out, rows, info)
         print(f"deepfluoro {sid:02d}: {time.perf_counter() - t:.1f} s", flush=True)
 
+    df = save(out, rows, info)
+    summary = summarize(df, args, info)
+    finish_run(out, summary)
+    print(json.dumps(summary, indent=2))
+
+
+def save(out, rows: list, info: dict) -> pd.DataFrame:
+    """Write the per-check table and case info so far (after every case)."""
     df = pd.DataFrame(rows)
     df.to_csv(Path(out) / "per_check.csv", index=False)
     (Path(out) / "cases.json").write_text(json.dumps(info, indent=2, default=float), encoding="utf-8")
-    summary = summarize(df, args)
-    finish_run(out, summary)
-    print(json.dumps(summary, indent=2))
+    return df
 
 
 def q(s: pd.Series) -> dict:
@@ -320,7 +349,7 @@ def q(s: pd.Series) -> dict:
     return {"n": int(s.size), "min": float(s.min()), "median": float(s.median()), "p90": float(s.quantile(0.9)), "max": float(s.max())}
 
 
-def summarize(df: pd.DataFrame, args) -> dict:
+def summarize(df: pd.DataFrame, args, info: dict) -> dict:
     out: dict = {}
     a1 = df[df.check == "a1_fd_vs_jacrev"]
     out["a1"] = {v: q(g.rel) for v, g in a1.groupby("variant")}
@@ -346,10 +375,16 @@ def summarize(df: pd.DataFrame, args) -> dict:
     e = df[(df.check == "e_depth")]
     out["e"] = {}
     for model, g in e.groupby("model"):
-        vis = g[(g.visibility >= 0.1) & (g.visibility_2 >= 0.1)]
-        out["e"][model] = {"n_bodies": int(len(g)), "n_visible": int(len(vis)), "ratio_1view": q(vis.ratio_1view),
-                           "ratio_2views": q(vis.ratio_2views), "angle_ray_deg": q(vis.angle_ray_deg),
-                           "angle_beam_deg": q(vis.angle_beam_deg), "lam_min_gain": q(vis.lam_min_gain)}
+        # one-view tests: bodies visible in the frontal view; two-view gain: bodies visible in both
+        # views, in cases that have a second view 20-40 deg from the frontal one
+        vis1 = g[g.visibility >= 0.1]
+        no_band = [c for c, v in info.items() if v.get("second_view_in_band", True) is False]
+        vis2 = g[(g.visibility >= 0.1) & (g.visibility_2 >= 0.1) & ~g.case.isin(no_band)]
+        out["e"][model] = {"n_bodies": int(len(g)), "n_visible_frontal": int(len(vis1)), "n_visible_both": int(len(vis2)),
+                           "cases_without_second_view": no_band,
+                           "ratio_1view": q(vis1.ratio_1view), "angle_ray_deg": q(vis1.angle_ray_deg),
+                           "angle_beam_deg": q(vis1.angle_beam_deg),
+                           "ratio_2views": q(vis2.ratio_2views), "lam_min_gain": q(vis2.lam_min_gain)}
     brief = f"fd_f64_brief"
     a2_main = out["a2"].get(int(args.res[0]), {})
     b_main = out["b"]

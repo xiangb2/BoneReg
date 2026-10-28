@@ -192,16 +192,23 @@ def main() -> None:
                 print(f"{name} {lname} eta={eta}: {t_reg:.2f} s/reg, " + ", ".join(
                     f"{r['prediction']} tr {r['trace_ratio']:.3f}" for r in rows[-3:]), flush=True)
         info[name]["s_case"] = time.perf_counter() - t_case
+        save(out, rows, reps, info)
         del r32, r64
         torch.cuda.empty_cache()
 
+    df = save(out, rows, reps, info)
+    summary = summarize(df, args)
+    finish_run(out, summary)
+    print(json.dumps(summary, indent=2))
+
+
+def save(out, rows: list, reps: list, info: dict) -> pd.DataFrame:
+    """Write results so far (after every case)."""
     df = pd.DataFrame(rows)
     df.to_csv(Path(out) / "per_level.csv", index=False)
     pd.DataFrame(reps).to_csv(Path(out) / "replicates.csv", index=False)
     (Path(out) / "cases.json").write_text(json.dumps(info, indent=2, default=float), encoding="utf-8")
-    summary = summarize(df, args)
-    finish_run(out, summary)
-    print(json.dumps(summary, indent=2))
+    return df
 
 
 def summarize(df: pd.DataFrame, args) -> dict:
