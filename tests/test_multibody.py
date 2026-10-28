@@ -69,6 +69,19 @@ def test_motion_matches_physically_moved_volume(xi_list, tol):
     assert float((mb - ref).norm() / (ref - unmoved).norm()) < 10 * tol
 
 
+def test_supersampling_is_area_average_of_finer_render():
+    vol, lab = phantom(True)
+    dec = decompose(vol, lab, PLAN)
+    rt = cams(vol)
+    T = _poses(MultiBodyRenderer(dec, small_detector(16), device="cpu", backend="torch"), [[0.05, 0, 0, 1.0, 2.0, 0], [0, 0, 0, 0, 0, 0]])
+    ss = MultiBodyRenderer(dec, small_detector(16), device="cpu", step_mm=0.3, backend="torch", supersample=3)
+    fine = MultiBodyRenderer(dec, small_detector(48), device="cpu", step_mm=0.3, backend="torch")
+    a = ss(rt, T)
+    b = torch.nn.functional.avg_pool2d(fine(rt, T), 3)
+    assert a.shape == (3, 1, 16, 16)
+    assert rel(a, b) < 1e-6
+
+
 def test_translation_moves_projection_the_right_way():
     vol, lab = phantom(True)
     dec = decompose(vol, lab, PLAN)

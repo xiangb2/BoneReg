@@ -17,11 +17,12 @@ def _rotation(axis: np.ndarray, deg: float) -> np.ndarray:
     return np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K
 
 
-def phantom(oblique: bool = False, seed: int = 0, shape=(60, 52, 44), spacing=(1.0, 1.2, 0.9)):
+def phantom(oblique: bool = False, seed: int = 0, shape=(60, 52, 44), spacing=(1.0, 1.2, 0.9), blur: float = 0.0):
     """Soft-tissue ellipsoid with three bones: label 1 static slab, labels 2 and 3 moving.
 
     Returns (Volume mu, labels int32 array). Bones 2 and 3 are separated by a one-voxel gap so ring
-    voxels between them are contested. With `oblique` the voxel axes are rotated in world.
+    voxels between them are contested. With `oblique` the voxel axes are rotated in world. `blur`
+    (voxels) applies a Gaussian point-spread function to mu, as a CT scanner does (labels unchanged).
     """
     rng = np.random.default_rng(seed)
     R = _rotation(np.array([0.3, -0.5, 0.8]), 25.0) if oblique else np.eye(3)
@@ -51,6 +52,10 @@ def phantom(oblique: bool = False, seed: int = 0, shape=(60, 52, 44), spacing=(1
     b3 = (((p - c3) / 4.5) ** 2).sum(-1) <= 1.0
     labels[b3] = 3
     mu[b3] = 0.07
+    if blur > 0:
+        from scipy.ndimage import gaussian_filter
+
+        mu = gaussian_filter(mu, blur).astype(np.float32)
     return Volume(mu, A), labels
 
 

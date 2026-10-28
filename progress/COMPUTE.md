@@ -52,3 +52,5 @@ Takeaways: Triton is 5–10x faster than torch for forward and 2–100x for fwd+
 |---|---|---|---|---|---|
 | 2026-10-28 | M2 gate `results/m2_multibody` (10 PENGWIN + 6 DeepFluoro; checks a, b, c) | Local RTX 5070 | 0.5 (from a 1+1-case dry run) | 0.06 (03:10:01–03:13:40) | Multi-body render at 256 px, 1 view: median 1.5 ms vs 0.9 ms for the single full CT (`summary.json`, `t_render_*`). |
 | 2026-10-28 | M2 body plans `results/m2_pengwin_bodies` (100 label maps) | Local CPU | — | 0.04 (CPU only) | Not counted as GPU time. |
+| 2026-10-28 | M3 checks `results/m3_fisher_checks` (10 PENGWIN + 6 DeepFluoro; a, b, d, e) | Local RTX 5070 | 1.5 (2-case dev run ~25 min while sharing the GPU; jacrev at 48 px x2 supersampling dominates) | | |
+| 2026-10-28 | M3 Monte Carlo `results/m3_monte_carlo` (3 PENGWIN; 200 draws gmNCC + 200 NCC at 5% noise, 100 draws at 2/10/20%) | Local RTX 5070 | 6 (float64 registrations 8–12 s each in a 1-case smoke run; 2400 registrations) | | float64 is slow on this consumer GPU (FP64 rate 1/64); Triton float32 cannot resolve the sub-0.01 mm errors (float32 geometry) |

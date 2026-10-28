@@ -38,11 +38,13 @@ class MultiBodyRenderer(torch.nn.Module):
         step_mm: float | None = None,
         dtype: torch.dtype = torch.float32,
         backend: str = "auto",
+        supersample: int = 1,
     ) -> None:
         super().__init__()
         self.device = torch.device(device)
         self.dtype = dtype
         self.backend = backend
+        self.supersample = int(supersample)
         bg = decomposition.background
         self.step_mm = float(step_mm if step_mm is not None else bg.spacing.min())
         vol_dtype = torch.float64 if dtype == torch.float64 else torch.float32
@@ -61,29 +63,37 @@ class MultiBodyRenderer(torch.nn.Module):
         return len(self.fragments)
 
     def set_intrinsics(self, intrinsics: Intrinsics) -> None:
+        """Output detector; with supersampling the rays are traced on an s-times finer grid."""
         self.intrinsics = intrinsics
-        K = intrinsics.K(dtype=torch.float64)
-        self.k_inv = K.inverse().to(self.device)
+        s = self.supersample
+        fine = intrinsics.resized(intrinsics.height * s, intrinsics.width * s) if s > 1 else intrinsics
+        self.k_inv = fine.K(dtype=torch.float64).inverse().to(self.device)
         self.height, self.width = intrinsics.height, intrinsics.width
 
     def set_resolution(self, height: int, width: int | None = None) -> None:
         self.set_intrinsics(self.intrinsics.resized(height, width))
 
     def _render(self, subject, rt_inv: torch.Tensor, n_samples: int) -> torch.Tensor:
-        """rt_inv (B, 4, 4) camera-to-world -> (B, 1, H, W) line integrals."""
+        """rt_inv (B, 4, 4) camera-to-world -> (B, 1, H, W) line integrals.
+
+        With supersample s > 1, s x s rays per pixel are averaged (the pixel's area integral, as for
+        a detector pixel or an area-downsampled image; consistent with `Intrinsics.resized`).
+        """
         B = rt_inv.shape[0]
+        s = self.supersample
         k_inv = self.k_inv.to(self.dtype).expand(B, 3, 3)
         sdd = torch.full((B,), self.intrinsics.sdd, dtype=self.dtype, device=self.device)
-        return render(
+        img = render(
             subject,
             k_inv,
             rt_inv.to(self.dtype),
             sdd,
-            self.height,
-            self.width,
+            self.height * s,
+            self.width * s,
             n_samples=n_samples,
             backend=self.backend,
         )
+        return torch.nn.functional.avg_pool2d(img, s) if s > 1 else img
 
     def render_background(self, rt_inv: torch.Tensor, n_samples: int | None = None) -> torch.Tensor:
         return self._render(self.background, rt_inv, n_samples or self.n_bg)

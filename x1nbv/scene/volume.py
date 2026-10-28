@@ -72,22 +72,32 @@ class Volume:
         The label buffer is a 1-voxel dummy: with one class nanodrr never reads it, and a full-size
         zero label map would double the memory of large volumes.
         """
-        from nanodrr.data import Subject
-
-        img = torch.from_numpy(np.ascontiguousarray(self.data)).to(dtype)
-        img = img.permute(2, 1, 0)[None, None].contiguous()  # (1, 1, K, J, I)
-        gd = torch.float64 if dtype == torch.float64 else torch.float32  # geometry dtype
-        A = torch.from_numpy(self.affine).to(torch.float64)
-        subj = Subject(
-            imagedata=img,
-            labeldata=torch.zeros(1, 1, 1, 1, 1, dtype=dtype),
-            voxel_to_world=A.to(gd),
-            world_to_voxel=A.inverse().to(gd),
-            voxel_to_grid=Subject._make_voxel_to_grid(img.shape).to(gd),
-            isocenter=torch.from_numpy(self.center()).to(gd),
-            convert_to_mu=False,
-        )
+        subj = make_subject(torch.from_numpy(np.ascontiguousarray(self.data)), self.affine, dtype)
         return subj.to(device) if device is not None else subj
+
+
+def make_subject(data: torch.Tensor, affine: np.ndarray, dtype: torch.dtype = torch.float32):
+    """nanodrr Subject from a (I, J, K) tensor (any device, signed values allowed) and its affine.
+
+    Same layout and conventions as `Volume.to_subject`; the Subject lives on `data`'s device.
+    Geometry buffers are float64 when `dtype` is float64, else float32.
+    """
+    from nanodrr.data import Subject
+
+    img = data.to(dtype).permute(2, 1, 0)[None, None].contiguous()  # (1, 1, K, J, I)
+    gd = torch.float64 if dtype == torch.float64 else torch.float32  # geometry dtype
+    A = torch.from_numpy(np.asarray(affine, dtype=np.float64))
+    center = A[:3, :3] @ ((torch.tensor(data.shape, dtype=torch.float64) - 1.0) / 2.0) + A[:3, 3]
+    subj = Subject(
+        imagedata=img,
+        labeldata=torch.zeros(1, 1, 1, 1, 1, dtype=dtype, device=img.device),
+        voxel_to_world=A.to(gd),
+        world_to_voxel=A.inverse().to(gd),
+        voxel_to_grid=Subject._make_voxel_to_grid(img.shape).to(gd),
+        isocenter=center.to(gd),
+        convert_to_mu=False,
+    )
+    return subj.to(img.device)
 
 
 def from_torchio(image) -> Volume:
