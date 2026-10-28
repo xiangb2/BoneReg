@@ -16,8 +16,9 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def _git(*args: str) -> str:
+    # rstrip only: `git status --porcelain` lines start with a significant space (" M file")
     try:
-        return subprocess.check_output(["git", *args], cwd=REPO, text=True, stderr=subprocess.DEVNULL).strip()
+        return subprocess.check_output(["git", *args], cwd=REPO, text=True, stderr=subprocess.DEVNULL).rstrip()
     except Exception:
         return "unknown"
 

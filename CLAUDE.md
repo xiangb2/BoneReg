@@ -48,6 +48,17 @@ Always load through `x1nbv.io.deepfluoro_xvr` / `deepfluoro_h5`; never re-derive
 - Built on **diffdrr**, not nanodrr (pose classes are `diffdrr.pose.RigidTransform`).
 - `read_xray(filename, crop, subtract_background=False, linearize=True, reducefn="max")`: center-crops `crop` px total, rescales to [0,1], linearize = `log(max+1) − log(img+1)`; flips columns when DICOM `PatientOrientation == ['P','F']` and `PositionerPrimaryAngle < 0`.
 
+## Multi-body scenes and renderer (M2; read module docstrings)
+- `x1nbv.scene.volume.Volume(data[i,j,k], affine voxel->world)`: torchio spatial layout; `to_subject()` permutes to nanodrr's (1,1,k,j,i), `convert_to_mu=False`, 1-voxel dummy label (single class; saves memory). float64 render dtype → float64 geometry buffers too.
+- Attenuation: `x1nbv.scene.cases` converts HU with nanodrr's `hu_to_mu` (same as nanodrr's own CT render). PENGWIN affines as loaded; DeepFluoro uses the +0.5-voxel corrected affine.
+- `x1nbv.scene.fragments.decompose(volume, labels, plan)`: ring = 1-voxel 26-neighbourhood growth of each moving body into unlabelled voxels (contested voxels → body with most neighbours); f_soft = median over unlabelled voxels 3–5 mm from labelled bone; background has E_k set to f_soft; excess f_k = (f − f_soft)·E_k cropped with 10 mm margin. Voxelwise sum is exact. Static bodies (anchor, isolated small chips) stay in the background. Works for μ or HU.
+- Body plans: `pengwin_body_plan` (anchor = main sacrum + main of least-injured hip; ablation `anchor="sacrum"`; pieces < 2 cm³ merge into the piece they touch most, else static); `explicit_body_plan` for DeepFluoro (Protocol A: femurs 5, 6 move; pelvis 1,2,3,4,7 static).
+- Renderer `x1nbv.render.multibody.MultiBodyRenderer`: body k at world pose T_k is rendered with camera `inv(T_k) @ rt_inv`. One nanodrr call per volume, batched over poses. n_samples per volume = ceil(box diagonal / step_mm), default step = min CT spacing (nanodrr spreads n_samples over the ray's chord inside the box). Poses composed in float64.
+- Poses `x1nbv.reg.pose`: xi = (omega rad, t mm) per body, T = [R, c + t − R c] T0 with pivot c = current centroid (decoupled, not se(3) exp). First-order point motion omega × (q − c) + t.
+- Loss `x1nbv.reg.losses.GMNCC` = xvr's gmNCC exactly (diffdrr metric definitions: patch NCC = mean over all stride-1 patches; Sobel without blur; eps 1e-5), but dtype-agnostic. Registration loss = 1 − gmNCC.
+- `resample_moved(..., pad_mm, pad_value)` builds the physically moved volume (reference and future DeepDRR input). Pad the grid (−1000 for HU, 0 for μ) when bones reach the CT edge (DeepFluoro femurs do), or moved parts are cut off.
+- C-arm (`x1nbv.scene.carm.carm_rt_inv`): reference view source posterior, beam +A, rows → inferior, columns → patient right; orbital > 0 = LAO (about S), angular > 0 = cranial (about R).
+
 ## Data
 - See `data/README.md`. Never commit data or derived images. `.pt` files from downloads: load with `torch.load(..., weights_only=True)`.
 - `data/xvr-data/deepfluoro/subjectNN/` (HF `eigenvivek/xvr-data`, CC BY-NC-ND 4.0).
@@ -62,3 +73,5 @@ Always load through `x1nbv.io.deepfluoro_xvr` / `deepfluoro_h5`; never re-derive
 - Windows-native `python` (3.12, used only for quick text munging) defaults to cp1252 and CRLF. Always pass `encoding="utf-8", newline="\n"` when writing, or do the work in WSL Python. Repo files are UTF-8 + LF.
 - Run all repo scripts from WSL; git in WSL needs `git config --global --add safe.directory /mnt/c/BoneReg` (done).
 - Python reading downloaded data: run with `-I` from a directory that is not inside `data/`.
+- **Long jobs: launch with the Bash tool's `run_in_background`** (keeps a `wsl.exe` session attached). A job detached with `&` inside `wsl -e bash -lc '...'` dies when WSL stops the idle distro.
+- WSL has ~15 GB RAM: never build full-volume float64 coordinate arrays (a refined femur grid crashed WSL, needing `wsl --shutdown`). `fragments.sample_moved` works in slabs.
