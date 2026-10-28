@@ -9,15 +9,20 @@ gradient). The empirical second moment of xi_hat about the truth is compared wit
 - `plain`: the same linearized at the noise-free image (y = x);
 - `crb`: inverse profiled Gaussian Fisher information (unknown gain and offset per view), the bound
   for any unbiased estimator; the global-NCC registration is its maximum-likelihood estimator.
-Jacobians: production path (Triton float32 FD at the brief's steps). Registration: Newton
-iterations with the predicted Hessian as a fixed metric and a backtracking line search, run to a zero
-gradient; the minimum does not depend on the metric (checked against L-BFGS on the first draws of
-every case and level: L-BFGS stops slightly earlier in flat valleys, never at a lower loss).
+Jacobians: production path (Triton float32 FD at the brief's steps). Registration:
+quasi-Newton (BFGS updates starting from the predicted Hessian) with a backtracking line search, run
+until the step is below tol_rel of the predicted error scale; the minimum does not depend on the
+metric (checked against L-BFGS on the first draw of the main noise level of every case and loss:
+L-BFGS stops earlier in flat valleys, never at a lower loss).
 Case selection: by default a case is used only if every moving body's centroid projects inside the
 detector (10% margin) in all views. With --freeze-invisible, bodies failing that are held static
 (part of the background, known) and the case is used if >= --min-moving bodies remain.
 Comparisons: tr(S_pred^{-1} S_emp) / p, per body the ratio of mean squared TRE over 300 surface points
-(exact displacement for the empirical side), per-parameter variance ratios, bias.
+(exact displacement for the empirical side), per-parameter variance ratios, bias. Each msTRE ratio
+carries two standard errors: `se` from the spread of the per-draw values (std / sqrt(n)) and
+`se_model`, the spread if the prediction were exact (x1nbv.fisher.tre.mean_square_tre_rel_se).
+Noise draws use --seed; surface targets use --target-seed (default: --seed), so a confirmation run
+can redraw the noise on the same targets.
 """
 
 from __future__ import annotations
@@ -40,7 +45,7 @@ from x1nbv.fisher.fisher import (
     score_matrix_autograd,
 )
 from x1nbv.fisher.jacobian import jacobian_fd
-from x1nbv.fisher.tre import displacement, mean_square_tre
+from x1nbv.fisher.tre import displacement, mean_square_tre, mean_square_tre_rel_se
 from x1nbv.geometry import Intrinsics, project
 from x1nbv.reg.losses import GMNCC, NCC
 from x1nbv.reg.register import refine_lbfgs, refine_newton
@@ -84,6 +89,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/m3_monte_carlo")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--target-seed", type=int, default=None, help="surface-target sampling seed (default: --seed)")
     ap.add_argument("--candidates", type=int, nargs="*", default=[2, 4, 8, 18, 26, 30, 48, 59, 78, 82])
     ap.add_argument("--n-cases", type=int, default=3)
     ap.add_argument("--views", default="0,0;30,0;0,30")
@@ -107,6 +113,8 @@ def main() -> None:
     if args.sid is None:
         geo = json.loads(Path("results/m2_carm_geometry/summary.json").read_text(encoding="utf-8"))
         args.sid = geo["per_subject_median_of_source_to_pelvis_centroid"]
+    if args.target_seed is None:
+        args.target_seed = args.seed
     out = start_run(args.out, vars(args), seed=args.seed)
     angles = [tuple(float(v) for v in a.split(",")) for a in args.views.split(";")]
     intr = PENGWIN_INTR.resized(args.res)
@@ -141,7 +149,7 @@ def main() -> None:
             x = r64(rt)  # (V, 1, H, W) noise-free images at the ground truth
         J = flat(jacobian_fd(r32, rt, h_rot=args.h_rot, h_trans=args.h_trans))
         K, p = dec.n_moving, 6 * dec.n_moving
-        q = [torch.from_numpy(surface_points(f.mask, args.n_targets, seed=args.seed)).to(DEV) for f in dec.fragments]
+        q = [torch.from_numpy(surface_points(f.mask, args.n_targets, seed=args.target_seed)).to(DEV) for f in dec.fragments]
         c = r64.pivots
         sd = x[:, 0].std(dim=(-2, -1), correction=0)
         info[name] = {"bodies": [f.name for f in dec.fragments], "volumes_cm3": [round(f.volume_mm3 / 1e3, 2) for f in dec.fragments],
@@ -171,7 +179,7 @@ def main() -> None:
                     xis.append(xi.flatten())
                     infos.append(it)
                     reps.append({"case": name, "loss": lname, "eta": eta, "rep": i, **{f"xi{j}": float(v) for j, v in enumerate(xi.flatten())},
-                                 **{k: v for k, v in it.items()}})
+                                 **{("loss_value" if k == "loss" else k): v for k, v in it.items()}})
                 t_reg = (time.perf_counter() - t0) / n_rep
                 X = torch.stack(xis)  # (n, p)
                 E = X.T @ X / len(X)  # second moment about the truth
@@ -193,11 +201,14 @@ def main() -> None:
                            "newton_grad_inf_max": max(i["grad_inf"] for i in infos)}
                     for k in range(K):
                         b = slice(6 * k, 6 * k + 6)
-                        emp = float((displacement(X[:, b], q[k], c[k]) ** 2).sum(-1).mean())
+                        d2 = (displacement(X[:, b], q[k], c[k]) ** 2).sum(-1).mean(-1)  # (n,) per-draw msTRE
+                        emp = float(d2.mean())
                         pred = float(mean_square_tre(S[b, b], q[k], c[k]))
                         row[f"pred_rms_tre_{k}"] = pred**0.5
                         row[f"emp_rms_tre_{k}"] = emp**0.5
                         row[f"mstre_ratio_{k}"] = emp / pred
+                        row[f"mstre_ratio_se_{k}"] = float(d2.std(correction=1)) / len(d2) ** 0.5 / pred
+                        row[f"mstre_ratio_se_model_{k}"] = float(mean_square_tre_rel_se(S[b, b], q[k], c[k], len(d2)))
                     rows.append(row)
                 print(f"{name} {lname} eta={eta}: {t_reg:.2f} s/reg, " + ", ".join(
                     f"{r['prediction']} tr {r['trace_ratio']:.3f}" for r in rows[-3:]), flush=True)
@@ -224,11 +235,16 @@ def save(out, rows: list, reps: list, info: dict) -> pd.DataFrame:
 def summarize(df: pd.DataFrame, args) -> dict:
     out: dict = {"levels": {}}
     for (lname, eta, kind), g in df.groupby(["loss", "eta", "prediction"]):
-        ratios = pd.concat([g[c] for c in g.columns if c.startswith("mstre_ratio_")]).dropna()
+        cols = [c for c in g.columns if c.startswith("mstre_ratio_") and c[len("mstre_ratio_"):].isdigit()]
+        ratios = pd.concat([g[c] for c in cols]).dropna()
+        se_model = pd.concat([g[f"mstre_ratio_se_model_{c[len('mstre_ratio_'):]}"] for c in cols]).dropna()
+        z = (ratios - 1) / se_model
         out["levels"][f"{lname}_eta{eta:g}_{kind}"] = {
             "trace_ratio": g.trace_ratio.round(4).tolist(),
             "mstre_ratio_min": float(ratios.min()), "mstre_ratio_median": float(ratios.median()), "mstre_ratio_max": float(ratios.max()),
             "n_bodies": int(ratios.size),
+            "mstre_ratio_se_model_median": float(se_model.median()),
+            "mstre_ratio_z_min": float(z.min()), "mstre_ratio_z_max": float(z.max()),
         }
     main_eta = args.etas[0]
     key = f"gmncc_eta{main_eta:g}_noise_aware"
@@ -237,7 +253,7 @@ def summarize(df: pd.DataFrame, args) -> dict:
 
     def within(k):
         if k not in lv:
-            return False
+            return None  # not run
         tr = lv[k]["trace_ratio"]
         return min(tr) >= 0.8 and max(tr) <= 1.2 and lv[k]["mstre_ratio_min"] >= 0.8 and lv[k]["mstre_ratio_max"] <= 1.2
 

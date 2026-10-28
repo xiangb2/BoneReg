@@ -6,7 +6,7 @@ import torch
 from tests.phantoms import phantom, small_detector
 from x1nbv.fisher.fisher import flat, gmncc_hessian
 from x1nbv.fisher.jacobian import jacobian_fd
-from x1nbv.fisher.tre import displacement, mean_square_tre, point_jacobian
+from x1nbv.fisher.tre import displacement, mean_square_tre, mean_square_tre_rel_se, point_jacobian, tre_metric
 from x1nbv.reg.losses import GMNCC
 from x1nbv.reg.register import refine_lbfgs, refine_newton
 from x1nbv.render.multibody import MultiBodyRenderer
@@ -36,6 +36,21 @@ def test_mean_square_tre_matches_sampling():
     xi = torch.randn(20000, 6, generator=g, dtype=torch.float64) @ L.T
     emp = (displacement(xi, q, c) ** 2).sum(-1).mean()
     assert abs(float(emp / mean_square_tre(S, q, c)) - 1) < 0.03
+
+
+def test_mean_square_tre_standard_error_matches_sampling():
+    g = torch.Generator().manual_seed(2)
+    q = 30 * torch.randn(50, 3, generator=g, dtype=torch.float64)
+    c = torch.randn(3, generator=g, dtype=torch.float64)
+    L = torch.randn(6, 6, generator=g, dtype=torch.float64) * torch.tensor([1e-3] * 3 + [0.1] * 3, dtype=torch.float64)[:, None]
+    S = L @ L.T
+    M = tre_metric(q, c)
+    assert abs(float(torch.trace(M @ S) / mean_square_tre(S, q, c)) - 1) < 1e-12
+    n, reps = 50, 4000
+    xi = torch.randn(reps, n, 6, generator=g, dtype=torch.float64) @ L.T
+    means = ((xi @ M) * xi).sum(-1).mean(1)  # (reps,) n-draw msTRE estimates
+    rel = means.std() / means.mean()
+    assert abs(float(rel / mean_square_tre_rel_se(S, q, c, n)) - 1) < 0.05
 
 
 def test_surface_points_on_sphere():

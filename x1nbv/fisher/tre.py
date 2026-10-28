@@ -32,6 +32,23 @@ def mean_square_tre(sigma_kk: torch.Tensor, q: torch.Tensor, c: torch.Tensor) ->
     return torch.diagonal(target_covariances(sigma_kk, q, c), dim1=-2, dim2=-1).sum(-1).mean()
 
 
+def tre_metric(q: torch.Tensor, c: torch.Tensor) -> torch.Tensor:
+    """(6, 6) M = mean over targets of A_q^T A_q: a pose error xi gives mean squared TRE xi^T M xi
+    (first order), so the predicted mean squared TRE is tr(M Sigma_kk)."""
+    A = point_jacobian(q, c.to(q))
+    return (A.transpose(1, 2) @ A).mean(0)
+
+
+def mean_square_tre_rel_se(sigma_kk: torch.Tensor, q: torch.Tensor, c: torch.Tensor, n: int) -> torch.Tensor:
+    """Relative standard error of an n-draw empirical mean squared TRE when xi ~ N(0, sigma_kk).
+
+    Var(xi^T M xi) = 2 tr((M Sigma)^2), so se / mean = sqrt(2 tr((M Sigma)^2) / n) / tr(M Sigma):
+    the sampling spread of a Monte Carlo msTRE ratio if the prediction were exact.
+    """
+    MS = tre_metric(q, c) @ sigma_kk.to(q)
+    return torch.sqrt(2 * torch.trace(MS @ MS) / n) / torch.trace(MS)
+
+
 def rms_tre(sigma_kk: torch.Tensor, q: torch.Tensor, c: torch.Tensor) -> torch.Tensor:
     """(M,) predicted RMS TRE per target, sqrt(tr Cov_q)."""
     return torch.diagonal(target_covariances(sigma_kk, q, c), dim1=-2, dim2=-1).sum(-1).sqrt()

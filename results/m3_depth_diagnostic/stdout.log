@@ -1,0 +1,458 @@
+deepfluoro01 done
+deepfluoro02 done
+deepfluoro03 done
+deepfluoro04 done
+deepfluoro05 done
+deepfluoro06 done
+pengwin002 done
+pengwin004 done
+pengwin008 done
+pengwin018 done
+pengwin026 done
+pengwin030 done
+pengwin048 done
+pengwin059 done
+pengwin078 done
+pengwin082 done
+{
+  "per_scenario": {
+    "deepfluoro/gate_pair/gmncc": {
+      "lam_min_gain": {
+        "n": 9,
+        "min": 5.427413914895448,
+        "median": 111.57269664977751,
+        "p90": 33482.27773731937,
+        "max": 96935.99965817174
+      },
+      "ratio_2views": {
+        "n": 9,
+        "min": 0.00248393968428309,
+        "median": 0.017096272409491166,
+        "p90": 0.061835413528710505,
+        "max": 0.07304330787372093
+      },
+      "n_gain_below_10": 2
+    },
+    "deepfluoro/gate_pair/profiled": {
+      "lam_min_gain": {
+        "n": 9,
+        "min": 2.8632828193014954,
+        "median": 107.21948605481775,
+        "p90": 25520.278533653855,
+        "max": 108797.21468869274
+      },
+      "ratio_2views": {
+        "n": 9,
+        "min": 0.004052488658392371,
+        "median": 0.016209859038888035,
+        "p90": 0.06161333120996981,
+        "max": 0.07312895075098713
+      },
+      "n_gain_below_10": 2
+    },
+    "deepfluoro/gate_pair_wide/gmncc": {
+      "lam_min_gain": {
+        "n": 10,
+        "min": 26.96534926477245,
+        "median": 77.23191028276135,
+        "p90": 178.53773601924183,
+        "max": 263.54039633317416
+      },
+      "ratio_2views": {
+        "n": 10,
+        "min": 0.02824179817402366,
+        "median": 0.07432719573344682,
+        "p90": 0.15250849745854522,
+        "max": 0.17651965285782542
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/gate_pair_wide/profiled": {
+      "lam_min_gain": {
+        "n": 10,
+        "min": 24.587862270320997,
+        "median": 51.483613921121844,
+        "p90": 239.3824485098307,
+        "max": 248.63014688484557
+      },
+      "ratio_2views": {
+        "n": 10,
+        "min": 0.026650239219560255,
+        "median": 0.07151850383605035,
+        "p90": 0.11571993438829634,
+        "max": 0.13129684576292572
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/rot_LR+30_wide/gmncc": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 9.74085134569999,
+        "median": 27.45276208925457,
+        "p90": 42.58498136973749,
+        "max": 45.95592410975255
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.006455856062642647,
+        "median": 0.0250142503305155,
+        "p90": 0.048695790275291174,
+        "max": 0.055168757507300686
+      },
+      "n_gain_below_10": 1
+    },
+    "deepfluoro/rot_LR+30_wide/profiled": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 10.575721776708075,
+        "median": 19.093383892865,
+        "p90": 29.79718095735695,
+        "max": 34.320551132819205
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.0034335610180863804,
+        "median": 0.01568786853980412,
+        "p90": 0.047753463655425474,
+        "max": 0.049545204335582085
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/rot_LR-30_wide/gmncc": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 20.68363117457963,
+        "median": 32.848653755156796,
+        "p90": 40.17924148073126,
+        "max": 42.04516327632147
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.016119754070775275,
+        "median": 0.03019936178430993,
+        "p90": 0.03898142320769239,
+        "max": 0.04283071739227072
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/rot_LR-30_wide/profiled": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 13.85593013848452,
+        "median": 22.286316591339542,
+        "p90": 38.19063889678111,
+        "max": 40.28229662189355
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.010083096595198652,
+        "median": 0.019126640479152583,
+        "p90": 0.04376627300271847,
+        "max": 0.044446583193913945
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/rot_SI+30_wide/gmncc": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 40.156782409779346,
+        "median": 86.54117325306969,
+        "p90": 115.08144517486015,
+        "max": 116.05589809106156
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.05661136543054418,
+        "median": 0.07247485545373736,
+        "p90": 0.09234750519951788,
+        "max": 0.10360475526602542
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/rot_SI+30_wide/profiled": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 34.114510859678454,
+        "median": 86.1021646194498,
+        "p90": 163.6816058975843,
+        "max": 173.92070150392223
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.055074897897029976,
+        "median": 0.07034038195754885,
+        "p90": 0.09369674532626578,
+        "max": 0.13746487797789572
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/rot_SI-30_wide/gmncc": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 46.64697489601191,
+        "median": 77.35079950190719,
+        "p90": 108.30012564594028,
+        "max": 149.589413364196
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.0555741200926795,
+        "median": 0.07310356164878096,
+        "p90": 0.09171829638382167,
+        "max": 0.09772768089583167
+      },
+      "n_gain_below_10": 0
+    },
+    "deepfluoro/rot_SI-30_wide/profiled": {
+      "lam_min_gain": {
+        "n": 12,
+        "min": 29.902513994560017,
+        "median": 81.47278369841304,
+        "p90": 159.32950136834722,
+        "max": 247.87216455144932
+      },
+      "ratio_2views": {
+        "n": 12,
+        "min": 0.05627755879470362,
+        "median": 0.07213427208467213,
+        "p90": 0.08402260440534404,
+        "max": 0.10887965811530194
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/cranial_pair/gmncc": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 25.457629000733547,
+        "median": 92.20312664131151,
+        "p90": 595.3255254643088,
+        "max": 1599.1960532488458
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.026291498194191913,
+        "median": 0.050693808992104815,
+        "p90": 0.06684806632755558,
+        "max": 0.10264975066175706
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/cranial_pair/profiled": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 28.207635633104815,
+        "median": 101.76463034412018,
+        "p90": 734.9021215964403,
+        "max": 1058.051424069088
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.020391531817604152,
+        "median": 0.03359108419817636,
+        "p90": 0.07194256263134424,
+        "max": 0.07653021016798431
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/cranial_pair_wide/gmncc": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 14.938403524778517,
+        "median": 90.34986321662495,
+        "p90": 760.97792272687,
+        "max": 1921.1618035960487
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.022784533704229788,
+        "median": 0.04845843434042718,
+        "p90": 0.06569975936271288,
+        "max": 0.07603115435003507
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/cranial_pair_wide/profiled": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 21.25960142291109,
+        "median": 76.61194582471461,
+        "p90": 740.6088765007357,
+        "max": 1057.0170083314374
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.012868412773953102,
+        "median": 0.031101633328075674,
+        "p90": 0.061307082873354596,
+        "max": 0.07918517452979362
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/gate_pair/gmncc": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 40.24052322940632,
+        "median": 153.73870209509374,
+        "p90": 532.2969147807629,
+        "max": 936.4605145717782
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.021074073094880828,
+        "median": 0.054874328690297985,
+        "p90": 0.07807227795273046,
+        "max": 0.08373158683696902
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/gate_pair/profiled": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 56.561414221931635,
+        "median": 177.33932329260196,
+        "p90": 584.4036483705758,
+        "max": 792.6534789718597
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.02065073604746743,
+        "median": 0.05247202141021519,
+        "p90": 0.07063483798992713,
+        "max": 0.0812977912073819
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/gate_pair_wide/gmncc": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 22.05140579656708,
+        "median": 125.20975785136012,
+        "p90": 615.2418254555113,
+        "max": 942.9799315030543
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.021462815199810557,
+        "median": 0.057268932985766845,
+        "p90": 0.07306336318414128,
+        "max": 0.07974162035879047
+      },
+      "n_gain_below_10": 0
+    },
+    "pengwin/gate_pair_wide/profiled": {
+      "lam_min_gain": {
+        "n": 28,
+        "min": 35.77687241079399,
+        "median": 127.80733687943561,
+        "p90": 572.1656210525565,
+        "max": 787.8793161675078
+      },
+      "ratio_2views": {
+        "n": 28,
+        "min": 0.02065821327775723,
+        "median": 0.05455390905739103,
+        "p90": 0.07060431439800725,
+        "max": 0.08583968053140727
+      },
+      "n_gain_below_10": 0
+    }
+  },
+  "deepfluoro_gmncc_gain": {
+    "deepfluoro01/body0": {
+      "gate_pair": 105.65,
+      "gate_pair_wide": 58.65,
+      "rot_SI+30_wide": 51.48,
+      "rot_SI-30_wide": 72.36,
+      "rot_LR+30_wide": 39.77,
+      "rot_LR-30_wide": 34.24
+    },
+    "deepfluoro01/body1": {
+      "gate_pair": 1800.95,
+      "gate_pair_wide": 38.78,
+      "rot_SI+30_wide": 86.79,
+      "rot_SI-30_wide": 46.65,
+      "rot_LR+30_wide": 38.93,
+      "rot_LR-30_wide": 31.47
+    },
+    "deepfluoro02/body0": {
+      "gate_pair": 17.35,
+      "gate_pair_wide": 126.55,
+      "rot_SI+30_wide": 62.6,
+      "rot_SI-30_wide": 77.37,
+      "rot_LR+30_wide": 22.9,
+      "rot_LR-30_wide": 22.45
+    },
+    "deepfluoro02/body1": {
+      "gate_pair": 96936.0,
+      "gate_pair_wide": 263.54,
+      "rot_SI+30_wide": 115.14,
+      "rot_SI-30_wide": 77.33,
+      "rot_LR+30_wide": 29.49,
+      "rot_LR-30_wide": 34.55
+    },
+    "deepfluoro03/body0": {
+      "gate_pair": 2.05,
+      "gate_pair_wide": 3.92,
+      "rot_SI+30_wide": 116.06,
+      "rot_SI-30_wide": 109.73,
+      "rot_LR+30_wide": 9.74,
+      "rot_LR-30_wide": 27.4
+    },
+    "deepfluoro03/body1": {
+      "gate_pair": 6.21,
+      "gate_pair_wide": 5.32,
+      "rot_SI+30_wide": 86.29,
+      "rot_SI-30_wide": 79.13,
+      "rot_LR+30_wide": 21.0,
+      "rot_LR-30_wide": 20.68
+    },
+    "deepfluoro04/body0": {
+      "gate_pair": 5.81,
+      "gate_pair_wide": 169.09,
+      "rot_SI+30_wide": 114.57,
+      "rot_SI-30_wide": 149.59,
+      "rot_LR+30_wide": 15.96,
+      "rot_LR-30_wide": 38.54
+    },
+    "deepfluoro04/body1": {
+      "gate_pair": 8380757.6,
+      "gate_pair_wide": 146.48,
+      "rot_SI+30_wide": 98.32,
+      "rot_SI-30_wide": 78.07,
+      "rot_LR+30_wide": 21.76,
+      "rot_LR-30_wide": 34.23
+    },
+    "deepfluoro05/body0": {
+      "gate_pair": 5.43,
+      "gate_pair_wide": 26.97,
+      "rot_SI+30_wide": 40.16,
+      "rot_SI-30_wide": 56.44,
+      "rot_LR+30_wide": 27.99,
+      "rot_LR-30_wide": 23.36
+    },
+    "deepfluoro05/body1": {
+      "gate_pair": 554.17,
+      "gate_pair_wide": 28.3,
+      "rot_SI+30_wide": 82.15,
+      "rot_SI-30_wide": 48.83,
+      "rot_LR+30_wide": 26.91,
+      "rot_LR-30_wide": 30.73
+    },
+    "deepfluoro06/body0": {
+      "gate_pair": 17618.85,
+      "gate_pair_wide": 59.91,
+      "rot_SI+30_wide": 51.1,
+      "rot_SI-30_wide": 95.43,
+      "rot_LR+30_wide": 42.9,
+      "rot_LR-30_wide": 40.36
+    },
+    "deepfluoro06/body1": {
+      "gate_pair": 111.57,
+      "gate_pair_wide": 94.56,
+      "rot_SI+30_wide": 88.32,
+      "rot_SI-30_wide": 61.21,
+      "rot_LR+30_wide": 45.96,
+      "rot_LR-30_wide": 42.05
+    }
+  }
+}

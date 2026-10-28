@@ -1,0 +1,173 @@
+/home/xiangb2/miniforge3/envs/x1/lib/python3.11/site-packages/torch/autograd/graph.py:1072: UserWarning: There is a performance drop because we have not yet implemented the batching rule for aten::unfold_backward. Please file us an issue on GitHub so that we can prioritize its implementation. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/functorch/BatchedFallback.cpp:82.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+pengwin002 gmncc eta=0.05: 4.27 s/reg, noise_aware tr 0.960, plain tr 0.896, crb tr 2.402
+pengwin002 gmncc eta=0.02: 3.03 s/reg, noise_aware tr 1.000, plain tr 0.981, crb tr 2.773
+pengwin002 gmncc eta=0.1: 4.69 s/reg, noise_aware tr 1.031, plain tr 0.875, crb tr 2.348
+pengwin002 gmncc eta=0.2: 5.61 s/reg, noise_aware tr 1.080, plain tr 0.807, crb tr 2.112
+pengwin002 ncc eta=0.05: 2.98 s/reg, noise_aware tr 0.970, plain tr 0.970, crb tr 0.970
+/home/xiangb2/miniforge3/envs/x1/lib/python3.11/site-packages/torch/autograd/graph.py:1072: UserWarning: There is a performance drop because we have not yet implemented the batching rule for aten::unfold_backward. Please file us an issue on GitHub so that we can prioritize its implementation. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/functorch/BatchedFallback.cpp:82.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+pengwin008 gmncc eta=0.05: 4.40 s/reg, noise_aware tr 0.976, plain tr 0.889, crb tr 2.929
+pengwin008 gmncc eta=0.02: 3.15 s/reg, noise_aware tr 0.980, plain tr 0.958, crb tr 3.265
+pengwin008 gmncc eta=0.1: 4.94 s/reg, noise_aware tr 0.945, plain tr 0.774, crb tr 2.466
+pengwin008 gmncc eta=0.2: 5.60 s/reg, noise_aware tr 0.984, plain tr 0.686, crb tr 2.172
+pengwin008 ncc eta=0.05: 2.31 s/reg, noise_aware tr 0.964, plain tr 0.964, crb tr 0.964
+{
+  "levels": {
+    "gmncc_eta0.02_crb": {
+      "trace_ratio": [
+        2.7728,
+        3.2648
+      ],
+      "mstre_ratio_min": 2.321649129541202,
+      "mstre_ratio_median": 3.059511843367803,
+      "mstre_ratio_max": 4.509056408895219,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.02_noise_aware": {
+      "trace_ratio": [
+        0.9998,
+        0.9802
+      ],
+      "mstre_ratio_min": 0.9477814985160697,
+      "mstre_ratio_median": 1.0563571844701012,
+      "mstre_ratio_max": 1.1460747369273399,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.02_plain": {
+      "trace_ratio": [
+        0.9812,
+        0.9583
+      ],
+      "mstre_ratio_min": 0.9332802147446103,
+      "mstre_ratio_median": 1.0195378179439187,
+      "mstre_ratio_max": 1.1401239341789637,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.05_crb": {
+      "trace_ratio": [
+        2.4022,
+        2.9285
+      ],
+      "mstre_ratio_min": 2.297786789403412,
+      "mstre_ratio_median": 2.3536448948735074,
+      "mstre_ratio_max": 3.7874066188819233,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.05_noise_aware": {
+      "trace_ratio": [
+        0.9603,
+        0.976
+      ],
+      "mstre_ratio_min": 0.7922267083759906,
+      "mstre_ratio_median": 0.9932169644320978,
+      "mstre_ratio_max": 1.0220739239969356,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.05_plain": {
+      "trace_ratio": [
+        0.8959,
+        0.8893
+      ],
+      "mstre_ratio_min": 0.6928414570183778,
+      "mstre_ratio_median": 0.8974198456039439,
+      "mstre_ratio_max": 0.9925950026250973,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.1_crb": {
+      "trace_ratio": [
+        2.3478,
+        2.4663
+      ],
+      "mstre_ratio_min": 2.0442469580255405,
+      "mstre_ratio_median": 2.402066980482965,
+      "mstre_ratio_max": 2.728802648993886,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.1_noise_aware": {
+      "trace_ratio": [
+        1.0314,
+        0.9452
+      ],
+      "mstre_ratio_min": 0.8417724856950469,
+      "mstre_ratio_median": 0.9598760972732905,
+      "mstre_ratio_max": 1.0699515342212127,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.1_plain": {
+      "trace_ratio": [
+        0.8751,
+        0.7743
+      ],
+      "mstre_ratio_min": 0.6088310944560589,
+      "mstre_ratio_median": 0.8299088368033076,
+      "mstre_ratio_max": 0.8654782186995165,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.2_crb": {
+      "trace_ratio": [
+        2.1124,
+        2.1717
+      ],
+      "mstre_ratio_min": 1.837798596312243,
+      "mstre_ratio_median": 2.1594410385967535,
+      "mstre_ratio_max": 2.6961405253258297,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.2_noise_aware": {
+      "trace_ratio": [
+        1.0804,
+        0.9845
+      ],
+      "mstre_ratio_min": 0.9605754991971259,
+      "mstre_ratio_median": 1.0154501770342235,
+      "mstre_ratio_max": 1.1499776029083106,
+      "n_bodies": 4
+    },
+    "gmncc_eta0.2_plain": {
+      "trace_ratio": [
+        0.8068,
+        0.6862
+      ],
+      "mstre_ratio_min": 0.6015437530620542,
+      "mstre_ratio_median": 0.6857900995670616,
+      "mstre_ratio_max": 0.939976324633559,
+      "n_bodies": 4
+    },
+    "ncc_eta0.05_crb": {
+      "trace_ratio": [
+        0.9695,
+        0.9643
+      ],
+      "mstre_ratio_min": 0.9176384786145098,
+      "mstre_ratio_median": 0.9365275391817224,
+      "mstre_ratio_max": 0.9898091782742335,
+      "n_bodies": 4
+    },
+    "ncc_eta0.05_noise_aware": {
+      "trace_ratio": [
+        0.9695,
+        0.9643
+      ],
+      "mstre_ratio_min": 0.9176201261206384,
+      "mstre_ratio_median": 0.9365088089119747,
+      "mstre_ratio_max": 0.9897893823873289,
+      "n_bodies": 4
+    },
+    "ncc_eta0.05_plain": {
+      "trace_ratio": [
+        0.9695,
+        0.9643
+      ],
+      "mstre_ratio_min": 0.9176201261206358,
+      "mstre_ratio_median": 0.9365088089119757,
+      "mstre_ratio_max": 0.9897893823873256,
+      "n_bodies": 4
+    }
+  },
+  "pass": {
+    "c_gmncc_noise_aware": false,
+    "c_ncc_crb": true
+  },
+  "criterion": "trace ratio tr(S_pred^-1 S_emp)/p and every body's mean-squared-TRE ratio within [0.8, 1.2]"
+}

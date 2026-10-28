@@ -1,0 +1,568 @@
+{
+  "deepfluoro01": {
+    "views": [
+      107,
+      36
+    ],
+    "second_view_angle_deg": 28.915243478180987,
+    "second_view_min_body_visibility": 0.539589524269104,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9999885715620513,
+    "femur_centroid_diff_xyz": [
+      215.6,
+      -15.6,
+      10.7
+    ],
+    "long_axis": [
+      {
+        "name": "femur_L",
+        "axis_abs_xyz": [
+          0.443,
+          0.176,
+          0.879
+        ],
+        "elongation": 1.91
+      },
+      {
+        "name": "femur_R",
+        "axis_abs_xyz": [
+          0.375,
+          0.202,
+          0.905
+        ],
+        "elongation": 2.04
+      }
+    ]
+  },
+  "deepfluoro02": {
+    "views": [
+      57,
+      98
+    ],
+    "second_view_angle_deg": 39.616572751382506,
+    "second_view_min_body_visibility": 0.14101913571357727,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9996671347548857,
+    "femur_centroid_diff_xyz": [
+      208.5,
+      23.8,
+      -11.6
+    ],
+    "long_axis": [
+      {
+        "name": "femur_L",
+        "axis_abs_xyz": [
+          0.082,
+          0.011,
+          0.997
+        ],
+        "elongation": 4.44
+      },
+      {
+        "name": "femur_R",
+        "axis_abs_xyz": [
+          0.005,
+          0.026,
+          1.0
+        ],
+        "elongation": 4.03
+      }
+    ]
+  },
+  "deepfluoro03": {
+    "views": [
+      17,
+      16
+    ],
+    "second_view_angle_deg": 9.588933060057538,
+    "second_view_min_body_visibility": 0.0,
+    "second_view_fallback": true,
+    "second_view_in_band": false,
+    "frontal_beam_anterior_cos": 0.9991222597932602,
+    "femur_centroid_diff_xyz": [
+      215.7,
+      -42.7,
+      -23.1
+    ],
+    "long_axis": [
+      {
+        "name": "femur_L",
+        "axis_abs_xyz": [
+          0.002,
+          0.059,
+          0.998
+        ],
+        "elongation": 4.72
+      },
+      {
+        "name": "femur_R",
+        "axis_abs_xyz": [
+          0.115,
+          0.021,
+          0.993
+        ],
+        "elongation": 3.93
+      }
+    ]
+  },
+  "deepfluoro04": {
+    "views": [
+      45,
+      18
+    ],
+    "second_view_angle_deg": 28.71281020940139,
+    "second_view_min_body_visibility": 0.22664599120616913,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9998579756309962,
+    "femur_centroid_diff_xyz": [
+      217.7,
+      6.2,
+      -25.5
+    ],
+    "long_axis": [
+      {
+        "name": "femur_L",
+        "axis_abs_xyz": [
+          0.109,
+          0.052,
+          0.993
+        ],
+        "elongation": 3.6
+      },
+      {
+        "name": "femur_R",
+        "axis_abs_xyz": [
+          0.049,
+          0.038,
+          0.998
+        ],
+        "elongation": 2.94
+      }
+    ]
+  },
+  "deepfluoro05": {
+    "views": [
+      36,
+      22
+    ],
+    "second_view_angle_deg": 24.612345710790255,
+    "second_view_min_body_visibility": 0.10113781690597534,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9992960682478028,
+    "femur_centroid_diff_xyz": [
+      225.3,
+      -0.1,
+      8.1
+    ],
+    "long_axis": [
+      {
+        "name": "femur_L",
+        "axis_abs_xyz": [
+          0.175,
+          0.094,
+          0.98
+        ],
+        "elongation": 2.25
+      },
+      {
+        "name": "femur_R",
+        "axis_abs_xyz": [
+          0.182,
+          0.112,
+          0.977
+        ],
+        "elongation": 2.32
+      }
+    ]
+  },
+  "deepfluoro06": {
+    "views": [
+      10,
+      7
+    ],
+    "second_view_angle_deg": 29.58669048688852,
+    "second_view_min_body_visibility": 0.3846625089645386,
+    "second_view_fallback": false,
+    "second_view_in_band": true,
+    "frontal_beam_anterior_cos": 0.9963245960992079,
+    "femur_centroid_diff_xyz": [
+      211.6,
+      -14.1,
+      -8.9
+    ],
+    "long_axis": [
+      {
+        "name": "femur_L",
+        "axis_abs_xyz": [
+          0.434,
+          0.049,
+          0.899
+        ],
+        "elongation": 1.7
+      },
+      {
+        "name": "femur_R",
+        "axis_abs_xyz": [
+          0.562,
+          0.31,
+          0.767
+        ],
+        "elongation": 1.67
+      }
+    ]
+  },
+  "pengwin002": {
+    "bodies": [
+      "sacrum:2",
+      "right_hip:21",
+      "right_hip:22",
+      "right_hip:23"
+    ],
+    "long_axis": [
+      {
+        "name": "sacrum:2",
+        "axis_abs_xyz": [
+          0.275,
+          0.95,
+          0.15
+        ],
+        "elongation": 1.78
+      },
+      {
+        "name": "right_hip:21",
+        "axis_abs_xyz": [
+          0.233,
+          0.043,
+          0.972
+        ],
+        "elongation": 1.51
+      },
+      {
+        "name": "right_hip:22",
+        "axis_abs_xyz": [
+          0.826,
+          0.173,
+          0.536
+        ],
+        "elongation": 1.5
+      },
+      {
+        "name": "right_hip:23",
+        "axis_abs_xyz": [
+          0.129,
+          0.924,
+          0.36
+        ],
+        "elongation": 1.97
+      }
+    ]
+  },
+  "pengwin004": {
+    "bodies": [
+      "sacrum:2",
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "long_axis": [
+      {
+        "name": "sacrum:2",
+        "axis_abs_xyz": [
+          0.097,
+          0.597,
+          0.796
+        ],
+        "elongation": 1.41
+      },
+      {
+        "name": "left_hip:11",
+        "axis_abs_xyz": [
+          0.27,
+          0.33,
+          0.905
+        ],
+        "elongation": 1.43
+      },
+      {
+        "name": "left_hip:12",
+        "axis_abs_xyz": [
+          0.489,
+          0.593,
+          0.639
+        ],
+        "elongation": 1.09
+      },
+      {
+        "name": "right_hip:22",
+        "axis_abs_xyz": [
+          0.115,
+          0.869,
+          0.481
+        ],
+        "elongation": 1.02
+      }
+    ]
+  },
+  "pengwin008": {
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "long_axis": [
+      {
+        "name": "left_hip:11",
+        "axis_abs_xyz": [
+          0.398,
+          0.375,
+          0.837
+        ],
+        "elongation": 2.71
+      },
+      {
+        "name": "left_hip:12",
+        "axis_abs_xyz": [
+          0.819,
+          0.186,
+          0.542
+        ],
+        "elongation": 1.14
+      },
+      {
+        "name": "left_hip:13",
+        "axis_abs_xyz": [
+          0.182,
+          0.263,
+          0.948
+        ],
+        "elongation": 1.2
+      }
+    ]
+  },
+  "pengwin018": {
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "long_axis": [
+      {
+        "name": "right_hip:21",
+        "axis_abs_xyz": [
+          0.202,
+          0.402,
+          0.893
+        ],
+        "elongation": 2.33
+      },
+      {
+        "name": "right_hip:22",
+        "axis_abs_xyz": [
+          0.554,
+          0.17,
+          0.815
+        ],
+        "elongation": 2.22
+      }
+    ]
+  },
+  "pengwin026": {
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "long_axis": [
+      {
+        "name": "left_hip:11",
+        "axis_abs_xyz": [
+          0.614,
+          0.314,
+          0.724
+        ],
+        "elongation": 3.15
+      },
+      {
+        "name": "left_hip:12",
+        "axis_abs_xyz": [
+          0.754,
+          0.015,
+          0.656
+        ],
+        "elongation": 1.06
+      },
+      {
+        "name": "left_hip:13",
+        "axis_abs_xyz": [
+          0.533,
+          0.459,
+          0.711
+        ],
+        "elongation": 1.18
+      }
+    ]
+  },
+  "pengwin030": {
+    "bodies": [
+      "left_hip:12",
+      "right_hip:21",
+      "right_hip:22",
+      "right_hip:23"
+    ],
+    "long_axis": [
+      {
+        "name": "left_hip:12",
+        "axis_abs_xyz": [
+          0.069,
+          0.782,
+          0.62
+        ],
+        "elongation": 3.02
+      },
+      {
+        "name": "right_hip:21",
+        "axis_abs_xyz": [
+          0.502,
+          0.221,
+          0.836
+        ],
+        "elongation": 1.95
+      },
+      {
+        "name": "right_hip:22",
+        "axis_abs_xyz": [
+          0.274,
+          0.736,
+          0.619
+        ],
+        "elongation": 2.57
+      },
+      {
+        "name": "right_hip:23",
+        "axis_abs_xyz": [
+          0.683,
+          0.624,
+          0.379
+        ],
+        "elongation": 2.1
+      }
+    ]
+  },
+  "pengwin048": {
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "long_axis": [
+      {
+        "name": "right_hip:21",
+        "axis_abs_xyz": [
+          0.197,
+          0.024,
+          0.98
+        ],
+        "elongation": 1.59
+      },
+      {
+        "name": "right_hip:22",
+        "axis_abs_xyz": [
+          0.422,
+          0.821,
+          0.385
+        ],
+        "elongation": 2.27
+      }
+    ]
+  },
+  "pengwin059": {
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "long_axis": [
+      {
+        "name": "left_hip:11",
+        "axis_abs_xyz": [
+          0.554,
+          0.194,
+          0.809
+        ],
+        "elongation": 2.1
+      },
+      {
+        "name": "left_hip:12",
+        "axis_abs_xyz": [
+          0.459,
+          0.215,
+          0.862
+        ],
+        "elongation": 1.41
+      },
+      {
+        "name": "right_hip:22",
+        "axis_abs_xyz": [
+          0.063,
+          0.821,
+          0.568
+        ],
+        "elongation": 1.6
+      }
+    ]
+  },
+  "pengwin078": {
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12"
+    ],
+    "long_axis": [
+      {
+        "name": "left_hip:11",
+        "axis_abs_xyz": [
+          0.045,
+          0.175,
+          0.984
+        ],
+        "elongation": 1.85
+      },
+      {
+        "name": "left_hip:12",
+        "axis_abs_xyz": [
+          0.168,
+          0.643,
+          0.747
+        ],
+        "elongation": 1.89
+      }
+    ]
+  },
+  "pengwin082": {
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "long_axis": [
+      {
+        "name": "right_hip:21",
+        "axis_abs_xyz": [
+          0.236,
+          0.013,
+          0.972
+        ],
+        "elongation": 1.47
+      },
+      {
+        "name": "right_hip:22",
+        "axis_abs_xyz": [
+          0.043,
+          0.797,
+          0.603
+        ],
+        "elongation": 1.58
+      }
+    ]
+  }
+}
