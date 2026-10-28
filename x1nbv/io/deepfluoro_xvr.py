@@ -15,16 +15,21 @@ Frames (verified in tests/test_deepfluoro_xvr.py against diffdrr's own projectio
   VERTICAL MIRROR of these renders: NCC(real, DRR) is 0.82-0.94 after flipping rows and much
   lower otherwise, on every subject tested. (Likely xvr-data was made with an older diffdrr whose
   detector rows ran the other way.) We keep cameras proper and flip the real image, the 2D masks
-  and any 2D landmarks vertically at load time; the principal point becomes y0' = Y0_SIGN * y0
-  (sign measured from mask centroids at full resolution, see experiments/m1_deepfluoro_geometry.py).
-- `fiducials.pt` is in the centred world frame; we add c to put it in RAS world.
-- Half-voxel origin correction: with the NIfTI affine A as stored, GT-pose renders of the CT and of
-  its labels are offset ~4-6 px (full res) from the real images and the 2D segmentations, for every
-  subject, and diffdrr shows the same offset. A least-squares 3D shift fitted per subject to
-  mask-centroid offsets is about +0.5 voxel along each well-determined axis on all 6 subjects
-  (experiments/m1_deepfluoro_geometry.py logs the check). We therefore place the CT at
-  A' = A @ T_vox(+0.5, +0.5, +0.5), i.e. A stores voxel CORNERS. Poses, the centre c used to
-  convert poses, and fiducials are left unchanged (they share the pose frame).
+  and any 2D landmarks vertically at load time.
+- Principal point: x0 = y0 = 0 (detector centre). The original HDF5 intrinsic matrix has
+  cx = cy = 767.5 in a pixel-centres-at-integers convention = the exact centre of the 1536 px
+  detector; xvr-data's -0.097 mm is a half-pixel conversion artifact. With x0 = y0 = 0 the 3D
+  fiducials projected with the xvr poses reproduce the HDF5 2D ground-truth landmarks with median
+  error 0.001 px (max 0.003 px, 3427 landmarks); with xvr's values the error is 0.707 px.
+- `fiducials.pt` is in the centred world frame; we add c to put it in RAS world. They equal the
+  HDF5 3D landmarks (order in FIDUCIAL_NAMES) exactly, so poses and landmarks are consistent.
+- Half-voxel CT correction: GT-pose renders of the CT with the NIfTI affine A as stored are offset
+  ~4-6 px (full res) from the real images and 2D segmentations on every subject (diffdrr shows the
+  same offset), while poses and landmarks agree exactly. A per-subject least-squares 3D shift
+  fitted to these offsets is about +0.5 voxel on every well-determined axis. Interpretation: the
+  original GT poses were estimated with a ray caster that places voxel ijk at A @ (ijk + 0.5).
+  We render the CT at A' = A @ T_vox(+0.5, +0.5, +0.5); poses and fiducials are unchanged. TRE is
+  computed from pose differences, so it is unaffected by this choice to first order.
 """
 
 from __future__ import annotations
@@ -64,8 +69,7 @@ _R_PA = torch.tensor([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], d
 _CAM_FIX = torch.diag(torch.tensor([1.0, 1.0, -1.0, 1.0], dtype=torch.float64))
 
 CROP = 100  # total pixels removed per axis (50 per side), as in xvr read_xray(crop=100)
-# Sign applied to the stored y0 after the vertical flip (a 0.097 mm = half-pixel question).
-Y0_SIGN = -1.0
+FIDUCIAL_NAMES = ("ASIS-l", "ASIS-r", "FH-l", "FH-r", "GSN-l", "GSN-r", "IOF-l", "IOF-r", "IPS-l", "IPS-r", "MOF-l", "MOF-r", "SPS-l", "SPS-r")
 # Voxel-index offset added before applying the stored NIfTI affine (see module docstring).
 VOXEL_SHIFT = (0.5, 0.5, 0.5)
 
@@ -84,9 +88,8 @@ def xvr_pose_to_rt_inv(pose: torch.Tensor, center: torch.Tensor) -> torch.Tensor
     return T @ E @ _R_PA @ _CAM_FIX
 
 
-def xvr_intrinsics_to_ours(intr: dict, crop: int = CROP, y0_sign: float | None = None) -> Intrinsics:
-    """Intrinsics for the cropped, vertically flipped image."""
-    y0_sign = Y0_SIGN if y0_sign is None else y0_sign
+def xvr_intrinsics_to_ours(intr: dict, crop: int = CROP) -> Intrinsics:
+    """Intrinsics for the cropped, vertically flipped image; principal point at the detector centre."""
     H = int(intr["height"])
     W = int(intr["width"])
     if (H, W) != (1536 - crop, 1536 - crop):
@@ -95,8 +98,8 @@ def xvr_intrinsics_to_ours(intr: dict, crop: int = CROP, y0_sign: float | None =
         sdd=float(intr["sdd"]),
         delx=float(intr["delx"]),
         dely=float(intr["dely"]),
-        x0=float(intr["x0"]),
-        y0=y0_sign * float(intr["y0"]),
+        x0=0.0,
+        y0=0.0,
         height=H,
         width=W,
     )

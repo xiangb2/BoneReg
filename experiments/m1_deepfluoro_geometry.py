@@ -4,7 +4,9 @@ For every view, render the CT at the ground-truth pose with nanodrr and compare 
 (1) the real fluoroscopy image: intensity NCC (both log-preprocessing modes) and the 2D shift of
     the DRR that maximises gradient NCC with the real image (should be ~0 px if geometry is right);
 (2) the dataset's 2D segmentations: per-structure Dice and centroid offsets at full resolution;
-(3) the 3D fiducials: projected position and depth.
+(3) the 3D fiducials: projected position and depth, and reprojection error against the original
+    HDF5 2D ground-truth landmarks (brief M1(a));
+(4) the femurs: Dice of the femur silhouette rendered with the HDF5 femur pose (good-FOV views).
 Per subject, fit the 3D translation of the CT that best explains the 2D offsets (least squares).
 
 Run once with --voxel-shift 0 (affine as distributed) and once with 0.5 (our correction).
@@ -32,6 +34,7 @@ import torch.nn.functional as F
 from nanodrr.metrics.ncc import _Sobel
 
 from x1nbv.geometry import project
+from x1nbv.io.deepfluoro_h5 import body_displacement, load_h5_view, lps_to_world, open_h5
 from x1nbv.io.deepfluoro_xvr import LABELS, PELVIS_LABELS, ct_subject, load_subject, resize, silhouette_subject
 from x1nbv.runlog import finish_run, start_run
 
@@ -126,9 +129,11 @@ def main() -> None:
     search = ShiftSearch(args.shift_px, max_shift=3.0, step=0.125, device=dev)
     to_full = 1436 / args.shift_px
 
-    rows, subj_rows = [], []
+    h5 = open_h5()
+    rows, subj_rows, lm_errs = [], [], []
     for sid in args.subjects:
         s = load_subject(sid)
+        M = lps_to_world(h5, s)
         ct = ct_subject(s, voxel_shift=vs).to(dev)
         binsub = silhouette_subject(s, voxel_shift=vs).to(dev)
         bone_vox = torch.nonzero(binsub.label[0, 0] > 0).double()  # (n, 3) as (D, H, W) = (k, j, i)
@@ -191,6 +196,24 @@ def main() -> None:
             inside = (uv[:, 0] >= 0) & (uv[:, 0] < 1436) & (uv[:, 1] >= 0) & (uv[:, 1] < 1436)
             row["fid_in_fov"] = int(inside.sum())
             row["fid_depth_min"] = z.min().item()
+            hv = load_h5_view(h5, sid, vid)
+            gt_in = (hv.landmarks2d[:, 0] >= 0) & (hv.landmarks2d[:, 0] < 1436) & (hv.landmarks2d[:, 1] >= 0) & (hv.landmarks2d[:, 1] < 1436)
+            e = (uv - hv.landmarks2d).norm(dim=1)[gt_in]
+            row["lm_n"] = int(gt_in.sum())
+            row["lm_err_px_median"] = e.median().item() if len(e) else np.nan
+            row["lm_err_px_max"] = e.max().item() if len(e) else np.nan
+            if not v.questionable:
+                lm_errs.extend(e.tolist())
+
+            # (4) femurs with their own HDF5 poses
+            for side, k in (("left", 5), ("right", 6)):
+                row[f"femur_{side}_good_fov"] = hv.femur_good_fov[side]
+                if hv.femur_good_fov[side]:
+                    cam = torch.linalg.inv(body_displacement(hv, M, side)) @ v.rt_inv
+                    with torch.no_grad():
+                        pf = v.intrinsics.drr(device=dev)(binsub, cam[None].float().to(dev), n_samples=args.n_samples)[0, k] > 0.5
+                    gk = gt[k - 1]
+                    row[f"dice_femur_{side}_femurpose"] = 2 * (pf & gk).sum().item() / (pf.sum() + gk.sum()).item()
             rows.append(row)
             print(
                 f"s{sid} v{vid:03d} ncc {row['ncc_neglog']:.3f}/{row['ncc_xvr']:.3f} (vflip {row['ncc_neglog_vflip']:.3f}) "
@@ -244,6 +267,8 @@ def main() -> None:
     df.to_csv(out / "per_view.csv", index=False)
     pd.DataFrame(subj_rows).to_json(out / "per_subject.json", orient="records", indent=2)
     ok = df[~df.questionable]
+    lm = np.array(lm_errs)
+    fem = pd.concat([ok["dice_femur_left_femurpose"].dropna(), ok["dice_femur_right_femurpose"].dropna()])
     summary = {
         "voxel_shift": args.voxel_shift,
         "n_views": int(len(df)),
@@ -261,6 +286,13 @@ def main() -> None:
         "dice_p10_per_label": {LABELS[k]: float(ok[f"dice_{k}"].quantile(0.1)) for k in range(1, 8)},
         "note": "seg offsets and LSQ use pelvis labels only (1,2,3,4,7); femur Dice reflects femur motion relative to the pelvis GT pose",
         "min_fiducial_depth_mm": float(df.fid_depth_min.min()),
+        "landmark_reproj_n": int(len(lm)),
+        "landmark_reproj_px_median": float(np.median(lm)),
+        "landmark_reproj_px_max": float(lm.max()),
+        "landmark_reproj_mm_at_detector_median": float(0.194 * np.median(lm)),
+        "femur_femurpose_dice_n": int(len(fem)),
+        "femur_femurpose_dice_median": float(fem.median()),
+        "femur_femurpose_dice_p10": float(fem.quantile(0.1)),
         "per_subject": subj_rows,
     }
     finish_run(out, summary)
