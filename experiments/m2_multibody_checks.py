@@ -196,7 +196,9 @@ def check_case(name, vol, labels, plan, rt, intr, rng, args, do_grad: bool, rows
         # (b') where the prior-draw residual comes from: one body alone vs its moved copy resampled on
         # the CT grid (refine 1) and on a 2x finer CT-aligned grid (refine 2). Renderer error would not
         # shrink with the reference grid; trilinear resampling blur of the reference shrinks ~4x.
-        k = int(np.argmin([np.prod(f.excess.shape) for f in dec.fragments]))
+        # body: the one best seen in every view (some small bodies project outside the detector)
+        vis = [float(r.render_fragment(j, rt).abs().sum((1, 2, 3)).min()) for j in range(dec.n_moving)]
+        k = int(np.argmax(vis))
         T0 = fragment_poses(torch.from_numpy(draws[0][1]), torch.from_numpy(dec.pivots()))[k]
         mb_k = r.render_fragment(k, rt, T0.to(DEV))
         mb_k0 = r.render_fragment(k, rt)
@@ -306,8 +308,13 @@ def main() -> None:
     (Path(out) / "cases.json").write_text(json.dumps(info, indent=2, default=float), encoding="utf-8")
 
     def stat(check, col):
+        if col not in df.columns or not (df.check == check).any():
+            return {"n": 0, "median": None, "max": None, "min": None}
         s = df.loc[df.check == check, col]
         return {"n": int(s.size), "median": float(s.median()), "max": float(s.max()), "min": float(s.min())}
+
+    def below(entry, thr):
+        return entry["n"] > 0 and entry["max"] < thr
 
     summary = {
         "a_identity_rel_l2": stat("a_identity", "rel_l2"),
@@ -328,9 +335,9 @@ def main() -> None:
         "t_render_full_ms_median": float(np.median([v["t_render_full_ms"] for v in info.values()])),
     }
     summary["pass"] = {
-        "a": summary["a_identity_rel_l2"]["max"] < 1e-3,
-        "b": summary["b_prior_nrmse"]["max"] < 1e-2,
-        "c": summary["c_torch64_rel_err"]["max"] < 1e-3 and summary["c_triton_rel_err"]["max"] < 5e-2,
+        "a": below(summary["a_identity_rel_l2"], 1e-3),
+        "b": below(summary["b_prior_nrmse"], 1e-2),
+        "c": below(summary["c_torch64_rel_err"], 1e-3) and below(summary["c_triton_rel_err"], 5e-2),
     }
     finish_run(out, summary)
     print(json.dumps(summary, indent=2))
