@@ -37,7 +37,7 @@ def load(run: Path, condition: str) -> tuple[pd.DataFrame, pd.DataFrame, list[st
     body = pd.read_csv(run / "per_body.csv")
     reg = pd.read_csv(run / "per_registration.csv")
     body, reg = body[body.condition == condition].copy(), reg[reg.condition == condition].copy()
-    for c in ("polished_objectives", "polished_data_loss", "polished_dist", "hop_alts"):
+    for c in ("polished_data_loss", "polished_prior", "polished_dist", "hop_alts", "final_data", "final_prior"):
         if c in reg:
             reg[c] = reg[c].apply(lambda s: json.loads(s) if isinstance(s, str) else None)
     order = list(json.loads((run / "cases.json").read_text(encoding="utf-8")).keys())
@@ -49,11 +49,11 @@ def flags_for(body: pd.DataFrame, reg: pd.DataFrame, alpha: float, args) -> pd.S
     out = {}
     maha_max = body.groupby(["case", "view_set"]).prior_mahalanobis.max()
     for i, r in reg.iterrows():
-        diag = {"best_start": r.best_start, "polished_objectives": r.get("polished_objectives"),
-                "polished_data_loss": r.get("polished_data_loss"), "polished_dist": r.get("polished_dist"),
-                "hop_alts": r.get("hop_alts") or []}
+        diag = {"polished_data_loss": r.get("polished_data_loss"), "polished_prior": r.get("polished_prior"),
+                "polished_dist": r.get("polished_dist"), "hop_alts": r.get("hop_alts") or [],
+                "final_data": r.get("final_data"), "final_prior": r.get("final_prior")}
         tau_est = float(r.tau_est) if "tau_est" in r and pd.notna(r.tau_est) else float(r.tau)
-        amb, _ = ambiguous_bodies(diag, tau_est, alpha, args.amb_mm, args.amb_nats, tau_used=float(r.tau))
+        amb, _ = ambiguous_bodies(diag, tau_est, alpha, args.amb_mm, args.amb_nats)
         out[i] = bool(maha_max.loc[(r.case, r.view_set)] > args.maha) or any(amb)
     return pd.Series(out)
 
@@ -143,7 +143,7 @@ def main() -> None:
         "false_certified_registrations": Rm[Rm.false_cert][["case", "view_set", "true_case_max_mtre", "case_bound_cal"]].round(3).to_dict("records"),
         "true_mtre_by_n_views": {int(k): {"median": float(g.true_mtre.median()), "p90": float(g.true_mtre.quantile(0.9))} for k, g in B.groupby("n_views")},
     }
-    R.drop(columns=[c for c in ("polished_objectives", "polished_data_loss", "polished_dist", "hop_alts") if c in R]).to_csv(out / "registrations_cv.csv", index=False)
+    R.drop(columns=[c for c in ("polished_data_loss", "polished_prior", "polished_dist", "hop_alts") if c in R]).to_csv(out / "registrations_cv.csv", index=False)
     finish_run(out, summary)
     print(json.dumps(summary, indent=1))
 

@@ -148,51 +148,58 @@ def _path_seed(base: int, key: tuple) -> int:
     return (zlib.crc32(repr(key).encode()) + 1_000_003 * base) % 2**31
 
 
-def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor]) -> dict:
-    """Wrong-basin diagnostics from a registration's starts (pre-polish poses): each start's final 128 px
-    data loss, negative log prior, and per-body mean TRE to the selected start; with select =
-    "map_polished" also each polished start's MAP objective and per-body distance to the selected one
-    (the selected start is also the best pre-polish index here); {} if not available."""
+def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor], T_final: torch.Tensor | None = None) -> dict:
+    """Wrong-basin diagnostics of a registration: each start's final 128 px data loss, negative log prior
+    and per-body mean TRE to the selected start (pre-polish poses). With select = "map_polished" and the
+    final estimate T_final: every polished start's data loss and prior (float32, finest scale) and its
+    per-body distance to the final estimate; with the per-body global search, each alternative as
+    [body, data loss, prior, distance to the final estimate]; and the final estimate's own data loss and
+    prior on the same renderer (`final_data`, `final_prior`), so alternatives compare with the final
+    estimate even when the global search moved a body after the start selection. {} if not available."""
     sp, best = info.get("start_poses"), info.get("best_start")
     if sp is None or best is None or info.get("starts") is None:
         return {}
     dev = targets_ref[0].device
     K = len(targets_ref)
-    return {"start_losses": [float(s["loss"]) for s in info["starts"]],
-            "start_prior": [float(prior.neg_log(sp[j].to(dev))) for j in range(len(sp))],
-            "start_dist": [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), targets_ref[k]).mean()) for k in range(K)]
-                           for j in range(len(sp))],
-            "best_start": int(best),
-            **({"polished_objectives": info["polished_start_objectives"], "polished_data_loss": info["polished_start_data_loss"],
-                "polished_dist": [[float(pose_tre(info["polished_start_poses"][j][k].to(dev), info["polished_start_poses"][best][k].to(dev),
-                                                  targets_ref[k]).mean()) for k in range(K)] for j in range(len(sp))]}
-               if info.get("polished_start_poses") is not None else {}),
-            **({"hop_alts": [[a["body"], a["d_data"], a["d_prior"], a["dist_mm"]] for a in info["hop"]["alternatives"]],
-                "hop_accepted": info["hop"]["accepted"], "hop_seconds": info["hop"]["seconds"]} if info.get("hop") else {})}
+    out = {"start_losses": [float(s["loss"]) for s in info["starts"]],
+           "start_prior": [float(prior.neg_log(sp[j].to(dev))) for j in range(len(sp))],
+           "start_dist": [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), targets_ref[k]).mean()) for k in range(K)]
+                          for j in range(len(sp))],
+           "best_start": int(best)}
+    if info.get("polished_start_poses") is not None and T_final is not None and info.get("final_f32") is not None:
+        tu = float(info["polish"]["tau"])
+        Tf = T_final.to(dev, f64)
+        pp = info["polished_start_poses"]
+        out.update({"final_data": info["final_f32"]["data"], "final_prior": info["final_f32"]["prior"],
+                    "polished_data_loss": info["polished_start_data_loss"],
+                    "polished_prior": [o - d / tu for o, d in zip(info["polished_start_objectives"], info["polished_start_data_loss"])],
+                    "polished_dist": [[float(pose_tre(pp[j][k].to(dev), Tf[k], targets_ref[k]).mean()) for k in range(K)]
+                                      for j in range(len(pp))]})
+        if info.get("hop"):
+            out.update({"hop_alts": [[a["body"], a["data"], a["prior"], float(pose_tre(a["pose"].to(dev), Tf[a["body"]], targets_ref[a["body"]]).mean())]
+                                     for a in info["hop"]["alternatives"]],
+                        "hop_accepted": info["hop"]["accepted"], "hop_seconds": info["hop"]["seconds"]})
+    return out
 
 
-def ambiguous_bodies(diag: dict, tau_est: float, alpha: float, min_mm: float, nats: float,
-                     tau_used: float | None = None) -> tuple[list[bool], list[float]]:
-    """Per body: is there a polished start (or a per-body global-search alternative, `hop_alts`) whose
-    optimum of this body is >= min_mm (mean TRE) from the selected one with a calibrated objective
-    within `nats` of the best? Calibrated objective = data loss / (alpha tau_est) + prior: the Gibbs
+def ambiguous_bodies(diag: dict, tau_est: float, alpha: float, min_mm: float, nats: float) -> tuple[list[bool], list[float]]:
+    """Per body: is there an alternative optimum of it (a polished start, or a per-body global-search
+    alternative) >= min_mm (mean TRE) from the final estimate whose calibrated objective is within `nats`
+    of the final estimate's? Calibrated objective = data loss / (alpha tau_est) + prior: the Gibbs
     posterior whose data term has the calibrated score covariance alpha V (V = tau_est H in the efficient
-    case), so exp(-difference) is the ratio of the two optima's posterior densities. tau_used = the
-    estimator's (tempered) temperature with which the polished objectives (data / tau_used + prior) were
-    computed (default tau_est). Returns the flags and, per body, the smallest difference over distant
-    optima (inf if none)."""
-    O, D, dist = diag.get("polished_objectives"), diag.get("polished_data_loss"), diag.get("polished_dist")
-    if O is None or D is None or dist is None:
+    case), so exp(-difference) is the ratio of the two optima's posterior densities. All objectives are
+    on the same renderer and scale (`start_diagnostics`). Returns the flags and, per body, the smallest
+    difference over distant optima (inf if none); ([], []) without the needed diagnostics."""
+    D, Pr, dist = diag.get("polished_data_loss"), diag.get("polished_prior"), diag.get("polished_dist")
+    if D is None or Pr is None or dist is None or diag.get("final_data") is None:
         return [], []
-    tu = tau_est if tau_used is None else tau_used
-    b = int(diag["best_start"])
+    Df, Pf = diag["final_data"], diag["final_prior"]
     K = len(dist[0])
-    pri = [O[j] - D[j] / tu for j in range(len(O))]
-    dt = [(D[j] - D[b]) / (alpha * tau_est) + (pri[j] - pri[b]) for j in range(len(O))]
-    gap = [min([dt[j] for j in range(len(O)) if j != b and dist[j][k] >= min_mm], default=float("inf")) for k in range(K)]
-    for k, d_data, d_prior, d_mm in diag.get("hop_alts", []):  # alternatives of the per-body global search
+    gap = [float("inf")] * K
+    cands = [(k, D[j], Pr[j], dist[j][k]) for j in range(len(D)) for k in range(K)] + [tuple(a) for a in diag.get("hop_alts", [])]
+    for k, d, p, d_mm in cands:
         if d_mm >= min_mm:
-            gap[k] = min(gap[k], d_data / (alpha * tau_est) + d_prior)
+            gap[int(k)] = min(gap[int(k)], (d - Df) / (alpha * tau_est) + (p - Pf))
     return [g < nats for g in gap], gap
 
 
@@ -249,7 +256,7 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
             d = camera_params(C @ invert_rigid(C_true), ctx.cam_prior.pivot.to(dev))
             extra.update({"cam_rot_err_deg": torch.rad2deg(d[:, :3].norm(dim=1)).tolist(), "cam_trans_err_mm": d[:, 3:].norm(dim=1).tolist()})
     t_reg = time.perf_counter() - t0
-    extra.update(start_diagnostics(info, ctx.prior, ctx.targets_ref))
+    extra.update(start_diagnostics(info, ctx.prior, ctx.targets_ref, T))
     t0 = time.perf_counter()
     tau = info["polish"]["tau"]  # the estimator's (tempered) temperature
     temper = float(info["polish"].get("temper", 1.0))
@@ -259,7 +266,7 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     y = pyr[sizes[-1]][:, 0]
     maha = ctx.prior.mahalanobis(T).tolist()
     plausible = max(maha) <= cfg.maha_threshold
-    amb, gap = ambiguous_bodies(extra, tau_est, cfg.alpha, cfg.ambiguity_mm, cfg.ambiguity_nats, tau_used=tau)
+    amb, gap = ambiguous_bodies(extra, tau_est, cfg.alpha, cfg.ambiguity_mm, cfg.ambiguity_nats)
     flagged = [k for k in range(K) if maha[k] > cfg.maha_threshold or (amb and amb[k])]
     extra.update({"ambiguous": amb, "ambiguity_gap": gap, "flagged": flagged})
     cam = None if cfg.tracked else ctx.cam_prior

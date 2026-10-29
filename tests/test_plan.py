@@ -172,14 +172,19 @@ def test_ambiguous_bodies_rule():
     from x1nbv.plan.loop import ambiguous_bodies
 
     tau, alpha = 1e-3, 4.0
-    # start 0 selected; start 1: body 0 moved 10 mm, body 1 the same; tempered gap = 0.004/(4e-3) + 1.0 = 2.0 < ln 20
-    diag = {"best_start": 0, "polished_objectives": [10.0, 10.0 + 0.004 / tau + 1.0], "polished_data_loss": [0.5, 0.504],
-            "polished_dist": [[0.0, 0.0], [10.0, 0.3]]}
+    # final estimate: data 0.5, prior 3.0. Start 1 places body 0 10 mm away with data +0.004 and prior +1:
+    # calibrated gap = 0.004 / (4e-3) + 1 = 2.0 < ln 20. The global search found body 1 at 6 mm with a gap of 50.
+    diag = {"final_data": 0.5, "final_prior": 3.0, "polished_data_loss": [0.5, 0.504], "polished_prior": [3.0, 4.0],
+            "polished_dist": [[0.0, 0.0], [10.0, 0.3]], "hop_alts": [[1, 0.55, 3.0, 6.0]]}
     amb, gap = ambiguous_bodies(diag, tau, alpha, 2.0, np.log(20))
-    assert amb == [True, False] and abs(gap[0] - 2.0) < 1e-9 and gap[1] == float("inf")
+    assert amb == [True, False] and abs(gap[0] - 2.0) < 1e-9 and abs(gap[1] - 12.5) < 1e-9
     diag["polished_data_loss"] = [0.5, 0.52]  # data much worse: gap 5 + 1 > ln 20
-    diag["polished_objectives"] = [10.0, 10.0 + 0.02 / tau + 1.0]
     assert ambiguous_bodies(diag, tau, alpha, 2.0, np.log(20))[0] == [False, False]
+    # the selected start itself (distance 0 to the final estimate) never counts; a start the global search
+    # moved away from (distance 9 mm) counts as an alternative
+    diag["polished_dist"] = [[9.0, 0.0], [10.0, 0.3]]
+    diag["polished_data_loss"] = [0.501, 0.52]
+    assert ambiguous_bodies(diag, tau, alpha, 2.0, np.log(20))[0] == [True, False]
     assert ambiguous_bodies({}, tau, alpha, 2.0, 3.0) == ([], [])
 
 

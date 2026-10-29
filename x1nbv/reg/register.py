@@ -508,7 +508,8 @@ def body_hop(
     scale, MAP) and scored by the finest-scale MAP objective O = data / tau + prior (the registration's
     tau). Improvements are adopted best first (then the other improving bodies are re-explored). Every refined
     alternative is returned with its objective split (data, prior) and its distance (mean TRE over the
-    body's targets) to the pose it was compared with, so the caller can test for ambiguity.
+    body's targets) to the pose it was compared with, and its absolute data loss, prior and body pose
+    ("pose"), so the caller can compare it with the final estimate (x1nbv.plan.loop.start_diagnostics).
     Under realistic structured noise the coarse (32 px) search confuses small fragments with noise
     blobs, while the finest-scale MAP objective ranks the true basin first (M7 failure diagnostic).
     """
@@ -553,7 +554,7 @@ def body_hop(
             O1, D1, P1 = map_objective(r, rt_inv, T1, y_f, loss, tau, prior)
             dist = float(pose_tre(T1[k], T[k], targets[k].to(dev)).mean())
             out.append({"body": k, "offset_mm": o.tolist(), "O": O1, "data": D1, "prior": P1, "dO": O1 - O_cur,
-                        "d_data": D1 - D_cur, "d_prior": P1 - P_cur, "dist_mm": dist})
+                        "d_data": D1 - D_cur, "d_prior": P1 - P_cur, "dist_mm": dist, "pose": T1[k].cpu()})
             if O1 < O_cur and (best is None or O1 < best[0]):
                 best = (O1, D1, P1, T1)
         return out, best
@@ -572,7 +573,7 @@ def body_hop(
         O1, D1, P1, T1 = found.pop(k)
         dist = float(pose_tre(T1[k], T[k], targets[k].to(dev)).mean())
         replaced.append({"body": k, "offset_mm": None, "O": O_cur, "data": D_cur, "prior": P_cur, "dO": O_cur - O1,
-                         "d_data": D_cur - D1, "d_prior": P_cur - P1, "dist_mm": dist, "replaced": True})
+                         "d_data": D_cur - D1, "d_prior": P_cur - P1, "dist_mm": dist, "replaced": True, "pose": T[k].cpu()})
         accepted.append({"body": k, "dO": O1 - O_cur, "dist_mm": dist})
         T, O_cur, D_cur, P_cur = T1, O1, D1, P1
         for i in list(found):  # re-explore with the adopted pose
@@ -822,6 +823,10 @@ def register(
             if cfg.body_hop:
                 T_sel, info["hop"] = body_hop(r, intr_full, rt_inv, pyramid, T_sel, loss, cfg, prior, sel["select_tau"], targets)
             T_hat, info["polish"] = polish_from(T_sel, sel["select_tau"])
+            # the final estimate scored like the alternatives (float32 renderer, finest scale)
+            r.set_intrinsics(intr_full.resized(fine))
+            _, Df, Pf = map_objective(r, rt_inv, T_hat, pyramid[fine].to(dev, r.dtype), loss, sel["select_tau"], prior)
+            info["final_f32"] = {"data": Df, "prior": Pf}
             info["polish"]["candidate_seconds"] = sum(pp[1]["seconds"] for pp in pols)
             info["best_start"] = best
             info["polished_start_objectives"] = [float(pp[1]["loss"]) for pp in pols]

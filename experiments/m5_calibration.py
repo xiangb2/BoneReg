@@ -215,7 +215,7 @@ def main() -> None:
                 init = tre_stats(I, T_gt, q_ref)
                 maha = prior.mahalanobis(T_hat).tolist()
                 case_true = max(t[0] for t in true)
-                sdiag = start_diagnostics(info, prior, q_ref)  # wrong-basin diagnostics (M7)
+                sdiag = start_diagnostics(info, prior, q_ref, T_hat)  # wrong-basin diagnostics (M7)
                 with torch.no_grad():
                     x128 = r64(rt, T_hat)[:, 0]
                 fpc = footprint_correlation(r32, rt, T_hat, x128, pyr[sizes[-1]][:, 0])

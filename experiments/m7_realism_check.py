@@ -97,7 +97,7 @@ def main() -> None:
                 t0 = time.perf_counter()
                 T, info = register(r32, PENGWIN_INTR, rt, pyr, I, loss, reg_cfg, q, r_polish=r64, prior=prior)
                 t_reg = time.perf_counter() - t0
-                diag = start_diagnostics(info, prior, q)
+                diag = start_diagnostics(info, prior, q, T)
                 regs.append({"case": name, "amplitude": a, "view_set": vs, "n_views": len(names), "tau": info["polish"]["tau"],
                              "tau_est": info["polish"].get("tau_est", info["polish"]["tau"]), "temper": info["polish"].get("temper", 1.0),
                              "best_start": info["best_start"], "maha": json.dumps(prior.mahalanobis(T).tolist()), "reg_seconds": t_reg,
