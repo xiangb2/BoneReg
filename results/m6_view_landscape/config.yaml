@@ -1,0 +1,15 @@
+out: results/m6_view_landscape
+split: dev
+n_cases: 5
+n_mc: 600
+seed: 0
+alphas:
+  light: 0.10281739992082192
+  deepdrr: 0.4882113709480002
+  real: 3.654255476334766
+cases:
+- 2
+- 4
+- 8
+- 18
+- 26

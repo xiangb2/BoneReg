@@ -1,0 +1,359 @@
+{
+  "alphas": {
+    "light": 0.10281739992082192,
+    "deepdrr": 0.4882113709480002,
+    "real": 3.654255476334766
+  },
+  "pengwin002": {
+    "K": 4,
+    "bodies": [
+      "sacrum:2",
+      "right_hip:21",
+      "right_hip:22",
+      "right_hip:23"
+    ],
+    "volumes_cm3": [
+      21.24,
+      255.7,
+      8.29,
+      10.4
+    ],
+    "light": {
+      "alpha": 0.10281739992082192,
+      "frac_certify_2mm": 1.0,
+      "frac_certify_1mm": 1.0,
+      "bound_best_median_worst": [
+        0.1149533041619186,
+        0.16896964514308743,
+        0.757555242853595
+      ],
+      "minimax_choice": [
+        -5.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.11643088335699267,
+      "minimax_choice_angle_from_AP": 45.21761500123496,
+      "inlet_bound": 0.1600635077683926,
+      "inlet_rank_fraction": 0.37777777777777777,
+      "after_AP_only_case_bound": 5.062243044149768
+    },
+    "deepdrr": {
+      "alpha": 0.4882113709480002,
+      "frac_certify_2mm": 1.0,
+      "frac_certify_1mm": 0.9777777777777777,
+      "bound_best_median_worst": [
+        0.25047183176529075,
+        0.36684540640784336,
+        1.605540366331947
+      ],
+      "minimax_choice": [
+        -5.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.2534477539958181,
+      "minimax_choice_angle_from_AP": 45.21761500123496,
+      "inlet_bound": 0.3478534723805561,
+      "inlet_rank_fraction": 0.39166666666666666,
+      "after_AP_only_case_bound": 8.173675415854413
+    },
+    "real": {
+      "alpha": 3.654255476334766,
+      "frac_certify_2mm": 0.9555555555555556,
+      "frac_certify_1mm": 0.4861111111111111,
+      "bound_best_median_worst": [
+        0.6844472061309823,
+        1.0024707388080132,
+        4.364541858196579
+      ],
+      "minimax_choice": [
+        -5.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.6934539112441309,
+      "minimax_choice_angle_from_AP": 45.21761500123496,
+      "inlet_bound": 0.951092893069227,
+      "inlet_rank_fraction": 0.3888888888888889,
+      "after_AP_only_case_bound": 19.97830784594421
+    }
+  },
+  "pengwin004": {
+    "K": 4,
+    "bodies": [
+      "sacrum:2",
+      "left_hip:11",
+      "left_hip:12",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      30.04,
+      204.58,
+      20.52,
+      10.15
+    ],
+    "light": {
+      "alpha": 0.10281739992082192,
+      "frac_certify_2mm": 0.9972222222222222,
+      "frac_certify_1mm": 0.975,
+      "bound_best_median_worst": [
+        0.21653636827948722,
+        0.3706783902009444,
+        2.132653281655263
+      ],
+      "minimax_choice": [
+        0.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.21653636827948722,
+      "minimax_choice_angle_from_AP": 45.0,
+      "inlet_bound": 0.4005187894185035,
+      "inlet_rank_fraction": 0.6083333333333333,
+      "after_AP_only_case_bound": 9.05130540622255
+    },
+    "deepdrr": {
+      "alpha": 0.4882113709480002,
+      "frac_certify_2mm": 0.9722222222222222,
+      "frac_certify_1mm": 0.7916666666666666,
+      "bound_best_median_worst": [
+        0.4703946632468789,
+        0.7944764428338568,
+        3.908835343449882
+      ],
+      "minimax_choice": [
+        0.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.4703946632468789,
+      "minimax_choice_angle_from_AP": 45.0,
+      "inlet_bound": 0.863313612982139,
+      "inlet_rank_fraction": 0.6111111111111112,
+      "after_AP_only_case_bound": 10.972981104024022
+    },
+    "real": {
+      "alpha": 3.654255476334766,
+      "frac_certify_2mm": 0.38333333333333336,
+      "frac_certify_1mm": 0.0,
+      "bound_best_median_worst": [
+        1.2925587726690169,
+        2.156314719232924,
+        10.190484434224157
+      ],
+      "minimax_choice": [
+        0.0,
+        45.0
+      ],
+      "minimax_choice_bound": 1.2925587726690169,
+      "minimax_choice_angle_from_AP": 45.0,
+      "inlet_bound": 2.355915971489301,
+      "inlet_rank_fraction": 0.6111111111111112,
+      "after_AP_only_case_bound": 21.174681963066472
+    }
+  },
+  "pengwin008": {
+    "K": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "volumes_cm3": [
+      168.24,
+      22.91,
+      70.44
+    ],
+    "light": {
+      "alpha": 0.10281739992082192,
+      "frac_certify_2mm": 1.0,
+      "frac_certify_1mm": 0.9944444444444445,
+      "bound_best_median_worst": [
+        0.12326673378283712,
+        0.18197207739702367,
+        1.1596125748414385
+      ],
+      "minimax_choice": [
+        15.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.12326673378283712,
+      "minimax_choice_angle_from_AP": 46.920482858129056,
+      "inlet_bound": 0.18930818520163636,
+      "inlet_rank_fraction": 0.575,
+      "after_AP_only_case_bound": 4.6908391051725955
+    },
+    "deepdrr": {
+      "alpha": 0.4882113709480002,
+      "frac_certify_2mm": 0.9944444444444445,
+      "frac_certify_1mm": 0.9611111111111111,
+      "bound_best_median_worst": [
+        0.2672109542784462,
+        0.3933750152775315,
+        2.372556676537234
+      ],
+      "minimax_choice": [
+        15.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.2678416729976296,
+      "minimax_choice_angle_from_AP": 46.920482858129056,
+      "inlet_bound": 0.4112900762273599,
+      "inlet_rank_fraction": 0.5777777777777777,
+      "after_AP_only_case_bound": 6.725537341764065
+    },
+    "real": {
+      "alpha": 3.654255476334766,
+      "frac_certify_2mm": 0.9111111111111111,
+      "frac_certify_1mm": 0.3472222222222222,
+      "bound_best_median_worst": [
+        0.7299125516875429,
+        1.0754239333218996,
+        6.3894703739780985
+      ],
+      "minimax_choice": [
+        15.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.7322948539392896,
+      "minimax_choice_angle_from_AP": 46.920482858129056,
+      "inlet_bound": 1.1244603171984764,
+      "inlet_rank_fraction": 0.575,
+      "after_AP_only_case_bound": 15.401512579703784
+    }
+  },
+  "pengwin018": {
+    "K": 2,
+    "bodies": [
+      "right_hip:21",
+      "right_hip:22"
+    ],
+    "volumes_cm3": [
+      257.91,
+      107.89
+    ],
+    "light": {
+      "alpha": 0.10281739992082192,
+      "frac_certify_2mm": 1.0,
+      "frac_certify_1mm": 1.0,
+      "bound_best_median_worst": [
+        0.09143825464610228,
+        0.14633324050767438,
+        0.48665614697231113
+      ],
+      "minimax_choice": [
+        45.0,
+        -40.0
+      ],
+      "minimax_choice_bound": 0.09185629320218475,
+      "minimax_choice_angle_from_AP": 57.202248668942815,
+      "inlet_bound": 0.19384609699998845,
+      "inlet_rank_fraction": 0.8388888888888889,
+      "after_AP_only_case_bound": 0.9553207938761019
+    },
+    "deepdrr": {
+      "alpha": 0.4882113709480002,
+      "frac_certify_2mm": 1.0,
+      "frac_certify_1mm": 0.9916666666666667,
+      "bound_best_median_worst": [
+        0.19891044289809018,
+        0.317798984938292,
+        1.0377848868391402
+      ],
+      "minimax_choice": [
+        45.0,
+        -40.0
+      ],
+      "minimax_choice_bound": 0.20009152142103168,
+      "minimax_choice_angle_from_AP": 57.202248668942815,
+      "inlet_bound": 0.4205305034654909,
+      "inlet_rank_fraction": 0.8416666666666667,
+      "after_AP_only_case_bound": 1.9236381303000776
+    },
+    "real": {
+      "alpha": 3.654255476334766,
+      "frac_certify_2mm": 0.975,
+      "frac_certify_1mm": 0.7138888888888889,
+      "bound_best_median_worst": [
+        0.5438603546352034,
+        0.868346582144402,
+        2.825636608678777
+      ],
+      "minimax_choice": [
+        45.0,
+        -40.0
+      ],
+      "minimax_choice_bound": 0.5473804822725334,
+      "minimax_choice_angle_from_AP": 57.202248668942815,
+      "inlet_bound": 1.1493307728848066,
+      "inlet_rank_fraction": 0.8416666666666667,
+      "after_AP_only_case_bound": 5.157676004270456
+    }
+  },
+  "pengwin026": {
+    "K": 3,
+    "bodies": [
+      "left_hip:11",
+      "left_hip:12",
+      "left_hip:13"
+    ],
+    "volumes_cm3": [
+      176.25,
+      31.19,
+      89.96
+    ],
+    "light": {
+      "alpha": 0.10281739992082192,
+      "frac_certify_2mm": 1.0,
+      "frac_certify_1mm": 1.0,
+      "bound_best_median_worst": [
+        0.1141093780578251,
+        0.15527928676752578,
+        0.9199142527377692
+      ],
+      "minimax_choice": [
+        15.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.11756622717326162,
+      "minimax_choice_angle_from_AP": 46.920482858129056,
+      "inlet_bound": 0.15675358420484464,
+      "inlet_rank_fraction": 0.5111111111111111,
+      "after_AP_only_case_bound": 3.410663402573574
+    },
+    "deepdrr": {
+      "alpha": 0.4882113709480002,
+      "frac_certify_2mm": 1.0,
+      "frac_certify_1mm": 0.9777777777777777,
+      "bound_best_median_worst": [
+        0.2485387039156429,
+        0.33785518633443157,
+        1.8851505583388148
+      ],
+      "minimax_choice": [
+        15.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.2557916510657458,
+      "minimax_choice_angle_from_AP": 46.920482858129056,
+      "inlet_bound": 0.3401224998449096,
+      "inlet_rank_fraction": 0.5083333333333333,
+      "after_AP_only_case_bound": 5.0968094907176855
+    },
+    "real": {
+      "alpha": 3.654255476334766,
+      "frac_certify_2mm": 0.95,
+      "frac_certify_1mm": 0.6472222222222223,
+      "bound_best_median_worst": [
+        0.6798874317280783,
+        0.9236746962391587,
+        5.079077158290431
+      ],
+      "minimax_choice": [
+        15.0,
+        45.0
+      ],
+      "minimax_choice_bound": 0.6995641394154372,
+      "minimax_choice_angle_from_AP": 46.920482858129056,
+      "inlet_bound": 0.9295598958728339,
+      "inlet_rank_fraction": 0.5083333333333333,
+      "after_AP_only_case_bound": 11.993184678826344
+    }
+  }
+}
