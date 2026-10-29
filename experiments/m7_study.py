@@ -120,7 +120,9 @@ def main() -> None:
     ap.add_argument("--sid", type=float, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gpu-mem-fraction", type=float, default=0.85)
-    ap.add_argument("--no-flags", action="store_true", help="flagged bodies (implausible / ambiguous) keep their data information")
+    ap.add_argument("--flag-unregistered", action="store_true",
+                    help="flagged bodies (implausible / ambiguous) keep only the prior in the planner state (default: they only block certification)")
+    ap.add_argument("--search-starts", default="alternate", choices=["alternate", "all", "none"])
     ap.add_argument("--restart-from-prior", action="store_true", help="also start each registration from the prior mean")
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
@@ -133,12 +135,12 @@ def main() -> None:
         args.alpha = json.loads(Path(args.alpha_from).read_text(encoding="utf-8"))[args.alpha_condition]["map_spectral"]["alpha_all"]
     split = yaml.safe_load(Path("configs/splits/pengwin.yaml").read_text(encoding="utf-8"))
     cases = args.cases if args.cases else split[args.split][: args.n_cases]
-    reg_cfg = RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop, temper=args.temper)
+    reg_cfg = RegConfig(n_starts=args.n_starts, search_starts=args.search_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop, temper=args.temper)
     light = LightSimConfig(n0=1e4, spr=0.5, scatter_sigma_mm=50.0, detector_blur_px=0.5, electronic_sigma=2.0, noise=True,
                            gain=(0.5, 2.0), offset=(-1.0, 1.0), gamma=(0.9, 1.1))  # as M4/M5 light_noisy
     noise = RealisticNoise.from_summary(args.residuals, args.noise_amplitude) if args.noise_amplitude > 0 else None
     cfg = LoopConfig(budget=args.budget, threshold_mm=args.threshold_mm, maha_threshold=args.maha_threshold, alpha=args.alpha,
-                     n_mc=args.n_mc, flag_unregistered=not args.no_flags, restart_from_prior=args.restart_from_prior, candidates=grid_angles(), tracked=args.setting == "tracked",
+                     n_mc=args.n_mc, flag_unregistered=args.flag_unregistered, restart_from_prior=args.restart_from_prior, candidates=grid_angles(), tracked=args.setting == "tracked",
                      untracked_rounds=args.untracked_rounds, mc_seed=args.seed)
     config = vars(args) | {"reg_config": reg_cfg.to_dict(), "light": light.to_dict(), "case_list": cases,
                            "noise_calibration": noise.calibration if noise is not None else None}
