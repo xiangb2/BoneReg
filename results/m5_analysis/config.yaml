@@ -1,0 +1,11 @@
+run: results/m5_calibration
+out: results/m5_analysis
+folds: 5
+n_boot: 2000
+threshold_mm: 2.0
+main_condition: deepdrr
+coverage_range:
+- 0.85
+- 0.99
+min_views: 2
+seed: 0
