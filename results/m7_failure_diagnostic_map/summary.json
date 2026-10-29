@@ -1,0 +1,22 @@
+{
+  "n_registrations": 15,
+  "kind_counts": {
+    "optimization": 13,
+    "estimator": 2
+  },
+  "by_amplitude": {
+    "0.5": {
+      "optimization": 6,
+      "estimator": 1
+    },
+    "1.0": {
+      "optimization": 7,
+      "estimator": 1
+    }
+  },
+  "true_basin_worst_mtre_median": 1.3258343187472121,
+  "n_failing_bodies": 18,
+  "bodies_swap_improves": 15,
+  "map_start_selection_fixes": 0,
+  "map_start_differs": 0
+}

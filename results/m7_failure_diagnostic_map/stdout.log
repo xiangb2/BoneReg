@@ -1,0 +1,37 @@
+pengwin002 A=1.0 2v_a: O_hat 14588.301 O_true_basin 14592.101 -> estimator; worst 32.61 vs 3.90 mm
+pengwin002 A=1.0 3v_rand: O_hat 18921.203 O_true_basin 18828.404 -> optimization; worst 13.71 vs 3.05 mm
+pengwin004 A=0.5 2v_a: O_hat 8450.983 O_true_basin 8488.200 -> estimator; worst 9.16 vs 7.23 mm
+pengwin004 A=0.5 2v_b: O_hat 12959.797 O_true_basin 12959.310 -> optimization; worst 10.55 vs 3.68 mm
+pengwin004 A=0.5 3v_clin: O_hat 15875.350 O_true_basin 15860.532 -> optimization; worst 23.11 vs 0.72 mm
+pengwin008 A=0.5 2v_a: O_hat 12370.825 O_true_basin 12348.357 -> optimization; worst 5.93 vs 0.58 mm
+pengwin008 A=0.5 2v_b: O_hat 13213.680 O_true_basin 12952.899 -> optimization; worst 8.29 vs 0.99 mm
+pengwin008 A=1.0 2v_a: O_hat 10474.250 O_true_basin 10429.652 -> optimization; worst 16.44 vs 1.03 mm
+pengwin018 A=1.0 3v_clin: O_hat 14495.704 O_true_basin 14210.769 -> optimization; worst 11.69 vs 0.52 mm
+pengwin026 A=0.5 2v_b: O_hat 10348.427 O_true_basin 10234.923 -> optimization; worst 36.54 vs 4.21 mm
+pengwin026 A=0.5 3v_rand: O_hat 15564.589 O_true_basin 15446.895 -> optimization; worst 33.26 vs 1.28 mm
+pengwin026 A=1.0 2v_b: O_hat 8806.133 O_true_basin 8773.755 -> optimization; worst 33.52 vs 9.05 mm
+pengwin030 A=1.0 2v_a: O_hat 10742.870 O_true_basin 10696.158 -> optimization; worst 44.42 vs 1.33 mm
+pengwin030 A=1.0 2v_b: O_hat 11827.938 O_true_basin 11756.827 -> optimization; worst 18.13 vs 1.53 mm
+pengwin030 A=1.0 3v_clin: O_hat 14655.026 O_true_basin 14519.371 -> optimization; worst 24.66 vs 0.93 mm
+{
+ "n_registrations": 15,
+ "kind_counts": {
+  "optimization": 13,
+  "estimator": 2
+ },
+ "by_amplitude": {
+  "0.5": {
+   "optimization": 6,
+   "estimator": 1
+  },
+  "1.0": {
+   "optimization": 7,
+   "estimator": 1
+  }
+ },
+ "true_basin_worst_mtre_median": 1.3258343187472121,
+ "n_failing_bodies": 18,
+ "bodies_swap_improves": 15,
+ "map_start_selection_fixes": 0,
+ "map_start_differs": 0
+}
