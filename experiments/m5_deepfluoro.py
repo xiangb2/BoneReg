@@ -46,6 +46,7 @@ from x1nbv.fisher.jacobian import body_poses
 from x1nbv.fisher.tre import pose_tre
 from x1nbv.io import deepfluoro_h5 as dfh
 from x1nbv.io import deepfluoro_xvr as dfx
+from x1nbv.plan.loop import start_diagnostics
 from x1nbv.reg.losses import GMNCC
 from x1nbv.reg.prior import PosePrior
 from x1nbv.reg.register import RegConfig, register
@@ -99,12 +100,19 @@ def main() -> None:
     ap.add_argument("--max-sets", type=int, default=None, help="cap per subject (smoke tests)")
     ap.add_argument("--free-sacrum", action="store_true", help="register the sacrum too; report errors relative to it")
     ap.add_argument("--alpha-from", default=None, help="results/m5_analysis/summary.json: report calibrated coverage")
+    ap.add_argument("--n-starts", type=int, default=4)
+    ap.add_argument("--search-starts", default="alternate", choices=["alternate", "all", "none"])
+    ap.add_argument("--select", choices=["data", "map", "map_polished"], default="data")
+    ap.add_argument("--coarse-prior", action="store_true", help="MAP in every registration stage")
+    ap.add_argument("--body-hop", action="store_true", help="per-body global MAP search after the starts")
+    ap.add_argument("--temper", type=float, default=1.0, help="estimator temperature factor (calibrated Gibbs posterior)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gpu-mem-fraction", type=float, default=0.85,
                     help="cap the caching allocator: on WSL2 a full GPU spills into system RAM and slows 10x")
     args = ap.parse_args()
     torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction)
-    reg_cfg = RegConfig()
+    reg_cfg = RegConfig(n_starts=args.n_starts, search_starts=args.search_starts, select=args.select, coarse_prior=args.coarse_prior,
+                        body_hop=args.body_hop, temper=args.temper)
     out = start_run(args.out, vars(args) | {"reg_config": reg_cfg.to_dict()}, seed=args.seed)
     loss = GMNCC(standardize=True)
     sizes = list(reg_cfg.scales)
@@ -157,6 +165,7 @@ def main() -> None:
             r32.set_intrinsics(intr.resized(sizes[-1]))
             t0 = time.perf_counter()
             T_hat, info = register(r32, intr, rt, pyr, T0, loss, reg_cfg, q_ref, r_polish=r64, prior=prior)
+            sdiag = start_diagnostics(info, prior, q_ref, T_hat)  # wrong-basin diagnostics (M7)
             t_reg = time.perf_counter() - t0
             gen = torch.Generator().manual_seed(int(rng.integers(2**31)))
             bounds, noise = predict_all(r32, r64, rt, pyr[sizes[-1]], T_hat, loss, prior, info["polish"]["tau"], q_ref, args.n_mc, gen,
@@ -175,6 +184,9 @@ def main() -> None:
                          "true_case_max_mtre": max(true_rel[k] for k in hemi),
                          **{f"{p}_case_bound": max(src(p)["bound"][k] for k in hemi) for p in PREDICTORS},
                          "tau": info["polish"]["tau"], "rel_var": json.dumps(noise["rel_var"]), "kappa": json.dumps(noise["kappa"]),
+                         "tau_est": info["polish"].get("tau_est", info["polish"]["tau"]), "temper": info["polish"].get("temper", 1.0),
+                         "best_start": info["best_start"], "maha": json.dumps(prior.mahalanobis(T_hat).tolist()),
+                         **{k: json.dumps(v) for k, v in sdiag.items() if k != "best_start"},
                          "reg_seconds": t_reg})
             for k in range(n_free):
                 row = {"subject": sid, "case": f"subject{sid:02d}", "set": i_set, "views": json.dumps(vs), "n_views": len(vs),
