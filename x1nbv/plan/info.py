@@ -14,6 +14,13 @@ behaves like the efficient case at the current temperature), so
     Sigma(v) = G_v^-1 (alpha (V_t + tau H_v) / tau^2 + P) G_v^-1,   G_v = G + H_v / tau.
 After the view is acquired and registered, the full predictor replaces this approximation.
 
+Untracked C-arm: the state's parameters are the bodies (6K) followed by each acquired view's camera
+correction (6 per view, x1nbv.reg.camera): the joint Jacobian has camera columns only in their own view
+(`jacobian.camera_jacobian_fd` about the camera pivot) and the camera prior enters P. All criteria and
+bounds use the bodies' marginal covariance (the cameras are nuisance). A candidate view brings its own
+unknown camera: its Hessian over (bodies, camera) is reduced to the bodies by the Schur complement with
+the camera prior, H_v,eff = H_bb - H_bc (H_cc + tau P_c)^-1 H_cb (exact in the efficient model).
+
 Criteria (smaller is better unless stated), per candidate:
 - minimax (ours): max_k e_k, e_k = sqrt(tr(M_k Sigma_kk)) the predicted RMS TRE over body k's
   surface targets (M_k = mean_q A_q^T A_q at the estimate);
@@ -30,7 +37,7 @@ from dataclasses import dataclass
 import torch
 
 from ..fisher.fisher import flat, loss_hessian, noise_aware
-from ..fisher.jacobian import current_pivots, jacobian_fd
+from ..fisher.jacobian import camera_jacobian_fd, current_pivots, jacobian_fd
 from ..fisher.predict import ResidualModel, data_terms, prior_hessian, residual_model
 from ..fisher.tre import tre_metric
 from ..geometry import apply
@@ -57,8 +64,17 @@ class PosteriorState:
     def K(self) -> int:
         return self.M.shape[0]
 
+    @property
+    def n_body(self) -> int:
+        return 6 * self.K
+
     def covariance(self) -> torch.Tensor:
+        """Joint covariance (bodies, then cameras if untracked)."""
         return sandwich_alpha(self.G, self.V / self.tau**2, self.P, self.alpha)
+
+    def body_covariance(self) -> torch.Tensor:
+        b = self.n_body
+        return self.covariance()[:b, :b]
 
 
 def sandwich_alpha(G: torch.Tensor, Vinfo: torch.Tensor, P: torch.Tensor, alpha: float) -> torch.Tensor:
@@ -79,12 +95,25 @@ def posterior_state(
     tau: float,
     alpha: float,
     targets_ref: list[torch.Tensor],
+    cam_prior=None,
 ) -> PosteriorState:
-    """x, y: (V, H, W) renders at the estimate and measurements at the working resolution."""
-    J = flat(jacobian_fd(r32, rt_inv, T))
+    """x, y: (V, H, W) renders at the estimate and measurements at the working resolution; rt_inv the
+    (estimated) cameras. With `cam_prior` (x1nbv.reg.camera.CameraPrior) the state includes each view's
+    camera correction (untracked C-arm)."""
+    Jb = flat(jacobian_fd(r32, rt_inv, T))
+    P = prior_hessian(prior, r32, T)
+    if cam_prior is not None:
+        V, nb = Jb.shape[0], Jb.shape[1]
+        Jc = camera_jacobian_fd(r32, rt_inv, base=T, pivot=cam_prior.pivot)  # (V, 6, H, W)
+        J = torch.zeros(V, nb + 6 * V, *Jb.shape[2:], dtype=Jb.dtype, device=Jb.device)
+        J[:, :nb] = Jb
+        for v in range(V):
+            J[v, nb + 6 * v : nb + 6 * v + 6] = Jc[v]
+        P = torch.block_diag(P, cam_prior.precision(V, device=P.device))
+    else:
+        J = Jb
     res = residual_model(x, y)
     terms = data_terms(J, x, res, loss)
-    P = prior_hessian(prior, r32, T)
     q_now = [apply(T[k], targets_ref[k].to(T)) for k in range(T.shape[0])]
     c_now = current_pivots(r32, T)
     M = torch.stack([tre_metric(q_now[k], c_now[k]) for k in range(T.shape[0])])
@@ -92,9 +121,12 @@ def posterior_state(
 
 
 def candidate_hessians(
-    r32: MultiBodyRenderer, rt_cands: torch.Tensor, T: torch.Tensor, loss: torch.nn.Module, rel_var: float, chunk: int = 48
+    r32: MultiBodyRenderer, rt_cands: torch.Tensor, T: torch.Tensor, loss: torch.nn.Module, rel_var: float, chunk: int = 48,
+    cam_prior=None, tau: float | None = None,
 ) -> torch.Tensor:
-    """(N, p, p) noise-aware loss Hessians of the candidate views at the estimate T (closed form)."""
+    """(N, 6K, 6K) noise-aware loss Hessians of the candidate views at the estimate T (closed form),
+    for the bodies; with `cam_prior` (and `tau`) each candidate's own camera is eliminated (Schur
+    complement with the camera prior in loss units, tau P_c)."""
     lv = noise_aware(loss, rel_var)
     out = []
     for i in range(0, rt_cands.shape[0], chunk):
@@ -102,7 +134,17 @@ def candidate_hessians(
         with torch.no_grad():
             x = r32(rt, T)[:, 0]
         J = flat(jacobian_fd(r32, rt, T))
-        out.append(loss_hessian(J, x, lv))
+        if cam_prior is not None:
+            Jc = camera_jacobian_fd(r32, rt, base=T, pivot=cam_prior.pivot)
+            H = loss_hessian(torch.cat([J, Jc], 1), x, lv)  # (n, nb + 6, nb + 6)
+            nb = J.shape[1]
+            Pc = tau * cam_prior.precision(1, device=H.device)
+            Hbb, Hbc, Hcc = H[:, :nb, :nb], H[:, :nb, nb:], H[:, nb:, nb:] + Pc
+            H = Hbb - Hbc @ torch.linalg.solve(Hcc, Hbc.transpose(1, 2))
+            out.append(0.5 * (H + H.transpose(1, 2)))
+            del Jc
+        else:
+            out.append(loss_hessian(J, x, lv))
         del J, x
     return torch.cat(out)
 
@@ -110,6 +152,11 @@ def candidate_hessians(
 def predicted_covariances(state: PosteriorState, Hv: torch.Tensor) -> torch.Tensor:
     """(N, p, p) posterior covariance if each candidate (Hv (N, p, p)) were added."""
     tau = state.tau
+    p, nb = state.G.shape[0], Hv.shape[-1]
+    if nb < p:  # bodies first, then the acquired views' cameras (untracked)
+        Hp = torch.zeros(Hv.shape[0], p, p, dtype=Hv.dtype, device=Hv.device)
+        Hp[:, :nb, :nb] = Hv
+        Hv = Hp
     G = state.G[None] + Hv / tau
     Vinfo = (state.V[None] + tau * Hv) / tau**2
     return sandwich_alpha(G, Vinfo, state.P[None].expand_as(G), state.alpha)
@@ -123,7 +170,10 @@ def body_rms(Sigma: torch.Tensor, M: torch.Tensor) -> torch.Tensor:
 
 
 def criteria(Sigma: torch.Tensor, state: PosteriorState, Hv: torch.Tensor | None = None) -> dict[str, torch.Tensor]:
-    """Criterion values per candidate (N,), smaller is better (EIG negated)."""
+    """Criterion values per candidate (N,), smaller is better (EIG negated). Sigma may be joint (bodies,
+    then cameras): every criterion uses the bodies' marginal block; Hv is per body block (N, 6K, 6K)."""
+    nb = state.n_body
+    Sigma = Sigma[..., :nb, :nb]
     e = body_rms(Sigma, state.M)
     p = Sigma.shape[-1]
     s = torch.tensor([50.0] * 3 + [1.0] * 3, dtype=f64, device=Sigma.device).repeat(p // 6)
@@ -135,8 +185,8 @@ def criteria(Sigma: torch.Tensor, state: PosteriorState, Hv: torch.Tensor | None
         "eopt": torch.linalg.eigvalsh(0.5 * (Ss + Ss.transpose(-1, -2)))[..., -1],
     }
     if Hv is not None:
-        St = state.covariance()
-        Fv = Hv / state.tau
+        St = state.body_covariance()
+        Fv = Hv[..., :nb, :nb] / state.tau
         Ft = torch.linalg.inv(St)
         out["eig_full"] = -torch.einsum("nij,ji->n", Fv, St)
         out["eig_diag"] = -(torch.diagonal(Fv, dim1=-2, dim2=-1) / torch.diagonal(Ft)).sum(-1)
