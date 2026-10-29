@@ -35,27 +35,13 @@ from x1nbv.reg.prior import PosePrior
 from x1nbv.reg.register import RegConfig, register
 from x1nbv.render.measure_sim import area_downsample
 from x1nbv.render.multibody import FixedExtrasRenderer
+from x1nbv.render.realistic_noise import radial_autocov
 from x1nbv.runlog import finish_run, start_run
 from x1nbv.scene.cases import deepfluoro_case
 from x1nbv.scene.fragments import decompose, explicit_body_plan
 from x1nbv.scene.targets import surface_points
 
 DEV = torch.device("cuda")
-
-
-def radial_autocov(r: torch.Tensor, max_lag: int) -> np.ndarray:
-    """Radially averaged biased autocovariance of a (H, W) field at integer lags 0..max_lag."""
-    r = r.double() - r.double().mean()
-    H, W = r.shape
-    F = torch.fft.rfft2(r, s=(2 * H, 2 * W))
-    ac = torch.fft.fftshift(torch.fft.irfft2(F * F.conj(), s=(2 * H, 2 * W))) / (H * W)
-    dy = torch.arange(-H, H, device=r.device, dtype=torch.float64)[:, None]
-    dx = torch.arange(-W, W, device=r.device, dtype=torch.float64)[None]
-    rad = torch.sqrt(dy * dy + dx * dx).round().long().flatten()
-    keep = rad <= max_lag
-    s = torch.zeros(max_lag + 1, dtype=torch.float64, device=r.device).index_add_(0, rad[keep], ac.flatten()[keep])
-    n = torch.bincount(rad[keep], minlength=max_lag + 1).double()
-    return (s / n).cpu().numpy()
 
 
 def main() -> None:
