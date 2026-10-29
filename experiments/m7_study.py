@@ -107,6 +107,7 @@ def main() -> None:
     ap.add_argument("--alpha", type=float, default=None, help="calibration factor (else read from --alpha-from)")
     ap.add_argument("--alpha-from", default=None, help="m5_analysis summary.json")
     ap.add_argument("--alpha-condition", default="light_real")
+    ap.add_argument("--alpha-key", default=None, help="dotted key in --alpha-from (e.g. alpha_accepted_all_cases); overrides --alpha-condition")
     ap.add_argument("--setting", choices=["tracked", "untracked"], default="tracked")
     ap.add_argument("--exec-sigma-rot-deg", type=float, default=0.0, help="per-view repositioning error (per axis)")
     ap.add_argument("--exec-sigma-trans-mm", type=float, default=0.0)
@@ -137,7 +138,13 @@ def main() -> None:
     if args.alpha is None:
         if args.alpha_from is None:
             raise SystemExit("give --alpha or --alpha-from")
-        args.alpha = json.loads(Path(args.alpha_from).read_text(encoding="utf-8"))[args.alpha_condition]["map_spectral"]["alpha_all"]
+        src = json.loads(Path(args.alpha_from).read_text(encoding="utf-8"))
+        if args.alpha_key:
+            for part in args.alpha_key.split("."):
+                src = src[part]
+            args.alpha = float(src)
+        else:
+            args.alpha = src[args.alpha_condition]["map_spectral"]["alpha_all"]
     split = yaml.safe_load(Path("configs/splits/pengwin.yaml").read_text(encoding="utf-8"))
     cases = args.cases if args.cases else split[args.split][: args.n_cases]
     reg_cfg = RegConfig(n_starts=args.n_starts, search_starts=args.search_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop, temper=args.temper)
