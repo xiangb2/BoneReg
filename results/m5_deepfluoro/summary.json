@@ -1,0 +1,94 @@
+{
+  "n_registrations": 57,
+  "n_body_rows": 114,
+  "true_mtre": {
+    "median": 0.44618628314886943,
+    "p90": 1.3505560555230571,
+    "max": 8.045038416527001
+  },
+  "landmark_tre_max": {
+    "median": 0.611738835742664,
+    "max": 8.745860684613154
+  },
+  "raw_coverage_alpha1": {
+    "map_white": 0.8245614035087719,
+    "map_kappa": 1.0,
+    "map_spectral": 0.631578947368421,
+    "crb_white": 0.6754385964912281,
+    "crb_kappa": 1.0
+  },
+  "alpha_real_data": {
+    "map_white": 1.5293465684445098,
+    "map_kappa": 0.0017911891025291654,
+    "map_spectral": 3.654255476334766,
+    "crb_white": 3.278234612697952,
+    "crb_kappa": 0.012231310635662223
+  },
+  "coverage_with_synthetic_alpha": {
+    "deepdrr": {
+      "map_white": {
+        "alpha_synthetic": 0.14006959792270446,
+        "body_coverage": 0.2982456140350877,
+        "case_coverage": 0.2807017543859649,
+        "median_bound_mm": 0.33623102244260106
+      },
+      "map_kappa": {
+        "alpha_synthetic": 0.0001032230090778669,
+        "body_coverage": 0.22807017543859648,
+        "case_coverage": 0.2631578947368421,
+        "median_bound_mm": 0.2925650427782588
+      },
+      "map_spectral": {
+        "alpha_synthetic": 0.4882113709480002,
+        "body_coverage": 0.39473684210526316,
+        "case_coverage": 0.40350877192982454,
+        "median_bound_mm": 0.42040675837287134
+      },
+      "crb_white": {
+        "alpha_synthetic": 0.28102179851304315,
+        "body_coverage": 0.2982456140350877,
+        "case_coverage": 0.2982456140350877,
+        "median_bound_mm": 0.3350040835663354
+      },
+      "crb_kappa": {
+        "alpha_synthetic": 0.000601661016578553,
+        "body_coverage": 0.2543859649122807,
+        "case_coverage": 0.10526315789473684,
+        "median_bound_mm": 0.3536527845056909
+      }
+    },
+    "light_noisy": {
+      "map_white": {
+        "alpha_synthetic": 0.030920028332048596,
+        "body_coverage": 0.13157894736842105,
+        "case_coverage": 0.10526315789473684,
+        "median_bound_mm": 0.15797406072940112
+      },
+      "map_kappa": {
+        "alpha_synthetic": 2.343852525098905e-05,
+        "body_coverage": 0.12280701754385964,
+        "case_coverage": 0.08771929824561403,
+        "median_bound_mm": 0.1394117300719356
+      },
+      "map_spectral": {
+        "alpha_synthetic": 0.10281739992082192,
+        "body_coverage": 0.14035087719298245,
+        "case_coverage": 0.10526315789473684,
+        "median_bound_mm": 0.19292968374823138
+      },
+      "crb_white": {
+        "alpha_synthetic": 0.06067167480848432,
+        "body_coverage": 0.11403508771929824,
+        "case_coverage": 0.08771929824561403,
+        "median_bound_mm": 0.15565858860797344
+      },
+      "crb_kappa": {
+        "alpha_synthetic": 0.00012292410534555252,
+        "body_coverage": 0.03508771929824561,
+        "case_coverage": 0.0,
+        "median_bound_mm": 0.15985258855384038
+      }
+    }
+  },
+  "synthetic_chosen_predictor": "map_spectral"
+}
