@@ -1,0 +1,49 @@
+{
+  "n_cases": 30,
+  "n_body_rows": 530,
+  "light_real/1v_AP": {
+    "n": 106,
+    "median_true_mtre": 4.0957024303179255,
+    "map_white_raw_coverage": 0.8867924528301887,
+    "map_kappa_raw_coverage": 1.0,
+    "map_spectral_raw_coverage": 0.8584905660377359,
+    "crb_white_raw_coverage": 0.8679245283018868,
+    "crb_kappa_raw_coverage": 0.9716981132075472
+  },
+  "light_real/2v_a": {
+    "n": 106,
+    "median_true_mtre": 0.9862260014682076,
+    "map_white_raw_coverage": 0.8113207547169812,
+    "map_kappa_raw_coverage": 1.0,
+    "map_spectral_raw_coverage": 0.6698113207547169,
+    "crb_white_raw_coverage": 0.7735849056603774,
+    "crb_kappa_raw_coverage": 0.9528301886792453
+  },
+  "light_real/2v_b": {
+    "n": 106,
+    "median_true_mtre": 0.9185652610618613,
+    "map_white_raw_coverage": 0.7547169811320755,
+    "map_kappa_raw_coverage": 1.0,
+    "map_spectral_raw_coverage": 0.5660377358490566,
+    "crb_white_raw_coverage": 0.6415094339622641,
+    "crb_kappa_raw_coverage": 0.9716981132075472
+  },
+  "light_real/3v_clin": {
+    "n": 106,
+    "median_true_mtre": 0.6442069869346922,
+    "map_white_raw_coverage": 0.7924528301886793,
+    "map_kappa_raw_coverage": 0.9905660377358491,
+    "map_spectral_raw_coverage": 0.6226415094339622,
+    "crb_white_raw_coverage": 0.7452830188679245,
+    "crb_kappa_raw_coverage": 0.9433962264150944
+  },
+  "light_real/3v_rand": {
+    "n": 106,
+    "median_true_mtre": 0.8364253394144106,
+    "map_white_raw_coverage": 0.7264150943396226,
+    "map_kappa_raw_coverage": 1.0,
+    "map_spectral_raw_coverage": 0.5566037735849056,
+    "crb_white_raw_coverage": 0.660377358490566,
+    "crb_kappa_raw_coverage": 0.9622641509433962
+  }
+}

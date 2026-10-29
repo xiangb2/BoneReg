@@ -1,0 +1,24 @@
+run: results/m7_calibration
+out: results/m7_calibration_analysis
+condition: light_real
+folds: 5
+min_views: 2
+maha: 4.1
+amb_mm: 2.0
+flag_alpha: 4.0
+amb_grid:
+- 2.995732273553991
+- 4
+- 5
+- 6
+- 8
+- 10
+- 12
+- 15
+- 20
+- 30
+max_false_flag: 0.02
+gross_mm: 5.0
+threshold_mm: 2.0
+n_boot: 2000
+seed: 0
