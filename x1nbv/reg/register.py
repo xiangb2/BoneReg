@@ -276,6 +276,7 @@ class RegConfig:
     trust_trans_mm: float = 20.0  # per-body Adam trust radius at the coarsest scale (x coarsest/current); 0 = off
     obs_ratio: float = 1e-2  # search skips translation axes whose information < obs_ratio x the body's largest
     trust_rot_deg: float = 30.0
+    select: str = "data"  # start selection: "data" (lowest 128 px data loss) or "map" (lowest MAP objective; needs a prior)
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -538,8 +539,25 @@ def register(
             stages.append({"scale": s, **info})
         runs.append({"T": T, "loss": stages[-1]["loss"], "stages": stages, "search": use_search})
     best = min(range(len(runs)), key=lambda i: runs[i]["loss"])
+    sel: dict = {}
+    if cfg.select == "map" and prior is not None and len(runs) > 1:
+        # MAP objective sum_v L_v / tau + prior at each start's result (128 px data loss; tau at the
+        # data-best start, as the polish would estimate it): the estimator is MAP, so the start is too
+        from ..fisher.predict import data_terms, estimate_tau, residual_model
+
+        r.set_intrinsics(intr_full.resized(fine))
+        Tb = runs[best]["T"]
+        with torch.no_grad():
+            xb = r(rt_inv, Tb)
+        terms_b = data_terms(flat(jacobian_fd(r, rt_inv, Tb)), xb[:, 0], residual_model(xb[:, 0], pyramid[fine].to(dev)[:, 0]), loss)
+        tau_sel = estimate_tau(terms_b.H, terms_b.V["spectral"])
+        pr = prior.to(dev)
+        objs = [float(u["loss"]) / tau_sel + float(pr.neg_log(u["T"])) for u in runs]
+        sel = {"best_start_data": best, "select_tau": tau_sel, "start_objectives": objs}
+        best = min(range(len(runs)), key=lambda i: objs[i])
     T_hat = runs[best]["T"]
     info: dict = {
+        **sel,
         "best_start": best,
         "start_used_search": [u["search"] for u in runs],
         "start_eigenvalues": start_lams,

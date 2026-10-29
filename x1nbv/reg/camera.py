@@ -189,4 +189,5 @@ def register_untracked(
         rounds_info.append({"camera": ci, "bodies": {k: v for k, v in bi.items() if k != "start_poses"}})
     C, ci = register_cameras(r, intr_full, rt_plan, pyramid, T, C, loss, cfg, cam_prior, tau)
     rounds_info.append({"camera": ci})
-    return T, C, {"rounds": rounds_info, "tau": tau, "polish": bi.get("polish", {}), "best_start": bi.get("best_start")}
+    return T, C, {"rounds": rounds_info, "tau": tau, "polish": bi.get("polish", {}), "best_start": bi.get("best_start"),
+                  "starts": bi.get("starts"), "start_poses": bi.get("start_poses")}  # last body step's starts

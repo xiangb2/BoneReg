@@ -105,3 +105,64 @@ def test_toy_scene_depth_sanity_and_second_view():
     assert stats.spearmanr(sep, crit).statistic < -0.6  # the further from AP, the better (mostly)
     # with depth resolved, the predicted worst-body error drops a lot
     assert float(crit.min()) < 0.2 * float(body_rms(S[None], st.M).max())
+
+
+class _ToyMeasurement:
+    """Renders the toy scene at the truth with small seeded noise per view (deterministic per view)."""
+
+    def __init__(self, r, intr, iso, sid, T_gt, sizes):
+        self.r, self.intr, self.iso, self.sid, self.T_gt, self.sizes = r, intr, iso, sid, T_gt, sizes
+
+    def pyramid(self, view):
+        rt = torch.from_numpy(candidate_rt_inv([view], self.iso, self.sid)).to(DEV)
+        g = torch.Generator(device=DEV).manual_seed(int(1000 + 10 * view[0] + view[1]))
+        out = {}
+        with torch.no_grad():
+            for s in self.sizes:
+                self.r.set_intrinsics(self.intr.resized(s))
+                x = self.r(rt, self.T_gt).double()
+                out[s] = (x + 0.01 * x.std() * torch.randn(x.shape, generator=g, dtype=f64, device=DEV)).cpu()
+        return out
+
+
+def test_loop_path_cache_shares_and_reproduces_shots():
+    import dataclasses
+
+    import pytest
+
+    from x1nbv.plan.loop import LoopConfig, PathCache, TrajectoryContext, run_trajectory
+    from x1nbv.reg.pose import fragment_poses
+    from x1nbv.reg.register import RegConfig
+    from x1nbv.scene.targets import surface_points
+
+    vol, lab = phantom(True, blur=1.0)
+    dec = decompose(vol, lab, explicit_body_plan({"b2": [2], "b3": [3]}, static_labels=[1]))
+    intr = small_detector(32, 128.0)
+    iso, sid = vol.center(), 600.0
+    r = MultiBodyRenderer(dec, intr, device=DEV, backend=BACKEND, supersample=2)
+    r64 = MultiBodyRenderer(dec, intr, device=DEV, dtype=f64, backend="torch", supersample=2)
+    piv = torch.from_numpy(dec.pivots())
+    xi_gt = torch.tensor([[0.03, -0.02, 0.01, 1.5, -1.0, 0.5], [-0.02, 0.03, 0.0, -1.0, 1.5, -1.0]], dtype=f64)
+    T_gt = fragment_poses(xi_gt, piv).to(DEV)
+    I = torch.eye(4, dtype=f64, device=DEV).repeat(2, 1, 1)
+    q = [torch.from_numpy(surface_points(f.mask, 100, seed=0)).to(DEV) for f in dec.fragments]
+    prior = PosePrior(I.clone(), piv.to(DEV), math.radians(5), 10.0)
+    reg_cfg = RegConfig(scales=(16, 32), n_starts=2, search_cycles=1, search_half_mm=6.0, search_step_mm=2.0)
+    meas = _ToyMeasurement(MultiBodyRenderer(dec, intr, device=DEV, backend=BACKEND, supersample=2), intr, iso, sid, T_gt, [16, 32])
+    ctx = TrajectoryContext(r, r64, intr, iso, sid, I, T_gt, q, prior, GMNCC(standardize=True), reg_cfg, meas)
+    cfg = LoopConfig(budget=2, alpha=1.0, n_mc=500, candidates=grid_angles(45, 15))
+    cache = PathCache()
+    rows = {p: run_trajectory(ctx, cfg, p, np.random.default_rng(0), cache=cache) for p in ("minimax", "fixed", "max_angle")}
+    second = {tuple(rr[1]["views"][1]) for rr in rows.values()}
+    assert cache.misses == 1 + len(second) and cache.hits == 2  # shot 1 computed once
+    assert not rows["minimax"][0]["cached"] and rows["fixed"][0]["cached"] and rows["max_angle"][0]["cached"]
+    shared = ("true_mtre", "case_bound", "bound", "maha", "start_losses", "start_dist", "fp_corr")
+    for p in ("fixed", "max_angle"):
+        assert all(rows[p][0][k] == rows["minimax"][0][k] for k in shared)
+    # a fresh cache reproduces the shot (the bounds are seeded by the path, not the policy)
+    again = run_trajectory(ctx, dataclasses.replace(cfg, budget=1), "random", np.random.default_rng(5), cache=PathCache())[0]
+    assert again["case_bound"] == pytest.approx(rows["minimax"][0]["case_bound"], rel=1e-6)
+    r0 = rows["minimax"][0]
+    assert len(r0["start_losses"]) == 2 and len(r0["start_dist"]) == 2 and len(r0["start_dist"][0]) == 2
+    assert min(r0["fp_corr"]) > 0.9, r0["fp_corr"]  # near the truth the footprints match
+    assert rows["fixed"][1]["views"][1] == list(FIXED_PROTOCOL[1][1])

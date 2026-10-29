@@ -128,3 +128,30 @@ def test_adam_trust_region_bounds_each_body_step():
     ang = torch.arccos(((torch.diagonal(T[:, :3, :3] @ T0[:, :3, :3].transpose(1, 2), dim1=1, dim2=2).sum(1) - 1) / 2).clamp(-1, 1))
     assert float(ang.max()) <= np.deg2rad(2.0) + 1e-9
     assert info["n_at_trust_bound"] >= 1  # the truth is outside the region, so the bound is active
+
+
+def test_map_start_selection_picks_the_lowest_map_objective():
+    import math
+
+    from x1nbv.reg.prior import PosePrior
+
+    vol, dec, intr, rt, q = _scene()
+    rt = rt.to(DEV)
+    piv = torch.from_numpy(dec.pivots())
+    xi_gt = torch.tensor([[0.05, -0.03, 0.02, 2.0, -1.5, 1.0], [-0.04, 0.06, 0.0, -1.0, 2.0, -2.5]], dtype=torch.float64)
+    T_gt = fragment_poses(xi_gt, piv).to(DEV)
+    I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(2, 1, 1)
+    r = MultiBodyRenderer(dec, intr.resized(32), device=DEV, backend=BACKEND, supersample=2)
+    r64 = MultiBodyRenderer(dec, intr.resized(32), device=DEV, dtype=torch.float64, backend="torch", supersample=2)
+    pyr = {}
+    with torch.no_grad():
+        for s in (16, 32):
+            r.set_intrinsics(intr.resized(s))
+            pyr[s] = r(rt, T_gt).double()
+    prior = PosePrior(I.clone(), piv.to(DEV), math.radians(5), 10.0)
+    cfg = RegConfig(scales=(16, 32), n_starts=2, search_cycles=1, search_half_mm=6.0, search_step_mm=2.0, select="map")
+    qd = [x.to(DEV) for x in q]
+    T_hat, info = register(r, intr, rt, pyr, I, GMNCC(standardize=True), cfg, qd, r_polish=r64, prior=prior)
+    objs = info["start_objectives"]
+    assert len(objs) == 2 and info["best_start"] == int(np.argmin(objs)) and info["select_tau"] > 0
+    assert max(float(pose_tre(T_hat[k], T_gt[k], qd[k]).mean()) for k in range(2)) < 0.1

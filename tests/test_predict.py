@@ -198,6 +198,16 @@ def test_fixed_extras_renderer_matches_the_full_renderer():
         a = fx(rt, T0)
         b = torch.cat([full(rt[v : v + 1], torch.stack([T0[0], P[v]])) for v in range(2)])
     assert torch.allclose(a, b, rtol=1e-10, atol=1e-12)
+    # the same through a camera -> pose lookup, with the views in another order (real-view planning)
+    from experiments.m7_deepfluoro_planning import ViewTable
+
+    table = ViewTable({7: rt[0].cpu(), 3: rt[1].cpu()}, {7: P[0][None].cpu(), 3: P[1][None].cpu()})
+    fx.fixed_poses, fx.fixed_lookup = None, table.lookup
+    with torch.no_grad():
+        c = fx(table.cameras([7, 3]), T0)
+        d = fx(table.cameras([3]), T0)
+    assert torch.allclose(c, b, rtol=1e-10, atol=1e-12) and torch.allclose(d, b[1:], rtol=1e-10, atol=1e-12)
+    assert abs(table.angle(7, 3) - 40.0) < 1e-6
 
 
 def test_body_by_body_gradient_equals_joint_autograd():

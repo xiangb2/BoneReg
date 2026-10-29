@@ -90,6 +90,14 @@ Always load through `x1nbv.io.deepfluoro_xvr` / `deepfluoro_h5`; never re-derive
 - **Key M6 finding**: with synthetic per-view precision (about 10x better than real images) almost any second view certifies at 2 mm (all policies tie); at the real-image alpha only 38-98% of second views certify at 2 mm and 0-71% at 1 mm (`results/m6_view_landscape`). Planning experiments need realistic per-view uncertainty.
 - Float64 torch-backend renders are chunked by views (`MultiBodyRenderer.max_samples_torch`); the polish gradient is chunked by bodies and views. 6-view registrations peak at about 4 GB.
 
+## Realistic uncertainty, untracked C-arm, study drivers (M7; read module docstrings)
+- `render.realistic_noise.RealisticNoise`: stationary Gaussian field with the real DeepFluoro residual's radial autocorrelation (`results/m7_real_residuals/summary.json`), variance A * c(0) * var(y) (real rel_var median 0.146; A = 1 matches it in variance). Generator calibrated by fixed-point iteration (mean removal biases the measured correlation). `NoisyMeasurement(base, noise, seed)` adds it per view (seeded by view) at 128 px, area-downsampled for coarser scales.
+- Untracked C-arm (`reg.camera`): per-view scene motion C_v about the isocenter, executed camera inv(C_v) @ rt_plan, `CameraPrior`, `register_untracked` alternates camera and body steps. `plan.info` marginalizes cameras (joint J with camera columns; candidates by Schur complement). Repositioning error: `plan.measure.execution_error` (deterministic per view) rendered by `LightMeasurement(execution=...)`.
+- `plan.loop.PathCache`: a shot's result depends only on the ordered acquired views, so it is computed once per path and shared by all policies (shot 1 always); MC bounds are seeded by the path. Candidate Hessians for ALL candidates are cached per path (shared by the information policies). Contexts can use non-angle view ids (`view_rt`, `view_angle`; DeepFluoro real views), with `FixedExtrasRenderer.fixed_lookup` mapping cameras to per-view femur poses.
+- Per-shot rows also log wrong-basin diagnostics: `start_losses`, `start_dist` (per start, per body distance to the selected start), `fp_corr` (footprint gradient correlation).
+- Drivers: `experiments/m7_study.py` (synthetic, resumable per case, `--resume` requires the same commit and config), `m7_deepfluoro_planning.py` (real views, LOSO alpha), `m7_analysis.py` (offline certification at any threshold, paired stats, coverage, detector AUC).
+- **Key M7 finding so far** (`results/m7_realism_check`): at A = 0.5-1, large bodies (> 100 cm^3) register to 0.1-1 mm, but 10-30 cm^3 pieces often end 10-70 mm off even with 3 views (wrong basins); at A = 0 (M6) they registered to < 0.3 mm.
+
 ## Data
 - See `data/README.md`. Never commit data or derived images. `.pt` files from downloads: load with `torch.load(..., weights_only=True)`.
 - `data/xvr-data/deepfluoro/subjectNN/` (HF `eigenvivek/xvr-data`, CC BY-NC-ND 4.0).

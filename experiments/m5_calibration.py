@@ -124,6 +124,7 @@ def main() -> None:
     ap.add_argument("--deepdrr-step", type=float, default=0.1)
     ap.add_argument("--noise-amplitude", type=float, default=1.0, help="light_real: realistic noise amplitude A")
     ap.add_argument("--residuals", default="results/m7_real_residuals/summary.json")
+    ap.add_argument("--select", choices=["data", "map"], default="data", help="registration start selection")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gpu-mem-fraction", type=float, default=0.85,
                     help="cap the caching allocator: on WSL2 a full GPU spills into system RAM and slows 10x")
@@ -135,7 +136,7 @@ def main() -> None:
         args.sid = geo["per_subject_median_of_source_to_pelvis_centroid"]
     split = yaml.safe_load(Path("configs/splits/pengwin.yaml").read_text(encoding="utf-8"))
     candidates = args.cases if args.cases else split[args.split]
-    reg_cfg = RegConfig()
+    reg_cfg = RegConfig(select=args.select)
     out = start_run(args.out, vars(args) | {"reg_config": reg_cfg.to_dict(), "candidates": candidates, "view_sets": VIEW_SETS}, seed=args.seed)
     run_cache = Path(args.cache) / Path(args.out).name
     loss = GMNCC(standardize=True)

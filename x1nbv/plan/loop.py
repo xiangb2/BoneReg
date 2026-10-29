@@ -22,26 +22,43 @@ repositioning error (`ctx.execution(view)` = the executed scene motion C_true, k
 untracked (`cfg.tracked = False`): the registration starts from the planned pose and estimates each view's
 camera correction (x1nbv.reg.camera.register_untracked); the posterior and the candidate predictions
 marginalize the cameras (x1nbv.plan.info). The estimated cameras of earlier views warm-start later shots.
+
+Shared work (`PathCache`): a shot's result depends only on the ordered list of acquired views (it fixes
+the images, the warm start and the estimated cameras), so it is computed once per path and reused by
+every policy that reaches the same path (all policies share shot 1). The Monte-Carlo bounds are seeded
+by the path, not by the policy, so a reused result is identical to a recomputed one. The candidate
+Hessians at a path's estimate are cached too (shared by all information-based policies).
+
+Views are C-arm angle pairs (orbital, angular) by default. A context can instead use other view ids
+(e.g. the real views of a DeepFluoro specimen) by giving `view_rt` (views -> cameras) and `view_angle`
+(angle between two views' beams); the "fixed" policy needs angle-pair views.
+
+Per-body diagnostics for a wrong-basin detector (evaluated offline): `start_losses` (final 128 px data
+loss of each registration start) and `start_dist` (per start, per body mean TRE between that start's
+result and the selected start's), and `fp_corr` (per body, gradient correlation between the render at
+the estimate and the measurement inside the body's projected footprint, footprint-weighted over views).
 """
 
 from __future__ import annotations
 
 import time
+import zlib
 from dataclasses import dataclass, field
 from typing import Callable, Protocol
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 
 from ..fisher.predict import tre_bounds
 from ..fisher.tre import pose_tre
-from ..reg.losses import sobel
 from ..geometry import invert_rigid
 from ..reg.camera import camera_params, corrected, register_untracked
+from ..reg.losses import global_standardize, sobel
 from ..reg.register import RegConfig, register
 from ..render.multibody import MultiBodyRenderer
-from .candidates import FIXED_PROTOCOL, candidate_rt_inv, min_angle_to
-from .info import candidate_hessians, criteria, posterior_state, predicted_covariances
+from .candidates import FIXED_PROTOCOL, candidate_rt_inv, view_angle_deg
+from .info import PosteriorState, candidate_hessians, criteria, posterior_state, predicted_covariances
 
 INFO_POLICIES = ("minimax", "aopt", "dopt", "eopt", "eig_full", "eig_diag")
 f64 = torch.float64
@@ -63,6 +80,7 @@ class LoopConfig:
     candidates: list[tuple[float, float]] = field(default_factory=list)
     tracked: bool = True
     untracked_rounds: int = 2
+    mc_seed: int = 0  # Monte-Carlo bounds: seeded by (mc_seed, path)
 
 
 @dataclass
@@ -81,110 +99,218 @@ class TrajectoryContext:
     measure: Measurement
     cam_prior: object = None  # x1nbv.reg.camera.CameraPrior (untracked)
     execution: Callable | None = None  # view -> executed scene motion C_true (4, 4) (repositioning error)
+    view_rt: Callable | None = None  # list of views -> (V, 4, 4) camera-to-world; default: C-arm angle pairs
+    view_angle: Callable | None = None  # (view, view) -> angle between the beams (deg); default: C-arm angle pairs
+
+    def rt(self, views: list) -> torch.Tensor:
+        if self.view_rt is not None:
+            return self.view_rt(list(views)).to(self.r32.device, f64)
+        return torch.from_numpy(candidate_rt_inv(list(views), self.isocenter, self.sid)).to(self.r32.device)
+
+    def min_angle(self, v, acquired: list) -> float:
+        f = self.view_angle or view_angle_deg
+        return min(f(v, a) for a in acquired) if acquired else 180.0
 
 
-def choose(policy: str, state, ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T: torch.Tensor,
-           rng: np.random.Generator, shot: int) -> tuple[tuple[float, float] | None, dict]:
-    """Next view (None: the policy has no further view) and selection info."""
-    remaining = [v for v in cfg.candidates if min_angle_to(v, acquired) > 1e-6]
+@dataclass
+class ShotResult:
+    T: torch.Tensor  # (K, 4, 4) estimate after this shot
+    C: dict  # view -> estimated camera correction (untracked; empty when tracked)
+    state: PosteriorState
+    row: dict  # logged fields of the shot (no policy-specific fields)
+    seconds: float  # compute time when it was first evaluated
+
+
+class PathCache:
+    """Per-case cache keyed by the ordered tuple of acquired views (see the module docstring)."""
+
+    def __init__(self) -> None:
+        self.shots: dict[tuple, ShotResult] = {}
+        self.hv: dict[tuple, torch.Tensor] = {}
+        self.hits = 0
+        self.misses = 0
+
+
+def norm_view(v):
+    return (float(v[0]), float(v[1])) if isinstance(v, (tuple, list)) else int(v)
+
+
+def path_key(acquired: list) -> tuple:
+    return tuple(norm_view(v) for v in acquired)
+
+
+def _path_seed(base: int, key: tuple) -> int:
+    return (zlib.crc32(repr(key).encode()) + 1_000_003 * base) % 2**31
+
+
+def footprint_correlation(r: MultiBodyRenderer, rt: torch.Tensor, T: torch.Tensor, x: torch.Tensor, y: torch.Tensor,
+                          rel_thresh: float = 0.05, dilate: int = 2) -> list[float]:
+    """Per body: gradient correlation sum(gx . gy) / sqrt(sum |gx|^2 sum |gy|^2) between the render x and
+    the measurement y (both (V, H, W), globally standardized per view) inside the body's projected
+    footprint (its own render > rel_thresh x its max, dilated by `dilate` px), pooled over views.
+    NaN when the body has no footprint on any view."""
+    gx = sobel(global_standardize(x[:, None].to(f64)))
+    gy = sobel(global_standardize(y[:, None].to(f64)))
+    out = []
+    with torch.no_grad():
+        for k in range(r.n_bodies):
+            f = r.render_fragment(k, rt, T[k]).to(f64)  # (V, 1, H, W)
+            m = (f > rel_thresh * f.amax(dim=(-2, -1), keepdim=True).clamp(min=1e-12)).to(f64)
+            if dilate > 0:
+                m = F.max_pool2d(m, 2 * dilate + 1, stride=1, padding=dilate)
+            num = float((m * (gx * gy).sum(1, keepdim=True)).sum())
+            den = float((m * (gx**2).sum(1, keepdim=True)).sum() * (m * (gy**2).sum(1, keepdim=True)).sum()) ** 0.5
+            out.append(num / den if den > 0 else float("nan"))
+    return out
+
+
+def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_warm: torch.Tensor, C_prev: dict) -> ShotResult:
+    """Register all acquired views (warm start T_warm, cameras C_prev), posterior, bounds, diagnostics."""
+    t_start = time.perf_counter()
+    K = T_warm.shape[0]
+    dev = ctx.r32.device
+    sizes = list(ctx.reg_cfg.scales)
+    key = path_key(acquired)
+    t0 = time.perf_counter()
+    pyrs = [ctx.measure.pyramid(v) for v in acquired]
+    pyr = {s: torch.cat([p[s] for p in pyrs]).to(dev) for s in sizes}
+    rt_plan = ctx.rt(list(key))
+    C_true = None
+    if ctx.execution is not None:
+        C_true = torch.stack([torch.as_tensor(ctx.execution(v), dtype=f64, device=dev) for v in key])
+    ctx.r32.set_intrinsics(ctx.intr_full.resized(sizes[-1]))
+    extra: dict = {}
+    C_new: dict = {}
+    if cfg.tracked:
+        rt = rt_plan if C_true is None else invert_rigid(C_true) @ rt_plan  # the executed pose is known
+        T, info = register(ctx.r32, ctx.intr_full, rt, pyr, T_warm, ctx.loss, ctx.reg_cfg, ctx.targets_ref, r_polish=ctx.r64, prior=ctx.prior)
+    else:
+        I4 = torch.eye(4, dtype=f64, device=dev)
+        C0 = torch.stack([C_prev.get(v, I4) for v in key])
+        T, C, info = register_untracked(ctx.r32, ctx.intr_full, rt_plan, pyr, T_warm, C0, ctx.loss, ctx.reg_cfg, ctx.targets_ref,
+                                        ctx.cam_prior, r_polish=ctx.r64, prior=ctx.prior, rounds=cfg.untracked_rounds)
+        C_new = {v: C[i] for i, v in enumerate(key)}
+        rt = corrected(rt_plan, C)
+        if C_true is not None:  # estimated vs executed camera, as a scene motion about the pivot
+            d = camera_params(C @ invert_rigid(C_true), ctx.cam_prior.pivot.to(dev))
+            extra.update({"cam_rot_err_deg": torch.rad2deg(d[:, :3].norm(dim=1)).tolist(), "cam_trans_err_mm": d[:, 3:].norm(dim=1).tolist()})
+    t_reg = time.perf_counter() - t0
+    # wrong-basin diagnostics from the registration starts (pre-polish poses)
+    sp, best = info.get("start_poses"), info.get("best_start")
+    if sp is not None and best is not None:
+        extra["start_losses"] = [float(s["loss"]) for s in info["starts"]]
+        extra["start_dist"] = [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), ctx.targets_ref[k]).mean()) for k in range(K)]
+                               for j in range(len(sp))]
+        extra["best_start"] = int(best)
+    t0 = time.perf_counter()
+    tau = info["polish"]["tau"]
+    with torch.no_grad():
+        x = ctx.r64(rt, T)[:, 0]
+    y = pyr[sizes[-1]][:, 0]
+    state = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref,
+                            cam_prior=None if cfg.tracked else ctx.cam_prior)
+    Sig = state.body_covariance()
+    gen = torch.Generator().manual_seed(_path_seed(cfg.mc_seed, key))
+    b = tre_bounds(Sig, state.targets, state.pivots, n_mc=cfg.n_mc, generator=gen)
+    maha = ctx.prior.mahalanobis(T).tolist()
+    plausible = max(maha) <= cfg.maha_threshold
+    certified = b["case_bound"] <= cfg.threshold_mm and plausible
+    true = [float(pose_tre(T[k], ctx.T_gt[k], ctx.targets_ref[k]).mean()) for k in range(K)]
+    # depth sanity: largest translation uncertainty of each body vs the first view's ray through it
+    src = rt[0, :3, 3]
+    weak = []
+    for k in range(K):
+        _, U = torch.linalg.eigh(Sig[6 * k + 3 : 6 * k + 6, 6 * k + 3 : 6 * k + 6])
+        ray = state.pivots[k] - src
+        weak.append(float(torch.rad2deg(torch.arccos(((U[:, -1] @ ray).abs() / ray.norm()).clamp(max=1.0)))))
+    extra["fp_corr"] = footprint_correlation(ctx.r32, rt, T, x, y)
+    t_post = time.perf_counter() - t0
+    row = {"shot": len(key), "view": key[-1], "views": [list(v) if isinstance(v, tuple) else v for v in key], "true_mtre": true, "true_max": max(true),
+           "bound": b["bound"], "case_bound": b["case_bound"], "pred_rms": b["rms_tre"], "maha": maha,
+           "plausible": plausible, "certified": certified, "tau": tau, "rel_var": state.rel_var,
+           "pred_rms_max": max(b["rms_tre"]), "weak_dir_angle_to_first_ray_deg": weak,
+           "reg_seconds": t_reg, "post_seconds": t_post, **extra}
+    torch.cuda.empty_cache()
+    return ShotResult(T, C_new, state, row, time.perf_counter() - t_start)
+
+
+def all_candidate_hessians(ctx: TrajectoryContext, cfg: LoopConfig, res: ShotResult) -> torch.Tensor:
+    """(N, 6K, 6K) candidate Hessians for every view in cfg.candidates at the shot's estimate."""
+    rt_c = ctx.rt(cfg.candidates)
+    cam = None if cfg.tracked else ctx.cam_prior
+    return candidate_hessians(ctx.r32, rt_c, res.T, ctx.loss, res.state.rel_var, cam_prior=cam, tau=res.state.tau)
+
+
+def choose(policy: str, res: ShotResult, ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, rng: np.random.Generator,
+           shot: int, hv_all: Callable[[], torch.Tensor] | None = None) -> tuple[tuple[float, float] | None, dict]:
+    """Next view (None: the policy has no further view) and selection info. `hv_all()` returns the
+    candidate Hessians of all of cfg.candidates (cached by the caller); computed here when None."""
+    idx = [i for i, v in enumerate(cfg.candidates) if norm_view(v) not in set(path_key(acquired))]
+    remaining = [cfg.candidates[i] for i in idx]
     if policy == "fixed":
         return (FIXED_PROTOCOL[shot][1] if shot < len(FIXED_PROTOCOL) else None), {}
     if policy == "random":
         return remaining[int(rng.integers(len(remaining)))], {}
     if policy == "max_angle":
-        sep = np.array([min_angle_to(v, acquired) for v in remaining])
+        sep = np.array([ctx.min_angle(v, acquired) for v in remaining])
         return remaining[int(np.argmax(sep))], {"min_angle": float(sep.max())}
-    dev = ctx.r32.device
-    rt_c = torch.from_numpy(candidate_rt_inv(remaining, ctx.isocenter, ctx.sid)).to(dev)
+    T = res.T
     if policy == "gradient":
-        ok = [i for i, v in enumerate(remaining) if min_angle_to(v, acquired) >= cfg.min_sep_gradient]
+        ok = [v for v in remaining if ctx.min_angle(v, acquired) >= cfg.min_sep_gradient]
+        rt_c = ctx.rt(ok)
         with torch.no_grad():
             sc = []
             for i in range(0, len(ok), 64):
-                x = ctx.r32(rt_c[ok[i : i + 64]], T)
+                x = ctx.r32(rt_c[i : i + 64], T)
                 x = (x - x.mean((-2, -1), keepdim=True)) / x.std((-2, -1), keepdim=True)
                 sc.append(sobel(x).norm(dim=1).mean((-2, -1)))  # (B, 2, H, W) -> (B,)
             sc = torch.cat(sc)
-        return remaining[ok[int(torch.argmax(sc))]], {"score": float(sc.max())}
+        return ok[int(torch.argmax(sc))], {"score": float(sc.max())}
     if policy in INFO_POLICIES:
-        cam = None if cfg.tracked else ctx.cam_prior
-        Hv = candidate_hessians(ctx.r32, rt_c, T, ctx.loss, state.rel_var, cam_prior=cam, tau=state.tau)
-        Sig = predicted_covariances(state, Hv)
-        crit = criteria(Sig, state, Hv)
+        Hall = hv_all() if hv_all is not None else all_candidate_hessians(ctx, cfg, res)
+        Hv = Hall[torch.as_tensor(idx, device=Hall.device)]
+        Sig = predicted_covariances(res.state, Hv)
+        crit = criteria(Sig, res.state, Hv)
         j = int(torch.argmin(crit[policy]))
         return remaining[j], {"criterion": float(crit[policy][j]), "pred_minimax": float(crit["minimax"][j])}
     raise ValueError(policy)
 
 
 def run_trajectory(ctx: TrajectoryContext, cfg: LoopConfig, policy: str, rng: np.random.Generator,
-                   log: Callable[[dict], None] | None = None) -> list[dict]:
+                   log: Callable[[dict], None] | None = None, cache: PathCache | None = None) -> list[dict]:
+    cache = cache if cache is not None else PathCache()
     acquired = [cfg.first_view]
     T = ctx.T_start.clone()
     C_prev: dict = {}
     rows = []
-    K = T.shape[0]
-    dev = ctx.r32.device
-    sizes = list(ctx.reg_cfg.scales)
     for shot in range(1, cfg.budget + 1):
-        t0 = time.perf_counter()
-        pyrs = [ctx.measure.pyramid(v) for v in acquired]
-        pyr = {s: torch.cat([p[s] for p in pyrs]).to(dev) for s in sizes}
-        rt_plan = torch.from_numpy(candidate_rt_inv(acquired, ctx.isocenter, ctx.sid)).to(dev)
-        C_true = None
-        if ctx.execution is not None:
-            C_true = torch.stack([torch.as_tensor(ctx.execution(v), dtype=f64, device=dev) for v in acquired])
-        ctx.r32.set_intrinsics(ctx.intr_full.resized(sizes[-1]))
-        cam_err = None
-        if cfg.tracked:
-            rt = rt_plan if C_true is None else invert_rigid(C_true) @ rt_plan  # the executed pose is known
-            T, info = register(ctx.r32, ctx.intr_full, rt, pyr, T, ctx.loss, ctx.reg_cfg, ctx.targets_ref, r_polish=ctx.r64, prior=ctx.prior)
+        key = path_key(acquired)
+        hit = key in cache.shots
+        if hit:
+            res = cache.shots[key]
+            cache.hits += 1
         else:
-            I4 = torch.eye(4, dtype=f64, device=dev)
-            C0 = torch.stack([C_prev.get(v, I4) for v in acquired])
-            T, C, info = register_untracked(ctx.r32, ctx.intr_full, rt_plan, pyr, T, C0, ctx.loss, ctx.reg_cfg, ctx.targets_ref,
-                                            ctx.cam_prior, r_polish=ctx.r64, prior=ctx.prior, rounds=cfg.untracked_rounds)
-            C_prev = {v: C[i] for i, v in enumerate(acquired)}
-            rt = corrected(rt_plan, C)
-            if C_true is not None:  # estimated vs executed camera, as a scene motion about the pivot
-                d = camera_params(C @ invert_rigid(C_true), ctx.cam_prior.pivot.to(dev))
-                cam_err = {"cam_rot_err_deg": torch.rad2deg(d[:, :3].norm(dim=1)).tolist(), "cam_trans_err_mm": d[:, 3:].norm(dim=1).tolist()}
-        t_reg = time.perf_counter() - t0
-        t0 = time.perf_counter()
-        tau = info["polish"]["tau"]
-        with torch.no_grad():
-            x = ctx.r64(rt, T)[:, 0]
-        state = posterior_state(ctx.r32, x, pyr[sizes[-1]][:, 0], rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref,
-                                cam_prior=None if cfg.tracked else ctx.cam_prior)
-        Sig = state.body_covariance()
-        gen = torch.Generator().manual_seed(int(rng.integers(2**31)))
-        b = tre_bounds(Sig, state.targets, state.pivots, n_mc=cfg.n_mc, generator=gen)
-        maha = ctx.prior.mahalanobis(T).tolist()
-        plausible = max(maha) <= cfg.maha_threshold
-        certified = b["case_bound"] <= cfg.threshold_mm and plausible
-        true = [float(pose_tre(T[k], ctx.T_gt[k], ctx.targets_ref[k]).mean()) for k in range(K)]
-        # depth sanity: largest translation uncertainty of each body vs the first view's ray through it
-        src = rt[0, :3, 3]
-        weak = []
-        for k in range(K):
-            _, U = torch.linalg.eigh(Sig[6 * k + 3 : 6 * k + 6, 6 * k + 3 : 6 * k + 6])
-            ray = state.pivots[k] - src
-            weak.append(float(torch.rad2deg(torch.arccos(((U[:, -1] @ ray).abs() / ray.norm()).clamp(max=1.0)))))
-        t_post = time.perf_counter() - t0
-        row = {"shot": shot, "view": acquired[-1], "views": list(acquired), "true_mtre": true, "true_max": max(true),
-               "bound": b["bound"], "case_bound": b["case_bound"], "pred_rms": b["rms_tre"], "maha": maha,
-               "plausible": plausible, "certified": certified, "tau": tau, "rel_var": state.rel_var,
-               "pred_rms_max": max(b["rms_tre"]), "weak_dir_angle_to_first_ray_deg": weak,
-               "reg_seconds": t_reg, "post_seconds": t_post, **(cam_err or {})}
-        torch.cuda.empty_cache()
+            res = evaluate_shot(ctx, cfg, acquired, T, C_prev)
+            cache.shots[key] = res
+            cache.misses += 1
+        T, C_prev = res.T, res.C
+        row = dict(res.row)
+        row["cached"] = hit
         if shot < cfg.budget:
             t0 = time.perf_counter()
-            nxt, sel = choose(policy, state, ctx, cfg, acquired, T, rng, shot)
+
+            def hv_all(key=key, res=res):
+                if key not in cache.hv:
+                    cache.hv[key] = all_candidate_hessians(ctx, cfg, res)
+                    torch.cuda.empty_cache()
+                return cache.hv[key]
+
+            nxt, sel = choose(policy, res, ctx, cfg, acquired, rng, shot, hv_all)
             row.update({"plan_seconds": time.perf_counter() - t0, "next_view": nxt, **{f"sel_{k}": v for k, v in sel.items()}})
-            torch.cuda.empty_cache()
         rows.append(row)
         if log:
             log(row)
         if shot >= cfg.budget or row.get("next_view") is None:
             break
-        acquired.append(row["next_view"])
+        acquired.append(norm_view(row["next_view"]))
     return rows

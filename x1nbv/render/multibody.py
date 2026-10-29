@@ -145,8 +145,10 @@ class FixedExtrasRenderer(MultiBodyRenderer):
     whose per-view ground-truth poses are known, while the pelvic pieces are registered).
 
     Set `fixed_poses` (E, V, 4, 4) for the current view set before rendering; E = number of fixed
-    bodies, V = the number of cameras passed to `render_background`. Everything that iterates over
-    `n_bodies` (registration, Jacobians, Fisher information) sees only the free bodies.
+    bodies, V = the number of cameras passed to `render_background`. Or set `fixed_lookup`, a function
+    cameras (V, 4, 4) -> (E, V, 4, 4), when the cameras vary between calls (e.g. planning over a set of
+    real views, each with its own fixed-body poses). Everything that iterates over `n_bodies`
+    (registration, Jacobians, Fisher information) sees only the free bodies.
     """
 
     def __init__(self, decomposition: Decomposition, intrinsics: Intrinsics, n_free: int, **kwargs) -> None:
@@ -156,6 +158,7 @@ class FixedExtrasRenderer(MultiBodyRenderer):
         self.n_free = int(n_free)
         self.pivots = self.pivots[: self.n_free].clone()
         self.fixed_poses: torch.Tensor | None = None
+        self.fixed_lookup = None  # optional: cameras (V, 4, 4) -> fixed poses (E, V, 4, 4)
 
     @property
     def n_bodies(self) -> int:
@@ -166,10 +169,11 @@ class FixedExtrasRenderer(MultiBodyRenderer):
         n_fixed = len(self.fragments) - self.n_free
         if n_fixed == 0:
             return bg
-        if self.fixed_poses is None or self.fixed_poses.shape[:2] != (n_fixed, rt_inv.shape[0]):
-            raise ValueError(f"fixed_poses must be ({n_fixed}, {rt_inv.shape[0]}, 4, 4) for this view set")
+        poses = self.fixed_lookup(rt_inv) if self.fixed_lookup is not None else self.fixed_poses
+        if poses is None or poses.shape[:2] != (n_fixed, rt_inv.shape[0]):
+            raise ValueError(f"fixed poses must be ({n_fixed}, {rt_inv.shape[0]}, 4, 4) for this view set")
         for e in range(n_fixed):
-            bg = bg + self.render_fragment(self.n_free + e, rt_inv, self.fixed_poses[e])
+            bg = bg + self.render_fragment(self.n_free + e, rt_inv, poses[e])
         return bg
 
 
