@@ -1,0 +1,322 @@
+{
+  "synthetic_chosen_predictor": "map_spectral",
+  "m5_deepfluoro": {
+    "run_commit": "91b62d5fd04cd986243980f8955040b9d132aa85",
+    "run_dirty": false,
+    "n_bodies": 114,
+    "true_mtre": {
+      "median": 0.44618628314886943,
+      "p90": 1.3505560555230571,
+      "max": 8.045038416527001
+    },
+    "true_mtre_by_n_views": {
+      "2": 0.5246461112599132,
+      "3": 0.38645739189084427
+    },
+    "true_mtre_by_subject": {
+      "1": 0.6676463436905877,
+      "2": 0.41328461513675874,
+      "3": 1.1838893203465777,
+      "4": 0.538831314344648,
+      "5": 0.3565675860496711,
+      "6": 0.39047904078203627
+    },
+    "landmark_tre_max_median": 0.611738835742664,
+    "gross_errors_gt_5mm": [
+      {
+        "subject": 4,
+        "set": 0,
+        "views": "[45, 44]",
+        "body_name": "hemipelvis_R",
+        "true_mtre": 8.045,
+        "map_spectral_bound": 17.567
+      }
+    ],
+    "map_white": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 0.8245614035087719,
+      "coverage_synthetic_alpha": 0.2982456140350877,
+      "alpha_synthetic": 0.14006959792270446,
+      "loso_coverage": 0.9298245614035088,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 1.5104423222932317,
+        "2": 1.5417930132265465,
+        "3": 1.51523871927027,
+        "4": 1.5293465684445098,
+        "5": 1.5417930132265465,
+        "6": 1.5193604322084235
+      },
+      "loso_median_bound_mm": 1.115523893474367,
+      "alpha_all": 1.5293465684445098,
+      "alpha_real_over_synthetic": 10.918476179880656,
+      "spearman_true_vs_bound": 0.49203944837083097,
+      "calibration_slope": 0.5408093190714616,
+      "calibration_intercept": -0.6967839290144547,
+      "loso_coverage_excluding_true_gt_5mm": 0.9292035398230089
+    },
+    "map_kappa": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 1.0,
+      "coverage_synthetic_alpha": 0.22807017543859648,
+      "alpha_synthetic": 0.0001032230090778669,
+      "loso_coverage": 0.9385964912280702,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 0.001900131881404694,
+        "2": 0.001900131881404694,
+        "3": 0.0017546743097430475,
+        "4": 0.0018868158694796424,
+        "5": 0.001900131881404694,
+        "6": 0.0015585196075382055
+      },
+      "loso_median_bound_mm": 1.2552379124106305,
+      "alpha_all": 0.0017911891025291654,
+      "alpha_real_over_synthetic": 17.352614678942086,
+      "spearman_true_vs_bound": 0.45206455924343375,
+      "calibration_slope": 0.5213799038153563,
+      "calibration_intercept": -2.499878956299147,
+      "loso_coverage_excluding_true_gt_5mm": 0.9380530973451328
+    },
+    "map_spectral": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 0.631578947368421,
+      "coverage_synthetic_alpha": 0.39473684210526316,
+      "alpha_synthetic": 0.4882113709480002,
+      "loso_coverage": 0.9473684210526315,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 3.656080088779101,
+        "2": 3.855484112526732,
+        "3": 3.5488555617283897,
+        "4": 3.654255476334766,
+        "5": 3.654255476334766,
+        "6": 3.654083372097744
+      },
+      "loso_median_bound_mm": 1.1533630225718994,
+      "alpha_all": 3.654255476334766,
+      "alpha_real_over_synthetic": 7.484986409142821,
+      "spearman_true_vs_bound": 0.4723314635183573,
+      "calibration_slope": 0.535659828164279,
+      "calibration_intercept": -0.4529677204341301,
+      "loso_coverage_excluding_true_gt_5mm": 0.9469026548672567
+    },
+    "crb_white": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 0.6754385964912281,
+      "coverage_synthetic_alpha": 0.2982456140350877,
+      "alpha_synthetic": 0.28102179851304315,
+      "loso_coverage": 0.9298245614035088,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 3.1886851110182737,
+        "2": 3.4342069995476576,
+        "3": 3.0728271552138935,
+        "4": 3.4342069995476576,
+        "5": 3.4342069995476576,
+        "6": 2.9376971841872286
+      },
+      "loso_median_bound_mm": 1.1576169899744169,
+      "alpha_all": 3.278234612697952,
+      "alpha_real_over_synthetic": 11.665410406039367,
+      "spearman_true_vs_bound": 0.498568275247565,
+      "calibration_slope": 0.5432021523953224,
+      "calibration_intercept": -0.4992538216451198,
+      "loso_coverage_excluding_true_gt_5mm": 0.9292035398230089
+    },
+    "crb_kappa": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 1.0,
+      "coverage_synthetic_alpha": 0.2543859649122807,
+      "alpha_synthetic": 0.000601661016578553,
+      "loso_coverage": 0.9298245614035088,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 0.01695954971039649,
+        "2": 0.01695954971039649,
+        "3": 0.007883219407287517,
+        "4": 0.009104860185225229,
+        "5": 0.01695954971039649,
+        "6": 0.012231310635662223
+      },
+      "loso_median_bound_mm": 1.6549458878907786,
+      "alpha_all": 0.012231310635662223,
+      "alpha_real_over_synthetic": 20.32923905427285,
+      "spearman_true_vs_bound": 0.43866669366760497,
+      "calibration_slope": 1.0863676091467396,
+      "calibration_intercept": -3.5027308695224844,
+      "loso_coverage_excluding_true_gt_5mm": 0.9380530973451328
+    }
+  },
+  "m5_deepfluoro_free_sacrum": {
+    "run_commit": "8547afb385b8984433fa06d5e26d4f791abc67eb",
+    "run_dirty": false,
+    "n_bodies": 114,
+    "true_mtre": {
+      "median": 0.8500340337922733,
+      "p90": 1.698694345461738,
+      "max": 50.98195296282826
+    },
+    "true_mtre_by_n_views": {
+      "2": 0.909850406469713,
+      "3": 0.7757955823654619
+    },
+    "true_mtre_by_subject": {
+      "1": 0.6803119035240266,
+      "2": 1.0924738553806619,
+      "3": 1.0155371168237408,
+      "4": 1.2694559838008697,
+      "5": 0.8170639777226989,
+      "6": 0.44686521812174484
+    },
+    "landmark_tre_max_median": 1.3386393198070672,
+    "gross_errors_gt_5mm": [
+      {
+        "subject": 1,
+        "set": 1,
+        "views": "[107, 53]",
+        "body_name": "hemipelvis_L",
+        "true_mtre": 20.285,
+        "map_spectral_bound": 1.14
+      },
+      {
+        "subject": 1,
+        "set": 1,
+        "views": "[107, 53]",
+        "body_name": "hemipelvis_R",
+        "true_mtre": 15.573,
+        "map_spectral_bound": 1.758
+      },
+      {
+        "subject": 4,
+        "set": 0,
+        "views": "[45, 44]",
+        "body_name": "hemipelvis_R",
+        "true_mtre": 5.835,
+        "map_spectral_bound": 17.324
+      },
+      {
+        "subject": 4,
+        "set": 1,
+        "views": "[45, 35]",
+        "body_name": "hemipelvis_R",
+        "true_mtre": 50.982,
+        "map_spectral_bound": 2.223
+      },
+      {
+        "subject": 4,
+        "set": 5,
+        "views": "[45, 36]",
+        "body_name": "hemipelvis_R",
+        "true_mtre": 6.757,
+        "map_spectral_bound": 17.783
+      }
+    ],
+    "true_abs_mtre_median": 0.4638421073441016,
+    "map_white": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 0.8421052631578947,
+      "coverage_synthetic_alpha": 0.3333333333333333,
+      "alpha_synthetic": 0.14006959792270446,
+      "loso_coverage": 0.9473684210526315,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 1.4516037024554411,
+        "2": 1.8986247861057945,
+        "3": 1.5478658609652054,
+        "4": 1.5342675609741285,
+        "5": 1.8986247861057945,
+        "6": 1.4516037024554411
+      },
+      "loso_median_bound_mm": 1.9458167516253289,
+      "alpha_all": 1.6031071776131527,
+      "alpha_real_over_synthetic": 11.44507588647328,
+      "spearman_true_vs_bound": 0.4023531317713291,
+      "calibration_slope": 0.6196023665119144,
+      "calibration_intercept": -0.40147509691065714,
+      "loso_coverage_excluding_true_gt_5mm": 0.9724770642201835
+    },
+    "map_kappa": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 1.0,
+      "coverage_synthetic_alpha": 0.24561403508771928,
+      "alpha_synthetic": 0.0001032230090778669,
+      "loso_coverage": 0.9385964912280702,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 0.0012633686523184791,
+        "2": 0.0019822090522001005,
+        "3": 0.0015132732953060523,
+        "4": 0.0014155905700844497,
+        "5": 0.0019822090522001005,
+        "6": 0.0013989747672019598
+      },
+      "loso_median_bound_mm": 1.8671095550228844,
+      "alpha_all": 0.0014633654616158672,
+      "alpha_real_over_synthetic": 14.176737092715138,
+      "spearman_true_vs_bound": 0.4137502278204168,
+      "calibration_slope": 0.5723116556588715,
+      "calibration_intercept": -2.3566141851749025,
+      "loso_coverage_excluding_true_gt_5mm": 0.963302752293578
+    },
+    "map_spectral": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 0.6491228070175439,
+      "coverage_synthetic_alpha": 0.47368421052631576,
+      "alpha_synthetic": 0.4882113709480002,
+      "loso_coverage": 0.9473684210526315,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 2.9957042295145073,
+        "2": 4.323667422262907,
+        "3": 2.980792945144408,
+        "4": 3.422208650978962,
+        "5": 4.323667422262907,
+        "6": 3.387721757321415
+      },
+      "loso_median_bound_mm": 2.0576163141033543,
+      "alpha_all": 3.422208650978962,
+      "alpha_real_over_synthetic": 7.009686489550168,
+      "spearman_true_vs_bound": 0.4365606204815618,
+      "calibration_slope": 0.6596606590479493,
+      "calibration_intercept": -0.16410215280737117,
+      "loso_coverage_excluding_true_gt_5mm": 0.9724770642201835
+    },
+    "crb_white": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 0.6842105263157895,
+      "coverage_synthetic_alpha": 0.3508771929824561,
+      "alpha_synthetic": 0.28102179851304315,
+      "loso_coverage": 0.9473684210526315,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 2.5992891707521255,
+        "2": 3.70917337079167,
+        "3": 2.6821776665014427,
+        "4": 2.8636970592738744,
+        "5": 3.70917337079167,
+        "6": 2.5992891707521255
+      },
+      "loso_median_bound_mm": 1.9353280110155304,
+      "alpha_all": 2.8636970592738744,
+      "alpha_real_over_synthetic": 10.190302227181002,
+      "spearman_true_vs_bound": 0.39445535732366704,
+      "calibration_slope": 0.6296235618836644,
+      "calibration_intercept": -0.20754090371732478,
+      "loso_coverage_excluding_true_gt_5mm": 0.9724770642201835
+    },
+    "crb_kappa": {
+      "n_bodies": 114,
+      "raw_coverage_alpha1": 0.9912280701754386,
+      "coverage_synthetic_alpha": 0.2543859649122807,
+      "alpha_synthetic": 0.000601661016578553,
+      "loso_coverage": 0.9473684210526315,
+      "loso_alpha_per_held_out_specimen": {
+        "1": 0.015227048304882109,
+        "2": 0.035075071431274696,
+        "3": 0.031097081293986455,
+        "4": 0.01421763176381012,
+        "5": 0.035075071431274696,
+        "6": 0.01971831967248543
+      },
+      "loso_median_bound_mm": 3.419564833666792,
+      "alpha_all": 0.020421650049526143,
+      "alpha_real_over_synthetic": 33.94211937754802,
+      "spearman_true_vs_bound": 0.38919827464004375,
+      "calibration_slope": 1.3831799515941232,
+      "calibration_intercept": -4.422807271741475,
+      "loso_coverage_excluding_true_gt_5mm": 0.9908256880733946
+    }
+  }
+}

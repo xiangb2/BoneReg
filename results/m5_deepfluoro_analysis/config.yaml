@@ -1,0 +1,6 @@
+runs:
+- results/m5_deepfluoro
+- results/m5_deepfluoro_free_sacrum
+synthetic: results/m5_analysis/summary.json
+condition: deepdrr
+out: results/m5_deepfluoro_analysis
