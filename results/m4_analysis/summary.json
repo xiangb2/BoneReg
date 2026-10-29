@@ -1,0 +1,936 @@
+{
+  "run": "results/m4_registration",
+  "run_commit": "bf22693f0a88ac2be4002f15b1aa5550ec3a7b30",
+  "run_dirty": false,
+  "n_cases": 20,
+  "gate_s1": {
+    "deepdrr": {
+      "n_bodies": 72,
+      "n_cases": 20,
+      "median_mtre": 0.15855898079355363,
+      "median_mtre_ci": [
+        0.11608575947332114,
+        0.18407683667682861
+      ],
+      "mean_mtre": 2.5993574656659546,
+      "p90_mtre": 0.3605275133446676,
+      "max_mtre": 116.46049814165112,
+      "median_maxtre": 0.2677410332736293,
+      "median_init_mtre": 15.372501750806858,
+      "body_success_1.0mm": 0.9722222222222222,
+      "body_success_1.0mm_ci": [
+        0.9295774647887324,
+        1.0
+      ],
+      "case_success_1.0mm": 0.9,
+      "body_success_2.0mm": 0.9722222222222222,
+      "body_success_2.0mm_ci": [
+        0.9333333333333333,
+        1.0
+      ],
+      "case_success_2.0mm": 0.9
+    },
+    "inverse_crime": {
+      "n_bodies": 72,
+      "n_cases": 20,
+      "median_mtre": 0.00016698971225117225,
+      "median_mtre_ci": [
+        0.00013976089220395823,
+        0.00019255596259139832
+      ],
+      "mean_mtre": 0.0002152963295967119,
+      "p90_mtre": 0.0003393902620611594,
+      "max_mtre": 0.001023813135360784,
+      "median_maxtre": 0.00026997090199881615,
+      "median_init_mtre": 15.372501750806858,
+      "body_success_1.0mm": 1.0,
+      "body_success_1.0mm_ci": [
+        1.0,
+        1.0
+      ],
+      "case_success_1.0mm": 1.0,
+      "body_success_2.0mm": 1.0,
+      "body_success_2.0mm_ci": [
+        1.0,
+        1.0
+      ],
+      "case_success_2.0mm": 1.0
+    },
+    "light_clean": {
+      "n_bodies": 72,
+      "n_cases": 20,
+      "median_mtre": 0.01534587626328059,
+      "median_mtre_ci": [
+        0.013457460079302569,
+        0.017139233594026596
+      ],
+      "mean_mtre": 0.01642622057939178,
+      "p90_mtre": 0.024130987581826153,
+      "max_mtre": 0.03615031518216654,
+      "median_maxtre": 0.028370448494353023,
+      "median_init_mtre": 15.372501750806858,
+      "body_success_1.0mm": 1.0,
+      "body_success_1.0mm_ci": [
+        1.0,
+        1.0
+      ],
+      "case_success_1.0mm": 1.0,
+      "body_success_2.0mm": 1.0,
+      "body_success_2.0mm_ci": [
+        1.0,
+        1.0
+      ],
+      "case_success_2.0mm": 1.0
+    },
+    "light_noisy": {
+      "n_bodies": 72,
+      "n_cases": 20,
+      "median_mtre": 0.049244897797038154,
+      "median_mtre_ci": [
+        0.0434601900441604,
+        0.06392886591568298
+      ],
+      "mean_mtre": 0.06781899384184152,
+      "p90_mtre": 0.15260804455461152,
+      "max_mtre": 0.2310924842666371,
+      "median_maxtre": 0.09022773728555158,
+      "median_init_mtre": 15.372501750806858,
+      "body_success_1.0mm": 1.0,
+      "body_success_1.0mm_ci": [
+        1.0,
+        1.0
+      ],
+      "case_success_1.0mm": 1.0,
+      "body_success_2.0mm": 1.0,
+      "body_success_2.0mm_ci": [
+        1.0,
+        1.0
+      ],
+      "case_success_2.0mm": 1.0
+    }
+  },
+  "gate_pass": {
+    "noise_free_median_lt_1mm": true,
+    "deepdrr_median_lt_2mm": true
+  },
+  "deepdrr_capture_by_init_scale": {
+    "0.25": {
+      "n_bodies": 72,
+      "median_init_mtre": 3.846645520488452,
+      "final_success_2mm": 0.9861111111111112,
+      "no_search_single_success_2mm": 0.9861111111111112,
+      "no_search_2starts_success_2mm": 0.9861111111111112,
+      "search_single_success_2mm": 0.9305555555555556,
+      "no_search_plus_search_success_2mm": 0.9861111111111112,
+      "all_4_starts_success_2mm": 0.9861111111111112,
+      "no_search_single_success_1mm": 0.9583333333333334,
+      "no_search_2starts_success_1mm": 0.9722222222222222,
+      "search_single_success_1mm": 0.9166666666666666,
+      "no_search_plus_search_success_1mm": 0.9583333333333334,
+      "all_4_starts_success_1mm": 0.9722222222222222
+    },
+    "0.5": {
+      "n_bodies": 72,
+      "median_init_mtre": 7.69151714304364,
+      "final_success_2mm": 0.9861111111111112,
+      "no_search_single_success_2mm": 0.9722222222222222,
+      "no_search_2starts_success_2mm": 0.9722222222222222,
+      "search_single_success_2mm": 0.9444444444444444,
+      "no_search_plus_search_success_2mm": 0.9861111111111112,
+      "all_4_starts_success_2mm": 0.9861111111111112,
+      "no_search_single_success_1mm": 0.9583333333333334,
+      "no_search_2starts_success_1mm": 0.9583333333333334,
+      "search_single_success_1mm": 0.9444444444444444,
+      "no_search_plus_search_success_1mm": 0.9722222222222222,
+      "all_4_starts_success_1mm": 0.9722222222222222
+    },
+    "1.0": {
+      "n_bodies": 72,
+      "median_init_mtre": 15.372501750806858,
+      "final_success_2mm": 0.9722222222222222,
+      "no_search_single_success_2mm": 0.9027777777777778,
+      "no_search_2starts_success_2mm": 0.9166666666666666,
+      "search_single_success_2mm": 0.9027777777777778,
+      "no_search_plus_search_success_2mm": 0.9444444444444444,
+      "all_4_starts_success_2mm": 0.9444444444444444,
+      "no_search_single_success_1mm": 0.8888888888888888,
+      "no_search_2starts_success_1mm": 0.9166666666666666,
+      "search_single_success_1mm": 0.9027777777777778,
+      "no_search_plus_search_success_1mm": 0.9444444444444444,
+      "all_4_starts_success_1mm": 0.9444444444444444
+    },
+    "1.5": {
+      "n_bodies": 72,
+      "median_init_mtre": 23.038681537956194,
+      "final_success_2mm": 0.9027777777777778,
+      "no_search_single_success_2mm": 0.6805555555555556,
+      "no_search_2starts_success_2mm": 0.6805555555555556,
+      "search_single_success_2mm": 0.875,
+      "no_search_plus_search_success_2mm": 0.8888888888888888,
+      "all_4_starts_success_2mm": 0.8888888888888888,
+      "no_search_single_success_1mm": 0.6666666666666666,
+      "no_search_2starts_success_1mm": 0.6666666666666666,
+      "search_single_success_1mm": 0.875,
+      "no_search_plus_search_success_1mm": 0.8888888888888888,
+      "all_4_starts_success_1mm": 0.8888888888888888
+    },
+    "2.0": {
+      "n_bodies": 72,
+      "median_init_mtre": 30.689065841130486,
+      "final_success_2mm": 0.8472222222222222,
+      "no_search_single_success_2mm": 0.3888888888888889,
+      "no_search_2starts_success_2mm": 0.3888888888888889,
+      "search_single_success_2mm": 0.7916666666666666,
+      "no_search_plus_search_success_2mm": 0.8333333333333334,
+      "all_4_starts_success_2mm": 0.8333333333333334,
+      "no_search_single_success_1mm": 0.375,
+      "no_search_2starts_success_1mm": 0.375,
+      "search_single_success_1mm": 0.7916666666666666,
+      "no_search_plus_search_success_1mm": 0.8333333333333334,
+      "all_4_starts_success_1mm": 0.8333333333333334
+    },
+    "3.0": {
+      "n_bodies": 72,
+      "median_init_mtre": 45.93638996160797,
+      "final_success_2mm": 0.4583333333333333,
+      "no_search_single_success_2mm": 0.06944444444444445,
+      "no_search_2starts_success_2mm": 0.09722222222222222,
+      "search_single_success_2mm": 0.4166666666666667,
+      "no_search_plus_search_success_2mm": 0.4305555555555556,
+      "all_4_starts_success_2mm": 0.4444444444444444,
+      "no_search_single_success_1mm": 0.06944444444444445,
+      "no_search_2starts_success_1mm": 0.08333333333333333,
+      "search_single_success_1mm": 0.4166666666666667,
+      "no_search_plus_search_success_1mm": 0.4305555555555556,
+      "all_4_starts_success_1mm": 0.4444444444444444
+    }
+  },
+  "polish_rescues": [
+    {
+      "case": "pengwin025",
+      "init_scale": 1.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 3.3,
+      "all_4_starts": 3.559,
+      "final_mtre": 0.26
+    },
+    {
+      "case": "pengwin025",
+      "init_scale": 1.5,
+      "body_name": "left_hip:13",
+      "volume_cm3": 3.3,
+      "all_4_starts": 3.26,
+      "final_mtre": 0.26
+    },
+    {
+      "case": "pengwin025",
+      "init_scale": 2.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 3.3,
+      "all_4_starts": 2.672,
+      "final_mtre": 0.26
+    },
+    {
+      "case": "pengwin095",
+      "init_scale": 1.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 73.41,
+      "all_4_starts": 11.69,
+      "final_mtre": 0.159
+    },
+    {
+      "case": "pengwin007",
+      "init_scale": 3.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 9.07,
+      "all_4_starts": 11.764,
+      "final_mtre": 0.278
+    }
+  ],
+  "polish_change_on_converged_mm": {
+    "median": 0.0038687624481560864,
+    "max": 0.1599109303920539
+  },
+  "deepdrr_capture_by_init_mtre_mm": {
+    "[0.0,5.0)": {
+      "n_bodies": 65,
+      "final_success_2mm": 0.9846153846153847,
+      "no_search_single_success_2mm": 0.9846153846153847,
+      "no_search_2starts_success_2mm": 0.9846153846153847,
+      "search_single_success_2mm": 0.9384615384615385,
+      "no_search_plus_search_success_2mm": 0.9846153846153847,
+      "all_4_starts_success_2mm": 0.9846153846153847
+    },
+    "[5.0,10.0)": {
+      "n_bodies": 73,
+      "final_success_2mm": 0.9863013698630136,
+      "no_search_single_success_2mm": 0.9726027397260274,
+      "no_search_2starts_success_2mm": 0.9726027397260274,
+      "search_single_success_2mm": 0.9315068493150684,
+      "no_search_plus_search_success_2mm": 0.9863013698630136,
+      "all_4_starts_success_2mm": 0.9863013698630136
+    },
+    "[10.0,15.0)": {
+      "n_bodies": 51,
+      "final_success_2mm": 1.0,
+      "no_search_single_success_2mm": 1.0,
+      "no_search_2starts_success_2mm": 1.0,
+      "search_single_success_2mm": 0.9607843137254902,
+      "no_search_plus_search_success_2mm": 1.0,
+      "all_4_starts_success_2mm": 1.0
+    },
+    "[15.0,20.0)": {
+      "n_bodies": 44,
+      "final_success_2mm": 0.9772727272727273,
+      "no_search_single_success_2mm": 0.9318181818181818,
+      "no_search_2starts_success_2mm": 0.9545454545454546,
+      "search_single_success_2mm": 0.8636363636363636,
+      "no_search_plus_search_success_2mm": 0.9318181818181818,
+      "all_4_starts_success_2mm": 0.9318181818181818
+    },
+    "[20.0,30.0)": {
+      "n_bodies": 80,
+      "final_success_2mm": 0.9,
+      "no_search_single_success_2mm": 0.6125,
+      "no_search_2starts_success_2mm": 0.625,
+      "search_single_success_2mm": 0.8625,
+      "no_search_plus_search_success_2mm": 0.8875,
+      "all_4_starts_success_2mm": 0.8875
+    },
+    "[30.0,40.0)": {
+      "n_bodies": 50,
+      "final_success_2mm": 0.76,
+      "no_search_single_success_2mm": 0.24,
+      "no_search_2starts_success_2mm": 0.24,
+      "search_single_success_2mm": 0.7,
+      "no_search_plus_search_success_2mm": 0.72,
+      "all_4_starts_success_2mm": 0.72
+    },
+    "[40.0,60.0)": {
+      "n_bodies": 51,
+      "final_success_2mm": 0.5294117647058824,
+      "no_search_single_success_2mm": 0.0,
+      "no_search_2starts_success_2mm": 0.0196078431372549,
+      "search_single_success_2mm": 0.5098039215686274,
+      "no_search_plus_search_success_2mm": 0.5098039215686274,
+      "all_4_starts_success_2mm": 0.5294117647058824
+    },
+    "[60.0,inf)": {
+      "n_bodies": 18,
+      "final_success_2mm": 0.2222222222222222,
+      "no_search_single_success_2mm": 0.0,
+      "no_search_2starts_success_2mm": 0.0,
+      "search_single_success_2mm": 0.2222222222222222,
+      "no_search_plus_search_success_2mm": 0.2222222222222222,
+      "all_4_starts_success_2mm": 0.2222222222222222
+    }
+  },
+  "deepdrr_s1_by_volume_cm3": {
+    "[0.0,10.0)": {
+      "n_bodies": 10,
+      "median_mtre": 0.2846355025630781,
+      "p90_mtre": 0.40548804581433273,
+      "success_2mm": 1.0
+    },
+    "[10.0,30.0)": {
+      "n_bodies": 17,
+      "median_mtre": 0.20768846987838463,
+      "p90_mtre": 0.3425440725094156,
+      "success_2mm": 0.9411764705882353
+    },
+    "[30.0,100.0)": {
+      "n_bodies": 25,
+      "median_mtre": 0.16597360134347092,
+      "p90_mtre": 0.3009191641722748,
+      "success_2mm": 0.96
+    },
+    "[100.0,inf)": {
+      "n_bodies": 20,
+      "median_mtre": 0.07024168856644364,
+      "p90_mtre": 0.12636016774101178,
+      "success_2mm": 1.0
+    }
+  },
+  "converged_bodies_mtre_by_condition": {
+    "deepdrr": {
+      "n": 371,
+      "median": 0.15143600791247816,
+      "p90": 0.31700319310852915,
+      "max": 1.765708602727989
+    },
+    "inverse_crime": {
+      "n": 72,
+      "median": 0.00016698971225117225,
+      "p90": 0.0003393902620611594,
+      "max": 0.001023813135360784
+    },
+    "light_clean": {
+      "n": 72,
+      "median": 0.01534587626328059,
+      "p90": 0.024130987581826153,
+      "max": 0.03615031518216654
+    },
+    "light_noisy": {
+      "n": 72,
+      "median": 0.049244897797038154,
+      "p90": 0.15260804455461152,
+      "max": 0.2310924842666371
+    }
+  },
+  "failures": [
+    {
+      "case": "pengwin025",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "right_hip:24",
+      "volume_cm3": 8.54,
+      "init_mtre": 41.089,
+      "final_mtre": 83.599
+    },
+    {
+      "case": "pengwin025",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 11.73,
+      "init_mtre": 50.147,
+      "final_mtre": 51.455
+    },
+    {
+      "case": "pengwin025",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 3.3,
+      "init_mtre": 45.152,
+      "final_mtre": 32.266
+    },
+    {
+      "case": "pengwin025",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:21",
+      "volume_cm3": 138.55,
+      "init_mtre": 64.047,
+      "final_mtre": 188.18
+    },
+    {
+      "case": "pengwin025",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:22",
+      "volume_cm3": 32.03,
+      "init_mtre": 31.919,
+      "final_mtre": 60.441
+    },
+    {
+      "case": "pengwin025",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:23",
+      "volume_cm3": 72.13,
+      "init_mtre": 57.798,
+      "final_mtre": 107.232
+    },
+    {
+      "case": "pengwin025",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:24",
+      "volume_cm3": 8.54,
+      "init_mtre": 61.627,
+      "final_mtre": 87.842
+    },
+    {
+      "case": "pengwin064",
+      "condition": "deepdrr",
+      "init_scale": 1.0,
+      "body_name": "right_hip:23",
+      "volume_cm3": 90.96,
+      "init_mtre": 26.919,
+      "final_mtre": 58.84
+    },
+    {
+      "case": "pengwin064",
+      "condition": "deepdrr",
+      "init_scale": 1.5,
+      "body_name": "right_hip:23",
+      "volume_cm3": 90.96,
+      "init_mtre": 40.426,
+      "final_mtre": 72.147
+    },
+    {
+      "case": "pengwin064",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "right_hip:23",
+      "volume_cm3": 90.96,
+      "init_mtre": 53.951,
+      "final_mtre": 95.499
+    },
+    {
+      "case": "pengwin064",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 8.02,
+      "init_mtre": 72.078,
+      "final_mtre": 83.499
+    },
+    {
+      "case": "pengwin064",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "sacrum:3",
+      "volume_cm3": 60.48,
+      "init_mtre": 34.439,
+      "final_mtre": 10.165
+    },
+    {
+      "case": "pengwin064",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:23",
+      "volume_cm3": 90.96,
+      "init_mtre": 81.023,
+      "final_mtre": 142.563
+    },
+    {
+      "case": "pengwin100",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 38.0,
+      "init_mtre": 33.719,
+      "final_mtre": 43.029
+    },
+    {
+      "case": "pengwin100",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:11",
+      "volume_cm3": 157.14,
+      "init_mtre": 59.594,
+      "final_mtre": 99.351
+    },
+    {
+      "case": "pengwin100",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 42.47,
+      "init_mtre": 39.024,
+      "final_mtre": 68.149
+    },
+    {
+      "case": "pengwin065",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 49.91,
+      "init_mtre": 53.407,
+      "final_mtre": 71.05
+    },
+    {
+      "case": "pengwin087",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 42.36,
+      "init_mtre": 38.844,
+      "final_mtre": 49.864
+    },
+    {
+      "case": "pengwin087",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "left_hip:14",
+      "volume_cm3": 2.06,
+      "init_mtre": 38.932,
+      "final_mtre": 63.287
+    },
+    {
+      "case": "pengwin087",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 42.36,
+      "init_mtre": 58.325,
+      "final_mtre": 86.737
+    },
+    {
+      "case": "pengwin087",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:11",
+      "volume_cm3": 266.5,
+      "init_mtre": 69.33,
+      "final_mtre": 117.203
+    },
+    {
+      "case": "pengwin087",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 70.35,
+      "init_mtre": 61.399,
+      "final_mtre": 171.307
+    },
+    {
+      "case": "pengwin087",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:14",
+      "volume_cm3": 2.06,
+      "init_mtre": 58.385,
+      "final_mtre": 67.615
+    },
+    {
+      "case": "pengwin071",
+      "condition": "deepdrr",
+      "init_scale": 1.5,
+      "body_name": "left_hip:12",
+      "volume_cm3": 6.45,
+      "init_mtre": 42.842,
+      "final_mtre": 92.123
+    },
+    {
+      "case": "pengwin071",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 6.45,
+      "init_mtre": 57.12,
+      "final_mtre": 90.638
+    },
+    {
+      "case": "pengwin071",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 38.17,
+      "init_mtre": 40.584,
+      "final_mtre": 38.134
+    },
+    {
+      "case": "pengwin071",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:11",
+      "volume_cm3": 227.28,
+      "init_mtre": 47.323,
+      "final_mtre": 21.337
+    },
+    {
+      "case": "pengwin071",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 6.45,
+      "init_mtre": 85.673,
+      "final_mtre": 77.877
+    },
+    {
+      "case": "pengwin033",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 48.6,
+      "init_mtre": 45.672,
+      "final_mtre": 19.359
+    },
+    {
+      "case": "pengwin095",
+      "condition": "deepdrr",
+      "init_scale": 1.5,
+      "body_name": "left_hip:13",
+      "volume_cm3": 73.41,
+      "init_mtre": 23.682,
+      "final_mtre": 59.758
+    },
+    {
+      "case": "pengwin095",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 73.41,
+      "init_mtre": 31.612,
+      "final_mtre": 82.634
+    },
+    {
+      "case": "pengwin095",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:11",
+      "volume_cm3": 174.9,
+      "init_mtre": 44.445,
+      "final_mtre": 67.042
+    },
+    {
+      "case": "pengwin095",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 22.97,
+      "init_mtre": 55.895,
+      "final_mtre": 28.851
+    },
+    {
+      "case": "pengwin095",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:13",
+      "volume_cm3": 73.41,
+      "init_mtre": 47.521,
+      "final_mtre": 21.968
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 0.25,
+      "body_name": "right_hip:23",
+      "volume_cm3": 8.21,
+      "init_mtre": 3.992,
+      "final_mtre": 36.888
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 0.5,
+      "body_name": "right_hip:23",
+      "volume_cm3": 8.21,
+      "init_mtre": 7.983,
+      "final_mtre": 35.241
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 1.5,
+      "body_name": "right_hip:22",
+      "volume_cm3": 38.28,
+      "init_mtre": 21.355,
+      "final_mtre": 293.674
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 1.5,
+      "body_name": "right_hip:23",
+      "volume_cm3": 8.21,
+      "init_mtre": 23.935,
+      "final_mtre": 180.119
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "right_hip:22",
+      "volume_cm3": 38.28,
+      "init_mtre": 28.463,
+      "final_mtre": 120.011
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "right_hip:23",
+      "volume_cm3": 8.21,
+      "init_mtre": 31.903,
+      "final_mtre": 75.547
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:22",
+      "volume_cm3": 38.28,
+      "init_mtre": 42.665,
+      "final_mtre": 82.338
+    },
+    {
+      "case": "pengwin013",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:23",
+      "volume_cm3": 8.21,
+      "init_mtre": 47.824,
+      "final_mtre": 66.398
+    },
+    {
+      "case": "pengwin038",
+      "condition": "deepdrr",
+      "init_scale": 1.5,
+      "body_name": "right_hip:22",
+      "volume_cm3": 26.72,
+      "init_mtre": 57.983,
+      "final_mtre": 115.681
+    },
+    {
+      "case": "pengwin038",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "right_hip:22",
+      "volume_cm3": 26.72,
+      "init_mtre": 77.298,
+      "final_mtre": 121.304
+    },
+    {
+      "case": "pengwin038",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:22",
+      "volume_cm3": 26.72,
+      "init_mtre": 115.91,
+      "final_mtre": 134.177
+    },
+    {
+      "case": "pengwin099",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:22",
+      "volume_cm3": 18.25,
+      "init_mtre": 43.152,
+      "final_mtre": 31.684
+    },
+    {
+      "case": "pengwin007",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:11",
+      "volume_cm3": 261.66,
+      "init_mtre": 33.123,
+      "final_mtre": 49.218
+    },
+    {
+      "case": "pengwin007",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 15.03,
+      "init_mtre": 26.98,
+      "final_mtre": 54.911
+    },
+    {
+      "case": "pengwin043",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 80.98,
+      "init_mtre": 33.837,
+      "final_mtre": 78.997
+    },
+    {
+      "case": "pengwin096",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 34.98,
+      "init_mtre": 62.862,
+      "final_mtre": 56.475
+    },
+    {
+      "case": "pengwin096",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:21",
+      "volume_cm3": 189.8,
+      "init_mtre": 74.574,
+      "final_mtre": 47.441
+    },
+    {
+      "case": "pengwin020",
+      "condition": "deepdrr",
+      "init_scale": 1.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 12.32,
+      "init_mtre": 18.397,
+      "final_mtre": 116.46
+    },
+    {
+      "case": "pengwin020",
+      "condition": "deepdrr",
+      "init_scale": 1.5,
+      "body_name": "sacrum:2",
+      "volume_cm3": 12.32,
+      "init_mtre": 27.597,
+      "final_mtre": 105.563
+    },
+    {
+      "case": "pengwin020",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 12.32,
+      "init_mtre": 36.798,
+      "final_mtre": 115.267
+    },
+    {
+      "case": "pengwin020",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "sacrum:2",
+      "volume_cm3": 12.32,
+      "init_mtre": 55.203,
+      "final_mtre": 165.965
+    },
+    {
+      "case": "pengwin046",
+      "condition": "deepdrr",
+      "init_scale": 2.0,
+      "body_name": "right_hip:24",
+      "volume_cm3": 54.3,
+      "init_mtre": 23.517,
+      "final_mtre": 70.677
+    },
+    {
+      "case": "pengwin054",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "left_hip:12",
+      "volume_cm3": 75.19,
+      "init_mtre": 40.82,
+      "final_mtre": 39.759
+    },
+    {
+      "case": "pengwin054",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:21",
+      "volume_cm3": 232.51,
+      "init_mtre": 64.593,
+      "final_mtre": 91.296
+    },
+    {
+      "case": "pengwin054",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:23",
+      "volume_cm3": 7.24,
+      "init_mtre": 32.017,
+      "final_mtre": 80.156
+    },
+    {
+      "case": "pengwin044",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:21",
+      "volume_cm3": 279.49,
+      "init_mtre": 61.414,
+      "final_mtre": 108.994
+    },
+    {
+      "case": "pengwin044",
+      "condition": "deepdrr",
+      "init_scale": 3.0,
+      "body_name": "right_hip:22",
+      "volume_cm3": 17.69,
+      "init_mtre": 79.822,
+      "final_mtre": 82.698
+    }
+  ],
+  "seconds_per_registration": {
+    "median": 35.70656752949935,
+    "p90": 119.96799803200004,
+    "max": 498.6067840449996
+  }
+}

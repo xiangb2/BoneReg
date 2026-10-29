@@ -1,0 +1,7 @@
+run: results/m4_registration
+out: results/m4_analysis
+n_boot: 2000
+seed: 0
+thresholds:
+- 1.0
+- 2.0

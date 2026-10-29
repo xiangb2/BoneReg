@@ -119,6 +119,7 @@ Each entry: date, decision, reason. Scientific decisions that change the paper's
 
 ## TODO (open)
 - [ ] M5: choose the planner's error predictor. M3: the gmNCC sandwich (noise-aware) matches MC without inflation, while the CRB under-predicts gmNCC by 1.9–3.3x (trace), 1.6–4.5x per body, so one scalar alpha (brief 5.6) would leave per-body miscalibration. Compute both on the calibration cases and decide there (sandwich main, CRB x alpha as the brief's baseline is the default); the human decides if it changes the paper's framing ("Fisher information" vs "estimator covariance"). Sandwich cost: score matrix by autodiff 67 ms/view, closed form open.
-- [ ] M4: check DeepDRR's voxel-centre convention against nanodrr's before using it for measurements (a half-voxel offset would masquerade as registration error, as in M1).
+- [x] M4: check DeepDRR's voxel-centre convention against nanodrr's before using it for measurements. Done: DeepDRR 1.2.2 is off by +1 voxel; fixed in `tools/deepdrr_render.py` (`results/m4_deepdrr_geometry`, ≤ 0.042 px after the fix).
+- [ ] M5/M6: small, overlapped pieces under simulator mismatch (M4: 3 of 72 bodies failed with DeepDRR at s ≤ 1; one piece barely changes the loss). Try on dev cases: search at 64 px for small pieces, MAP prior, 256 px final scale. Calibration must include the mismatch bias.
 - [ ] Justify displacement ranges (rotation 0–10°, translation 0–15 mm) from fracture-displacement literature (Section 4.3).
 - [ ] Justify C-arm repositioning error (1–2°, 2–5 mm) from literature.
