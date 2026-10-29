@@ -160,7 +160,7 @@ def main() -> None:
     ap.add_argument("--n-starts", type=int, default=4)
     ap.add_argument("--start-rms-mm", type=float, default=5.0)
     ap.add_argument("--no-polish", action="store_true")
-    ap.add_argument("--search-cycles", type=int, default=0)
+    ap.add_argument("--search-cycles", type=int, default=2)
     ap.add_argument("--search-half-mm", type=float, default=30.0)
     ap.add_argument("--search-step-mm", type=float, default=5.0)
     ap.add_argument("--light-step-factor", type=float, default=0.5)
@@ -178,6 +178,7 @@ def main() -> None:
     ap.add_argument("--success-mm", type=float, nargs="*", default=[1.0, 2.0])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--cache", default="cache/m4")
+    ap.add_argument("--cache-name", default=None, help="measurement cache folder (default: the run name); share it to reuse identical measurements")
     args = ap.parse_args()
     if args.sid is None:
         geo = json.loads(Path("results/m2_carm_geometry/summary.json").read_text(encoding="utf-8"))
@@ -189,7 +190,7 @@ def main() -> None:
                         search_half_mm=args.search_half_mm, search_step_mm=args.search_step_mm)
     cfg = vars(args) | {"reg_config": reg_cfg.to_dict(), "candidates": candidates}
     out = start_run(args.out, cfg, seed=args.seed)
-    run_cache = Path(args.cache) / Path(args.out).name
+    run_cache = Path(args.cache) / (args.cache_name or Path(args.out).name)
     views = {n: CLINICAL_VIEWS[n] for n in args.views}
     loss = GMNCC(standardize=True)
     sizes = sorted(set(args.scales))
@@ -251,7 +252,8 @@ def main() -> None:
                         "final_loss": info.get("polish", {}).get("loss", info["starts"][info["best_start"]]["loss"]),
                         "polish_iters": info.get("polish", {}).get("n_iter"), "polish_grad_inf": info.get("polish", {}).get("grad_inf"),
                         "polish_step_mm": info.get("polish", {}).get("step_norm_mm"),
-                        "adam_seconds": info["adam_seconds"], "polish_seconds": info.get("polish", {}).get("seconds"),
+                        "adam_seconds": info["adam_seconds"], "search_seconds": info["search_seconds"],
+                        "polish_seconds": info.get("polish", {}).get("seconds"),
                         "reg_seconds": t_reg, "meas_seconds": t_meas,
                     })
                 print(f"  {cond} s={s}: init {[round(i[0], 2) for i in init]} -> final {[round(f[0], 3) for f in fin]} mm "

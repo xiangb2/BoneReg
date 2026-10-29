@@ -204,7 +204,7 @@ class RegConfig:
     polish_tol_mm: float = 1e-4
     polish_max_iter: int = 100
     rot_scale: float = 50.0
-    search_cycles: int = 0  # per-body translation grid search cycles at the coarsest scale (0 = off)
+    search_cycles: int = 2  # per-body translation grid search cycles at the coarsest scale (0 = off)
     search_half_mm: float = 30.0  # grid half-width per axis (world axes, about the body's current pose)
     search_step_mm: float = 5.0
     search_chunk: int = 256  # candidates per batched render

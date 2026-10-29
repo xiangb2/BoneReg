@@ -1,0 +1,1815 @@
+{
+  "phantom": {
+    "detector_px": 1436,
+    "px_scale_to_full_detector": 1.0,
+    "volume": {
+      "shape": [
+        143,
+        111,
+        77
+      ],
+      "affine": [
+        [
+          -0.697843662251989,
+          0.015812373133937418,
+          0.09936963259980573,
+          83.1
+        ],
+        [
+          -0.01432800678857592,
+          -0.899184578162517,
+          -0.04850698475687172,
+          47.3
+        ],
+        [
+          0.05299935165828197,
+          -0.03488643361780723,
+          1.2952886738278755,
+          -352.6
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "spacing": [
+        0.6999999999999998,
+        0.9000000000000001,
+        1.3
+      ]
+    },
+    "spheres": [
+      {
+        "kind": "dense",
+        "hu": 2000.0,
+        "centre": [
+          56.19882654126795,
+          -17.015705701688454,
+          -279.53483027578216
+        ],
+        "voxel_centroid": [
+          56.170568614643535,
+          -16.977377747196435,
+          -279.46744713602374
+        ],
+        "n_voxels": 134
+      },
+      {
+        "kind": "dense",
+        "hu": 2000.0,
+        "centre": [
+          13.198826541267948,
+          2.9842942983115464,
+          -315.53483027578216
+        ],
+        "voxel_centroid": [
+          13.25360512129468,
+          2.923585319692206,
+          -315.5761892025175
+        ],
+        "n_voxels": 138
+      },
+      {
+        "kind": "dense",
+        "hu": 2000.0,
+        "centre": [
+          44.19882654126795,
+          21.984294298311546,
+          -331.53483027578216
+        ],
+        "voxel_centroid": [
+          44.16926151589725,
+          21.95311901372127,
+          -331.53849908667974
+        ],
+        "n_voxels": 136
+      },
+      {
+        "kind": "dense",
+        "hu": 2000.0,
+        "centre": [
+          26.198826541267948,
+          -33.015705701688454,
+          -292.53483027578216
+        ],
+        "voxel_centroid": [
+          26.201815093453643,
+          -32.98293999687511,
+          -292.52870473178103
+        ],
+        "n_voxels": 139
+      },
+      {
+        "kind": "light",
+        "hu": -810.0,
+        "centre": [
+          68.19882654126795,
+          14.984294298311546,
+          -296.53483027578216
+        ],
+        "voxel_centroid": [
+          68.21458906851542,
+          14.967695377497911,
+          -296.537369718965
+        ],
+        "n_voxels": 139
+      },
+      {
+        "kind": "light",
+        "hu": -810.0,
+        "centre": [
+          8.198826541267948,
+          -10.015705701688454,
+          -273.53483027578216
+        ],
+        "voxel_centroid": [
+          8.20068225639479,
+          -9.970082217314891,
+          -273.5557874165796
+        ],
+        "n_voxels": 141
+      },
+      {
+        "kind": "light",
+        "hu": -810.0,
+        "centre": [
+          40.19882654126795,
+          -11.015705701688454,
+          -303.53483027578216
+        ],
+        "voxel_centroid": [
+          40.20099081667743,
+          -10.989924521768552,
+          -303.57877989664576
+        ],
+        "n_voxels": 137
+      }
+    ],
+    "views": [
+      {
+        "name": "ap",
+        "orbital": 0.0,
+        "angular": 0.0,
+        "iso_offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "lao30",
+        "orbital": 30.0,
+        "angular": 0.0,
+        "iso_offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "rao20_cran25",
+        "orbital": -20.0,
+        "angular": 25.0,
+        "iso_offset_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "name": "iso_shift40",
+        "orbital": 15.0,
+        "angular": -10.0,
+        "iso_offset_mm": [
+          24.0,
+          0.0,
+          32.0
+        ]
+      }
+    ],
+    "offsets_px": {
+      "dense": {
+        "deepdrr_minus_analytic": {
+          "max_norm": 0.055107584660180356,
+          "median_norm": 0.018496437045056453,
+          "mean_du": 0.004075664758417474,
+          "mean_dv": -0.003316897369977312,
+          "max_abs_component": 0.05420566303939722,
+          "n": 16
+        },
+        "nanodrr_minus_analytic": {
+          "max_norm": 0.016627819747333003,
+          "median_norm": 0.0057790195632598995,
+          "mean_du": -0.0020048814666395742,
+          "mean_dv": -0.001787882715490241,
+          "max_abs_component": 0.01626022905429636,
+          "n": 16
+        },
+        "deepdrr_minus_nanodrr": {
+          "max_norm": 0.042229748926487586,
+          "median_norm": 0.018580449444006254,
+          "mean_du": 0.0060805462250570486,
+          "mean_dv": -0.0015290146544870709,
+          "max_abs_component": 0.041042158565687714,
+          "n": 16
+        },
+        "raw_deepdrr_minus_nanodrr": {
+          "max_norm": 11.861333776136615,
+          "median_norm": 10.538739284273804,
+          "mean_du": -4.495629603586895,
+          "mean_dv": -9.220237053490386,
+          "max_abs_component": 11.759505587447052,
+          "n": 16
+        },
+        "raw_minus_predicted_plus1voxel": {
+          "max_norm": 0.03969033370706447,
+          "median_norm": 0.021182178632320848,
+          "mean_du": 0.006458882865246096,
+          "mean_dv": 0.000317509757401524,
+          "max_abs_component": 0.03582496732542495,
+          "n": 16
+        }
+      },
+      "all": {
+        "deepdrr_minus_analytic": {
+          "max_norm": 0.055107584660180356,
+          "median_norm": 0.016647046596929387,
+          "mean_du": 0.0022442908641226366,
+          "mean_dv": 0.001807412498195049,
+          "max_abs_component": 0.05420566303939722,
+          "n": 28
+        },
+        "nanodrr_minus_analytic": {
+          "max_norm": 0.026479645362457272,
+          "median_norm": 0.006150490982911346,
+          "mean_du": -0.0013045443024809953,
+          "mean_dv": 0.0027199965070760107,
+          "max_abs_component": 0.02641313434139647,
+          "n": 28
+        },
+        "deepdrr_minus_nanodrr": {
+          "max_norm": 0.042229748926487586,
+          "median_norm": 0.0094818993595758,
+          "mean_du": 0.0035488351666036317,
+          "mean_dv": -0.0009125840088809614,
+          "max_abs_component": 0.041042158565687714,
+          "n": 28
+        },
+        "raw_deepdrr_minus_nanodrr": {
+          "max_norm": 11.861333776136615,
+          "median_norm": 10.538739284273804,
+          "mean_du": -4.479416247479692,
+          "mean_dv": -9.23248219016914,
+          "max_abs_component": 11.759505587447052,
+          "n": 28
+        },
+        "raw_minus_predicted_plus1voxel": {
+          "max_norm": 0.03969033370706447,
+          "median_norm": 0.017803213184946855,
+          "mean_du": 0.0035320370606167933,
+          "mean_dv": -0.004295775925283708,
+          "max_abs_component": 0.03582496732542495,
+          "n": 28
+        }
+      },
+      "light": {
+        "deepdrr_minus_analytic": {
+          "max_norm": 0.026530339487900123,
+          "median_norm": 0.006940951954882793,
+          "mean_du": -0.00019754099493714725,
+          "mean_dv": 0.008639825655758196,
+          "max_abs_component": 0.02647406449398204,
+          "n": 12
+        },
+        "nanodrr_minus_analytic": {
+          "max_norm": 0.026479645362457272,
+          "median_norm": 0.007005642022343932,
+          "mean_du": -0.0003707614169362235,
+          "mean_dv": 0.008730502137164345,
+          "max_abs_component": 0.02641313434139647,
+          "n": 12
+        },
+        "deepdrr_minus_nanodrr": {
+          "max_norm": 0.0010308265057905528,
+          "median_norm": 0.00021204714021976094,
+          "mean_du": 0.00017322042199907628,
+          "mean_dv": -9.067648140614892e-05,
+          "max_abs_component": 0.0007931911366085842,
+          "n": 12
+        },
+        "raw_deepdrr_minus_nanodrr": {
+          "max_norm": 11.589107640933694,
+          "median_norm": 10.618984475778632,
+          "mean_du": -4.457798439336756,
+          "mean_dv": -9.248809039074146,
+          "max_abs_component": 11.477358681848898,
+          "n": 12
+        },
+        "raw_minus_predicted_plus1voxel": {
+          "max_norm": 0.030302319158979203,
+          "median_norm": 0.006182502210700467,
+          "mean_du": -0.00037042401222227755,
+          "mean_dv": -0.010446823502197352,
+          "max_abs_component": 0.030301987198754432,
+          "n": 12
+        }
+      }
+    },
+    "target_deepdrr_minus_nanodrr_lt_0.05px_light": true,
+    "target_deepdrr_minus_nanodrr_lt_0.05px_all": true,
+    "photometric_air_material": [
+      {
+        "view": "ap",
+        "light_sphere_rays (line integral > 0.005)": {
+          "n": 3840,
+          "median_rel_err": 0.00026227926684452285,
+          "p99_rel_err": 0.0012264417436243604,
+          "max_rel_err": 0.0024995333834259004,
+          "max_neglog_p": 0.03247656866472263
+        },
+        "air_only_rays": {
+          "n": 510728,
+          "median_abs_err": 4.973798828366866e-07,
+          "p99_abs_err": 3.841993356585722e-05,
+          "max_abs_err (grazing rays in the half-voxel face layers)": 0.0001584129734218294,
+          "median_neglog_p": 0.002440897352805651
+        },
+        "rays_missing_deepdrr_box": {
+          "n": 1493116,
+          "max_abs_intensity_over_I0_minus_1": 1.1920928955078125e-07
+        }
+      },
+      {
+        "view": "lao30",
+        "light_sphere_rays (line integral > 0.005)": {
+          "n": 3839,
+          "median_rel_err": 0.0002651138626281746,
+          "p99_rel_err": 0.0011283801030194341,
+          "max_rel_err": 0.0022976035336381706,
+          "max_neglog_p": 0.0319561843797235
+        },
+        "air_only_rays": {
+          "n": 641773,
+          "median_abs_err": 3.0572371170160123e-07,
+          "p99_abs_err": 2.611582829819918e-05,
+          "max_abs_err (grazing rays in the half-voxel face layers)": 0.000756784071781587,
+          "median_neglog_p": 0.001751525183013312
+        },
+        "rays_missing_deepdrr_box": {
+          "n": 1349982,
+          "max_abs_intensity_over_I0_minus_1": 1.1920928955078125e-07
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "light_sphere_rays (line integral > 0.005)": {
+          "n": 3791,
+          "median_rel_err": 0.00026752352224956866,
+          "p99_rel_err": 0.0010863734818056467,
+          "max_rel_err": 0.0016109884241788386,
+          "max_neglog_p": 0.03282451139092029
+        },
+        "air_only_rays": {
+          "n": 706190,
+          "median_abs_err": 2.7224531426103815e-07,
+          "p99_abs_err": 3.877069634037153e-06,
+          "max_abs_err (grazing rays in the half-voxel face layers)": 1.5060293398302081e-05,
+          "median_neglog_p": 0.0014754559952749014
+        },
+        "rays_missing_deepdrr_box": {
+          "n": 1282122,
+          "max_abs_intensity_over_I0_minus_1": 1.1920928955078125e-07
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "light_sphere_rays (line integral > 0.005)": {
+          "n": 3710,
+          "median_rel_err": 0.0002756967224556428,
+          "p99_rel_err": 0.0012924616858376139,
+          "max_rel_err": 0.0030315159502458666,
+          "max_neglog_p": 0.033616350589393815
+        },
+        "air_only_rays": {
+          "n": 632483,
+          "median_abs_err": 3.163487171473772e-07,
+          "p99_abs_err": 6.576033577558072e-06,
+          "max_abs_err (grazing rays in the half-voxel face layers)": 2.2446202750361837e-05,
+          "median_neglog_p": 0.001804887083006596
+        },
+        "rays_missing_deepdrr_box": {
+          "n": 1362439,
+          "max_abs_intensity_over_I0_minus_1": 1.1920928955078125e-07
+        }
+      }
+    ],
+    "flat_field_I0_keV": 49.244895935058594,
+    "deepdrr_render_s_per_view": [
+      0.40477160799991907,
+      0.40759941199985406,
+      0.5598864829999002,
+      0.598089003000041
+    ],
+    "deepdrr_checks": [
+      {
+        "render_s": 0.40477160799991907,
+        "max_ray_angle_rad": 2.1073424255447017e-08,
+        "source_offset_mm": 2.1948379190936734e-05,
+        "sensor_size_wh": [
+          1436,
+          1436
+        ]
+      },
+      {
+        "render_s": 0.40759941199985406,
+        "max_ray_angle_rad": 2.9802322387695312e-08,
+        "source_offset_mm": 1.9760297345506673e-05,
+        "sensor_size_wh": [
+          1436,
+          1436
+        ]
+      },
+      {
+        "render_s": 0.5598864829999002,
+        "max_ray_angle_rad": 3.6500241499888574e-08,
+        "source_offset_mm": 6.564104916019462e-05,
+        "sensor_size_wh": [
+          1436,
+          1436
+        ]
+      },
+      {
+        "render_s": 0.598089003000041,
+        "max_ray_angle_rad": 2.1073424255447017e-08,
+        "source_offset_mm": 4.797277079487745e-05,
+        "sensor_size_wh": [
+          1436,
+          1436
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "view": "ap",
+        "sphere": 0,
+        "kind": "dense",
+        "uv_analytic": [
+          842.8161409596562,
+          564.7390866540806
+        ],
+        "window_radius_px": 26.835399336923448,
+        "deepdrr_minus_analytic": [
+          0.009929349502272089,
+          -0.05420566303939722
+        ],
+        "nanodrr_minus_analytic": [
+          -1.5142172173909785e-05,
+          -0.013163504473709509
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.009944491674445999,
+          -0.041042158565687714
+        ],
+        "raw_minus_nanodrr": [
+          -3.8828789186094355,
+          -9.361425164634397
+        ],
+        "raw_predicted_offset": [
+          -3.8929975847159994,
+          -9.32836202371368
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0002659387743651603,
+          "nanodrr": 0.0004914405311920554
+        }
+      },
+      {
+        "view": "ap",
+        "sphere": 1,
+        "kind": "dense",
+        "uv_analytic": [
+          549.18978613401,
+          813.0211971858242
+        ],
+        "window_radius_px": 26.301709616915996,
+        "deepdrr_minus_analytic": [
+          0.008525668145352938,
+          0.006004442200946869
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0024872897221257517,
+          0.0048245066848267015
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.01101295786747869,
+          0.0011799355161201674
+        ],
+        "raw_minus_nanodrr": [
+          -4.147578481833648,
+          -8.782330066267377
+        ],
+        "raw_predicted_offset": [
+          -4.157180449232101,
+          -8.781315540697278
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 2.369097919821081e-05,
+          "nanodrr": 4.7245494414906706e-05
+        }
+      },
+      {
+        "view": "ap",
+        "sphere": 2,
+        "kind": "dense",
+        "uv_analytic": [
+          757.4374073444994,
+          916.1877222937667
+        ],
+        "window_radius_px": 25.816348814827265,
+        "deepdrr_minus_analytic": [
+          -0.0006533550225640283,
+          0.026493884115552646
+        ],
+        "nanodrr_minus_analytic": [
+          0.00031522874439815496,
+          0.0012206056869672466
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.0009685837669621833,
+          0.0252732784285854
+        ],
+        "raw_minus_nanodrr": [
+          -3.806995274988367,
+          -8.420617844568937
+        ],
+        "raw_predicted_offset": [
+          -3.805677178352312,
+          -8.446283746845552
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0,
+          "nanodrr": 0.0
+        }
+      },
+      {
+        "view": "ap",
+        "sphere": 3,
+        "kind": "dense",
+        "uv_analytic": [
+          632.8795121915784,
+          654.1002693959314
+        ],
+        "window_radius_px": 27.2854230018917,
+        "deepdrr_minus_analytic": [
+          -0.001444135337123953,
+          -0.002411392520798472
+        ],
+        "nanodrr_minus_analytic": [
+          -0.009327228144115907,
+          -0.002684194557673436
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.007883092806991954,
+          0.00027280203687496396
+        ],
+        "raw_minus_nanodrr": [
+          -4.237014388298462,
+          -9.413454586400121
+        ],
+        "raw_predicted_offset": [
+          -4.250088797729973,
+          -9.413946371992552
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.00026397041936364454,
+          "nanodrr": 0.0005067960616360533
+        }
+      },
+      {
+        "view": "ap",
+        "sphere": 4,
+        "kind": "light",
+        "uv_analytic": [
+          918.0230089635402,
+          684.697261252525
+        ],
+        "window_radius_px": 25.99179685493229,
+        "deepdrr_minus_analytic": [
+          0.00545766379957513,
+          -0.0035723715101312337
+        ],
+        "nanodrr_minus_analytic": [
+          0.0057352296483941245,
+          -0.0035530514462607243
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.0002775658488189947,
+          -1.932006387050933e-05
+        ],
+        "raw_minus_nanodrr": [
+          -3.6479161524802066,
+          -8.801909656174757
+        ],
+        "raw_predicted_offset": [
+          -3.6433691153245036,
+          -8.803760371789735
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 6.0455401307890425e-05,
+          "nanodrr": 5.949808704719323e-05
+        }
+      },
+      {
+        "view": "ap",
+        "sphere": 5,
+        "kind": "light",
+        "uv_analytic": [
+          511.56965466161904,
+          525.4639742774021
+        ],
+        "window_radius_px": 26.64431153254457,
+        "deepdrr_minus_analytic": [
+          -0.0017270849752435424,
+          0.02647406449398204
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0018756206399075381,
+          0.02641313434139647
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.0001485356646639957,
+          6.0930152585569886e-05
+        ],
+        "raw_minus_nanodrr": [
+          -4.274993018689258,
+          -9.322517037422926
+        ],
+        "raw_predicted_offset": [
+          -4.274851179980999,
+          -9.292215050224172
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.00024922292403959897,
+          "nanodrr": 0.00024739853524090907
+        }
+      },
+      {
+        "view": "ap",
+        "sphere": 6,
+        "kind": "light",
+        "uv_analytic": [
+          731.7961827203734,
+          732.0841102735712
+        ],
+        "window_radius_px": 26.67190423356006,
+        "deepdrr_minus_analytic": [
+          -0.00024788452674329164,
+          0.018573894560972803
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0004255410618725364,
+          0.018417890260138847
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.00017765653512924473,
+          0.00015600430083395622
+        ],
+        "raw_minus_nanodrr": [
+          -4.002471529113905,
+          -9.065151384218439
+        ],
+        "raw_predicted_offset": [
+          -4.002560899120226,
+          -9.04381586127215
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0006417593205363316,
+          "nanodrr": 0.000637712259722062
+        }
+      },
+      {
+        "view": "lao30",
+        "sphere": 0,
+        "kind": "dense",
+        "uv_analytic": [
+          785.2117553685797,
+          563.229628384291
+        ],
+        "window_radius_px": 27.04060603409681,
+        "deepdrr_minus_analytic": [
+          -0.005082628904688136,
+          -0.04892384115714776
+        ],
+        "nanodrr_minus_analytic": [
+          0.003476972914995713,
+          -0.01626022905429636
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.008559601819683849,
+          -0.0326636121028514
+        ],
+        "raw_minus_nanodrr": [
+          -6.878751027112003,
+          -9.353092269457647
+        ],
+        "raw_predicted_offset": [
+          -6.868995758065694,
+          -9.330189845575546
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0003676212906172244,
+          "nanodrr": 0.0006775893617263264
+        }
+      },
+      {
+        "view": "lao30",
+        "sphere": 1,
+        "kind": "dense",
+        "uv_analytic": [
+          600.3965418351293,
+          811.6460538318447
+        ],
+        "window_radius_px": 26.00790400426381,
+        "deepdrr_minus_analytic": [
+          -0.015519174778773959,
+          0.006262045376388414
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0002885191244104135,
+          0.0038764408969882425
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.015230655654363545,
+          0.002385604479400172
+        ],
+        "raw_minus_nanodrr": [
+          -6.675130937437075,
+          -8.69958823358877
+        ],
+        "raw_predicted_offset": [
+          -6.658728095693277,
+          -8.701091461911233
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 4.553972949887187e-05,
+          "nanodrr": 8.616329291766396e-05
+        }
+      },
+      {
+        "view": "lao30",
+        "sphere": 2,
+        "kind": "dense",
+        "uv_analytic": [
+          842.2544367979523,
+          917.8443752549782
+        ],
+        "window_radius_px": 25.9819938536043,
+        "deepdrr_minus_analytic": [
+          0.01953845943808119,
+          0.02337828377585538
+        ],
+        "nanodrr_minus_analytic": [
+          0.000911288439283453,
+          0.0013484703493986672
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.018627170998797737,
+          0.022029813426456712
+        ],
+        "raw_minus_nanodrr": [
+          -6.464833262883872,
+          -8.594393839480063
+        ],
+        "raw_predicted_offset": [
+          -6.48398040603206,
+          -8.616874123084244
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 1.2129807038668654e-05,
+          "nanodrr": 2.465054270078655e-05
+        }
+      },
+      {
+        "view": "lao30",
+        "sphere": 3,
+        "kind": "dense",
+        "uv_analytic": [
+          547.3124903133154,
+          654.9297137725678
+        ],
+        "window_radius_px": 27.00912959272789,
+        "deepdrr_minus_analytic": [
+          0.024042246573344528,
+          -0.0010591624898097507
+        ],
+        "nanodrr_minus_analytic": [
+          -0.008707322478471724,
+          -0.0029401852078763113
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.03274956905181625,
+          0.0018810227180665606
+        ],
+        "raw_minus_nanodrr": [
+          -6.994692546620058,
+          -9.247500105363542
+        ],
+        "raw_predicted_offset": [
+          -7.030517513945483,
+          -9.24999835330425
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.00016392269721357124,
+          "nanodrr": 0.0003209560225231373
+        }
+      },
+      {
+        "view": "lao30",
+        "sphere": 4,
+        "kind": "light",
+        "uv_analytic": [
+          963.3076200847148,
+          683.9336605217615
+        ],
+        "window_radius_px": 26.45019010611368,
+        "deepdrr_minus_analytic": [
+          0.002561555162174045,
+          -0.0010155152789366184
+        ],
+        "nanodrr_minus_analytic": [
+          0.0019337493330340294,
+          -0.0013468143517911813
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.0006278058291400157,
+          0.00033129907285456284
+        ],
+        "raw_minus_nanodrr": [
+          -6.551294462480314,
+          -8.983799538110361
+        ],
+        "raw_predicted_offset": [
+          -6.550918520860478,
+          -8.983344559247712
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.00017408993416237955,
+          "nanodrr": 0.00017417751803850857
+        }
+      },
+      {
+        "view": "lao30",
+        "sphere": 5,
+        "kind": "light",
+        "uv_analytic": [
+          526.113116803522,
+          529.3316501278007
+        ],
+        "window_radius_px": 26.22960729803644,
+        "deepdrr_minus_analytic": [
+          -0.004213172809613752,
+          0.023062669966520843
+        ],
+        "nanodrr_minus_analytic": [
+          -0.004183614567523364,
+          0.023076936195707276
+        ],
+        "deepdrr_minus_nanodrr": [
+          -2.9558242090388376e-05,
+          -1.426622918643261e-05
+        ],
+        "raw_minus_nanodrr": [
+          -6.782104203151334,
+          -9.021152204653163
+        ],
+        "raw_predicted_offset": [
+          -6.784217180391465,
+          -8.993884024559065
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.00023368737828380996,
+          "nanodrr": 0.000237593350018237
+        }
+      },
+      {
+        "view": "lao30",
+        "sphere": 6,
+        "kind": "light",
+        "uv_analytic": [
+          709.3624930153217,
+          732.087815605461
+        ],
+        "window_radius_px": 26.677342721649694,
+        "deepdrr_minus_analytic": [
+          0.00234698440124248,
+          0.016391993018373796
+        ],
+        "nanodrr_minus_analytic": [
+          0.0024667008115102362,
+          0.016247473710450322
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.00011971641026775615,
+          0.00014451930792347412
+        ],
+        "raw_minus_nanodrr": [
+          -6.806565147236711,
+          -9.06796456175573
+        ],
+        "raw_predicted_offset": [
+          -6.804229982673746,
+          -9.048972737389363
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0006365566670242683,
+          "nanodrr": 0.0006360099400629954
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "sphere": 0,
+        "kind": "dense",
+        "uv_analytic": [
+          860.5627724355172,
+          567.4631201749564
+        ],
+        "window_radius_px": 26.386451953147816,
+        "deepdrr_minus_analytic": [
+          0.020922479441765063,
+          -0.030691748861841006
+        ],
+        "nanodrr_minus_analytic": [
+          -0.00047492064766174735,
+          0.0015988521510053033
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.02139740008942681,
+          -0.03229060101284631
+        ],
+        "raw_minus_nanodrr": [
+          -1.3813877411139401,
+          -11.383464340238675
+        ],
+        "raw_predicted_offset": [
+          -1.403604114851987,
+          -11.35057429117046
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 1.3579101551797204e-05,
+          "nanodrr": 2.870276725155218e-05
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "sphere": 1,
+        "kind": "dense",
+        "uv_analytic": [
+          537.546781817877,
+          802.6724148237768
+        ],
+        "window_radius_px": 26.697152842828903,
+        "deepdrr_minus_analytic": [
+          -0.0028601998537851614,
+          0.018079018264756996
+        ],
+        "nanodrr_minus_analytic": [
+          0.0022174594641910517,
+          5.187778765503026e-05
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.005077659317976213,
+          0.018027140477101966
+        ],
+        "raw_minus_nanodrr": [
+          -1.6219668532693277,
+          -11.367079445098511
+        ],
+        "raw_predicted_offset": [
+          -1.613668471240544,
+          -11.386288476606524
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 6.783110639208287e-05,
+          "nanodrr": 0.00012847821850651755
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "sphere": 2,
+        "kind": "dense",
+        "uv_analytic": [
+          693.6779985219896,
+          978.9264505967686
+        ],
+        "window_radius_px": 26.192569766264363,
+        "deepdrr_minus_analytic": [
+          0.006644242157676672,
+          0.012717924456751462
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0015899338587814782,
+          0.0024234094236135206
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.00823417601645815,
+          0.010294515033137941
+        ],
+        "raw_minus_nanodrr": [
+          -1.475934356670905,
+          -10.997902036129176
+        ],
+        "raw_predicted_offset": [
+          -1.4853405586592316,
+          -11.00810850247035
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 1.358381737826364e-05,
+          "nanodrr": 2.6869396714951017e-05
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "sphere": 3,
+        "kind": "dense",
+        "uv_analytic": [
+          705.9493561851776,
+          569.8272490489487
+        ],
+        "window_radius_px": 27.1644314461017,
+        "deepdrr_minus_analytic": [
+          -0.002827181494239994,
+          0.012168521757985218
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0006580065746675245,
+          -0.006135695293323806
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.0021691749195724697,
+          0.018304217051309024
+        ],
+        "raw_minus_nanodrr": [
+          -1.550892416552756,
+          -11.759505587447052
+        ],
+        "raw_predicted_offset": [
+          -1.5495431060874125,
+          -11.78257701546329
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0001992051465075229,
+          "nanodrr": 0.000376113621480901
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "sphere": 4,
+        "kind": "light",
+        "uv_analytic": [
+          858.9046158785976,
+          769.0677332607121
+        ],
+        "window_radius_px": 25.7799130051981,
+        "deepdrr_minus_analytic": [
+          0.00392572862540419,
+          -0.0013011523300292538
+        ],
+        "nanodrr_minus_analytic": [
+          0.003985652151641261,
+          -0.0013488705778854637
+        ],
+        "deepdrr_minus_nanodrr": [
+          -5.99235262370712e-05,
+          4.771824785620993e-05
+        ],
+        "raw_minus_nanodrr": [
+          -1.364727333234896,
+          -10.89687358465983
+        ],
+        "raw_predicted_offset": [
+          -1.3627462083776436,
+          -10.90015520231384
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 9.984757217912332e-05,
+          "nanodrr": 0.00010037736248056872
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "sphere": 5,
+        "kind": "light",
+        "uv_analytic": [
+          536.4542879479209,
+          501.05123285671607
+        ],
+        "window_radius_px": 26.55658154514019,
+        "deepdrr_minus_analytic": [
+          0.0007282136997446287,
+          -0.007322907403647605
+        ],
+        "nanodrr_minus_analytic": [
+          0.000650802340487644,
+          -0.007235443042986844
+        ],
+        "deepdrr_minus_nanodrr": [
+          7.741135925698472e-05,
+          -8.746436066076058e-05
+        ],
+        "raw_minus_nanodrr": [
+          -1.6055072722773502,
+          -11.477358681848898
+        ],
+        "raw_predicted_offset": [
+          -1.6033361146695597,
+          -11.483877184591563
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.00014228805537799003,
+          "nanodrr": 0.00014097937020729788
+        }
+      },
+      {
+        "view": "rao20_cran25",
+        "sphere": 6,
+        "kind": "light",
+        "uv_analytic": [
+          745.0210534673045,
+          716.4116633544187
+        ],
+        "window_radius_px": 26.654496507782067,
+        "deepdrr_minus_analytic": [
+          -0.0023600449642344756,
+          0.003362074997539821
+        ],
+        "nanodrr_minus_analytic": [
+          -0.002665097413114381,
+          0.003832101096122642
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.00030505244887990557,
+          -0.00047002609858282085
+        ],
+        "raw_minus_nanodrr": [
+          -1.487401124348139,
+          -11.418197929611324
+        ],
+        "raw_predicted_offset": [
+          -1.48941362991593,
+          -11.413085339858526
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0001284131488779055,
+          "nanodrr": 0.0001291479933043293
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "sphere": 0,
+        "kind": "dense",
+        "uv_analytic": [
+          656.37100145981,
+          797.5838803758053
+        ],
+        "window_radius_px": 26.730126785013734,
+        "deepdrr_minus_analytic": [
+          -0.007874081553836731,
+          -0.030654643286084138
+        ],
+        "nanodrr_minus_analytic": [
+          -0.000492270630047642,
+          -0.011627851739717698
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.007381810923789089,
+          -0.01902679154636644
+        ],
+        "raw_minus_nanodrr": [
+          -5.705596038769954,
+          -7.920784592283553
+        ],
+        "raw_predicted_offset": [
+          -5.697565082630945,
+          -7.9100262081161645
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0002226188582893981,
+          "nanodrr": 0.00041492972886263157
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "sphere": 1,
+        "kind": "dense",
+        "uv_analytic": [
+          419.67930757940064,
+          993.8116378774981
+        ],
+        "window_radius_px": 25.790144876688917,
+        "deepdrr_minus_analytic": [
+          -0.005642685568602701,
+          0.0008819706803251393
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0034727913493952656,
+          0.005051524595842238
+        ],
+        "deepdrr_minus_nanodrr": [
+          -0.0021698942192074355,
+          -0.004169553915517099
+        ],
+        "raw_minus_nanodrr": [
+          -5.73813018643142,
+          -7.310843294415349
+        ],
+        "raw_predicted_offset": [
+          -5.734652034109729,
+          -7.305710725349286
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 2.3810090035299766e-05,
+          "nanodrr": 4.916648553898503e-05
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "sphere": 2,
+        "kind": "dense",
+        "uv_analytic": [
+          650.266358880881,
+          1079.7237532412564
+        ],
+        "window_radius_px": 25.472685771195504,
+        "deepdrr_minus_analytic": [
+          0.010460402809144398,
+          0.015487377427007232
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0012290578903275673,
+          0.0042901162928501435
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.011689460699471965,
+          0.011197261134157088
+        ],
+        "raw_minus_nanodrr": [
+          -5.347150781106734,
+          -7.0714173489939185
+        ],
+        "raw_predicted_offset": [
+          -5.359044757103106,
+          -7.082746182566098
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 1.6951987703229043e-06,
+          "nanodrr": 3.6534067506325428e-06
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "sphere": 3,
+        "kind": "dense",
+        "uv_analytic": [
+          425.6733788772577,
+          896.9613074919921
+        ],
+        "window_radius_px": 26.876051240021816,
+        "deepdrr_minus_analytic": [
+          0.007051230580657375,
+          -0.006597374620127994
+        ],
+        "nanodrr_minus_analytic": [
+          -0.01025657043692263,
+          -0.0004802669903938295
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.017307801017580005,
+          -0.006117107629734164
+        ],
+        "raw_minus_nanodrr": [
+          -6.021140445692367,
+          -7.840394101479092
+        ],
+        "raw_predicted_offset": [
+          -6.041831874784407,
+          -7.834780143098101
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.00018275670095633102,
+          "nanodrr": 0.0003534401552368092
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "sphere": 4,
+        "kind": "light",
+        "uv_analytic": [
+          790.9872695486719,
+          874.2426439994763
+        ],
+        "window_radius_px": 25.936674552130462,
+        "deepdrr_minus_analytic": [
+          -0.0008115336668197415,
+          0.003156427366548087
+        ],
+        "nanodrr_minus_analytic": [
+          -0.001469903703991804,
+          0.003949618503156671
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.0006583700371720624,
+          -0.0007931911366085842
+        ],
+        "raw_minus_nanodrr": [
+          -5.308724183950403,
+          -7.51481166785311
+        ],
+        "raw_predicted_offset": [
+          -5.309757261535424,
+          -7.510386991968289
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 4.6450587988406666e-05,
+          "nanodrr": 4.7686064634613766e-05
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "sphere": 5,
+        "kind": "light",
+        "uv_analytic": [
+          357.19589018803356,
+          733.960644743698
+        ],
+        "window_radius_px": 26.254536344073436,
+        "deepdrr_minus_analytic": [
+          -0.005965716856792369,
+          0.021694477502705922
+        ],
+        "nanodrr_minus_analytic": [
+          -0.006558581303920619,
+          0.02229482437689967
+        ],
+        "deepdrr_minus_nanodrr": [
+          0.0005928644471282496,
+          -0.0006003468741937468
+        ],
+        "raw_minus_nanodrr": [
+          -5.947107811770081,
+          -7.834427175582846
+        ],
+        "raw_predicted_offset": [
+          -5.949303103335694,
+          -7.8096908803432825
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 0.0003077967613362676,
+          "nanodrr": 0.0003070264203710411
+        }
+      },
+      {
+        "view": "iso_shift40",
+        "sphere": 6,
+        "kind": "light",
+        "uv_analytic": [
+          563.3252989505713,
+          945.5903527231079
+        ],
+        "window_radius_px": 26.356827791539526,
+        "deepdrr_minus_analytic": [
+          -0.002065199827939068,
+          0.004174252485199759
+        ],
+        "nanodrr_minus_analytic": [
+          -0.0020429125979717355,
+          0.004018226581024464
+        ],
+        "deepdrr_minus_nanodrr": [
+          -2.2287229967332678e-05,
+          0.00015602590417529427
+        ],
+        "raw_minus_nanodrr": [
+          -5.714769033308471,
+          -7.581545046998372
+        ],
+        "raw_predicted_offset": [
+          -5.714432987708733,
+          -7.577158383305687
+        ],
+        "annulus_rms_over_peak": {
+          "deepdrr": 9.735355902537634e-05,
+          "nanodrr": 9.704143151653905e-05
+        }
+      }
+    ]
+  },
+  "ct_geometry": {
+    "case": 2,
+    "detector_px": 512,
+    "px_scale_to_full_detector": 2.8046875,
+    "volume_shape": [
+      413,
+      276,
+      337
+    ],
+    "spacing": [
+      0.82421875,
+      0.82421875,
+      0.800000011920929
+    ],
+    "nanodrr_step_mm": 0.2,
+    "deepdrr_step_mm": 0.1,
+    "single_material_map": "HU' = -1000 + (clip(HU, -1000, 3000) + 1000) * 199 / 4000 (all DeepDRR air)",
+    "deepdrr_images": "-log(I/I0) minus the empty CT box's -log(I/I0) unless a key says no_box_subtraction; raw (no index fix) not box-subtracted",
+    "shift_estimator_selftest_px": {
+      "applied": [
+        -0.37,
+        0.61
+      ],
+      "fit_shift_error": [
+        1.0505512371139503e-07,
+        7.856226658109478e-08
+      ],
+      "phase_corr_error": [
+        0.0050000000000000044,
+        -0.0050000000000000044
+      ]
+    },
+    "per_view": [
+      {
+        "view": "ap",
+        "frac_pixels_line_integral_gt_0.05": 1.0,
+        "box_air_neglog_min_max": [
+          0.005078075240007815,
+          0.005171275821625093
+        ],
+        "ncc": 0.9807299017040949,
+        "ncc_no_box_subtraction": 0.9807334141116931,
+        "ncc_raw": 0.9636541837889697,
+        "ncc_single_material": 0.9999996459110134,
+        "ncc_single_material_no_box_subtraction": 0.9999987578323885,
+        "shift_fit_no_box_subtraction_px": [
+          0.013818238794697431,
+          -0.017440434273670608
+        ],
+        "single_material_shift_fit_no_box_subtraction_px": [
+          0.0008623217630286294,
+          -0.0009301658808936205
+        ],
+        "shift_fit_px": [
+          0.013784473716517155,
+          -0.01741816285786614
+        ],
+        "shift_phasecorr_px": [
+          -0.025,
+          -0.025
+        ],
+        "shift_fit_full_px": [
+          0.03866114112679421,
+          -0.04885250364042144
+        ],
+        "shift_phasecorr_full_px": [
+          -0.0701171875,
+          -0.0701171875
+        ],
+        "single_material_shift_fit_px": [
+          -0.00032227933249466914,
+          -0.0002847789178172184
+        ],
+        "single_material_shift_phasecorr_px": [
+          -0.0,
+          -0.0
+        ],
+        "single_material_shift_fit_full_px": [
+          -0.0009038928153561423,
+          -0.0007987158710654797
+        ],
+        "single_material_neglog_photon_prob_rel_err_median_p99_max": [
+          0.0002394805449352777,
+          0.00025631332345229965,
+          0.00032285554643851633
+        ],
+        "raw_shift_fit_px": [
+          2.066800914554534,
+          -2.006848193966947
+        ],
+        "raw_shift_phasecorr_px": [
+          2.01,
+          -1.985
+        ],
+        "raw_predicted_plus1voxel_px_at_volume_centre": [
+          2.007080922591342,
+          -1.9481051140845125
+        ]
+      },
+      {
+        "view": "lao30",
+        "frac_pixels_line_integral_gt_0.05": 1.0,
+        "box_air_neglog_min_max": [
+          0.004627222324844353,
+          0.006286619144074929
+        ],
+        "ncc": 0.9906356885224185,
+        "ncc_no_box_subtraction": 0.9906186625139679,
+        "ncc_raw": 0.9753417504507433,
+        "ncc_single_material": 0.9999985424837633,
+        "ncc_single_material_no_box_subtraction": 0.9999266593538415,
+        "shift_fit_no_box_subtraction_px": [
+          0.021749661704873906,
+          -0.08438899542606446
+        ],
+        "single_material_shift_fit_no_box_subtraction_px": [
+          0.034650185818724026,
+          0.0038482121522102454
+        ],
+        "shift_fit_px": [
+          0.020541066199434497,
+          -0.08462597138650425
+        ],
+        "shift_phasecorr_px": [
+          0.325,
+          0.11
+        ],
+        "shift_fit_full_px": [
+          0.05761127160622644,
+          -0.23734940412308614
+        ],
+        "shift_phasecorr_full_px": [
+          0.9115234375,
+          0.308515625
+        ],
+        "single_material_shift_fit_px": [
+          -0.0012879735814331128,
+          -7.655572095396615e-05
+        ],
+        "single_material_shift_phasecorr_px": [
+          -0.0,
+          -0.0
+        ],
+        "single_material_shift_fit_full_px": [
+          -0.0036123634041756838,
+          -0.00021471487361307694
+        ],
+        "single_material_neglog_photon_prob_rel_err_median_p99_max": [
+          0.0002391067214435605,
+          0.0002528903647185166,
+          0.00028526084126734297
+        ],
+        "raw_shift_fit_px": [
+          2.710224978262475,
+          -1.9656190875463035
+        ],
+        "raw_shift_phasecorr_px": [
+          2.97,
+          -1.795
+        ],
+        "raw_predicted_plus1voxel_px_at_volume_centre": [
+          2.7435857920243905,
+          -1.9494283279666718
+        ]
+      },
+      {
+        "view": "rao20_cran25",
+        "frac_pixels_line_integral_gt_0.05": 1.0,
+        "box_air_neglog_min_max": [
+          0.002755772973264095,
+          0.006499451650841488
+        ],
+        "ncc": 0.9882481372741425,
+        "ncc_no_box_subtraction": 0.9881906934942085,
+        "ncc_raw": 0.9854176317023866,
+        "ncc_single_material": 0.9999984614541821,
+        "ncc_single_material_no_box_subtraction": 0.9997997591648274,
+        "shift_fit_no_box_subtraction_px": [
+          -0.052221106148532696,
+          0.13498307112925043
+        ],
+        "single_material_shift_fit_no_box_subtraction_px": [
+          -0.030210381424656103,
+          0.16458723246901494
+        ],
+        "shift_fit_px": [
+          -0.05138219210573427,
+          0.12996514430535835
+        ],
+        "shift_phasecorr_px": [
+          -0.18,
+          0.475
+        ],
+        "shift_fit_full_px": [
+          -0.14411099192155158,
+          0.36451161566893475
+        ],
+        "shift_phasecorr_full_px": [
+          -0.50484375,
+          1.3322265625
+        ],
+        "single_material_shift_fit_px": [
+          -0.0002237076128296085,
+          -0.0027804705621581067
+        ],
+        "single_material_shift_phasecorr_px": [
+          -0.0,
+          -0.0
+        ],
+        "single_material_shift_fit_full_px": [
+          -0.0006274299453580426,
+          -0.007798351029802815
+        ],
+        "single_material_neglog_photon_prob_rel_err_median_p99_max": [
+          0.00023885175431614947,
+          0.00025272013723837583,
+          0.00028099831439121203
+        ],
+        "raw_shift_fit_px": [
+          1.070540702042726,
+          -0.42795292244851857
+        ],
+        "raw_shift_phasecorr_px": [
+          1.105,
+          -0.125
+        ],
+        "raw_predicted_plus1voxel_px_at_volume_centre": [
+          1.1988430589631207,
+          -0.6779817524841576
+        ]
+      },
+      {
+        "view": "iso_shift40",
+        "frac_pixels_line_integral_gt_0.05": 1.0,
+        "box_air_neglog_min_max": [
+          0.0013143397297140373,
+          0.005790341875755524
+        ],
+        "ncc": 0.9897762380520352,
+        "ncc_no_box_subtraction": 0.9897377942455763,
+        "ncc_raw": 0.9785130376484107,
+        "ncc_single_material": 0.999995126745987,
+        "ncc_single_material_no_box_subtraction": 0.9999108048127012,
+        "shift_fit_no_box_subtraction_px": [
+          -0.1204494940539445,
+          -0.05139718555085614
+        ],
+        "single_material_shift_fit_no_box_subtraction_px": [
+          -0.0031212327076025445,
+          0.006508152049090889
+        ],
+        "shift_fit_px": [
+          -0.1204890055060671,
+          -0.05162044122949658
+        ],
+        "shift_phasecorr_px": [
+          -0.09,
+          -0.03
+        ],
+        "shift_fit_full_px": [
+          -0.3379340076302976,
+          -0.1447792062608537
+        ],
+        "shift_phasecorr_full_px": [
+          -0.252421875,
+          -0.084140625
+        ],
+        "single_material_shift_fit_px": [
+          -0.002726214683874311,
+          -4.720894579859002e-06
+        ],
+        "single_material_shift_phasecorr_px": [
+          -0.0,
+          -0.0
+        ],
+        "single_material_shift_fit_full_px": [
+          -0.007646180246178732,
+          -1.3240634016948295e-05
+        ],
+        "single_material_neglog_photon_prob_rel_err_median_p99_max": [
+          0.00023933713252954902,
+          0.0002561196825605805,
+          0.0003971561209734631
+        ],
+        "raw_shift_fit_px": [
+          2.357258427160837,
+          -2.221739464984864
+        ],
+        "raw_shift_phasecorr_px": [
+          2.39,
+          -2.22
+        ],
+        "raw_predicted_plus1voxel_px_at_volume_centre": [
+          2.4536522586847127,
+          -2.1743804150006554
+        ]
+      }
+    ],
+    "max_abs_shift_fit_full_px": 0.36451161566893475,
+    "max_abs_shift_phasecorr_full_px": 1.3322265625,
+    "single_material_max_abs_shift_fit_full_px": 0.007798351029802815,
+    "single_material_max_abs_shift_phasecorr_full_px": 0.0,
+    "min_ncc": 0.9807299017040949,
+    "min_ncc_single_material": 0.999995126745987
+  },
+  "timing": {
+    "case": 2,
+    "detector_px": 1436,
+    "n_views": 4,
+    "deepdrr": {
+      "step_0.1mm": {
+        "step_in_voxels_min_max": [
+          0.12132701421800948,
+          0.12499999813735488
+        ],
+        "render_s_per_view": [
+          0.5488606569997501,
+          0.5551903370001128,
+          0.5635900199999924,
+          0.5577042200002325
+        ],
+        "projector_initialize_s (upload + setup; kernel from CuPy cache)": 0.6650550879999173,
+        "read_nifti_s": 1.9625230020001254,
+        "build_volume_density_materials_s": 0.41190262200007055,
+        "tool_total_s (excl. Python imports)": 5.732307348000177,
+        "subprocess_wall_s (incl. imports)": 11.548451219000071,
+        "gpu_used_MiB": {
+          "before_initialize": 2235.92578125,
+          "after_initialize": 2493.27734375,
+          "peak_during_render": 2501.27734375
+        },
+        "gpu_increase_MiB_peak": 265.3515625,
+        "gpu": "NVIDIA GeForce RTX 5070"
+      },
+      "step_0.5mm": {
+        "step_in_voxels_min_max": [
+          0.6066350710900474,
+          0.6249999906867744
+        ],
+        "render_s_per_view": [
+          0.11507829499987565,
+          0.11831340800017642,
+          0.11643798599970978,
+          0.11683179500005281
+        ],
+        "projector_initialize_s (upload + setup; kernel from CuPy cache)": 0.663046045000101,
+        "read_nifti_s": 2.572529498000222,
+        "build_volume_density_materials_s": 0.4758777819997704,
+        "tool_total_s (excl. Python imports)": 4.737959649000004,
+        "subprocess_wall_s (incl. imports)": 10.175547664000078,
+        "gpu_used_MiB": {
+          "before_initialize": 2047.12109375,
+          "after_initialize": 2461.27734375,
+          "peak_during_render": 2496.21484375
+        },
+        "gpu_increase_MiB_peak": 449.09375,
+        "gpu": "NVIDIA GeForce RTX 5070"
+      }
+    },
+    "step0.5_vs_step0.1": {
+      "max_abs_diff_neglog": 0.004448294820293519,
+      "rms_diff_neglog": 0.0010381875354230608,
+      "max_neglog_step0.1": 7.071958459812965,
+      "ncc": 0.9999997262811057
+    },
+    "nanodrr_reference": {
+      "step_mm": 0.800000011920929,
+      "render_s_per_view": [
+        0.015882320999935473,
+        0.01357455100014704,
+        0.011197513999832154,
+        0.01361106700005621
+      ],
+      "backend": "auto (triton)"
+    }
+  },
+  "noise_scatter": {
+    "photon_count": 10000.0,
+    "scatter": {
+      "spr": 0.5,
+      "sigma_px": 40.0
+    },
+    "flat_window": {
+      "row0": 880,
+      "col0": 715,
+      "size_px": 165
+    },
+    "window_mean_neglog_expected": 3.447661033515176,
+    "window_std_neglog_expected (anatomy)": 0.0387871763777654,
+    "window_mean_transmission_primary": 0.02117508276302645,
+    "window_mean_scatter_to_primary": 0.5045110583305359,
+    "window_mean_expected_photons": 263.8511875929966,
+    "noise_std_full_res": 0.06132640142233292,
+    "noise_std_full_res_predicted": 0.06143945014719378,
+    "noisy_image_std_full_res (noise + anatomy)": 0.07291087910467223,
+    "noise_std_11x11_area_avg": 0.006959681335082589,
+    "noise_std_11x11_area_avg_predicted": 0.007707165679634132,
+    "noisy_image_std_11x11_area_avg (noise + anatomy)": 0.039361140490221644,
+    "n_blocks": 225,
+    "kernel_sum": 1.4200000000000002,
+    "kernel_sum_sq": 0.9944,
+    "whole_image_normalised_noise_std (expect 1)": 1.0037863424928042,
+    "whole_image_normalised_11x11_block_noise_std (expect 1)": 1.0005346728983278,
+    "n_blocks_whole_image": 16384,
+    "whole_image_mean_noise_neglog": 0.0021930208838120933
+  },
+  "wall_s": 167.1407642920003
+}
