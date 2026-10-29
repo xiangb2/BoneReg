@@ -187,3 +187,35 @@ Issues found and fixed during M5:
 - Two flaky or wrong test expectations in my own new tests (unseeded draw; mTRE^2 vs mean squared TRE) corrected.
 
 Open: (1) for M7 on real images, use a real-data alpha (DeepFluoro LOSO) and report the transfer gap; (2) apply alpha to the data term only (not the prior) in the MAP covariance, to keep one-view predictions calibrated; to try on dev cases in M6; (3) the prior plausibility check and its threshold evaluated on the test split (M7); (4) small, overlapped pieces under simulator mismatch remain unidentifiable (M4); (5) Protocol A decision (human).
+
+## 2026-10-29 — M6 Planner: PASS (gate met by ties; depth sanity reproduced). Main finding: in the synthetic settings almost any second view certifies, so view choice only matters at real-image uncertainty
+Code: `x1nbv/plan/candidates.py` (361-view grid, fixed protocol AP / inlet 25 / outlet 40 / LAO 45 / RAO 45), `x1nbv/plan/info.py` (calibrated posterior state with alpha on the data term; candidate Hessians from rendered derivatives at the estimate; predicted covariance per candidate with V_v = tau H_v; criteria: minimax, A/D/E-optimal, EIG full / diagonal), `x1nbv/plan/loop.py` (plan - acquire - register loop, policies minimax, aopt, dopt, eopt, eig_full, eig_diag, random, fixed, max_angle, gradient), `x1nbv/plan/measure.py` (light-simulator measurements, deterministic per view). Renderer: torch-backend renders chunked by views. Tests: 100 pass (5 new: grid and angles, predicted covariance = posterior in the efficient case and monotone, criteria definitions, toy-scene depth sanity on the phantom, torch-backend chunking).
+
+Gate run `results/m6_planner` (commit 88451678, clean, 06:06-08:05; protocol fixed in DECISIONS before the run): dev cases 2, 4, 8, 18, 26; light simulator; budget 6; MAP registration warm-started (2 starts); alpha = 0.103 (M5 light simulator); certification = worst-body 95% bound <= 2 mm and plausibility; policies minimax, fixed, random (10 seeds), max_angle (65 trajectories, about 2 min each).
+
+| Policy | Mean shots to certification | Mean shots to true worst-body mTRE <= 2 mm | False certifications |
+|---|---|---|---|
+| minimax | 1.8 | 1.0 | 0 |
+| fixed protocol | 1.8 | 1.0 | 0 |
+| random (10 seeds) | 1.8 | 1.0 | 0 |
+| max_angle | 1.8 | 1.0 | 1 |
+
+(i)-(ii) minimax needs no more shots than random or the fixed protocol: **pass, by ties** (every policy certifies at shot 2 in 4 cases and at shot 1 in pengwin018; every trajectory's true worst-body error is <= 2 mm after the AP shot alone). (iii) depth sanity: after AP, every body's largest translation uncertainty lies at most 1.9 deg from its ray (median 0.8); minimax's second view is 45-57 deg from AP; the predicted worst-body RMS drops 6.2-35.9x from shot 1 to shot 2: **pass**. (iv) toy scene (tests/test_plan.py, phantom): pass.
+- pengwin018 certified after AP alone (bounds 0.51 / 0.98 mm, true 0.21 / 0.80 mm): with synthetic in-plane precision of a few hundredths of a mm, the perspective (magnification) change of a large piece observes its depth from one view.
+- The one false certification: max_angle, pengwin026 after {AP, (-45, -45)}: left_hip:12 (31 cm^3) 10.7 mm off with a worst-body bound of 0.20 mm and 2.2 prior sigmas (plausible): a confident wrong basin that neither the bound nor the plausibility check catches (light simulator, so not DeepDRR's material model).
+
+Diagnostic `results/m6_view_landscape` (commit c88cc469; same 5 cases; after registering AP, the predicted worst-body 95% bound for every one of the 360 possible second views): fraction of second views that would certify:
+
+| Calibration of the predicted error | At 2 mm | At 1 mm | Best / median / worst bound (mm, range over cases) |
+|---|---|---|---|
+| light simulator (alpha 0.103) | 99.7-100% | 97.5-100% | 0.09-0.22 / 0.15-0.37 / 0.49-2.13 |
+| DeepDRR (alpha 0.488) | 97.2-100% | 79.2-99.2% | 0.20-0.47 / 0.32-0.79 / 1.04-3.91 |
+| real DeepFluoro (alpha 3.654) | 38.3-97.5% | 0-71.4% | 0.54-1.29 / 0.87-2.16 / 2.83-10.19 |
+
+At the real-image level the second view decides certification: in pengwin004 only 38% of second views certify at 2 mm (the protocol's inlet gives 2.36 mm, the best view 1.29 mm) and none at 1 mm; across cases 39-84% of candidates beat the inlet view, and minimax's choice is within 3% of the best of the 360 bounds in every case. With synthetic-level precision almost every view certifies (H1 has no room).
+
+Issues found and fixed during M6:
+- Two runs ran out of GPU memory (6 views): one body's float64 polish graph over 6 views (3.35 GB), then the float64 background render of 6 views (2.37 GB). Fixes: polish gradient chunked by views; torch-backend renders chunked by views (both exact up to round-off, tested). Outputs of the attempts kept in `cache/stopped_runs/`, not reported; the gate was re-run from scratch.
+- Policy random streams no longer depend on Python's salted string hash.
+
+Open (decisions for M7, see the report): (1) the synthetic simulators give per-view errors about 10x smaller than real images, which makes view planning moot (H1); proposed: a realism-calibrated synthetic study (structured noise with the spectrum and amplitude of real DeepFluoro residuals), the real-image retrospective study (DeepFluoro Protocol B, real candidate views) as a primary experiment, and the untracked C-arm; (2) confident wrong-basin failures need a detector (they cause the false certifications in M5 and M6); (3) DeepDRR's threshold materials make cancellous bone soft tissue (label-based materials implemented in the tool, not yet used); (4) M7 compute (about 35 GPU-hours per setting on this GPU for 60 cases).
