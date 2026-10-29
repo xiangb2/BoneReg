@@ -54,7 +54,7 @@ from x1nbv.scene.synth import PENGWIN_INTR, build_pengwin_scene
 DEV = torch.device("cuda")
 POLICY_IDS = {"minimax": 0, "fixed": 1, "random": 2, "max_angle": 3, "aopt": 4, "dopt": 5, "eopt": 6, "eig_full": 7, "eig_diag": 8, "gradient": 9}
 DEFAULT_POLICIES = ["minimax", "aopt", "dopt", "eopt", "eig_full", "fixed", "max_angle", "gradient", "random"]
-RESUME_IGNORE = ("resume",)
+RESUME_IGNORE = ("resume", "n_cases", "cases", "case_list")  # a resume may extend the case list (same protocol)
 
 
 def endpoint(rows: list[dict], key: str, budget: int) -> int:
@@ -76,7 +76,7 @@ def resume_or_start(out: Path, config: dict, seed: int, resume: bool) -> Path:
         now = run_metadata(seed)
         if now["commit"] != meta["commit"] or now["code_dirty"]:
             raise SystemExit(f"--resume: commit {now['commit'][:7]} (code dirty {now['code_dirty']}) differs from the run's {meta['commit'][:7]}")
-        meta.setdefault("resumes", []).append(now["timestamp"])
+        meta.setdefault("resumes", []).append({"timestamp": now["timestamp"], "n_cases": config.get("n_cases"), "cases": config.get("cases")})
         (out / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         return out
     return start_run(out, config, seed=seed)

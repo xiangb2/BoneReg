@@ -1,19 +1,20 @@
-"""M7 analysis: certification curves, paired policy comparisons, coverage, wrong-basin detectors.
+"""M7 analysis: endpoints per policy, paired comparisons, certification, coverage (DECISIONS: M7 protocol).
 
 Input: one or more M7 run folders (experiments/m7_study.py or m7_deepfluoro_planning.py) with
-per_shot.csv. Certification is re-evaluated offline from the logged per-shot bounds (no policy depends
-on the threshold or on the certification rule: they run to the budget), for thresholds --thresholds:
-    certified(shot) = case_bound <= t  AND  every body within --maha prior sigmas  [AND detector passes]
-Per trajectory: shots to certification and shots until the true worst-body mTRE <= t (both censored at
-budget + 1), false certifications (certified while the true worst-body mTRE > t). Random: averaged over
-its seeds within a case before any comparison. Paired comparison of --reference against every other
-policy over cases: mean difference with a 95% bootstrap CI (cases resampled, --n-boot), Wilcoxon
-signed-rank p (zero differences dropped; Pratt), wins / ties / losses.
-Coverage: per body and shot, true mTRE <= the calibrated 95% bound (all shots of all trajectories; the
-same registration reached by several policies counts once, keyed by case and acquired path).
-Detectors (per body and shot; "gross" = true mTRE > --gross-mm): prior Mahalanobis, start disagreement
-(max over starts whose 128 px loss is within --start-dloss of the best of the per-body distance to the
-selected start), footprint gradient correlation; AUC and the operating points listed in --detector-rules.
+per_shot.csv. No policy depends on the threshold or the certification rule (they run to the budget),
+so both are evaluated offline from the logged shots, for each threshold t in --thresholds:
+- primary (brief 8.1): shots until the true worst-body mTRE <= t (censored at budget + 1);
+- certification: certified(shot) = calibrated worst-body 95% bound <= t AND no flagged body (implausible
+  or ambiguous, logged per shot by the run with its calibrated alpha); shots to certification (censored),
+  certified within budget, false certifications (certified while the true worst-body mTRE > t) per
+  certified shot and per trajectory, the true worst-body mTRE at the first certified shot.
+Random policies are averaged over their seeds within a case before any comparison. Paired comparison
+of --reference against every other policy over cases: mean difference (reference - other; negative =
+fewer shots for the reference) with a case-bootstrap 95% CI, Wilcoxon signed-rank p (Pratt; zero
+differences kept for ranking), Holm-adjusted over the baselines, wins / ties / losses.
+Curves: fraction of cases whose endpoint is reached by each shot (random: mean over seeds).
+Per-body: true mTRE by shot and volume class; coverage of the calibrated 95% bounds (unflagged bodies
+and all bodies), over unique registrations (case, acquired path).
 """
 
 from __future__ import annotations
@@ -24,83 +25,86 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 from scipy import stats
 
 from x1nbv.runlog import finish_run, start_run
 
+VOLUME_BINS = [0, 15, 35, 100, np.inf]
+
 
 def load(run: Path) -> pd.DataFrame:
     d = pd.read_csv(run / "per_shot.csv")
-    for c in ("true_mtre", "bound", "maha", "pred_rms", "start_losses", "start_dist", "fp_corr", "views"):
+    for c in ("true_mtre", "bound", "bound_local", "maha", "flagged", "views", "ambiguity_gap"):
         if c in d:
-            d[c] = d[c].apply(lambda s: json.loads(s) if isinstance(s, str) else s)
-    d["path"] = d.views.apply(lambda v: json.dumps(v))
+            d[c] = d[c].apply(lambda s: json.loads(s.replace("Infinity", "1e308")) if isinstance(s, str) else s)
+    d["path"] = d.views.apply(json.dumps)
+    d["n_flagged"] = d.flagged.apply(lambda f: len(f) if isinstance(f, list) else 0) if "flagged" in d else 0
     return d
 
 
-def start_disagreement(losses, dist, dloss: float) -> list[float]:
-    """Per body: max distance (mm) to the selected start over the starts within dloss of the best loss."""
-    if not isinstance(losses, list) or not isinstance(dist, list):
-        return []
-    best = min(losses)
-    K = len(dist[0])
-    return [max((dist[j][k] for j in range(len(losses)) if losses[j] - best <= dloss), default=0.0) for k in range(K)]
-
-
-def certify(d: pd.DataFrame, t: float, maha: float, detector=None) -> pd.Series:
-    ok = (d.case_bound <= t) & d.maha.apply(lambda m: max(m) <= maha)
-    if detector is not None:
-        ok &= ~d.apply(detector, axis=1)
-    return ok
-
-
-def trajectories(d: pd.DataFrame, t: float, maha: float, budget: int, detector=None) -> pd.DataFrame:
-    d = d.assign(cert=certify(d, t, maha, detector), ok=d.true_max <= t)
+def trajectories(d: pd.DataFrame, t: float, budget: int) -> pd.DataFrame:
+    d = d.assign(cert=(d.case_bound <= t) & (d.n_flagged == 0), ok=d.true_max <= t)
     rows = []
     for (case, pol, seed), g in d.groupby(["case", "policy", "seed"]):
         g = g.sort_values("shot")
-        first = lambda m: int(g.shot[m].iloc[0]) if m.any() else budget + 1  # noqa: E731
-        rows.append({"case": case, "policy": pol, "seed": seed, "shots_to_cert": first(g.cert), "shots_to_true": first(g.ok),
+
+        def first(m):
+            return int(g.shot[m].iloc[0]) if m.any() else budget + 1
+
+        rows.append({"case": case, "policy": pol, "seed": seed, "shots_to_true": first(g.ok), "shots_to_cert": first(g.cert),
                      "false_cert_shots": int((g.cert & ~g.ok).sum()), "cert_shots": int(g.cert.sum()),
+                     "false_cert_traj": bool((g.cert & ~g.ok).any()),
                      "true_at_cert": float(g.true_max[g.cert].iloc[0]) if g.cert.any() else np.nan,
-                     "final_true": float(g.true_max.iloc[-1])})
+                     "final_true": float(g.true_max.iloc[-1]), "n_shots": int(g.shot.max())})
     return pd.DataFrame(rows)
+
+
+def holm(p: dict[str, float]) -> dict[str, float]:
+    keys = sorted(p, key=lambda k: p[k])
+    m, out, run = len(keys), {}, 0.0
+    for i, k in enumerate(keys):
+        run = max(run, min(1.0, (m - i) * p[k]))
+        out[k] = run
+    return out
 
 
 def paired(per_case: pd.DataFrame, ref: str, col: str, n_boot: int, rng: np.random.Generator) -> dict:
     w = per_case.pivot(index="case", columns="policy", values=col)
-    out = {}
+    out, pv = {}, {}
     for p in w.columns:
         if p == ref:
             continue
-        diff = (w[ref] - w[p]).dropna().to_numpy()  # < 0: the reference needs fewer shots
+        diff = (w[ref] - w[p]).dropna().to_numpy()
         if len(diff) == 0:
             continue
         boot = rng.choice(diff, (n_boot, len(diff))).mean(1)
-        nz = diff[diff != 0]
-        pval = float(stats.wilcoxon(diff, zero_method="pratt").pvalue) if len(nz) > 0 else 1.0
+        pval = float(stats.wilcoxon(diff, zero_method="pratt").pvalue) if np.any(diff != 0) else 1.0
+        pv[p] = pval
         out[p] = {"mean_diff": float(diff.mean()), "ci95": [float(np.quantile(boot, 0.025)), float(np.quantile(boot, 0.975))],
                   "wilcoxon_p": pval, "wins": int((diff < 0).sum()), "ties": int((diff == 0).sum()), "losses": int((diff > 0).sum()),
                   "n_cases": int(len(diff))}
+    for p, a in holm(pv).items():
+        out[p]["holm_p"] = a
     return out
 
 
-def auc(score: np.ndarray, label: np.ndarray) -> float:
-    pos, neg = score[label], score[~label]
-    if len(pos) == 0 or len(neg) == 0:
-        return float("nan")
-    return float(stats.mannwhitneyu(pos, neg).statistic / (len(pos) * len(neg)))
+def curve(tr: pd.DataFrame, col: str, budget: int) -> dict:
+    out = {}
+    for pol, g in tr.groupby("policy"):
+        frac = []
+        for s in range(1, budget + 1):
+            frac.append(float(g.assign(hit=g[col] <= s).groupby("case").hit.mean().mean()))
+        out[pol] = frac
+    return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--thresholds", type=float, nargs="*", default=[1.0, 2.0, 3.0])
-    ap.add_argument("--maha", type=float, default=4.10)
+    ap.add_argument("--thresholds", type=float, nargs="*", default=[2.0, 1.0, 3.0])
     ap.add_argument("--reference", default="minimax")
-    ap.add_argument("--gross-mm", type=float, default=5.0)
-    ap.add_argument("--start-dloss", type=float, default=0.01)
     ap.add_argument("--n-boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
@@ -108,45 +112,69 @@ def main() -> None:
     rng = np.random.default_rng(args.seed)
     summary: dict = {}
     for run in map(Path, args.runs):
-        cfg = json.loads(json.dumps(__import__("yaml").safe_load((run / "config.yaml").read_text(encoding="utf-8"))))
+        cfg = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
+        meta = json.loads((run / "meta.json").read_text(encoding="utf-8"))
         budget = int(cfg["budget"])
         d = load(run)
-        res: dict = {"n_cases": int(d.case.nunique()), "policies": sorted(d.policy.unique())}
+        res: dict = {"run_commit": meta.get("commit"), "n_cases": int(d.case.nunique()), "policies": sorted(d.policy.unique()),
+                     "alpha": cfg.get("alpha"), "budget": budget}
         for t in args.thresholds:
-            tr = trajectories(d, t, args.maha, budget)
-            pc = tr.groupby(["case", "policy"]).agg(shots_to_cert=("shots_to_cert", "mean"), shots_to_true=("shots_to_true", "mean"),
+            tr = trajectories(d, t, budget)
+            tr.to_csv(out / f"{run.name}_trajectories_t{t}.csv", index=False)
+            pc = tr.groupby(["case", "policy"]).agg(shots_to_true=("shots_to_true", "mean"), shots_to_cert=("shots_to_cert", "mean"),
                                                     false_cert=("false_cert_shots", "sum"), cert_shots=("cert_shots", "sum"),
+                                                    false_traj=("false_cert_traj", "mean"),
+                                                    reached=("shots_to_true", lambda x: float((x <= budget).mean())),
                                                     certified=("shots_to_cert", lambda x: float((x <= budget).mean()))).reset_index()
             res[f"t={t}"] = {
-                "per_policy": {p: {"mean_shots_to_cert": float(g.shots_to_cert.mean()), "mean_shots_to_true": float(g.shots_to_true.mean()),
-                                   "certified_within_budget": float(g.certified.mean()),
+                "per_policy": {p: {"mean_shots_to_true": float(g.shots_to_true.mean()), "reached_within_budget": float(g.reached.mean()),
+                                   "mean_shots_to_cert": float(g.shots_to_cert.mean()), "certified_within_budget": float(g.certified.mean()),
                                    "false_cert_per_cert_shot": float(g.false_cert.sum() / max(g.cert_shots.sum(), 1)),
-                                   "false_cert_shots": int(g.false_cert.sum())} for p, g in pc.groupby("policy")},
-                "paired_shots_to_cert": paired(pc, args.reference, "shots_to_cert", args.n_boot, rng),
+                                   "false_cert_shots": int(g.false_cert.sum()), "cert_shots": int(g.cert_shots.sum()),
+                                   "false_cert_trajectory_rate": float(g.false_traj.mean()),
+                                   "median_true_at_cert": float(tr[(tr.policy == p)].true_at_cert.median())}
+                               for p, g in pc.groupby("policy")},
                 "paired_shots_to_true": paired(pc, args.reference, "shots_to_true", args.n_boot, rng),
+                "paired_shots_to_cert": paired(pc, args.reference, "shots_to_cert", args.n_boot, rng),
+                "curve_true": curve(tr, "shots_to_true", budget), "curve_cert": curve(tr, "shots_to_cert", budget),
             }
-            tr.to_csv(out / f"{run.name}_trajectories_t{t}.csv", index=False)
-        # coverage and detectors on unique registrations (case, path)
-        u = d.drop_duplicates(["case", "path"]).copy()
-        bodies = []
+        # per body over unique registrations (case, acquired path)
+        u = d.drop_duplicates(["case", "path"])
+        info = {}
+        for p in sorted(run.glob("cases/*.json")):
+            j = json.loads(p.read_text(encoding="utf-8"))
+            if "volumes_cm3" in j:
+                info[p.stem] = j["volumes_cm3"]
+        rows = []
         for _, r in u.iterrows():
-            sd = start_disagreement(r.get("start_losses"), r.get("start_dist"), args.start_dloss)
+            vols = info.get(r.case, [np.nan] * len(r.true_mtre))
+            fl = set(r.flagged) if isinstance(r.flagged, list) else set()
             for k in range(len(r.true_mtre)):
-                bodies.append({"case": r.case, "shot": r.shot, "body": k, "true": r.true_mtre[k], "bound": r.bound[k], "maha": r.maha[k],
-                               "start_dis": sd[k] if sd else np.nan,
-                               "fp_corr": r.fp_corr[k] if isinstance(r.get("fp_corr"), list) else np.nan})
-        b = pd.DataFrame(bodies)
+                rows.append({"case": r.case, "shot": r.shot, "body": k, "volume_cm3": vols[k], "true": r.true_mtre[k], "bound": r.bound[k],
+                             "flagged": k in fl, "maha": r.maha[k]})
+        b = pd.DataFrame(rows)
         b.to_csv(out / f"{run.name}_bodies.csv", index=False)
-        gross = (b.true > args.gross_mm).to_numpy()
-        res["coverage"] = {"all": float((b.true <= b.bound).mean()),
-                           "by_shot": {int(s): float((g.true <= g.bound).mean()) for s, g in b.groupby("shot")},
-                           "non_gross": float((b.true[~gross] <= b.bound[~gross]).mean()) if (~gross).any() else None,
-                           "n_body_shots": len(b), "n_gross": int(gross.sum())}
-        res["detectors_auc_gross"] = {"maha": auc(b.maha.to_numpy(), gross), "start_dis": auc(b.start_dis.fillna(0).to_numpy(), gross),
-                                      "neg_fp_corr": auc(-b.fp_corr.fillna(1).to_numpy(), gross)}
+        b["vbin"] = pd.cut(b.volume_cm3, VOLUME_BINS, right=False)
+        res["bodies"] = {
+            "n_body_registrations": len(b),
+            "coverage_unflagged": float((b.true[~b.flagged] <= b.bound[~b.flagged]).mean()) if (~b.flagged).any() else None,
+            "coverage_all": float((b.true <= b.bound).mean()),
+            "coverage_unflagged_by_shot": {int(s): float((g.true <= g.bound).mean()) for s, g in b[~b.flagged].groupby("shot")},
+            "flag_rate": float(b.flagged.mean()),
+            "gross_gt5mm_rate": float((b.true > 5).mean()), "gross_flagged": int(((b.true > 5) & b.flagged).sum()), "n_gross": int((b.true > 5).sum()),
+            "true_median_by_shot_and_volume": {str(k): {int(s): float(x.true.median()) for s, x in g.groupby("shot")}
+                                               for k, g in b.groupby("vbin", observed=True)},
+            "frac_gt2mm_by_shot_and_volume": {str(k): {int(s): float((x.true > 2).mean()) for s, x in g.groupby("shot")}
+                                              for k, g in b.groupby("vbin", observed=True)},
+        }
         summary[run.name] = res
     finish_run(out, summary)
-    print(json.dumps(summary, indent=1)[:6000])
+    for name, res in summary.items():
+        print(f"== {name} ({res['n_cases']} cases)")
+        for t in args.thresholds:
+            pp = res[f"t={t}"]["per_policy"]
+            print(f"  t={t}: " + "; ".join(f"{p} true {v['mean_shots_to_true']:.2f} cert {v['mean_shots_to_cert']:.2f} false {v['false_cert_shots']}"
+                                          for p, v in pp.items()))
 
 
 if __name__ == "__main__":
