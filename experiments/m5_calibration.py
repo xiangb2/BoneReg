@@ -125,7 +125,7 @@ def main() -> None:
     ap.add_argument("--deepdrr-step", type=float, default=0.1)
     ap.add_argument("--noise-amplitude", type=float, default=1.0, help="light_real: realistic noise amplitude A")
     ap.add_argument("--residuals", default="results/m7_real_residuals/summary.json")
-    ap.add_argument("--select", choices=["data", "map"], default="data", help="registration start selection")
+    ap.add_argument("--select", choices=["data", "map", "map_polished"], default="data", help="registration start selection")
     ap.add_argument("--coarse-prior", action="store_true", help="MAP in every registration stage")
     ap.add_argument("--n-starts", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)

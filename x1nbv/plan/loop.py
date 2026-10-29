@@ -146,7 +146,9 @@ def _path_seed(base: int, key: tuple) -> int:
 
 def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor]) -> dict:
     """Wrong-basin diagnostics from a registration's starts (pre-polish poses): each start's final 128 px
-    data loss, negative log prior, and per-body mean TRE to the selected start; {} if not available."""
+    data loss, negative log prior, and per-body mean TRE to the selected start; with select =
+    "map_polished" also each polished start's MAP objective and per-body distance to the selected one
+    (the selected start is also the best pre-polish index here); {} if not available."""
     sp, best = info.get("start_poses"), info.get("best_start")
     if sp is None or best is None or info.get("starts") is None:
         return {}
@@ -156,7 +158,11 @@ def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor]) -> dic
             "start_prior": [float(prior.neg_log(sp[j].to(dev))) for j in range(len(sp))],
             "start_dist": [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), targets_ref[k]).mean()) for k in range(K)]
                            for j in range(len(sp))],
-            "best_start": int(best)}
+            "best_start": int(best),
+            **({"polished_objectives": info["polished_start_objectives"],
+                "polished_dist": [[float(pose_tre(info["polished_start_poses"][j][k].to(dev), info["polished_start_poses"][best][k].to(dev),
+                                                  targets_ref[k]).mean()) for k in range(K)] for j in range(len(sp))]}
+               if info.get("polished_start_poses") is not None else {})}
 
 
 def footprint_correlation(r: MultiBodyRenderer, rt: torch.Tensor, T: torch.Tensor, x: torch.Tensor, y: torch.Tensor,

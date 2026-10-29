@@ -276,7 +276,8 @@ class RegConfig:
     trust_trans_mm: float = 20.0  # per-body Adam trust radius at the coarsest scale (x coarsest/current); 0 = off
     obs_ratio: float = 1e-2  # search skips translation axes whose information < obs_ratio x the body's largest
     trust_rot_deg: float = 30.0
-    select: str = "data"  # start selection: "data" (lowest 128 px data loss) or "map" (lowest MAP objective; needs a prior)
+    select: str = "data"  # start selection: "data" (lowest 128 px data loss), "map" (lowest MAP objective; needs a prior),
+    # "map_polished" (polish every start with a common tau, keep the lowest polished MAP objective)
     coarse_prior: bool = False  # MAP in every stage (search and Adam): data + tau_s * prior, tau_s re-estimated per stage
 
     def to_dict(self) -> dict:
@@ -580,7 +581,7 @@ def register(
         runs.append({"T": T, "loss": stages[-1]["data_loss"], "stages": stages, "search": use_search})
     best = min(range(len(runs)), key=lambda i: runs[i]["loss"])
     sel: dict = {}
-    if cfg.select == "map" and prior is not None and len(runs) > 1:
+    if cfg.select in ("map", "map_polished") and prior is not None and len(runs) > 1:
         # MAP objective sum_v L_v / tau + prior at each start's result (128 px data loss; tau at the
         # data-best start, as the polish would estimate it): the estimator is MAP, so the start is too
         from ..fisher.predict import data_terms, estimate_tau, residual_model
@@ -606,12 +607,13 @@ def register(
         "adam_seconds": sum(st["seconds"] for u in runs for st in u["stages"] if "search" not in st),
         "search_seconds": sum(st["seconds"] for u in runs for st in u["stages"] if "search" in st),
     }
-    if cfg.polish and r_polish is not None:
+    def polish_from(T0p: torch.Tensor, tau_fixed: float | None = None) -> tuple[torch.Tensor, dict]:
+        """Float64 Newton polish from T0p (MAP with a prior: tau estimated at T0p unless given)."""
         t0 = time.perf_counter()
         r.set_intrinsics(intr_full.resized(fine))
         with torch.no_grad():
-            x = r(rt_inv, T_hat)
-        J = flat(jacobian_fd(r, rt_inv, T_hat))
+            x = r(rt_inv, T0p)
+        J = flat(jacobian_fd(r, rt_inv, T0p))
         tau, map_info = 1.0, {}
         if prior is None:
             H = loss_hessian(J, x[:, 0], loss).sum(0)
@@ -621,22 +623,36 @@ def register(
 
             res = residual_model(x[:, 0], pyramid[fine].to(dev)[:, 0])
             terms = data_terms(J, x[:, 0], res, loss)
-            tau = estimate_tau(terms.H, terms.V["spectral"])
-            P = prior_hessian(prior, r, T_hat)
+            tau = estimate_tau(terms.H, terms.V["spectral"]) if tau_fixed is None else tau_fixed
+            P = prior_hessian(prior, r, T0p)
             metric = terms.H / tau + P
             map_info = {"tau": tau, "rel_var": res.rel_var.tolist(), "kappa": res.kappa.tolist()}
         # the metric only sets the convergence rate; a tiny ridge keeps it invertible when a body
         # has no signal (e.g. it left the detector), which then simply does not move
         metric = metric + 1e-6 * torch.diagonal(metric).mean() * torch.eye(metric.shape[0], dtype=f64, device=dev)
         xi, pinfo = refine_newton(
-            r_polish, rt_inv, pyramid[fine].to(dev, r_polish.dtype), loss, metric, base=T_hat,
+            r_polish, rt_inv, pyramid[fine].to(dev, r_polish.dtype), loss, metric, base=T0p,
             max_iter=cfg.polish_max_iter, tol_step=cfg.polish_tol_mm, rot_scale=cfg.rot_scale,
             data_scale=1.0 / tau, prior=prior,
         )
         pinfo.update(map_info)
         with torch.no_grad():
-            T_hat = body_poses(r_polish, xi, T_hat)
+            Tp = body_poses(r_polish, xi, T0p)
         scale = torch.tensor([cfg.rot_scale] * 3 + [1.0] * 3, dtype=f64, device=dev)
-        info["polish"] = {**pinfo, "seconds": time.perf_counter() - t0, "step_norm_mm": float((xi * scale).norm())}
+        return Tp, {**pinfo, "seconds": time.perf_counter() - t0, "step_norm_mm": float((xi * scale).norm())}
+
+    if cfg.polish and r_polish is not None:
+        if cfg.select == "map_polished" and prior is not None and len(runs) > 1:
+            # every start polished with the common tau; the lowest polished MAP objective decides. The
+            # polished starts are kept: two separated optima with similar objectives = an ambiguous body
+            pols = [polish_from(u["T"], sel["select_tau"]) for u in runs]
+            best = min(range(len(pols)), key=lambda j: pols[j][1]["loss"])
+            T_hat, info["polish"] = pols[best]
+            info["best_start"] = best
+            info["polished_start_objectives"] = [float(pp[1]["loss"]) for pp in pols]
+            info["polished_start_data_loss"] = [float(pp[1]["data_loss"]) for pp in pols]
+            info["polished_start_poses"] = [pp[0].cpu() for pp in pols]
+        else:
+            T_hat, info["polish"] = polish_from(T_hat)
     r.set_intrinsics(intr_full.resized(fine))
     return T_hat, info

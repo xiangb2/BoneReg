@@ -109,7 +109,7 @@ def main() -> None:
     ap.add_argument("--cam-sigma-trans-mm", type=float, default=10.0)
     ap.add_argument("--untracked-rounds", type=int, default=2)
     ap.add_argument("--n-starts", type=int, default=2)
-    ap.add_argument("--select", choices=["data", "map"], default="data", help="registration start selection")
+    ap.add_argument("--select", choices=["data", "map", "map_polished"], default="data", help="registration start selection")
     ap.add_argument("--coarse-prior", action="store_true", help="MAP in every registration stage")
     ap.add_argument("--sigma-rot-deg", type=float, default=5.0)
     ap.add_argument("--sigma-trans-mm", type=float, default=10.0)

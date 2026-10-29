@@ -133,8 +133,8 @@ def test_adam_trust_region_bounds_each_body_step():
 import pytest
 
 
-@pytest.mark.parametrize("coarse_prior", [False, True])
-def test_map_start_selection_picks_the_lowest_map_objective(coarse_prior):
+@pytest.mark.parametrize("coarse_prior,select", [(False, "map"), (True, "map"), (True, "map_polished")])
+def test_map_start_selection_picks_the_lowest_map_objective(coarse_prior, select):
     import math
 
     from x1nbv.reg.prior import PosePrior
@@ -153,12 +153,17 @@ def test_map_start_selection_picks_the_lowest_map_objective(coarse_prior):
             r.set_intrinsics(intr.resized(s))
             pyr[s] = r(rt, T_gt).double()
     prior = PosePrior(I.clone(), piv.to(DEV), math.radians(5), 10.0)
-    cfg = RegConfig(scales=(16, 32), n_starts=2, search_cycles=1, search_half_mm=6.0, search_step_mm=2.0, select="map",
+    cfg = RegConfig(scales=(16, 32), n_starts=2, search_cycles=1, search_half_mm=6.0, search_step_mm=2.0, select=select,
                     coarse_prior=coarse_prior)
     qd = [x.to(DEV) for x in q]
     T_hat, info = register(r, intr, rt, pyr, I, GMNCC(standardize=True), cfg, qd, r_polish=r64, prior=prior)
     objs = info["start_objectives"]
-    assert len(objs) == 2 and info["best_start"] == int(np.argmin(objs)) and info["select_tau"] > 0
+    assert len(objs) == 2 and info["select_tau"] > 0
+    if select == "map":
+        assert info["best_start"] == int(np.argmin(objs))
+    else:
+        pol = info["polished_start_objectives"]
+        assert len(pol) == 2 and info["best_start"] == int(np.argmin(pol)) and info["polish"]["tau"] == info["select_tau"]
     assert max(float(pose_tre(T_hat[k], T_gt[k], qd[k]).mean()) for k in range(2)) < 0.1
     weights = [st.get("prior_weight", 0.0) for u in info["starts"] for st in u["stages"] if "search" not in st]
     assert (min(weights) > 0) if coarse_prior else (max(weights) == 0)
