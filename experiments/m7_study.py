@@ -74,8 +74,13 @@ def resume_or_start(out: Path, config: dict, seed: int, resume: bool) -> Path:
             raise SystemExit(f"--resume: configuration differs from the existing run in {diff}")
         meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
         now = run_metadata(seed)
-        if now["commit"] != meta["commit"] or now["code_dirty"]:
-            raise SystemExit(f"--resume: commit {now['commit'][:7]} (code dirty {now['code_dirty']}) differs from the run's {meta['commit'][:7]}")
+        import subprocess
+
+        code = ["x1nbv", "experiments/m7_study.py", "experiments/m7_deepfluoro_planning.py", "experiments/m4_registration.py",
+                "experiments/m5_deepfluoro.py"]
+        changed = subprocess.run(["git", "diff", "--quiet", meta["commit"], "HEAD", "--", *code], cwd=Path(__file__).resolve().parents[1]).returncode
+        if changed != 0 or now["code_dirty"]:
+            raise SystemExit(f"--resume: the run's code changed since {meta['commit'][:7]} (or uncommitted code changes)")
         meta.setdefault("resumes", []).append({"timestamp": now["timestamp"], "n_cases": config.get("n_cases"), "cases": config.get("cases")})
         (out / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
         return out
