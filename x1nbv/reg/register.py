@@ -62,8 +62,10 @@ def loss_and_gradient(
     loss: torch.nn.Module,
     targets: torch.Tensor,
     data_scale: float = 1.0,
+    view_chunk: int = 2,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    """data_scale * sum_v (1 - similarity) and its gradient (K, 6), computed body by body.
+    """data_scale * sum_v (1 - similarity) and its gradient (K, 6), computed body by body (and in chunks
+    of `view_chunk` views).
 
     dL/dxi_k = <dL/dimage, dR_k/dxi_k>: the loss gradient with respect to the image is taken once,
     then each body's render is differentiated on its own, so only one body's graph is alive at a time
@@ -80,12 +82,14 @@ def loss_and_gradient(
     c_now = current_pivots(r, base)
     base64 = None if base is None else base.to(dev, torch.float64)
     g = torch.zeros(K, 6, dtype=torch.float64, device=dev)
+    V = rt_inv.shape[0]
     for k in range(K):
-        vk = xi[k : k + 1].detach().clone().requires_grad_(True)
-        Pk = fragment_poses(vk, c_now[k : k + 1], None if base64 is None else base64[k : k + 1])[0]
-        s = (r.render_fragment(k, rt_inv, Pk) * g_img).sum()
-        (gk,) = torch.autograd.grad(s, vk)
-        g[k] = gk[0]
+        for v0 in range(0, V, view_chunk):  # also chunk the views: one body x 6 views of float64 graph is GBs
+            vk = xi[k : k + 1].detach().clone().requires_grad_(True)
+            Pk = fragment_poses(vk, c_now[k : k + 1], None if base64 is None else base64[k : k + 1])[0]
+            s = (r.render_fragment(k, rt_inv[v0 : v0 + view_chunk], Pk) * g_img[v0 : v0 + view_chunk]).sum()
+            (gk,) = torch.autograd.grad(s, vk)
+            g[k] += gk[0]
     return L.detach(), g
 
 

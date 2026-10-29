@@ -222,6 +222,8 @@ def test_body_by_body_gradient_equals_joint_autograd():
     L, g = loss_and_gradient(r, rt, xi, base, bg, loss, y, 2.5)
     assert abs(float(L - Lj)) < 1e-12
     assert torch.allclose(g, gj, rtol=1e-9, atol=1e-12)
+    _, g1 = loss_and_gradient(r, rt, xi, base, bg, loss, y, 2.5, view_chunk=1)  # one view per backward
+    assert torch.allclose(g1, gj, rtol=1e-9, atol=1e-12)
 
 
 def test_relative_tre_bounds_cancel_a_common_motion():
