@@ -7,7 +7,7 @@ Rule: before any job longer than 30 min, write an estimate here (from a small be
 ## Running totals
 | Machine | GPU-hours used |
 |---|---|
-| Local RTX 5070 (WSL2) | 9.4 logged through M4 (plus untimed development runs: tests, dry runs, pilots, diagnostics) |
+| Local RTX 5070 (WSL2) | 13.8 logged through M5 (plus untimed development runs: tests, dry runs, pilots, diagnostics) |
 | Rented | 0 |
 
 ## Benchmarks
@@ -66,4 +66,6 @@ Takeaways: Triton is 5–10x faster than torch for forward and 2–100x for fwd+
 | 2026-10-29 | M5 calibration attempt 1 (commit e1c17b0; stopped after 4 cases, GPU memory spill) | Local RTX 5070 | 3.5 | 1.1 (23:48-00:55) | Not reported; see DECISIONS. |
 | 2026-10-29 | M5 calibration `results/m5_calibration` (re-run with memory fixes; 300 MAP registrations + predictions) | Local RTX 5070 | 3.0 (dev: 16-41 s per registration, about 5 min per case incl. DeepDRR) | 2.63 (01:12:53-03:50:56) | |
 | 2026-10-29 | M5 analysis `results/m5_analysis` | Local CPU | - | 0.001 | |
-| 2026-10-29 | M5 DeepFluoro `results/m5_deepfluoro` (6 specimens x 10 view sets, Protocol B) | Local RTX 5070 | 0.5 (smoke test: 16 s per 2-view registration) | | |
+| 2026-10-29 | M5 DeepFluoro `results/m5_deepfluoro` (6 specimens x 10 view sets, Protocol B) | Local RTX 5070 | 0.5 (smoke test: 16 s per 2-view registration) | 0.28 (03:54:04-04:10:47) | 57 registrations. |
+| 2026-10-29 | M5 DeepFluoro free-sacrum diagnostic `results/m5_deepfluoro_free_sacrum` | Local RTX 5070 | 0.4 | 0.39 (04:15:03-04:38:32) | 57 registrations, 3 free bodies. |
+| 2026-10-29 | M5 DeepFluoro analysis `results/m5_deepfluoro_analysis` | Local CPU | - | 0.001 | |
