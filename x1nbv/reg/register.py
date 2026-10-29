@@ -529,7 +529,8 @@ def body_hop(
         """Refined alternatives of body k (others at T) and the best improving one (O, D, P, T1) or None."""
         r.set_intrinsics(intr_full.resized(sh))
         tau_h = loss_temperature(r, rt_inv, T, y_h, loss)
-        vals = translation_values(r, rt_inv, y_h, loss, T, k, bg_h, offs, cfg.search_chunk, prior, tau_h)
+        chunk = max(16, int(cfg.search_chunk * (s0 / sh) ** 2))  # search_chunk is sized for the coarsest scale
+        vals = translation_values(r, rt_inv, y_h, loss, T, k, bg_h, offs, chunk, prior, tau_h)
         far = offs.norm(dim=1) >= cfg.hop_min_sep_mm
         order = torch.argsort(torch.where(far, vals, torch.full_like(vals, math.inf)))
         picks: list[torch.Tensor] = []
