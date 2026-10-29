@@ -38,6 +38,7 @@ from ..fisher.jacobian import body_poses, current_pivots, jacobian_fd
 from ..fisher.tre import tre_metric
 from ..geometry import Intrinsics, apply
 from ..render.multibody import MultiBodyRenderer
+from .prior import PosePrior
 
 f64 = torch.float64
 
@@ -63,14 +64,18 @@ def refine_newton(
     tol_step: float = 1e-7,
     rot_scale: float = 50.0,
     bfgs: bool = True,
+    data_scale: float = 1.0,
+    prior: PosePrior | None = None,
 ) -> tuple[torch.Tensor, dict]:
     """Local minimization by iterations xi <- xi - t B^{-1} grad L, B starting at `metric` (p x p).
 
-    With a positive definite B and an Armijo backtracking line search the iterates converge to a
-    stationary point of the loss, which does not depend on B; B only sets the convergence rate.
-    With `bfgs`, B gets BFGS updates (skipped unless the curvature condition holds), otherwise it
-    stays fixed. Stops when the step, with rotations scaled by `rot_scale` mm, is below `tol_step`
-    mm. Returns xi (K, 6) float64 and convergence info.
+    L = data_scale * sum_v (1 - similarity) [+ prior.neg_log(poses)] (MAP when a prior is given;
+    data_scale = 1 / tau, the loss temperature). With a positive definite B and an Armijo
+    backtracking line search the iterates converge to a stationary point of L, which does not
+    depend on B; B only sets the convergence rate (pass the Hessian of L, prior included). With
+    `bfgs`, B gets BFGS updates (skipped unless the curvature condition holds), otherwise it stays
+    fixed. Stops when the step, with rotations scaled by `rot_scale` mm, is below `tol_step` mm.
+    Returns xi (K, 6) float64 and convergence info (`loss` = L; `data_loss` = sum_v (1 - similarity)).
     """
     dev = r.device
     rt_inv = rt_inv.to(dev, torch.float64)
@@ -79,11 +84,18 @@ def refine_newton(
     xi = torch.zeros(K, 6, dtype=torch.float64, device=dev) if xi0 is None else xi0.to(dev, torch.float64).clone()
     scale = torch.tensor([rot_scale] * 3 + [1.0] * 3, dtype=torch.float64, device=dev).repeat(K)
     B = metric.to(dev, torch.float64).clone()
+    prior = prior.to(dev) if prior is not None else None
     with torch.no_grad():
         bg = r.render_background(rt_inv)
 
-    def value(v):
+    def data(v):
         return (1.0 - loss(multibody_image(r, rt_inv, v, base, bg), targets)).sum().double()
+
+    def value(v):
+        out = data_scale * data(v)
+        if prior is not None:
+            out = out + prior.neg_log(body_poses(r, v, base))
+        return out
 
     def value_grad(v):
         v = v.clone().requires_grad_(True)
@@ -121,7 +133,9 @@ def refine_newton(
             n_updates += 1
         if step_norm < tol_step:
             break
-    return xi.detach(), {"loss": float(L), "n_iter": it, "n_eval": n_eval, "last_step_mm": step_norm,
+    with torch.no_grad():
+        data_loss = float(data(xi))
+    return xi.detach(), {"loss": float(L), "data_loss": data_loss, "n_iter": it, "n_eval": n_eval, "last_step_mm": step_norm,
                          "grad_inf": float((g / scale).abs().max()), "n_bfgs_updates": n_updates}
 
 
@@ -216,6 +230,7 @@ class RegConfig:
     search_step_mm: float = 5.0
     search_chunk: int = 256  # candidates per batched render
     trust_trans_mm: float = 20.0  # per-body Adam trust radius at the coarsest scale (x coarsest/current); 0 = off
+    obs_ratio: float = 1e-2  # search skips translation axes whose information < obs_ratio x the body's largest
     trust_rot_deg: float = 30.0
 
     def to_dict(self) -> dict:
@@ -300,18 +315,27 @@ def translation_search(
     k: int,
     bg: torch.Tensor,
     cfg: RegConfig,
+    axes: torch.Tensor | None = None,
+    searched: torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, dict]:
-    """Exhaustive search of body k's translation on a cubic grid (world axes, including 0) with the
-    other bodies fixed at T; returns T with body k moved to the grid point of lowest loss.
+    """Exhaustive search of body k's translation on a grid (including 0) with the other bodies fixed
+    at T; returns T with body k moved to the grid point of lowest loss.
 
-    The grid offsets t move body k to [I, t] T_k. Each chunk renders body k at all candidates for all
-    views in one batched call per view block.
+    Grid: +-search_half_mm in search_step_mm steps along the world axes, or along the columns of
+    `axes` (3, 3) with only the axes flagged in `searched` (3,) bool (the others held at 0: directions
+    the views do not observe, e.g. depth with a single view, are left to the prior). The offsets t move
+    body k to [I, t] T_k. Each chunk renders body k at all candidates for all views in one call.
     """
     dev = r.device
     V = rt_inv.shape[0]
     n = int(round(cfg.search_half_mm / cfg.search_step_mm))
     ax = torch.arange(-n, n + 1, dtype=f64, device=dev) * cfg.search_step_mm
-    offs = torch.cartesian_prod(ax, ax, ax)  # (N, 3), contains 0
+    zero = torch.zeros(1, dtype=f64, device=dev)
+    if axes is None:
+        offs = torch.cartesian_prod(ax, ax, ax)  # (N, 3), contains 0
+    else:
+        grids = [ax if bool(searched[i]) else zero for i in range(3)]
+        offs = torch.cartesian_prod(*grids) @ axes.to(dev, f64).T
     with torch.no_grad():
         others = bg.clone()
         for i in range(r.n_bodies):
@@ -334,6 +358,27 @@ def translation_search(
     T = T.clone()
     T[k, :3, 3] = T[k, :3, 3] + best_off
     return T, {"loss": best_val, "offset_mm": best_off.tolist(), "n_candidates": int(offs.shape[0])}
+
+
+def observed_axes(
+    r: MultiBodyRenderer, rt_inv: torch.Tensor, T: torch.Tensor, loss: torch.nn.Module, obs_ratio: float
+) -> list[tuple[torch.Tensor | None, torch.Tensor | None]]:
+    """Per body, (axes, searched) for `translation_search`, or (None, None) when every translation axis
+    is observed. Translation information = Schur complement of the body's 6 x 6 Gauss-Newton block over
+    its rotations (rotations unknown); axes = its eigenvectors; an axis is searched if its eigenvalue
+    is >= obs_ratio x the largest. Computed at the renderer's current resolution."""
+    with torch.no_grad():
+        x = r(rt_inv, T)
+    H = loss_hessian(flat(jacobian_fd(r, rt_inv, T)), x[:, 0], loss).sum(0)
+    out = []
+    for k in range(r.n_bodies):
+        B = H[6 * k : 6 * k + 6, 6 * k : 6 * k + 6]
+        Hrr = B[:3, :3] + 1e-9 * torch.trace(B[:3, :3]).clamp(min=1e-30) * torch.eye(3, dtype=f64, device=H.device)
+        It = B[3:, 3:] - B[3:, :3] @ torch.linalg.solve(Hrr, B[:3, 3:])
+        lam, U = torch.linalg.eigh(0.5 * (It + It.T))
+        searched = lam >= obs_ratio * lam.max().clamp(min=1e-30)
+        out.append((None, None) if bool(searched.all()) else (U, searched))
+    return out
 
 
 def weakest_directions(
@@ -378,8 +423,14 @@ def register(
     cfg: RegConfig,
     targets: list[torch.Tensor],
     r_polish: MultiBodyRenderer | None = None,
+    prior: PosePrior | None = None,
 ) -> tuple[torch.Tensor, dict]:
     """Coarse-to-fine multi-start registration of every moving body; returns T_hat (K, 4, 4) float64.
+
+    With `prior`, the final polish minimizes the MAP objective sum_v L_v / tau + prior (tau from the
+    residual at the selected start, `fisher.predict.estimate_tau` with the spectral residual model):
+    needed when the views leave directions unobserved (one view: depth). The coarse stages stay
+    data-only; the translation search skips directions the views do not observe (`observed_axes`).
 
     Args:
         r: float32 renderer (Triton); its resolution is switched to each scale.
@@ -390,6 +441,7 @@ def register(
         targets: per body (M_k, 3) TRE targets in the body's reference (CT) frame, for the start
             directions only.
         r_polish: float64 renderer at the finest scale for the final `refine_newton` (cfg.polish).
+        prior: Gaussian pose prior (MAP polish); None = data-only polish (M4).
     """
     dev = r.device
     rt_inv = rt_inv.to(dev, f64)
@@ -426,10 +478,12 @@ def register(
                 t0 = time.perf_counter()
                 with torch.no_grad():
                     signal = [float(r.render_fragment(k, rt_inv, T[k]).clamp(min=0).sum()) for k in range(r.n_bodies)]
+                axes = observed_axes(r, rt_inv, T, loss, cfg.obs_ratio)
                 found = []
                 for k in sorted(range(r.n_bodies), key=lambda i: -signal[i]):  # most visible body first
-                    T, sinfo = translation_search(r, rt_inv, y0, loss, T, k, bgs[s0], cfg)
-                    found.append({"body": k, **sinfo})
+                    ax_k, sea_k = axes[k]
+                    T, sinfo = translation_search(r, rt_inv, y0, loss, T, k, bgs[s0], cfg, ax_k, sea_k)
+                    found.append({"body": k, "n_axes": 3 if ax_k is None else int(sea_k.sum()), **sinfo})
                 stages.append({"scale": s0, "search": found, "seconds": time.perf_counter() - t0})
             T, info = adam_stage(r, rt_inv, y0, loss, T, cfg, bgs[s0])
             stages.append({"scale": s0, **info})
@@ -454,14 +508,29 @@ def register(
         r.set_intrinsics(intr_full.resized(fine))
         with torch.no_grad():
             x = r(rt_inv, T_hat)
-        H = loss_hessian(flat(jacobian_fd(r, rt_inv, T_hat)), x[:, 0], loss).sum(0)
+        J = flat(jacobian_fd(r, rt_inv, T_hat))
+        tau, map_info = 1.0, {}
+        if prior is None:
+            H = loss_hessian(J, x[:, 0], loss).sum(0)
+            metric = H
+        else:
+            from ..fisher.predict import data_terms, estimate_tau, prior_hessian, residual_model
+
+            res = residual_model(x[:, 0], pyramid[fine].to(dev)[:, 0])
+            terms = data_terms(J, x[:, 0], res, loss)
+            tau = estimate_tau(terms.H, terms.V["spectral"])
+            P = prior_hessian(prior, r, T_hat)
+            metric = terms.H / tau + P
+            map_info = {"tau": tau, "rel_var": res.rel_var.tolist(), "kappa": res.kappa.tolist()}
         # the metric only sets the convergence rate; a tiny ridge keeps it invertible when a body
         # has no signal (e.g. it left the detector), which then simply does not move
-        H = H + 1e-6 * torch.diagonal(H).mean() * torch.eye(H.shape[0], dtype=H.dtype, device=H.device)
+        metric = metric + 1e-6 * torch.diagonal(metric).mean() * torch.eye(metric.shape[0], dtype=f64, device=dev)
         xi, pinfo = refine_newton(
-            r_polish, rt_inv, pyramid[fine].to(dev, r_polish.dtype), loss, H, base=T_hat,
+            r_polish, rt_inv, pyramid[fine].to(dev, r_polish.dtype), loss, metric, base=T_hat,
             max_iter=cfg.polish_max_iter, tol_step=cfg.polish_tol_mm, rot_scale=cfg.rot_scale,
+            data_scale=1.0 / tau, prior=prior,
         )
+        pinfo.update(map_info)
         with torch.no_grad():
             T_hat = body_poses(r_polish, xi, T_hat)
         scale = torch.tensor([cfg.rot_scale] * 3 + [1.0] * 3, dtype=f64, device=dev)
