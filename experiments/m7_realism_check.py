@@ -53,13 +53,14 @@ def main() -> None:
     ap.add_argument("--n-starts", type=int, default=4)
     ap.add_argument("--select", choices=["data", "map", "map_polished"], default="data")
     ap.add_argument("--coarse-prior", action="store_true", help="MAP in every registration stage")
+    ap.add_argument("--body-hop", action="store_true", help="per-body global MAP search after the starts")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     torch.cuda.set_per_process_memory_fraction(0.85)
     sid = json.loads(Path("results/m2_carm_geometry/summary.json").read_text(encoding="utf-8"))["per_subject_median_of_source_to_pelvis_centroid"]
     cases = yaml.safe_load(Path("configs/splits/pengwin.yaml").read_text(encoding="utf-8"))[args.split][: args.n_cases]
     noises = {a: RealisticNoise.from_summary(args.residuals, a) for a in args.amplitudes}
-    loss, reg_cfg = GMNCC(standardize=True), RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior)
+    loss, reg_cfg = GMNCC(standardize=True), RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop)
     out = start_run(args.out, vars(args) | {"reg_config": reg_cfg.to_dict(), "cases": cases, "noise_calibration": {str(a): n.calibration for a, n in noises.items()}}, seed=args.seed)
     light = LightSimConfig(n0=1e4, spr=0.5, scatter_sigma_mm=50.0, detector_blur_px=0.5, electronic_sigma=2.0, noise=True,
                            gain=(0.5, 2.0), offset=(-1.0, 1.0), gamma=(0.9, 1.1))

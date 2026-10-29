@@ -166,12 +166,15 @@ def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor]) -> dic
             **({"polished_objectives": info["polished_start_objectives"], "polished_data_loss": info["polished_start_data_loss"],
                 "polished_dist": [[float(pose_tre(info["polished_start_poses"][j][k].to(dev), info["polished_start_poses"][best][k].to(dev),
                                                   targets_ref[k]).mean()) for k in range(K)] for j in range(len(sp))]}
-               if info.get("polished_start_poses") is not None else {})}
+               if info.get("polished_start_poses") is not None else {}),
+            **({"hop_alts": [[a["body"], a["d_data"], a["d_prior"], a["dist_mm"]] for a in info["hop"]["alternatives"]],
+                "hop_accepted": info["hop"]["accepted"], "hop_seconds": info["hop"]["seconds"]} if info.get("hop") else {})}
 
 
 def ambiguous_bodies(diag: dict, tau: float, alpha: float, min_mm: float, nats: float) -> tuple[list[bool], list[float]]:
-    """Per body: is there a polished start whose optimum of this body is >= min_mm (mean TRE) from the
-    selected one with a tempered MAP objective within `nats` of the best? Tempered objective = data
+    """Per body: is there a polished start (or a per-body global-search alternative, `hop_alts`) whose
+    optimum of this body is >= min_mm (mean TRE) from the selected one with a tempered MAP objective
+    within `nats` of the best? Tempered objective = data
     loss / (alpha tau) + prior (the calibrated Gibbs posterior: alpha scales the data term's
     variance), so exp(-difference) is the ratio of the two optima's posterior densities. Returns the
     flags and, per body, the smallest tempered difference over distant optima (inf if none)."""
@@ -183,6 +186,9 @@ def ambiguous_bodies(diag: dict, tau: float, alpha: float, min_mm: float, nats: 
     pri = [O[j] - D[j] / tau for j in range(len(O))]
     dt = [(D[j] - D[b]) / (alpha * tau) + (pri[j] - pri[b]) for j in range(len(O))]
     gap = [min([dt[j] for j in range(len(O)) if j != b and dist[j][k] >= min_mm], default=float("inf")) for k in range(K)]
+    for k, d_data, d_prior, d_mm in diag.get("hop_alts", []):  # alternatives of the per-body global search
+        if d_mm >= min_mm:
+            gap[k] = min(gap[k], d_data / (alpha * tau) + d_prior)
     return [g < nats for g in gap], gap
 
 

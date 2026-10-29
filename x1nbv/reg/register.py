@@ -35,7 +35,7 @@ import torch
 
 from ..fisher.fisher import flat, loss_hessian
 from ..fisher.jacobian import body_poses, current_pivots, jacobian_fd
-from ..fisher.tre import tre_metric
+from ..fisher.tre import pose_tre, tre_metric
 from ..geometry import Intrinsics, apply
 from ..render.multibody import MultiBodyRenderer
 from .pose import fragment_poses
@@ -279,6 +279,11 @@ class RegConfig:
     select: str = "data"  # start selection: "data" (lowest 128 px data loss), "map" (lowest MAP objective; needs a prior),
     # "map_polished" (polish every start with a common tau, keep the lowest polished MAP objective)
     coarse_prior: bool = False  # MAP in every stage (search and Adam): data + tau_s * prior, tau_s re-estimated per stage
+    body_hop: bool = False  # after the starts: per-body global MAP translation search with local refinement (`body_hop`)
+    hop_scale: int = 64  # resolution of the per-body grid search
+    hop_top: int = 2  # alternatives refined per body
+    hop_min_sep_mm: float = 7.5  # alternatives at least this far from the current pose and from each other
+    hop_iter: int = 60  # Adam iterations per scale for refining an alternative (body alone)
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -297,8 +302,11 @@ def adam_stage(
     lr_scale: float = 1.0,
     prior: PosePrior | None = None,
     prior_weight: float = 0.0,
+    free: list[int] | None = None,
+    max_iter: int | None = None,
 ) -> tuple[torch.Tensor, dict]:
-    """Adam on xi about `base` (K, 4, 4) at the renderer's current resolution.
+    """Adam on xi about `base` (K, 4, 4) at the renderer's current resolution (only the bodies in
+    `free` move when given; `max_iter` overrides cfg.max_iter).
 
     Objective: sum_v (1 - similarity) [+ prior_weight * prior.neg_log(poses)] (MAP with the loss
     temperature prior_weight = tau; Adam's step sizes do not depend on the overall scale). The stage
@@ -327,8 +335,12 @@ def adam_stage(
     ref, bad, n_plateau, it = math.inf, 0, 0, 0
     use_prior = prior is not None and prior_weight > 0
     prior = prior.to(dev) if use_prior else None
+    fixed = None
+    if free is not None:
+        fixed = torch.ones(K, dtype=torch.bool, device=dev)
+        fixed[list(free)] = False
     t0 = time.perf_counter()
-    for it in range(1, cfg.max_iter + 1):
+    for it in range(1, (cfg.max_iter if max_iter is None else max_iter) + 1):
         opt.zero_grad()
         xi = torch.cat([zr, zt], 1)
         Ld = (1.0 - loss(multibody_image(r, rt_inv, xi, base, bg), y)).sum()
@@ -347,6 +359,9 @@ def adam_stage(
             for g in opt.param_groups:
                 g["lr"] *= cfg.factor
         L.backward()
+        if fixed is not None:
+            zr.grad[fixed] = 0.0
+            zt.grad[fixed] = 0.0
         opt.step()
         if cfg.trust_trans_mm > 0:  # trust region: project each body's step back into the ball
             with torch.no_grad():
@@ -396,7 +411,34 @@ def translation_search(
     else:
         grids = [ax if bool(searched[i]) else zero for i in range(3)]
         offs = torch.cartesian_prod(*grids) @ axes.to(dev, f64).T
+    vals = translation_values(r, rt_inv, y, loss, T, k, bg, offs, cfg.search_chunk, prior, prior_weight)
+    j = int(torch.argmin(vals))
+    best_val, best_off = float(vals[j]), offs[j].clone()
+    T = T.clone()
+    T[k, :3, 3] = T[k, :3, 3] + best_off
+    return T, {"loss": best_val, "offset_mm": best_off.tolist(), "n_candidates": int(offs.shape[0])}
+
+
+def translation_values(
+    r: MultiBodyRenderer,
+    rt_inv: torch.Tensor,
+    y: torch.Tensor,
+    loss: torch.nn.Module,
+    T: torch.Tensor,
+    k: int,
+    bg: torch.Tensor,
+    offs: torch.Tensor,
+    search_chunk: int = 256,
+    prior: PosePrior | None = None,
+    prior_weight: float = 0.0,
+) -> torch.Tensor:
+    """Objective (N,) of body k moved by each world offset in offs (N, 3), the other bodies at T: data
+    loss summed over views [+ prior_weight * body k's negative log prior]. Body k is rendered at all
+    candidates for all views per call (about search_chunk x 3 images)."""
+    dev = r.device
+    V = rt_inv.shape[0]
     use_prior = prior is not None and prior_weight > 0
+    out = []
     with torch.no_grad():
         if use_prior:
             prior = prior.to(dev)
@@ -406,8 +448,7 @@ def translation_search(
         for i in range(r.n_bodies):
             if i != k:
                 others = others + r.render_fragment(i, rt_inv, T[i])
-        best_val, best_off = math.inf, torch.zeros(3, dtype=f64, device=dev)
-        chunk = max(16, cfg.search_chunk * 3 // V)  # about search_chunk x 3 images per batch, whatever V (memory)
+        chunk = max(16, search_chunk * 3 // V)
         for c0 in range(0, offs.shape[0], chunk):
             o = offs[c0 : c0 + chunk]
             B = o.shape[0]
@@ -421,12 +462,126 @@ def translation_search(
             if use_prior:
                 pk = 0.5 * (th_k**2 / prior.sigma_rot**2 + ((t_k[None] + o) ** 2).sum(-1) / prior.sigma_trans**2)
                 vals = vals + prior_weight * pk.to(vals)
-            j = int(torch.argmin(vals))
-            if float(vals[j]) < best_val:
-                best_val, best_off = float(vals[j]), o[j].clone()
-    T = T.clone()
-    T[k, :3, 3] = T[k, :3, 3] + best_off
-    return T, {"loss": best_val, "offset_mm": best_off.tolist(), "n_candidates": int(offs.shape[0])}
+            out.append(vals.to(f64))
+    return torch.cat(out)
+
+
+def loss_temperature(r: MultiBodyRenderer, rt_inv: torch.Tensor, T: torch.Tensor, y: torch.Tensor, loss: torch.nn.Module) -> float:
+    """tau at the renderer's current scale from the residual at T (spectral model; misfit included)."""
+    from ..fisher.predict import data_terms, estimate_tau, residual_model
+
+    with torch.no_grad():
+        x = r(rt_inv, T)
+    terms = data_terms(flat(jacobian_fd(r, rt_inv, T)), x[:, 0], residual_model(x[:, 0], y.to(r.device)[:, 0]), loss)
+    return estimate_tau(terms.H, terms.V["spectral"])
+
+
+def map_objective(r: MultiBodyRenderer, rt_inv: torch.Tensor, T: torch.Tensor, y: torch.Tensor, loss: torch.nn.Module, tau: float,
+                  prior: PosePrior) -> tuple[float, float, float]:
+    """(data / tau + prior, data, prior) at the renderer's current scale."""
+    with torch.no_grad():
+        x = r(rt_inv, T)
+        data = float((1.0 - loss(x, y.to(x))).sum())
+        pr = float(prior.neg_log(T))
+    return data / tau + pr, data, pr
+
+
+def body_hop(
+    r: MultiBodyRenderer,
+    intr_full: Intrinsics,
+    rt_inv: torch.Tensor,
+    pyramid: dict[int, torch.Tensor],
+    T: torch.Tensor,
+    loss: torch.nn.Module,
+    cfg: RegConfig,
+    prior: PosePrior,
+    tau: float,
+    targets: list[torch.Tensor],
+) -> tuple[torch.Tensor, dict]:
+    """Per-body global search in the MAP objective (bodies are nearly separable in the images).
+
+    For each body in turn (the others at the current estimate): its translation on the search grid
+    (+-search_half_mm, search_step_mm, world axes) at cfg.hop_scale px, scored by the data loss + tau_s x
+    prior (tau_s estimated there); the hop_top best grid points at least hop_min_sep_mm from the current
+    pose and from each other are refined with the body alone free (Adam at hop_scale, then at the finest
+    scale, MAP) and scored by the finest-scale MAP objective O = data / tau + prior (the registration's
+    tau). Improvements are adopted best first (then the other improving bodies are re-explored). Every refined
+    alternative is returned with its objective split (data, prior) and its distance (mean TRE over the
+    body's targets) to the pose it was compared with, so the caller can test for ambiguity.
+    Under realistic structured noise the coarse (32 px) search confuses small fragments with noise
+    blobs, while the finest-scale MAP objective ranks the true basin first (M7 failure diagnostic).
+    """
+    dev = r.device
+    fine, sh, s0 = cfg.scales[-1], cfg.hop_scale, cfg.scales[0]
+    t0 = time.perf_counter()
+    n = int(round(cfg.search_half_mm / cfg.search_step_mm))
+    ax = torch.arange(-n, n + 1, dtype=f64, device=dev) * cfg.search_step_mm
+    offs = torch.cartesian_prod(ax, ax, ax)
+    with torch.no_grad():
+        r.set_intrinsics(intr_full.resized(sh))
+        bg_h = r.render_background(rt_inv)
+        r.set_intrinsics(intr_full.resized(fine))
+        bg_f = r.render_background(rt_inv)
+    y_h, y_f = pyramid[sh].to(dev, r.dtype), pyramid[fine].to(dev, r.dtype)
+    O_cur, D_cur, P_cur = map_objective(r, rt_inv, T, y_f, loss, tau, prior)
+
+    def explore(k: int, T: torch.Tensor, O_cur: float, D_cur: float, P_cur: float) -> tuple[list[dict], tuple | None]:
+        """Refined alternatives of body k (others at T) and the best improving one (O, D, P, T1) or None."""
+        r.set_intrinsics(intr_full.resized(sh))
+        tau_h = loss_temperature(r, rt_inv, T, y_h, loss)
+        vals = translation_values(r, rt_inv, y_h, loss, T, k, bg_h, offs, cfg.search_chunk, prior, tau_h)
+        far = offs.norm(dim=1) >= cfg.hop_min_sep_mm
+        order = torch.argsort(torch.where(far, vals, torch.full_like(vals, math.inf)))
+        picks: list[torch.Tensor] = []
+        for j in order.tolist():
+            if not bool(far[j]) or len(picks) >= cfg.hop_top:
+                break
+            if all(float((offs[j] - q).norm()) >= cfg.hop_min_sep_mm for q in picks):
+                picks.append(offs[j])
+        out, best = [], None
+        for o in picks:
+            T1 = T.clone()
+            T1[k, :3, 3] = T1[k, :3, 3] + o
+            r.set_intrinsics(intr_full.resized(sh))
+            T1, _ = adam_stage(r, rt_inv, y_h, loss, T1, cfg, bg_h, lr_scale=s0 / sh, prior=prior, prior_weight=tau_h, free=[k],
+                               max_iter=cfg.hop_iter)
+            r.set_intrinsics(intr_full.resized(fine))
+            T1, _ = adam_stage(r, rt_inv, y_f, loss, T1, cfg, bg_f, lr_scale=s0 / fine, prior=prior, prior_weight=tau, free=[k],
+                               max_iter=cfg.hop_iter)
+            O1, D1, P1 = map_objective(r, rt_inv, T1, y_f, loss, tau, prior)
+            dist = float(pose_tre(T1[k], T[k], targets[k].to(dev)).mean())
+            out.append({"body": k, "offset_mm": o.tolist(), "O": O1, "data": D1, "prior": P1, "dO": O1 - O_cur,
+                        "d_data": D1 - D_cur, "d_prior": P1 - P_cur, "dist_mm": dist})
+            if O1 < O_cur and (best is None or O1 < best[0]):
+                best = (O1, D1, P1, T1)
+        return out, best
+
+    # best improvement first: explore every body, adopt only the largest improvement, then re-explore
+    # the bodies that also improved (a correct body may "improve" by covering a misplaced neighbour)
+    alts_of: dict[int, list[dict]] = {}
+    found: dict[int, tuple] = {}
+    for k in range(r.n_bodies):
+        alts_of[k], b = explore(k, T, O_cur, D_cur, P_cur)
+        if b is not None:
+            found[k] = b
+    accepted, replaced = [], []
+    while found:
+        k = min(found, key=lambda i: found[i][0])
+        O1, D1, P1, T1 = found.pop(k)
+        dist = float(pose_tre(T1[k], T[k], targets[k].to(dev)).mean())
+        replaced.append({"body": k, "offset_mm": None, "O": O_cur, "data": D_cur, "prior": P_cur, "dO": O_cur - O1,
+                         "d_data": D_cur - D1, "d_prior": P_cur - P1, "dist_mm": dist, "replaced": True})
+        accepted.append({"body": k, "dO": O1 - O_cur, "dist_mm": dist})
+        T, O_cur, D_cur, P_cur = T1, O1, D1, P1
+        for i in list(found):  # re-explore with the adopted pose
+            alts_of[i], b = explore(i, T, O_cur, D_cur, P_cur)
+            if b is None:
+                found.pop(i)
+            else:
+                found[i] = b
+    alts = [a for k in sorted(alts_of) for a in alts_of[k]] + replaced
+    r.set_intrinsics(intr_full.resized(fine))
+    return T, {"alternatives": alts, "accepted": accepted, "seconds": time.perf_counter() - t0}
 
 
 def observed_axes(
@@ -552,12 +707,7 @@ def register(
     def stage_tau(T: torch.Tensor, y: torch.Tensor) -> float:
         """Loss temperature at the renderer's current scale from the residual at T (misfit included:
         large early in the pipeline, which weights the prior more while the bodies are far off)."""
-        from ..fisher.predict import data_terms, estimate_tau, residual_model
-
-        with torch.no_grad():
-            x = r(rt_inv, T)
-        terms = data_terms(flat(jacobian_fd(r, rt_inv, T)), x[:, 0], residual_model(x[:, 0], y.to(dev)[:, 0]), loss)
-        return estimate_tau(terms.H, terms.V["spectral"])
+        return loss_temperature(r, rt_inv, T, y, loss)
 
     for i_start, T in enumerate(starts):
         stages = []
@@ -660,7 +810,10 @@ def register(
             r.set_intrinsics(intr_full.resized(fine))
             pols = [polish_from(u["T"], sel["select_tau"], rp=r, tol=1e-3) for u in runs]
             best = min(range(len(pols)), key=lambda j: pols[j][1]["loss"])
-            T_hat, info["polish"] = polish_from(pols[best][0], sel["select_tau"])
+            T_sel = pols[best][0]
+            if cfg.body_hop:
+                T_sel, info["hop"] = body_hop(r, intr_full, rt_inv, pyramid, T_sel, loss, cfg, prior, sel["select_tau"], targets)
+            T_hat, info["polish"] = polish_from(T_sel, sel["select_tau"])
             info["polish"]["candidate_seconds"] = sum(pp[1]["seconds"] for pp in pols)
             info["best_start"] = best
             info["polished_start_objectives"] = [float(pp[1]["loss"]) for pp in pols]

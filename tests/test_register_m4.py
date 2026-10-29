@@ -190,12 +190,41 @@ def test_extra_init_adds_starts_and_float32_candidate_polish():
             pyr[s] = r(rt, T_gt).double()
     prior = PosePrior(I.clone(), piv.to(DEV), math.radians(5), 10.0)
     cfg = RegConfig(scales=(16, 32), n_starts=4, search_cycles=1, search_half_mm=6.0, search_step_mm=2.0, select="map_polished",
-                    coarse_prior=True)
+                    coarse_prior=True, body_hop=True, hop_scale=16, hop_iter=20, hop_min_sep_mm=4.0)
     qd = [x.to(DEV) for x in q]
     T_hat, info = register(r, intr, rt, pyr, T_warm, GMNCC(standardize=True), cfg, qd, r_polish=r64, prior=prior, extra_inits=[I])
     assert len(info["start_poses"]) == 4 and info["start_used_search"] == [False, True, False, True]
     assert info["start_eigenvalues"] == []  # no perturbed starts: the extra init filled them
     assert len(info["polished_start_objectives"]) == 4 and info["polish"]["candidate_seconds"] > 0
+    alts = info["hop"]["alternatives"]
+    assert len(alts) >= 2 and all(a["dO"] > 0 for a in alts)  # at the truth no alternative beats the estimate
+    assert info["hop"]["accepted"] == []
     assert max(float(pose_tre(T_hat[k], T_gt[k], qd[k]).mean()) for k in range(2)) < 0.1
     _, info1 = register(r, intr, rt, pyr, I, GMNCC(standardize=True), cfg, qd, r_polish=r64, prior=prior, extra_inits=[I])
     assert len(info1["start_eigenvalues"]) == 1  # extra init equal to T0: perturbed starts instead
+
+
+def test_body_hop_moves_a_body_out_of_a_wrong_basin():
+    import math
+
+    from x1nbv.reg.prior import PosePrior
+    from x1nbv.reg.register import body_hop
+
+    vol, dec, intr, rt, q = _scene()
+    rt = rt.to(DEV)
+    piv = torch.from_numpy(dec.pivots())
+    I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(2, 1, 1)
+    r = MultiBodyRenderer(dec, intr.resized(32), device=DEV, backend=BACKEND, supersample=2)
+    pyr = {}
+    with torch.no_grad():
+        for s in (16, 32):
+            r.set_intrinsics(intr.resized(s))
+            pyr[s] = r(rt, I).double()  # truth = identity
+    T = I.clone()
+    T[1, :3, 3] = torch.tensor([6.0, -6.0, 0.0], dtype=torch.float64)  # body 1 parked 8.5 mm off
+    prior = PosePrior(I.clone(), piv.to(DEV), math.radians(5), 10.0)
+    cfg = RegConfig(scales=(16, 32), search_half_mm=8.0, search_step_mm=2.0, hop_scale=16, hop_iter=40, hop_min_sep_mm=4.0)
+    qd = [x.to(DEV) for x in q]
+    T2, info = body_hop(r, intr, rt, pyr, T, GMNCC(standardize=True), cfg, prior, 1e-3, qd)
+    assert [a["body"] for a in info["accepted"]] == [1]
+    assert float(pose_tre(T2[1], I[1], qd[1]).mean()) < 1.0

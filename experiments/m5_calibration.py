@@ -127,6 +127,7 @@ def main() -> None:
     ap.add_argument("--residuals", default="results/m7_real_residuals/summary.json")
     ap.add_argument("--select", choices=["data", "map", "map_polished"], default="data", help="registration start selection")
     ap.add_argument("--coarse-prior", action="store_true", help="MAP in every registration stage")
+    ap.add_argument("--body-hop", action="store_true", help="per-body global MAP search after the starts")
     ap.add_argument("--n-starts", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gpu-mem-fraction", type=float, default=0.85,
@@ -139,7 +140,7 @@ def main() -> None:
         args.sid = geo["per_subject_median_of_source_to_pelvis_centroid"]
     split = yaml.safe_load(Path("configs/splits/pengwin.yaml").read_text(encoding="utf-8"))
     candidates = args.cases if args.cases else split[args.split]
-    reg_cfg = RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior)
+    reg_cfg = RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop)
     out = start_run(args.out, vars(args) | {"reg_config": reg_cfg.to_dict(), "candidates": candidates, "view_sets": VIEW_SETS}, seed=args.seed)
     run_cache = Path(args.cache) / Path(args.out).name
     loss = GMNCC(standardize=True)
