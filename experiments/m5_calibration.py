@@ -65,7 +65,7 @@ def random_views(rng: np.random.Generator, n: int, min_sep_deg: float = 15.0, ha
     return out
 
 
-def predict_all(r32, r64, rt, y128, T_hat, loss, prior, tau, targets_ref, n_mc, gen) -> tuple[dict, dict]:
+def predict_all(r32, r64, rt, y128, T_hat, loss, prior, tau, targets_ref, n_mc, gen, relative_to=None) -> tuple[dict, dict]:
     with torch.no_grad():
         x = r64(rt, T_hat)[:, 0]
     J = flat(jacobian_fd(r32, rt, T_hat))
@@ -82,6 +82,9 @@ def predict_all(r32, r64, rt, y128, T_hat, loss, prior, tau, targets_ref, n_mc, 
     q_now = [apply(T_hat[k], targets_ref[k].to(T_hat)) for k in range(T_hat.shape[0])]
     c_now = current_pivots(r32, T_hat)
     bounds = {name: tre_bounds(Sig, q_now, c_now, n_mc=n_mc, generator=gen) for name, Sig in S.items()}
+    if relative_to is not None:  # errors relative to another body (e.g. hemipelvis vs sacrum)
+        for name, Sig in S.items():
+            bounds[name + "@rel"] = tre_bounds(Sig, q_now, c_now, n_mc=n_mc, generator=gen, relative_to=relative_to)
     noise = {"rel_var": res.rel_var.tolist(), "kappa": res.kappa.tolist(), "gain": res.gain.tolist()}
     return bounds, noise
 

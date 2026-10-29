@@ -141,12 +141,16 @@ def tre_bounds(
     n_mc: int = 4000,
     q: float = 0.95,
     generator: torch.Generator | None = None,
+    relative_to: list[int | None] | None = None,
 ) -> dict:
     """Predicted mTRE distribution per body and of the worst body, from N(0, Sigma) (p = 6K).
 
     targets: per body (M_k, 3) at the estimated pose; pivots (K, 3) centroids at the estimate.
     Returns per body `bound` (q-quantile of mTRE_k), `median`, `rms_tre` (sqrt of the predicted
-    mean squared TRE, = sqrt(tr(M_k Sigma_kk))), and `case_bound` (q-quantile of max_k mTRE_k).
+    mean squared TRE, = sqrt(tr(M_k Sigma_kk)); absolute errors only), and `case_bound`
+    (q-quantile of max_k mTRE_k). With `relative_to[k] = j`, body k's error is measured relative to
+    body j: a target q of body k moves by A_q^k xi_k - A_q^j xi_j (body j's motion evaluated at q),
+    the first-order error of the pose of k relative to j; such bodies get rms_tre = NaN.
     """
     K = len(targets)
     dev = Sigma.device
@@ -156,12 +160,21 @@ def tre_bounds(
     m = torch.empty(n_mc, K, dtype=f64, device=dev)
     rms = []
     for k in range(K):
-        qk = targets[k].to(dev, f64) - pivots[k].to(dev, f64)  # (M, 3)
-        w, t = Z[:, 6 * k : 6 * k + 3], Z[:, 6 * k + 3 : 6 * k + 6]
-        d = torch.cross(w[:, None, :].expand(-1, qk.shape[0], -1), qk[None].expand(n_mc, -1, -1), dim=-1) + t[:, None, :]
+        tk = targets[k].to(dev, f64)
+
+        def motion(j):  # (n, M, 3) displacement of body k's targets under body j's sampled error
+            qj = tk - pivots[j].to(dev, f64)
+            w, t = Z[:, 6 * j : 6 * j + 3], Z[:, 6 * j + 3 : 6 * j + 6]
+            return torch.cross(w[:, None, :].expand(-1, qj.shape[0], -1), qj[None].expand(n_mc, -1, -1), dim=-1) + t[:, None, :]
+
+        ref = None if relative_to is None else relative_to[k]
+        d = motion(k) if ref is None else motion(k) - motion(ref)
         m[:, k] = d.norm(dim=-1).mean(-1)
-        Mk = tre_metric(targets[k].to(dev, f64), pivots[k].to(dev, f64))
-        rms.append(float(torch.trace(Mk @ Sigma[6 * k : 6 * k + 6, 6 * k : 6 * k + 6].to(f64))) ** 0.5)
+        if ref is None:
+            Mk = tre_metric(tk, pivots[k].to(dev, f64))
+            rms.append(float(torch.trace(Mk @ Sigma[6 * k : 6 * k + 6, 6 * k : 6 * k + 6].to(f64))) ** 0.5)
+        else:
+            rms.append(float("nan"))
     return {
         "bound": torch.quantile(m, q, dim=0).tolist(),
         "median": torch.quantile(m, 0.5, dim=0).tolist(),

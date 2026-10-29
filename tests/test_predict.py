@@ -222,3 +222,26 @@ def test_body_by_body_gradient_equals_joint_autograd():
     L, g = loss_and_gradient(r, rt, xi, base, bg, loss, y, 2.5)
     assert abs(float(L - Lj)) < 1e-12
     assert torch.allclose(g, gj, rtol=1e-9, atol=1e-12)
+
+
+def test_relative_tre_bounds_cancel_a_common_motion():
+    # two bodies with perfectly correlated errors (same rigid motion about a common point): the
+    # error of body 1 relative to body 0 is zero, while each absolute error is not
+    g = torch.Generator().manual_seed(7)
+    q0 = torch.randn(100, 3, generator=g, dtype=f64) * 20
+    q1 = torch.randn(100, 3, generator=g, dtype=f64) * 20 + torch.tensor([60.0, 0.0, 0.0], dtype=f64)
+    c = torch.stack([q0.mean(0), q1.mean(0)])
+    # a common motion (w, t about c0) is xi_0 = (w, t) and xi_1 = (w, t + w x (c1 - c0)) about c1
+    B = torch.zeros(12, 6, dtype=f64)
+    B[:6] = torch.eye(6, dtype=f64)
+    B[6:9, :3] = torch.eye(3, dtype=f64)
+    B[9:12, 3:] = torch.eye(3, dtype=f64)
+    dc = c[1] - c[0]
+    from x1nbv.reg.pose import hat
+
+    B[9:12, :3] = -hat(dc)  # w x dc = -[dc]_x w
+    S = B @ torch.diag(torch.tensor([1e-4] * 3 + [1.0] * 3, dtype=f64)) @ B.T
+    ab = tre_bounds(S, [q0, q1], c, n_mc=2000, generator=torch.Generator().manual_seed(1))
+    rel = tre_bounds(S, [q0, q1], c, n_mc=2000, generator=torch.Generator().manual_seed(1), relative_to=[None, 0])
+    assert ab["bound"][1] > 1.0
+    assert rel["bound"][1] < 1e-4 and abs(rel["bound"][0] - ab["bound"][0]) < 1e-12  # round-off of a rank-6 Sigma

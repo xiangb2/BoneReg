@@ -17,6 +17,12 @@ predictions exactly as experiments/m5_calibration.py (MAP polish; predictors at 
 Errors: mTRE over 300 surface points of each hemipelvis, and TRE of the hemipelvis landmarks
 (ASIS, GSN, IOF, MOF, IPS, SPS of that side; the femoral heads are on the femurs, excluded).
 With --alpha-from (the synthetic M5 analysis summary), coverage of the calibrated bounds is reported.
+
+--free-sacrum (diagnostic for ground-truth camera error): the sacrum + vertebrae become a third free
+body (no static anchor; femurs still fixed per view). An error in a ground-truth camera moves all
+three bodies together, so it cancels to first order in the pose of each hemipelvis RELATIVE to the
+sacrum, whose truth is still the identity. Reported: absolute errors of all three bodies, and the
+relative errors of the hemipelves with relative predicted bounds (`tre_bounds(relative_to=...)`).
 """
 
 from __future__ import annotations
@@ -53,7 +59,9 @@ from x1nbv.scene.targets import surface_points
 DEV = torch.device("cuda")
 BODIES = {"hemipelvis_L": [1], "hemipelvis_R": [2], "femur_L": [5], "femur_R": [6]}  # first 2 free, femurs fixed
 ANCHOR = [3, 4, 7]
-LANDMARKS = {0: ["ASIS-l", "GSN-l", "IOF-l", "MOF-l", "IPS-l", "SPS-l"], 1: ["ASIS-r", "GSN-r", "IOF-r", "MOF-r", "IPS-r", "SPS-r"]}
+BODIES_FREE_SACRUM = {"sacrum_vertebrae": [3, 4, 7], "hemipelvis_L": [1], "hemipelvis_R": [2], "femur_L": [5], "femur_R": [6]}
+LM_L = ["ASIS-l", "GSN-l", "IOF-l", "MOF-l", "IPS-l", "SPS-l"]
+LM_R = ["ASIS-r", "GSN-r", "IOF-r", "MOF-r", "IPS-r", "SPS-r"]
 
 
 def angle_deg(a: torch.Tensor, b: torch.Tensor) -> float:
@@ -89,6 +97,7 @@ def main() -> None:
     ap.add_argument("--n-mc", type=int, default=4000)
     ap.add_argument("--supersample", type=int, default=2)
     ap.add_argument("--max-sets", type=int, default=None, help="cap per subject (smoke tests)")
+    ap.add_argument("--free-sacrum", action="store_true", help="register the sacrum too; report errors relative to it")
     ap.add_argument("--alpha-from", default=None, help="results/m5_analysis/summary.json: report calibrated coverage")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gpu-mem-fraction", type=float, default=0.85,
@@ -105,7 +114,13 @@ def main() -> None:
         subj = dfx.load_subject(sid)
         M = dfh.lps_to_world(h5, subj)
         vol, lab = deepfluoro_case(sid)
-        dec = decompose(vol, lab, explicit_body_plan(BODIES, static_labels=ANCHOR))
+        bodies, anchor = (BODIES_FREE_SACRUM, []) if args.free_sacrum else (BODIES, ANCHOR)
+        n_free = len(bodies) - 2  # the two femurs are always fixed
+        hemi = [n_free - 2, n_free - 1]  # indices of the hemipelves among the free bodies
+        rel = [None] * n_free
+        if args.free_sacrum:
+            rel[hemi[0]] = rel[hemi[1]] = 0
+        dec = decompose(vol, lab, explicit_body_plan(bodies, static_labels=anchor))
         good = [v for v in subj.view_ids if v not in dfx.QUESTIONABLE.get(sid, set())]
         metas = {v: torch.load(subj.root / "xrays" / f"{v:03d}.pt", weights_only=True) for v in good}
         rts = {v: dfx.xvr_pose_to_rt_inv(m["pose"], subj.center) for v, m in metas.items()}
@@ -115,15 +130,15 @@ def main() -> None:
         sets, sinfo = view_sets(sid, rts, args, np.random.default_rng([args.seed, sid]))
         if args.max_sets:
             sets = sets[: args.max_sets]
-        info_all[f"subject{sid:02d}"] = {**sinfo, "sets": sets, "volumes_cm3": [round(f.volume_mm3 / 1e3, 1) for f in dec.fragments[:2]]}
+        info_all[f"subject{sid:02d}"] = {**sinfo, "sets": sets, "volumes_cm3": [round(f.volume_mm3 / 1e3, 1) for f in dec.fragments[:n_free]]}
         print(f"subject{sid:02d}: v0 {sinfo['v0']}, {len(sets)} view sets, partners {sinfo['n_partners']}", flush=True)
-        r32 = FixedExtrasRenderer(dec, intr.resized(sizes[-1]), n_free=2, device=DEV, backend="triton", supersample=args.supersample)
-        r64 = FixedExtrasRenderer(dec, intr.resized(sizes[-1]), n_free=2, device=DEV, dtype=torch.float64, backend="torch",
+        r32 = FixedExtrasRenderer(dec, intr.resized(sizes[-1]), n_free=n_free, device=DEV, backend="triton", supersample=args.supersample)
+        r64 = FixedExtrasRenderer(dec, intr.resized(sizes[-1]), n_free=n_free, device=DEV, dtype=torch.float64, backend="torch",
                                   supersample=args.supersample)
-        q_ref = [torch.from_numpy(surface_points(f.mask, args.n_targets, seed=args.seed)).to(DEV) for f in dec.fragments[:2]]
-        lm_idx = {k: [dfx.FIDUCIAL_NAMES.index(n) for n in LANDMARKS[k]] for k in (0, 1)}
-        lms = {k: subj.fiducials[lm_idx[k]].to(DEV) for k in (0, 1)}
-        I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(2, 1, 1)
+        q_ref = [torch.from_numpy(surface_points(f.mask, args.n_targets, seed=args.seed)).to(DEV) for f in dec.fragments[:n_free]]
+        lms = {hemi[0]: subj.fiducials[[dfx.FIDUCIAL_NAMES.index(n) for n in LM_L]].to(DEV),
+               hemi[1]: subj.fiducials[[dfx.FIDUCIAL_NAMES.index(n) for n in LM_R]].to(DEV)}
+        I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(n_free, 1, 1)
         images: dict[int, torch.Tensor] = {}
         for i_set, vs in enumerate(sets):
             for v in vs:
@@ -135,7 +150,7 @@ def main() -> None:
                                for side in ("left", "right")]).to(DEV)  # (2, V, 4, 4)
             r32.fixed_poses, r64.fixed_poses = fem, fem
             rng = np.random.default_rng([args.seed, sid, i_set])
-            z = rng.standard_normal((2, 6)) * np.array([math.radians(args.sigma_rot_deg)] * 3 + [args.sigma_trans_mm] * 3)
+            z = rng.standard_normal((n_free, 6)) * np.array([math.radians(args.sigma_rot_deg)] * 3 + [args.sigma_trans_mm] * 3)
             with torch.no_grad():
                 T0 = body_poses(r32, torch.from_numpy(z).to(DEV), I)
             prior = PosePrior(T0.clone(), r32.pivots.clone(), math.radians(args.sigma_rot_deg), args.sigma_trans_mm)
@@ -144,23 +159,34 @@ def main() -> None:
             T_hat, info = register(r32, intr, rt, pyr, T0, loss, reg_cfg, q_ref, r_polish=r64, prior=prior)
             t_reg = time.perf_counter() - t0
             gen = torch.Generator().manual_seed(int(rng.integers(2**31)))
-            bounds, noise = predict_all(r32, r64, rt, pyr[sizes[-1]], T_hat, loss, prior, info["polish"]["tau"], q_ref, args.n_mc, gen)
+            bounds, noise = predict_all(r32, r64, rt, pyr[sizes[-1]], T_hat, loss, prior, info["polish"]["tau"], q_ref, args.n_mc, gen,
+                                        relative_to=rel if args.free_sacrum else None)
             torch.cuda.empty_cache()
-            true = [float(pose_tre(T_hat[k], I[k], q_ref[k]).mean()) for k in range(2)]
-            init = [float(pose_tre(T0[k], I[k], q_ref[k]).mean()) for k in range(2)]
-            lm = [pose_tre(T_hat[k], I[k], lms[k]) for k in range(2)]
+            true = [float(pose_tre(T_hat[k], I[k], q_ref[k]).mean()) for k in range(n_free)]
+            init = [float(pose_tre(T0[k], I[k], q_ref[k]).mean()) for k in range(n_free)]
+            if args.free_sacrum:  # pose of each body relative to the sacrum (truth: identity)
+                Trel = torch.linalg.inv(T_hat[0])[None] @ T_hat
+                true_rel = [float(pose_tre(Trel[k], I[k], q_ref[k]).mean()) for k in range(n_free)]
+            else:
+                Trel, true_rel = T_hat, true
+            lm = {k: pose_tre(Trel[k], I[k], lms[k]) for k in hemi}
+            src = (lambda p: bounds[p + "@rel"]) if args.free_sacrum else (lambda p: bounds[p])
             regs.append({"subject": sid, "set": i_set, "views": json.dumps(vs), "n_views": len(vs),
-                         "true_case_max_mtre": max(true), **{f"{p}_case_bound": bounds[p]["case_bound"] for p in PREDICTORS},
+                         "true_case_max_mtre": max(true_rel[k] for k in hemi),
+                         **{f"{p}_case_bound": max(src(p)["bound"][k] for k in hemi) for p in PREDICTORS},
                          "tau": info["polish"]["tau"], "rel_var": json.dumps(noise["rel_var"]), "kappa": json.dumps(noise["kappa"]),
                          "reg_seconds": t_reg})
-            for k in range(2):
-                rows.append({"subject": sid, "case": f"subject{sid:02d}", "set": i_set, "views": json.dumps(vs), "n_views": len(vs),
-                             "body": k, "body_name": dec.fragments[k].name, "volume_cm3": dec.fragments[k].volume_mm3 / 1e3,
-                             "init_mtre": init[k], "true_mtre": true[k], "landmark_tre_max": float(lm[k].max()),
-                             "landmark_tre_mean": float(lm[k].mean()),
-                             **{f"{p}_bound": bounds[p]["bound"][k] for p in PREDICTORS},
-                             **{f"{p}_rms": bounds[p]["rms_tre"][k] for p in PREDICTORS}})
-            print(f"  set {i_set} views {vs}: init {[round(x, 1) for x in init]} -> true {[round(x, 3) for x in true]} mm, "
+            for k in range(n_free):
+                row = {"subject": sid, "case": f"subject{sid:02d}", "set": i_set, "views": json.dumps(vs), "n_views": len(vs),
+                       "body": k, "body_name": dec.fragments[k].name, "volume_cm3": dec.fragments[k].volume_mm3 / 1e3,
+                       "init_mtre": init[k], "true_abs_mtre": true[k],
+                       **{f"{p}_abs_bound": bounds[p]["bound"][k] for p in PREDICTORS},
+                       **{f"{p}_rms": bounds[p]["rms_tre"][k] for p in PREDICTORS}}
+                if k in hemi:  # evaluated: hemipelvis error (relative to the sacrum with --free-sacrum)
+                    row.update({"true_mtre": true_rel[k], "landmark_tre_max": float(lm[k].max()),
+                                "landmark_tre_mean": float(lm[k].mean()), **{f"{p}_bound": src(p)["bound"][k] for p in PREDICTORS}})
+                rows.append(row)
+            print(f"  set {i_set} views {vs}: init {[round(x, 1) for x in init]} -> abs {[round(x, 3) for x in true]} rel {[round(true_rel[k], 3) for k in hemi]} mm, "
                   f"map_spectral bound {[round(b, 3) for b in bounds['map_spectral']['bound']]} ({t_reg:.0f} s)", flush=True)
             pd.DataFrame(rows).to_csv(out / "per_body.csv", index=False)
             pd.DataFrame(regs).to_csv(out / "per_registration.csv", index=False)
@@ -168,6 +194,8 @@ def main() -> None:
         del r32, r64, images, vol, lab, dec
         torch.cuda.empty_cache()
     df, rg = pd.DataFrame(rows), pd.DataFrame(regs)
+    df_all = df
+    df = df[df.true_mtre.notna()] if len(df) else df  # evaluated rows: the hemipelves
     summary: dict = {"n_registrations": len(rg), "n_body_rows": len(df)}
     if len(df):
         summary["true_mtre"] = {"median": float(df.true_mtre.median()), "p90": float(df.true_mtre.quantile(0.9)), "max": float(df.true_mtre.max())}
@@ -188,7 +216,7 @@ def main() -> None:
                                     "median_bound_mm": float((np.sqrt(a) * df[f"{p}_bound"]).median())}
             summary["coverage_with_synthetic_alpha"] = cal
             summary["synthetic_chosen_predictor"] = syn.get("chosen_predictor")
-    df.to_csv(out / "per_body.csv", index=False)
+    df_all.to_csv(out / "per_body.csv", index=False)
     rg.to_csv(out / "per_registration.csv", index=False)
     finish_run(out, summary)
     print(json.dumps(summary, indent=1))
