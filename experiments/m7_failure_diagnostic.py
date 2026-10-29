@@ -5,7 +5,8 @@ scene and measurement (same seeds), register again (the registration is determin
 second MAP estimate started at the ground truth (128 px Adam + MAP polish, no search: the local MAP
 optimum of the true basin). Both are scored with the same MAP objective
     O(T) = sum_v (1 - gmNCC_v(render(T), y_v)) / tau + prior.neg_log(T)
-(float64 renderer, tau from the registration's polish). O(true basin) < O(estimate) means the
+(float64 renderer, tau from the registration's polish). The registration is the source run's
+(`reg_config` in its config.yaml). O(true basin) < O(estimate) means the
 optimizer missed a better basin (an optimization failure); O(estimate) <= O(true basin) means the MAP
 estimate itself is in the wrong basin (an estimator failure: the data prefer it). Per failing body k the
 objective is also evaluated with only body k moved to its true-basin pose (attribution). Each start's
@@ -59,6 +60,7 @@ def main() -> None:
     ap.add_argument("--source", default="results/m7_realism_check")
     ap.add_argument("--fail-mm", type=float, default=2.0)
     ap.add_argument("--max-regs", type=int, default=40)
+    ap.add_argument("--max-per-case", type=int, default=None, help="spread the sample over cases")
     ap.add_argument("--amplitudes", type=float, nargs="*", default=None, help="only these noise amplitudes")
     args = ap.parse_args()
     torch.cuda.set_per_process_memory_fraction(0.85)
@@ -68,13 +70,19 @@ def main() -> None:
     if args.amplitudes:
         df = df[df.amplitude.isin(args.amplitudes)]
     worst = df.groupby(["case", "amplitude", "view_set"]).true_mtre.max().reset_index()
-    fails = worst[worst.true_mtre > args.fail_mm].head(args.max_regs)
+    fails = worst[worst.true_mtre > args.fail_mm]
+    if args.max_per_case:
+        fails = fails.groupby("case", sort=False).head(args.max_per_case)
+    fails = fails.head(args.max_regs)
     out = start_run(args.out, vars(args) | {"source_config": src_cfg, "n_failing_registrations": len(fails)}, seed=seed)
     sid = json.loads(Path("results/m2_carm_geometry/summary.json").read_text(encoding="utf-8"))["per_subject_median_of_source_to_pelvis_centroid"]
     light = LightSimConfig(n0=1e4, spr=0.5, scatter_sigma_mm=50.0, detector_blur_px=0.5, electronic_sigma=2.0, noise=True,
                            gain=(0.5, 2.0), offset=(-1.0, 1.0), gamma=(0.9, 1.1))
-    loss, reg_cfg = GMNCC(standardize=True), RegConfig()
-    local_cfg = RegConfig(scales=(128,), n_starts=1, search_cycles=0, lr_rot=2.5e-3, lr_trans=0.25)  # the usual 128 px stage step sizes
+    rc = dict(src_cfg.get("reg_config") or {})  # the source run's registration (default RegConfig() for runs that did not log it)
+    if "scales" in rc:
+        rc["scales"] = tuple(rc["scales"])
+    loss, reg_cfg = GMNCC(standardize=True), RegConfig(**rc)
+    local_cfg = RegConfig(scales=(128,), n_starts=1, search_cycles=0, lr_rot=2.5e-3, lr_trans=0.25, coarse_prior=reg_cfg.coarse_prior)  # usual 128 px step sizes
     rows, regs = [], []
     for name, g in fails.groupby("case", sort=False):
         cid = int(name.replace("pengwin", ""))

@@ -1,0 +1,72 @@
+out: results/m7_realism_check_map
+split: dev
+n_cases: 6
+amplitudes:
+- 0.5
+- 1.0
+residuals: results/m7_real_residuals/summary.json
+large_cm3: 100.0
+n_starts: 2
+select: map
+coarse_prior: true
+seed: 0
+reg_config:
+  scales:
+  - 32
+  - 64
+  - 128
+  lr_rot: 0.01
+  lr_trans: 1.0
+  max_iter: 300
+  patience: 10
+  factor: 0.1
+  max_plateaus: 2
+  rel_tol: 0.0001
+  n_starts: 2
+  start_rms_mm: 5.0
+  polish: true
+  polish_tol_mm: 0.0001
+  polish_max_iter: 100
+  rot_scale: 50.0
+  search_cycles: 2
+  search_starts: alternate
+  search_half_mm: 30.0
+  search_step_mm: 5.0
+  search_chunk: 256
+  trust_trans_mm: 20.0
+  obs_ratio: 0.01
+  trust_rot_deg: 30.0
+  select: map
+  coarse_prior: true
+cases:
+- 2
+- 4
+- 8
+- 18
+- 26
+- 30
+noise_calibration:
+  '0.5':
+    max_abs_rho_error_per_iter:
+    - 0.09313838782471312
+    - 0.06449551901563572
+    - 0.048336420172434724
+    - 0.038980046642179064
+    - 0.032679996317693784
+    - 0.027703765608426342
+    - 0.023785820107710992
+    - 0.020661636636501012
+    final_max_abs_rho_error: 0.020661636636501012
+    var_factor: 0.8927472374640772
+  '1.0':
+    max_abs_rho_error_per_iter:
+    - 0.09313838782471312
+    - 0.06449551901563572
+    - 0.048336420172434724
+    - 0.038980046642179064
+    - 0.032679996317693784
+    - 0.027703765608426342
+    - 0.023785820107710992
+    - 0.020661636636501012
+    final_max_abs_rho_error: 0.020661636636501012
+    var_factor: 0.8927472374640772
