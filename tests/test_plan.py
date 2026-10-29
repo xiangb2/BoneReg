@@ -166,3 +166,41 @@ def test_loop_path_cache_shares_and_reproduces_shots():
     assert len(r0["start_losses"]) == 2 and len(r0["start_dist"]) == 2 and len(r0["start_dist"][0]) == 2
     assert min(r0["fp_corr"]) > 0.9, r0["fp_corr"]  # near the truth the footprints match
     assert rows["fixed"][1]["views"][1] == list(FIXED_PROTOCOL[1][1])
+
+
+def test_ambiguous_bodies_rule():
+    from x1nbv.plan.loop import ambiguous_bodies
+
+    tau, alpha = 1e-3, 4.0
+    # start 0 selected; start 1: body 0 moved 10 mm, body 1 the same; tempered gap = 0.004/(4e-3) + 1.0 = 2.0 < ln 20
+    diag = {"best_start": 0, "polished_objectives": [10.0, 10.0 + 0.004 / tau + 1.0], "polished_data_loss": [0.5, 0.504],
+            "polished_dist": [[0.0, 0.0], [10.0, 0.3]]}
+    amb, gap = ambiguous_bodies(diag, tau, alpha, 2.0, np.log(20))
+    assert amb == [True, False] and abs(gap[0] - 2.0) < 1e-9 and gap[1] == float("inf")
+    diag["polished_data_loss"] = [0.5, 0.52]  # data much worse: gap 5 + 1 > ln 20
+    diag["polished_objectives"] = [10.0, 10.0 + 0.02 / tau + 1.0]
+    assert ambiguous_bodies(diag, tau, alpha, 2.0, np.log(20))[0] == [False, False]
+    assert ambiguous_bodies({}, tau, alpha, 2.0, 3.0) == ([], [])
+
+
+def test_unregistered_body_keeps_the_prior():
+    vol, lab = phantom(True, blur=1.0)
+    dec = decompose(vol, lab, explicit_body_plan({"b2": [2], "b3": [3]}, static_labels=[1]))
+    intr = small_detector(32, 128.0)
+    r = MultiBodyRenderer(dec, intr, device=DEV, backend=BACKEND, supersample=2)
+    r64 = MultiBodyRenderer(dec, intr, device=DEV, dtype=f64, backend="torch", supersample=2)
+    I = torch.eye(4, dtype=f64, device=DEV).repeat(2, 1, 1)
+    rt = torch.from_numpy(candidate_rt_inv([(0.0, 0.0), (30.0, 0.0)], vol.center(), 600.0)).to(DEV)
+    with torch.no_grad():
+        x = r64(rt, I)[:, 0]
+    y = x + 0.02 * x.std() * torch.randn(x.shape, generator=torch.Generator(device=DEV).manual_seed(0), dtype=f64, device=DEV)
+    prior = PosePrior(I.clone(), torch.from_numpy(dec.pivots()), math.radians(5), 10.0)
+    from x1nbv.scene.targets import surface_points
+
+    q = [torch.from_numpy(surface_points(f.mask, 100, seed=0)).to(DEV) for f in dec.fragments]
+    st = posterior_state(r, x, y, rt, I, GMNCC(standardize=True), prior, 1e-4, 2.0, q, unregistered=[1])
+    S = st.body_covariance()
+    assert torch.allclose(S[6:, 6:], torch.linalg.inv(st.P[6:, 6:]), rtol=1e-8)  # body 1: the prior covariance
+    assert float(S[:6, 6:].abs().max()) < 1e-12  # no coupling left
+    st0 = posterior_state(r, x, y, rt, I, GMNCC(standardize=True), prior, 1e-4, 2.0, q)
+    assert float(torch.trace(st0.body_covariance()[6:, 6:])) < 1e-2 * float(torch.trace(S[6:, 6:]))

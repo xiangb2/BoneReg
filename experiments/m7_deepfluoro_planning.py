@@ -122,6 +122,8 @@ def main() -> None:
     ap.add_argument("--supersample", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gpu-mem-fraction", type=float, default=0.85)
+    ap.add_argument("--no-flags", action="store_true", help="flagged bodies (implausible / ambiguous) keep their data information")
+    ap.add_argument("--restart-from-prior", action="store_true", help="also start each registration from the prior mean")
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
     torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction)
@@ -163,7 +165,7 @@ def main() -> None:
         I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(n_free, 1, 1)
         meas = RealMeasurement(subj, sizes)
         cfg = LoopConfig(budget=args.budget, threshold_mm=args.threshold_mm, maha_threshold=args.maha_threshold, alpha=alphas[sid],
-                         n_mc=args.n_mc, first_view=v0, candidates=list(table.ids), mc_seed=args.seed)
+                         n_mc=args.n_mc, flag_unregistered=not args.no_flags, restart_from_prior=args.restart_from_prior, first_view=v0, candidates=list(table.ids), mc_seed=args.seed)
         print(f"subject{sid:02d}: {len(good)} views, v0 {v0}, LOSO alpha {alphas[sid]:.3f}", flush=True)
         for d in todo:
             name = f"subject{sid:02d}_d{d}"

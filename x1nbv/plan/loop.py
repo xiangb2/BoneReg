@@ -82,6 +82,10 @@ class LoopConfig:
     tracked: bool = True
     untracked_rounds: int = 2
     mc_seed: int = 0  # Monte-Carlo bounds: seeded by (mc_seed, path)
+    flag_unregistered: bool = False  # flagged bodies (implausible or ambiguous) keep only the prior in the state
+    restart_from_prior: bool = False  # tracked: also start the registration from the prior mean (CT pose), not only the warm start
+    ambiguity_mm: float = 2.0  # an alternative optimum of a body at least this far (mean TRE) ...
+    ambiguity_nats: float = 2.995732  # ... within ln(20) of the best tempered MAP objective makes the body ambiguous
 
 
 @dataclass
@@ -159,10 +163,27 @@ def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor]) -> dic
             "start_dist": [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), targets_ref[k]).mean()) for k in range(K)]
                            for j in range(len(sp))],
             "best_start": int(best),
-            **({"polished_objectives": info["polished_start_objectives"],
+            **({"polished_objectives": info["polished_start_objectives"], "polished_data_loss": info["polished_start_data_loss"],
                 "polished_dist": [[float(pose_tre(info["polished_start_poses"][j][k].to(dev), info["polished_start_poses"][best][k].to(dev),
                                                   targets_ref[k]).mean()) for k in range(K)] for j in range(len(sp))]}
                if info.get("polished_start_poses") is not None else {})}
+
+
+def ambiguous_bodies(diag: dict, tau: float, alpha: float, min_mm: float, nats: float) -> tuple[list[bool], list[float]]:
+    """Per body: is there a polished start whose optimum of this body is >= min_mm (mean TRE) from the
+    selected one with a tempered MAP objective within `nats` of the best? Tempered objective = data
+    loss / (alpha tau) + prior (the calibrated Gibbs posterior: alpha scales the data term's
+    variance), so exp(-difference) is the ratio of the two optima's posterior densities. Returns the
+    flags and, per body, the smallest tempered difference over distant optima (inf if none)."""
+    O, D, dist = diag.get("polished_objectives"), diag.get("polished_data_loss"), diag.get("polished_dist")
+    if O is None or D is None or dist is None:
+        return [], []
+    b = int(diag["best_start"])
+    K = len(dist[0])
+    pri = [O[j] - D[j] / tau for j in range(len(O))]
+    dt = [(D[j] - D[b]) / (alpha * tau) + (pri[j] - pri[b]) for j in range(len(O))]
+    gap = [min([dt[j] for j in range(len(O)) if j != b and dist[j][k] >= min_mm], default=float("inf")) for k in range(K)]
+    return [g < nats for g in gap], gap
 
 
 def footprint_correlation(r: MultiBodyRenderer, rt: torch.Tensor, T: torch.Tensor, x: torch.Tensor, y: torch.Tensor,
@@ -205,7 +226,8 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     C_new: dict = {}
     if cfg.tracked:
         rt = rt_plan if C_true is None else invert_rigid(C_true) @ rt_plan  # the executed pose is known
-        T, info = register(ctx.r32, ctx.intr_full, rt, pyr, T_warm, ctx.loss, ctx.reg_cfg, ctx.targets_ref, r_polish=ctx.r64, prior=ctx.prior)
+        T, info = register(ctx.r32, ctx.intr_full, rt, pyr, T_warm, ctx.loss, ctx.reg_cfg, ctx.targets_ref, r_polish=ctx.r64, prior=ctx.prior,
+                           extra_inits=[ctx.T_start] if cfg.restart_from_prior else None)
     else:
         I4 = torch.eye(4, dtype=f64, device=dev)
         C0 = torch.stack([C_prev.get(v, I4) for v in key])
@@ -223,14 +245,25 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     with torch.no_grad():
         x = ctx.r64(rt, T)[:, 0]
     y = pyr[sizes[-1]][:, 0]
-    state = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref,
-                            cam_prior=None if cfg.tracked else ctx.cam_prior)
+    maha = ctx.prior.mahalanobis(T).tolist()
+    plausible = max(maha) <= cfg.maha_threshold
+    amb, gap = ambiguous_bodies(extra, tau, cfg.alpha, cfg.ambiguity_mm, cfg.ambiguity_nats)
+    flagged = [k for k in range(K) if maha[k] > cfg.maha_threshold or (amb and amb[k])]
+    extra.update({"ambiguous": amb, "ambiguity_gap": gap, "flagged": flagged})
+    cam = None if cfg.tracked else ctx.cam_prior
+    state = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref, cam_prior=cam,
+                            unregistered=flagged if cfg.flag_unregistered else None)
     Sig = state.body_covariance()
     gen = torch.Generator().manual_seed(_path_seed(cfg.mc_seed, key))
     b = tre_bounds(Sig, state.targets, state.pivots, n_mc=cfg.n_mc, generator=gen)
-    maha = ctx.prior.mahalanobis(T).tolist()
-    plausible = max(maha) <= cfg.maha_threshold
-    certified = b["case_bound"] <= cfg.threshold_mm and plausible
+    if cfg.flag_unregistered and flagged:  # also the local bounds (no flags), for the predictor's own coverage
+        st0 = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref, cam_prior=cam)
+        b0 = tre_bounds(st0.body_covariance(), st0.targets, st0.pivots, n_mc=cfg.n_mc,
+                        generator=torch.Generator().manual_seed(_path_seed(cfg.mc_seed, key)))
+        extra.update({"bound_local": b0["bound"], "case_bound_local": b0["case_bound"]})
+    else:
+        extra.update({"bound_local": b["bound"], "case_bound_local": b["case_bound"]})
+    certified = b["case_bound"] <= cfg.threshold_mm and plausible and not flagged
     true = [float(pose_tre(T[k], ctx.T_gt[k], ctx.targets_ref[k]).mean()) for k in range(K)]
     # depth sanity: largest translation uncertainty of each body vs the first view's ray through it
     src = rt[0, :3, 3]

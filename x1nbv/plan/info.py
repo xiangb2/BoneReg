@@ -96,10 +96,13 @@ def posterior_state(
     alpha: float,
     targets_ref: list[torch.Tensor],
     cam_prior=None,
+    unregistered: list[int] | None = None,
 ) -> PosteriorState:
     """x, y: (V, H, W) renders at the estimate and measurements at the working resolution; rt_inv the
     (estimated) cameras. With `cam_prior` (x1nbv.reg.camera.CameraPrior) the state includes each view's
-    camera correction (untracked C-arm)."""
+    camera correction (untracked C-arm). Bodies in `unregistered` (flagged: implausible or ambiguous)
+    keep no data information (their rows and columns of H and V are zeroed), so their covariance is the
+    prior's and candidate views are judged by how much they would inform them from scratch."""
     Jb = flat(jacobian_fd(r32, rt_inv, T))
     P = prior_hessian(prior, r32, T)
     if cam_prior is not None:
@@ -114,10 +117,19 @@ def posterior_state(
         J = Jb
     res = residual_model(x, y)
     terms = data_terms(J, x, res, loss)
+    H, Vs = terms.H, terms.V["spectral"]
+    if unregistered:
+        H, Vs = H.clone(), Vs.clone()
+        for k in unregistered:
+            sl = slice(6 * k, 6 * k + 6)
+            H[sl, :] = 0.0
+            H[:, sl] = 0.0
+            Vs[sl, :] = 0.0
+            Vs[:, sl] = 0.0
     q_now = [apply(T[k], targets_ref[k].to(T)) for k in range(T.shape[0])]
     c_now = current_pivots(r32, T)
     M = torch.stack([tre_metric(q_now[k], c_now[k]) for k in range(T.shape[0])])
-    return PosteriorState(terms.H / tau + P, terms.H, terms.V["spectral"], P, tau, alpha, float(res.rel_var.mean()), M, q_now, c_now, res)
+    return PosteriorState(H / tau + P, H, Vs, P, tau, alpha, float(res.rel_var.mean()), M, q_now, c_now, res)
 
 
 def candidate_hessians(

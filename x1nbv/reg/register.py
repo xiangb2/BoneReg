@@ -493,6 +493,7 @@ def register(
     targets: list[torch.Tensor],
     r_polish: MultiBodyRenderer | None = None,
     prior: PosePrior | None = None,
+    extra_inits: list[torch.Tensor] | None = None,
 ) -> tuple[torch.Tensor, dict]:
     """Coarse-to-fine multi-start registration of every moving body; returns T_hat (K, 4, 4) float64.
 
@@ -514,6 +515,9 @@ def register(
             directions only.
         r_polish: float64 renderer at the finest scale for the final `refine_newton` (cfg.polish).
         prior: Gaussian pose prior (MAP polish); None = data-only polish (M4).
+        extra_inits: further initial poses (K, 4, 4), e.g. the prior mean when T0 is a warm start; each
+            adds the same pipelines as T0 (without and with the search) in place of perturbed starts.
+            An init equal to T0 is ignored.
     """
     dev = r.device
     rt_inv = rt_inv.to(dev, f64)
@@ -528,7 +532,11 @@ def register(
     # +v1, -v1, +v2, ... along the weakest TRE-scaled Hessian directions (brief 5.3)
     n_plain = 2 if (cfg.search_starts == "alternate" and cfg.search_cycles > 0 and cfg.n_starts > 1) else 1
     starts, start_lams = [T0] * n_plain, []
-    n_pert = cfg.n_starts - n_plain
+    for E in extra_inits or []:
+        E = E.to(dev, f64)
+        if float((E - T0).abs().max()) > 1e-9 and len(starts) + n_plain <= max(cfg.n_starts, n_plain):
+            starts += [E] * n_plain
+    n_pert = cfg.n_starts - len(starts)
     if n_pert > 0:
         r.set_intrinsics(intr_full.resized(fine))
         D, lam = weakest_directions(r, rt_inv, T0, loss, targets, math.ceil(n_pert / 2))
@@ -607,8 +615,11 @@ def register(
         "adam_seconds": sum(st["seconds"] for u in runs for st in u["stages"] if "search" not in st),
         "search_seconds": sum(st["seconds"] for u in runs for st in u["stages"] if "search" in st),
     }
-    def polish_from(T0p: torch.Tensor, tau_fixed: float | None = None) -> tuple[torch.Tensor, dict]:
-        """Float64 Newton polish from T0p (MAP with a prior: tau estimated at T0p unless given)."""
+    def polish_from(T0p: torch.Tensor, tau_fixed: float | None = None, rp: MultiBodyRenderer | None = None,
+                    tol: float | None = None) -> tuple[torch.Tensor, dict]:
+        """Newton polish from T0p with renderer rp (default the float64 r_polish; MAP with a prior: tau
+        estimated at T0p unless given)."""
+        rp = r_polish if rp is None else rp
         t0 = time.perf_counter()
         r.set_intrinsics(intr_full.resized(fine))
         with torch.no_grad():
@@ -631,23 +642,26 @@ def register(
         # has no signal (e.g. it left the detector), which then simply does not move
         metric = metric + 1e-6 * torch.diagonal(metric).mean() * torch.eye(metric.shape[0], dtype=f64, device=dev)
         xi, pinfo = refine_newton(
-            r_polish, rt_inv, pyramid[fine].to(dev, r_polish.dtype), loss, metric, base=T0p,
-            max_iter=cfg.polish_max_iter, tol_step=cfg.polish_tol_mm, rot_scale=cfg.rot_scale,
+            rp, rt_inv, pyramid[fine].to(dev, rp.dtype), loss, metric, base=T0p,
+            max_iter=cfg.polish_max_iter, tol_step=cfg.polish_tol_mm if tol is None else tol, rot_scale=cfg.rot_scale,
             data_scale=1.0 / tau, prior=prior,
         )
         pinfo.update(map_info)
         with torch.no_grad():
-            Tp = body_poses(r_polish, xi, T0p)
+            Tp = body_poses(rp, xi, T0p)
         scale = torch.tensor([cfg.rot_scale] * 3 + [1.0] * 3, dtype=f64, device=dev)
         return Tp, {**pinfo, "seconds": time.perf_counter() - t0, "step_norm_mm": float((xi * scale).norm())}
 
     if cfg.polish and r_polish is not None:
         if cfg.select == "map_polished" and prior is not None and len(runs) > 1:
-            # every start polished with the common tau; the lowest polished MAP objective decides. The
-            # polished starts are kept: two separated optima with similar objectives = an ambiguous body
-            pols = [polish_from(u["T"], sel["select_tau"]) for u in runs]
+            # every start polished (float32 renderer, common tau); the lowest polished MAP objective
+            # decides, then the float64 polish finishes it. The polished starts are kept: two separated
+            # optima with similar objectives = an ambiguous body
+            r.set_intrinsics(intr_full.resized(fine))
+            pols = [polish_from(u["T"], sel["select_tau"], rp=r, tol=1e-3) for u in runs]
             best = min(range(len(pols)), key=lambda j: pols[j][1]["loss"])
-            T_hat, info["polish"] = pols[best]
+            T_hat, info["polish"] = polish_from(pols[best][0], sel["select_tau"])
+            info["polish"]["candidate_seconds"] = sum(pp[1]["seconds"] for pp in pols)
             info["best_start"] = best
             info["polished_start_objectives"] = [float(pp[1]["loss"]) for pp in pols]
             info["polished_start_data_loss"] = [float(pp[1]["data_loss"]) for pp in pols]
