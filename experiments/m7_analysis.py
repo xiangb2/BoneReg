@@ -35,7 +35,7 @@ VOLUME_BINS = [0, 15, 35, 100, np.inf]
 
 def load(run: Path) -> pd.DataFrame:
     d = pd.read_csv(run / "per_shot.csv")
-    for c in ("true_mtre", "bound", "bound_local", "maha", "flagged", "views", "ambiguity_gap"):
+    for c in ("true_mtre", "bound", "bound_local", "maha", "flagged", "views", "ambiguity_gap", "shift_from_previous"):
         if c in d:
             d[c] = d[c].apply(lambda s: json.loads(s.replace("Infinity", "1e308")) if isinstance(s, str) else s)
     d["path"] = d.views.apply(json.dumps)
@@ -43,8 +43,19 @@ def load(run: Path) -> pd.DataFrame:
     return d
 
 
-def trajectories(d: pd.DataFrame, t: float, budget: int) -> pd.DataFrame:
-    d = d.assign(cert=(d.case_bound <= t) & (d.n_flagged == 0), ok=d.true_max <= t)
+def certify(d: pd.DataFrame, t: float, rule: str) -> pd.Series:
+    """Certification rules: "local" = calibrated worst-body bound <= t and no flagged body; "stable" =
+    local, and adding the newest view moved no body by more than its calibrated 95% bound (shot >= 2)."""
+    c = (d.case_bound <= t) & (d.n_flagged == 0)
+    if rule == "stable":
+        st = d.apply(lambda r: isinstance(r.get("shift_from_previous"), list) and r.shot >= 2
+                     and all(s <= b for s, b in zip(r.shift_from_previous, r.bound)), axis=1)
+        c = c & st
+    return c
+
+
+def trajectories(d: pd.DataFrame, t: float, budget: int, rule: str = "local") -> pd.DataFrame:
+    d = d.assign(cert=certify(d, t, rule), ok=d.true_max <= t)
     rows = []
     for (case, pol, seed), g in d.groupby(["case", "policy", "seed"]):
         g = g.sort_values("shot")
@@ -119,6 +130,12 @@ def main() -> None:
         res: dict = {"run_commit": meta.get("commit"), "n_cases": int(d.case.nunique()), "policies": sorted(d.policy.unique()),
                      "alpha": cfg.get("alpha"), "budget": budget}
         for t in args.thresholds:
+            for rule in ("stable",):  # the stability rule's certification endpoints (primary rule below)
+                trs = trajectories(d, t, budget, rule)
+                res[f"t={t}_{rule}"] = {p: {"mean_shots_to_cert": float(g.groupby("case").shots_to_cert.mean().mean()),
+                                            "false_cert_shots": int(g.false_cert_shots.sum()), "cert_shots": int(g.cert_shots.sum()),
+                                            "false_cert_trajectory_rate": float(g.groupby("case").false_cert_traj.mean().mean())}
+                                        for p, g in trs.groupby("policy")}
             tr = trajectories(d, t, budget)
             tr.to_csv(out / f"{run.name}_trajectories_t{t}.csv", index=False)
             pc = tr.groupby(["case", "policy"]).agg(shots_to_true=("shots_to_true", "mean"), shots_to_cert=("shots_to_cert", "mean"),
