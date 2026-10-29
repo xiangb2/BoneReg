@@ -11,7 +11,9 @@ study (x1nbv.plan.loop) with the real images as measurements.
 
 Calibration: leave-one-specimen-out alpha from the M5 Protocol B results (map_spectral, body level):
 alpha_s = (0.95-quantile of true/bound over the other five specimens)^2, so no specimen's own errors
-enter its certification. Resumable per case like experiments/m7_study.py.
+enter its certification. Resumable per case like experiments/m7_study.py. Specimen 03 is excluded by
+default: its views span at most 10 deg (max pairwise beam angle; the others 45-62 deg), so there is no
+view choice to plan (`cache/pilot/df_views.py`).
 """
 
 from __future__ import annotations
@@ -101,7 +103,8 @@ def loso_alpha(per_body: pd.DataFrame, subject: int, predictor: str = "map_spect
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/m7_deepfluoro_planning")
-    ap.add_argument("--subjects", type=int, nargs="*", default=[1, 2, 3, 4, 5, 6])
+    ap.add_argument("--subjects", type=int, nargs="*", default=[1, 2, 4, 5, 6],
+                    help="subject 03 excluded: all its views lie within 10 deg of each other (no choice to plan)")
     ap.add_argument("--n-draws", type=int, default=4)
     ap.add_argument("--policies", nargs="*", default=POLICIES)
     ap.add_argument("--random-seeds", type=int, default=3)

@@ -59,11 +59,14 @@ def main() -> None:
     ap.add_argument("--source", default="results/m7_realism_check")
     ap.add_argument("--fail-mm", type=float, default=2.0)
     ap.add_argument("--max-regs", type=int, default=40)
+    ap.add_argument("--amplitudes", type=float, nargs="*", default=None, help="only these noise amplitudes")
     args = ap.parse_args()
     torch.cuda.set_per_process_memory_fraction(0.85)
     src_cfg = yaml.safe_load((Path(args.source) / "config.yaml").read_text(encoding="utf-8"))
     seed = int(src_cfg["seed"])
     df = pd.read_csv(Path(args.source) / "per_body.csv")
+    if args.amplitudes:
+        df = df[df.amplitude.isin(args.amplitudes)]
     worst = df.groupby(["case", "amplitude", "view_set"]).true_mtre.max().reset_index()
     fails = worst[worst.true_mtre > args.fail_mm].head(args.max_regs)
     out = start_run(args.out, vars(args) | {"source_config": src_cfg, "n_failing_registrations": len(fails)}, seed=seed)

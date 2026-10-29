@@ -34,7 +34,8 @@ Views are C-arm angle pairs (orbital, angular) by default. A context can instead
 (angle between two views' beams); the "fixed" policy needs angle-pair views.
 
 Per-body diagnostics for a wrong-basin detector (evaluated offline): `start_losses` (final 128 px data
-loss of each registration start) and `start_dist` (per start, per body mean TRE between that start's
+loss of each registration start), `start_prior` (its negative log prior; with `tau` this gives each
+start's MAP objective) and `start_dist` (per start, per body mean TRE between that start's
 result and the selected start's), and `fp_corr` (per body, gradient correlation between the render at
 the estimate and the measurement inside the body's projected footprint, footprint-weighted over views).
 """
@@ -199,6 +200,7 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     sp, best = info.get("start_poses"), info.get("best_start")
     if sp is not None and best is not None:
         extra["start_losses"] = [float(s["loss"]) for s in info["starts"]]
+        extra["start_prior"] = [float(ctx.prior.neg_log(sp[j].to(dev))) for j in range(len(sp))]
         extra["start_dist"] = [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), ctx.targets_ref[k]).mean()) for k in range(K)]
                                for j in range(len(sp))]
         extra["best_start"] = int(best)
