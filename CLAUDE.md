@@ -85,6 +85,11 @@ Always load through `x1nbv.io.deepfluoro_xvr` / `deepfluoro_h5`; never re-derive
 - Predictor = `map_spectral`: MAP sandwich G^-1 (V/tau^2 + P) G^-1, V from the residual's own spectrum (`fisher.predict.data_terms`, `map_covariance`); bounds by sampling (`tre_bounds`, homogeneous: alpha scales bounds by sqrt(alpha); `relative_to` for relative poses). Calibration alpha: DeepDRR synthetic 0.488 (CV coverage 94.6%), light simulator 0.103, **real DeepFluoro 3.65** (LOSO 94.7%; the synthetic alpha covers only 39% of real bodies). Certification (M6/M7): calibrated worst-body bound <= 2 mm AND every body within 4.10 prior sigmas of the prior mean (chi2_6 at 0.99).
 - DeepFluoro: femurs move between shots (no shared femur pose across views); use Protocol B (hemipelves vs sacrum, femurs at per-view GT via `FixedExtrasRenderer`). Real-image errors are body-specific (not ground-truth camera error: free-sacrum diagnostic).
 
+## Planner (M6; read `x1nbv/plan/*.py`)
+- `plan.loop.run_trajectory`: AP first, then per shot MAP registration (warm start, 2 starts), calibrated posterior (`plan.info.posterior_state`, alpha on the data term), 95% bounds, certification, then the policy picks the next view. Candidate prediction: H_v from rendered derivatives at the estimate, V_v = tau H_v. Measurements must be deterministic per (case, view) (`plan.measure.LightMeasurement`) so policies are compared on identical images.
+- **Key M6 finding**: with synthetic per-view precision (about 10x better than real images) almost any second view certifies at 2 mm (all policies tie); at the real-image alpha only 38-98% of second views certify at 2 mm and 0-71% at 1 mm (`results/m6_view_landscape`). Planning experiments need realistic per-view uncertainty.
+- Float64 torch-backend renders are chunked by views (`MultiBodyRenderer.max_samples_torch`); the polish gradient is chunked by bodies and views. 6-view registrations peak at about 4 GB.
+
 ## Data
 - See `data/README.md`. Never commit data or derived images. `.pt` files from downloads: load with `torch.load(..., weights_only=True)`.
 - `data/xvr-data/deepfluoro/subjectNN/` (HF `eigenvivek/xvr-data`, CC BY-NC-ND 4.0).
