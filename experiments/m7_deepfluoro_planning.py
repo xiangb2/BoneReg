@@ -130,8 +130,12 @@ def main() -> None:
                     help="flagged bodies (implausible / ambiguous) keep only the prior in the planner state (default: they only block certification)")
     ap.add_argument("--search-starts", default="alternate", choices=["alternate", "all", "none"])
     ap.add_argument("--restart-from-prior", action="store_true", help="also start each registration from the prior mean")
+    ap.add_argument("--ambiguity-nats", type=float, default=float(np.log(20.0)))
+    ap.add_argument("--calib-summary", default=None, help="m7_calibration_analysis summary: its chosen ambiguity threshold overrides --ambiguity-nats")
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
+    if args.calib_summary:
+        args.ambiguity_nats = float(json.loads(Path(args.calib_summary).read_text(encoding="utf-8"))["chosen"]["ambiguity_nats"])
     torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction)
     reg_cfg = RegConfig(n_starts=args.n_starts, search_starts=args.search_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop, temper=args.temper)
     sizes = list(reg_cfg.scales)
@@ -171,7 +175,7 @@ def main() -> None:
         I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(n_free, 1, 1)
         meas = RealMeasurement(subj, sizes)
         cfg = LoopConfig(budget=args.budget, threshold_mm=args.threshold_mm, maha_threshold=args.maha_threshold, alpha=alphas[sid],
-                         n_mc=args.n_mc, flag_unregistered=args.flag_unregistered, restart_from_prior=args.restart_from_prior, first_view=v0, candidates=list(table.ids), mc_seed=args.seed)
+                         n_mc=args.n_mc, flag_unregistered=args.flag_unregistered, ambiguity_nats=args.ambiguity_nats, restart_from_prior=args.restart_from_prior, first_view=v0, candidates=list(table.ids), mc_seed=args.seed)
         print(f"subject{sid:02d}: {len(good)} views, v0 {v0}, LOSO alpha {alphas[sid]:.3f}", flush=True)
         for d in todo:
             name = f"subject{sid:02d}_d{d}"

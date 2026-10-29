@@ -130,8 +130,12 @@ def main() -> None:
                     help="flagged bodies (implausible / ambiguous) keep only the prior in the planner state (default: they only block certification)")
     ap.add_argument("--search-starts", default="alternate", choices=["alternate", "all", "none"])
     ap.add_argument("--restart-from-prior", action="store_true", help="also start each registration from the prior mean")
+    ap.add_argument("--ambiguity-nats", type=float, default=float(np.log(20.0)))
+    ap.add_argument("--calib-summary", default=None, help="m7_calibration_analysis summary: its chosen ambiguity threshold overrides --ambiguity-nats")
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
+    if args.calib_summary:
+        args.ambiguity_nats = float(json.loads(Path(args.calib_summary).read_text(encoding="utf-8"))["chosen"]["ambiguity_nats"])
     torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction)
     if args.sid is None:
         args.sid = json.loads(Path("results/m2_carm_geometry/summary.json").read_text(encoding="utf-8"))["per_subject_median_of_source_to_pelvis_centroid"]
@@ -152,7 +156,7 @@ def main() -> None:
                            gain=(0.5, 2.0), offset=(-1.0, 1.0), gamma=(0.9, 1.1))  # as M4/M5 light_noisy
     noise = RealisticNoise.from_summary(args.residuals, args.noise_amplitude) if args.noise_amplitude > 0 else None
     cfg = LoopConfig(budget=args.budget, threshold_mm=args.threshold_mm, maha_threshold=args.maha_threshold, alpha=args.alpha,
-                     n_mc=args.n_mc, flag_unregistered=args.flag_unregistered, restart_from_prior=args.restart_from_prior, candidates=grid_angles(), tracked=args.setting == "tracked",
+                     n_mc=args.n_mc, flag_unregistered=args.flag_unregistered, ambiguity_nats=args.ambiguity_nats, restart_from_prior=args.restart_from_prior, candidates=grid_angles(), tracked=args.setting == "tracked",
                      untracked_rounds=args.untracked_rounds, mc_seed=args.seed)
     config = vars(args) | {"reg_config": reg_cfg.to_dict(), "light": light.to_dict(), "case_list": cases,
                            "noise_calibration": noise.calibration if noise is not None else None}

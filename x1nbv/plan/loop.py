@@ -85,7 +85,8 @@ class LoopConfig:
     flag_unregistered: bool = False  # flagged bodies (implausible or ambiguous) keep only the prior in the state
     restart_from_prior: bool = False  # tracked: also start the registration from the prior mean (CT pose), not only the warm start
     ambiguity_mm: float = 2.0  # an alternative optimum of a body at least this far (mean TRE) ...
-    ambiguity_nats: float = 2.995732  # ... within ln(20) of the best tempered MAP objective makes the body ambiguous
+    ambiguity_nats: float = 2.995732  # ... within this of the best calibrated objective makes the body ambiguous (calibrated on calib)
+    flag_alpha: float | None = None  # temperature factor of the ambiguity check (None: the estimator's temper)
 
 
 @dataclass
@@ -267,7 +268,8 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     y = pyr[sizes[-1]][:, 0]
     maha = ctx.prior.mahalanobis(T).tolist()
     plausible = max(maha) <= cfg.maha_threshold
-    amb, gap = ambiguous_bodies(extra, tau_est, cfg.alpha, cfg.ambiguity_mm, cfg.ambiguity_nats)
+    amb, gap = ambiguous_bodies(extra, tau_est, cfg.flag_alpha if cfg.flag_alpha is not None else temper, cfg.ambiguity_mm,
+                                cfg.ambiguity_nats)
     flagged = [k for k in range(K) if maha[k] > cfg.maha_threshold or (amb and amb[k])]
     extra.update({"ambiguous": amb, "ambiguity_gap": gap, "flagged": flagged})
     cam = None if cfg.tracked else ctx.cam_prior
