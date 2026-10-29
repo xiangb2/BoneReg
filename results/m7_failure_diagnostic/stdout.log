@@ -1,0 +1,6 @@
+pengwin002 A=0.5 2v_a: O_hat 16692.989 O_true_basin 16660.890 -> optimization; worst 31.69 vs 3.13 mm
+pengwin002 A=0.5 2v_b: O_hat 8206.450 O_true_basin 8044.046 -> optimization; worst 54.43 vs 1.98 mm
+pengwin002 A=0.5 3v_rand: O_hat 14894.440 O_true_basin 14665.114 -> optimization; worst 58.85 vs 2.51 mm
+pengwin002 A=1.0 2v_a: O_hat 14154.058 O_true_basin 14145.216 -> optimization; worst 32.01 vs 3.79 mm
+pengwin002 A=1.0 2v_b: O_hat 11068.584 O_true_basin 10941.377 -> optimization; worst 18.42 vs 2.61 mm
+pengwin002 A=1.0 3v_rand: O_hat 17833.586 O_true_basin 17625.579 -> optimization; worst 17.09 vs 3.05 mm
