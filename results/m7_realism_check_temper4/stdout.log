@@ -1,0 +1,108 @@
+pengwin002 A=0.5 2v_a: true [1.526, 0.208, 1.054, 3.053] rel_var [0.086, 0.13]
+pengwin002 A=0.5 2v_b: true [0.399, 0.09, 0.933, 1.969] rel_var [0.086, 0.157]
+pengwin002 A=0.5 3v_rand: true [0.15, 0.169, 0.696, 2.452] rel_var [0.086, 0.13, 0.157]
+pengwin002 A=0.5 3v_clin: true [0.175, 0.168, 0.216, 0.363] rel_var [0.086, 0.106, 0.108]
+pengwin002 A=1.0 2v_a: true [10.609, 0.363, 1.55, 16.629] rel_var [0.179, 0.242]
+pengwin002 A=1.0 2v_b: true [0.448, 0.122, 1.392, 2.481] rel_var [0.178, 0.248]
+pengwin002 A=1.0 3v_rand: true [0.213, 0.219, 1.212, 3.035] rel_var [0.179, 0.243, 0.248]
+pengwin002 A=1.0 3v_clin: true [0.239, 0.242, 0.34, 0.501] rel_var [0.179, 0.194, 0.199]
+pengwin004 A=0.5 2v_a: true [9.236, 0.699, 1.218, 7.339] rel_var [0.097, 0.085]
+pengwin004 A=0.5 2v_b: true [3.63, 0.217, 1.668, 0.877] rel_var [0.097, 0.193]
+pengwin004 A=0.5 3v_rand: true [2.713, 0.422, 0.338, 7.392] rel_var [0.097, 0.084, 0.193]
+pengwin004 A=0.5 3v_clin: true [0.205, 0.221, 0.181, 0.676] rel_var [0.096, 0.108, 0.103]
+pengwin004 A=1.0 2v_a: true [9.214, 1.192, 1.509, 7.902] rel_var [0.17, 0.187]
+pengwin004 A=1.0 2v_b: true [4.44, 0.256, 32.9, 8.971] rel_var [0.169, 0.305]
+pengwin004 A=1.0 3v_rand: true [8.519, 0.58, 36.593, 9.051] rel_var [0.169, 0.183, 0.304]
+pengwin004 A=1.0 3v_clin: true [7.029, 0.341, 0.213, 22.488] rel_var [0.169, 0.205, 0.191]
+pengwin008 A=0.5 2v_a: true [0.242, 0.497, 0.487] rel_var [0.11, 0.172]
+pengwin008 A=0.5 2v_b: true [0.172, 0.557, 0.966] rel_var [0.11, 0.121]
+pengwin008 A=0.5 3v_rand: true [0.208, 0.38, 0.313] rel_var [0.11, 0.172, 0.121]
+pengwin008 A=0.5 3v_clin: true [0.225, 0.447, 0.518] rel_var [0.11, 0.117, 0.119]
+pengwin008 A=1.0 2v_a: true [0.352, 8.419, 0.602] rel_var [0.176, 0.303]
+pengwin008 A=1.0 2v_b: true [0.269, 0.811, 1.384] rel_var [0.176, 0.218]
+pengwin008 A=1.0 3v_rand: true [0.327, 0.48, 0.434] rel_var [0.176, 0.303, 0.218]
+pengwin008 A=1.0 3v_clin: true [0.295, 0.776, 0.66] rel_var [0.176, 0.177, 0.203]
+pengwin018 A=0.5 2v_a: true [1.147, 0.738] rel_var [0.109, 0.084]
+pengwin018 A=0.5 2v_b: true [0.5, 0.406] rel_var [0.109, 0.107]
+pengwin018 A=0.5 3v_rand: true [0.789, 0.375] rel_var [0.109, 0.084, 0.107]
+pengwin018 A=0.5 3v_clin: true [0.352, 0.405] rel_var [0.109, 0.068, 0.151]
+pengwin018 A=1.0 2v_a: true [1.612, 0.988] rel_var [0.195, 0.142]
+pengwin018 A=1.0 2v_b: true [0.856, 0.799] rel_var [0.195, 0.171]
+pengwin018 A=1.0 3v_rand: true [1.131, 0.596] rel_var [0.195, 0.142, 0.171]
+pengwin018 A=1.0 3v_clin: true [0.49, 0.518] rel_var [0.195, 0.112, 0.191]
+pengwin026 A=0.5 2v_a: true [0.434, 1.718, 0.899] rel_var [0.081, 0.132]
+pengwin026 A=0.5 2v_b: true [0.602, 0.273, 8.322] rel_var [0.081, 0.063]
+pengwin026 A=0.5 3v_rand: true [0.522, 0.218, 1.29] rel_var [0.082, 0.132, 0.062]
+pengwin026 A=0.5 3v_clin: true [0.56, 0.557, 0.888] rel_var [0.081, 0.071, 0.087]
+pengwin026 A=1.0 2v_a: true [0.588, 2.338, 3.221] rel_var [0.141, 0.232]
+pengwin026 A=1.0 2v_b: true [0.692, 1.966, 18.865] rel_var [0.141, 0.116]
+pengwin026 A=1.0 3v_rand: true [0.676, 0.359, 6.529] rel_var [0.141, 0.232, 0.116]
+pengwin026 A=1.0 3v_clin: true [0.847, 0.725, 1.146] rel_var [0.141, 0.149, 0.165]
+pengwin030 A=0.5 2v_a: true [0.384, 0.301, 0.895, 0.28] rel_var [0.101, 0.058]
+pengwin030 A=0.5 2v_b: true [1.056, 0.241, 0.354, 0.417] rel_var [0.101, 0.088]
+pengwin030 A=0.5 3v_rand: true [0.325, 0.213, 0.507, 0.393] rel_var [0.101, 0.058, 0.088]
+pengwin030 A=0.5 3v_clin: true [0.315, 0.115, 0.406, 0.627] rel_var [0.101, 0.087, 0.083]
+pengwin030 A=1.0 2v_a: true [0.583, 0.409, 0.834, 0.35] rel_var [0.21, 0.098]
+pengwin030 A=1.0 2v_b: true [1.486, 0.293, 0.497, 0.552] rel_var [0.21, 0.138]
+pengwin030 A=1.0 3v_rand: true [0.422, 0.282, 0.606, 0.537] rel_var [0.21, 0.098, 0.138]
+pengwin030 A=1.0 3v_clin: true [0.418, 0.169, 0.474, 0.923] rel_var [0.21, 0.155, 0.167]
+{
+ "deepfluoro_hemipelvis_mtre": {
+  "median": 0.44618628314886943,
+  "by_n_views": {
+   "2": 0.5246461112599132,
+   "3": 0.38645739189084427
+  }
+ },
+ "deepfluoro_rel_var_median": 0.14587355404388574,
+ "A=0.5": {
+  "large_bodies_n": 28,
+  "large_mtre_median": 0.32656334132295906,
+  "large_mtre_by_n_views": {
+   "2": 0.35344426808069224,
+   "3": 0.28860609214398497
+  },
+  "all_mtre_median": 0.44068673134780867,
+  "all_mtre_p90": 2.017221172448417,
+  "rel_var_median": 0.10262377760634057,
+  "raw_coverage_alpha1": {
+   "map_white": 0.8625,
+   "map_kappa": 1.0,
+   "map_spectral": 0.6875,
+   "crb_white": 0.8,
+   "crb_kappa": 1.0
+  },
+  "alpha_fit": {
+   "map_white": 2.9941898398176323,
+   "map_kappa": 0.0037400702450450965,
+   "map_spectral": 10.365695093549471,
+   "crb_white": 4.365053821895424,
+   "crb_kappa": 0.03812665343310482
+  }
+ },
+ "A=1.0": {
+  "large_bodies_n": 28,
+  "large_mtre_median": 0.44935291392325394,
+  "large_mtre_by_n_views": {
+   "2": 0.4982739420130804,
+   "3": 0.41545596576411037
+  },
+  "all_mtre_median": 0.6836096171175057,
+  "all_mtre_p90": 8.9793250672824,
+  "rel_var_median": 0.18611533794171928,
+  "raw_coverage_alpha1": {
+   "map_white": 0.725,
+   "map_kappa": 1.0,
+   "map_spectral": 0.5375,
+   "crb_white": 0.6875,
+   "crb_kappa": 0.9625
+  },
+  "alpha_fit": {
+   "map_white": 20.36105695104068,
+   "map_kappa": 0.03129626721937879,
+   "map_spectral": 66.50580950895227,
+   "crb_white": 32.918708975799916,
+   "crb_kappa": 0.6823099228505052
+  }
+ }
+}

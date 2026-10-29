@@ -16,6 +16,7 @@ import os
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import argparse
+import time
 import dataclasses
 import json
 import math
@@ -28,6 +29,7 @@ import yaml
 
 from experiments.m4_registration import load_hu_mu, moved_volume, tre_stats
 from experiments.m5_calibration import PREDICTORS, VIEW_SETS, predict_all, random_views
+from x1nbv.plan.loop import start_diagnostics
 from x1nbv.plan.measure import LightMeasurement
 from x1nbv.reg.losses import GMNCC
 from x1nbv.reg.prior import PosePrior
@@ -65,7 +67,7 @@ def main() -> None:
     out = start_run(args.out, vars(args) | {"reg_config": reg_cfg.to_dict(), "cases": cases, "noise_calibration": {str(a): n.calibration for a, n in noises.items()}}, seed=args.seed)
     light = LightSimConfig(n0=1e4, spr=0.5, scatter_sigma_mm=50.0, detector_blur_px=0.5, electronic_sigma=2.0, noise=True,
                            gain=(0.5, 2.0), offset=(-1.0, 1.0), gamma=(0.9, 1.1))
-    rows = []
+    rows, regs = [], []
     for cid in cases:
         name = f"pengwin{cid:03d}"
         hu, mu, lab = load_hu_mu(cid)
@@ -92,7 +94,14 @@ def main() -> None:
                 pyr = {s: torch.cat([p[s] for p in pyrs]).to(DEV) for s in reg_cfg.scales}
                 rt = torch.from_numpy(np.stack([carm_rt_inv(*v, scene.isocenter, sid) for v in views])).to(DEV)
                 r32.set_intrinsics(PENGWIN_INTR.resized(128))
+                t0 = time.perf_counter()
                 T, info = register(r32, PENGWIN_INTR, rt, pyr, I, loss, reg_cfg, q, r_polish=r64, prior=prior)
+                t_reg = time.perf_counter() - t0
+                diag = start_diagnostics(info, prior, q)
+                regs.append({"case": name, "amplitude": a, "view_set": vs, "n_views": len(names), "tau": info["polish"]["tau"],
+                             "tau_est": info["polish"].get("tau_est", info["polish"]["tau"]), "temper": info["polish"].get("temper", 1.0),
+                             "best_start": info["best_start"], "maha": json.dumps(prior.mahalanobis(T).tolist()), "reg_seconds": t_reg,
+                             **{k: json.dumps(v) for k, v in diag.items() if k != "best_start"}})
                 bounds, nz = predict_all(r32, r64, rt, pyr[128], T, loss, prior, info["polish"]["tau"], q, 2000,
                                          torch.Generator().manual_seed(args.seed))
                 true = tre_stats(T, T_gt, q)
@@ -104,6 +113,7 @@ def main() -> None:
                                  **{f"{p}_bound": bounds[p]["bound"][k] for p in PREDICTORS}})
                 print(f"{name} A={a} {vs}: true {[round(t[0], 3) for t in true]} rel_var {np.round(nz['rel_var'], 3).tolist()}", flush=True)
             pd.DataFrame(rows).to_csv(out / "per_body.csv", index=False)
+            pd.DataFrame(regs).to_csv(out / "per_registration.csv", index=False)
         del r32, r64, base
         torch.cuda.empty_cache()
     df = pd.DataFrame(rows)

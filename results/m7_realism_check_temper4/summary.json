@@ -1,0 +1,60 @@
+{
+  "deepfluoro_hemipelvis_mtre": {
+    "median": 0.44618628314886943,
+    "by_n_views": {
+      "2": 0.5246461112599132,
+      "3": 0.38645739189084427
+    }
+  },
+  "deepfluoro_rel_var_median": 0.14587355404388574,
+  "A=0.5": {
+    "large_bodies_n": 28,
+    "large_mtre_median": 0.32656334132295906,
+    "large_mtre_by_n_views": {
+      "2": 0.35344426808069224,
+      "3": 0.28860609214398497
+    },
+    "all_mtre_median": 0.44068673134780867,
+    "all_mtre_p90": 2.017221172448417,
+    "rel_var_median": 0.10262377760634057,
+    "raw_coverage_alpha1": {
+      "map_white": 0.8625,
+      "map_kappa": 1.0,
+      "map_spectral": 0.6875,
+      "crb_white": 0.8,
+      "crb_kappa": 1.0
+    },
+    "alpha_fit": {
+      "map_white": 2.9941898398176323,
+      "map_kappa": 0.0037400702450450965,
+      "map_spectral": 10.365695093549471,
+      "crb_white": 4.365053821895424,
+      "crb_kappa": 0.03812665343310482
+    }
+  },
+  "A=1.0": {
+    "large_bodies_n": 28,
+    "large_mtre_median": 0.44935291392325394,
+    "large_mtre_by_n_views": {
+      "2": 0.4982739420130804,
+      "3": 0.41545596576411037
+    },
+    "all_mtre_median": 0.6836096171175057,
+    "all_mtre_p90": 8.9793250672824,
+    "rel_var_median": 0.18611533794171928,
+    "raw_coverage_alpha1": {
+      "map_white": 0.725,
+      "map_kappa": 1.0,
+      "map_spectral": 0.5375,
+      "crb_white": 0.6875,
+      "crb_kappa": 0.9625
+    },
+    "alpha_fit": {
+      "map_white": 20.36105695104068,
+      "map_kappa": 0.03129626721937879,
+      "map_spectral": 66.50580950895227,
+      "crb_white": 32.918708975799916,
+      "crb_kappa": 0.6823099228505052
+    }
+  }
+}
