@@ -186,8 +186,10 @@ def register_untracked(
         C, ci = register_cameras(r, intr_full, rt_plan, pyramid, T, C, loss, cfg, cam_prior, tau)
         T, bi = register(r, intr_full, corrected(rt_plan.to(dev, f64), C), pyramid, T, loss, cfg, targets, r_polish=r_polish, prior=prior)
         tau = bi.get("polish", {}).get("tau", tau)
-        rounds_info.append({"camera": ci, "bodies": {k: v for k, v in bi.items() if k != "start_poses"}})
+        rounds_info.append({"camera": ci, "bodies": {k: v for k, v in bi.items() if k not in ("start_poses", "polished_start_poses", "hop")}})
     C, ci = register_cameras(r, intr_full, rt_plan, pyramid, T, C, loss, cfg, cam_prior, tau)
     rounds_info.append({"camera": ci})
+    keep = ("starts", "start_poses", "polished_start_objectives", "polished_start_data_loss", "polished_start_poses", "hop",
+            "final_f32", "start_objectives", "select_tau")  # the last body step's diagnostics (wrong-basin checks)
     return T, C, {"rounds": rounds_info, "tau": tau, "polish": bi.get("polish", {}), "best_start": bi.get("best_start"),
-                  "starts": bi.get("starts"), "start_poses": bi.get("start_poses")}  # last body step's starts
+                  **{k: bi[k] for k in keep if k in bi}}
