@@ -10,7 +10,7 @@ from x1nbv.fisher.tre import pose_tre, tre_metric
 from x1nbv.geometry import apply
 from x1nbv.reg.losses import GMNCC
 from x1nbv.reg.pose import fragment_poses
-from x1nbv.reg.register import RegConfig, register, translation_search, weakest_directions
+from x1nbv.reg.register import RegConfig, adam_stage, register, translation_search, weakest_directions
 from x1nbv.render.multibody import MultiBodyRenderer
 from x1nbv.scene.carm import carm_rt_inv
 from x1nbv.scene.fragments import decompose, explicit_body_plan
@@ -108,3 +108,23 @@ def test_on_detector_fraction():
     far = torch.from_numpy(np.stack([carm_rt_inv(0, 0, vol.center() + np.array([90.0, 0, 0]), 600.0)]))
     f2 = on_detector_fraction(dec, intr.resized(32), far, device=DEV)
     assert np.all(f2 < 0.05)
+
+
+def test_adam_trust_region_bounds_each_body_step():
+    vol, dec, intr, rt, q = _scene()
+    rt = rt.to(DEV)
+    r = MultiBodyRenderer(dec, intr.resized(32), device=DEV, backend=BACKEND, supersample=2)
+    I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(2, 1, 1)
+    with torch.no_grad():
+        y = r(rt, I)
+        bg = r.render_background(rt)
+    T0 = I.clone()
+    T0[:, :3, 3] = torch.tensor([[6.0, -4.0, 3.0], [-5.0, 4.0, 2.0]], dtype=torch.float64)  # 7-8 mm off
+    cfg = RegConfig(trust_trans_mm=1.0, trust_rot_deg=1.0, max_iter=60)
+    T, info = adam_stage(r, rt, y, GMNCC(standardize=True), T0, cfg, bg, lr_scale=2.0)  # radius 2 mm, 2 deg
+    c0 = current_pivots(r, T0)
+    c1 = current_pivots(r, T)
+    assert float((c1 - c0).norm(dim=1).max()) <= 2.0 + 1e-9
+    ang = torch.arccos(((torch.diagonal(T[:, :3, :3] @ T0[:, :3, :3].transpose(1, 2), dim1=1, dim2=2).sum(1) - 1) / 2).clamp(-1, 1))
+    assert float(ang.max()) <= np.deg2rad(2.0) + 1e-9
+    assert info["n_at_trust_bound"] >= 1  # the truth is outside the region, so the bound is active

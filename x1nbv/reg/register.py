@@ -16,7 +16,13 @@ body's current centroid (x1nbv.reg.pose, x1nbv.fisher.jacobian.body_poses).
   start with the lowest final loss, then polish with `refine_newton` in float64. Optional
   (`search_cycles`): at the coarsest scale, before Adam, an exhaustive grid search of each body's
   translation with the others fixed (`translation_search`; most visible body first), which extends
-  the capture range of small bodies whose start does not overlap their true projection.
+  the capture range of small bodies whose start does not overlap their true projection. With
+  `search_starts="alternate"` the starts alternate between the pipeline without and with the search
+  (start 0: initial pose, no search; start 1: initial pose, search; then the perturbed starts), and the
+  lowest loss at the finest scale decides: at 32 px a piece of a few cm^3 spans 1-2 pixels, and with
+  a simulator that differs from the renderer (DeepDRR) the coarse loss can prefer moving it away
+  (seen in M4), while the 128 px loss prefers the truth. Each Adam stage also has a per-body trust
+  region (see `adam_stage`).
 """
 
 from __future__ import annotations
@@ -205,9 +211,12 @@ class RegConfig:
     polish_max_iter: int = 100
     rot_scale: float = 50.0
     search_cycles: int = 2  # per-body translation grid search cycles at the coarsest scale (0 = off)
+    search_starts: str = "alternate"  # which starts search: "alternate" (odd starts), "all", "none"
     search_half_mm: float = 30.0  # grid half-width per axis (world axes, about the body's current pose)
     search_step_mm: float = 5.0
     search_chunk: int = 256  # candidates per batched render
+    trust_trans_mm: float = 20.0  # per-body Adam trust radius at the coarsest scale (x coarsest/current); 0 = off
+    trust_rot_deg: float = 30.0
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -228,10 +237,18 @@ def adam_stage(
     """Adam on xi about `base` (K, 4, 4) at the renderer's current resolution.
 
     Step sizes are cfg.lr_rot and cfg.lr_trans times `lr_scale` (`register` passes coarsest scale /
-    current scale, so every scale starts with the same step in pixels). Plateau rule as torch's ReduceLROnPlateau (relative threshold): an iteration improves if its loss
-    is below best * (1 - rel_tol); after `patience` iterations without improvement the step sizes are
+    current scale, so every scale starts with the same step in pixels). Plateau rule as torch's
+    ReduceLROnPlateau (relative threshold): an iteration improves if its loss is below
+    best * (1 - rel_tol); after `patience` iterations without improvement the step sizes are
     multiplied by `factor`; the stage stops at the plateau after `max_plateaus` reductions or after
     `max_iter` iterations. Returns the pose of the lowest loss seen and the stage info.
+
+    Trust region (cfg.trust_trans_mm > 0): after every step each body's rotation and translation
+    about `base` are projected back into balls of radius trust_rot_deg and trust_trans_mm (times
+    `lr_scale`). Adam normalizes each parameter by its own gradient size, so a small body with weak
+    gradients moves as fast as a large one (about lr per iteration) and can drift off the detector
+    over a few hundred iterations (seen on an 8.5 cm^3 piece with DeepDRR images); each stage is a
+    local refinement, and large moves come from the translation search.
     """
     dev = r.device
     K = r.n_bodies
@@ -260,9 +277,18 @@ def adam_stage(
                 g["lr"] *= cfg.factor
         L.backward()
         opt.step()
+        if cfg.trust_trans_mm > 0:  # trust region: project each body's step back into the ball
+            with torch.no_grad():
+                for z, R in ((zr, math.radians(cfg.trust_rot_deg) * lr_scale), (zt, cfg.trust_trans_mm * lr_scale)):
+                    n = z.norm(dim=1, keepdim=True)
+                    z.mul_(torch.clamp(R / n.clamp(min=1e-12), max=1.0))
     with torch.no_grad():
         T = body_poses(r, best_xi, base)
-    return T, {"loss": best, "n_iter": it, "n_plateaus": n_plateau, "seconds": time.perf_counter() - t0}
+        at_bound = int(((best_xi[:, 3:].norm(dim=1) >= 0.999 * cfg.trust_trans_mm * lr_scale)
+                        | (best_xi[:, :3].norm(dim=1) >= 0.999 * math.radians(cfg.trust_rot_deg) * lr_scale)).sum()) \
+            if cfg.trust_trans_mm > 0 else 0
+    return T, {"loss": best, "n_iter": it, "n_plateaus": n_plateau, "n_at_trust_bound": at_bound,
+               "seconds": time.perf_counter() - t0}
 
 
 def translation_search(
@@ -374,25 +400,29 @@ def register(
         for s in cfg.scales:
             r.set_intrinsics(intr_full.resized(s))
             bgs[s] = r.render_background(rt_inv)
-    starts, start_lams = [T0], []
-    if cfg.n_starts > 1:
+    # starts: the initial pose (twice with alternating search: once without, once with), then
+    # +v1, -v1, +v2, ... along the weakest TRE-scaled Hessian directions (brief 5.3)
+    n_plain = 2 if (cfg.search_starts == "alternate" and cfg.search_cycles > 0 and cfg.n_starts > 1) else 1
+    starts, start_lams = [T0] * n_plain, []
+    n_pert = cfg.n_starts - n_plain
+    if n_pert > 0:
         r.set_intrinsics(intr_full.resized(fine))
-        n_dir = math.ceil((cfg.n_starts - 1) / 2)
-        D, lam = weakest_directions(r, rt_inv, T0, loss, targets, n_dir)
+        D, lam = weakest_directions(r, rt_inv, T0, loss, targets, math.ceil(n_pert / 2))
         start_lams = lam.tolist()
-        for i in range(cfg.n_starts - 1):
+        for i in range(n_pert):
             d = (1.0 if i % 2 == 0 else -1.0) * cfg.start_rms_mm * D[i // 2]
             with torch.no_grad():
                 starts.append(body_poses(r, d, T0))
     runs = []
     s0 = cfg.scales[0]
-    for T in starts:
+    for i_start, T in enumerate(starts):
         stages = []
+        use_search = cfg.search_cycles > 0 and (cfg.search_starts == "all" or (cfg.search_starts == "alternate" and i_start % 2 == 1))
         # coarsest scale: (translation search per body, then Adam) x search_cycles, or Adam alone
-        for cyc in range(max(1, cfg.search_cycles)):
+        for cyc in range(cfg.search_cycles if use_search else 1):
             r.set_intrinsics(intr_full.resized(s0))
             y0 = pyramid[s0].to(dev, r.dtype)
-            if cfg.search_cycles > 0:
+            if use_search:
                 t0 = time.perf_counter()
                 with torch.no_grad():
                     signal = [float(r.render_fragment(k, rt_inv, T[k]).clamp(min=0).sum()) for k in range(r.n_bodies)]
@@ -407,11 +437,12 @@ def register(
             r.set_intrinsics(intr_full.resized(s))
             T, info = adam_stage(r, rt_inv, pyramid[s].to(dev, r.dtype), loss, T, cfg, bgs[s], lr_scale=s0 / s)
             stages.append({"scale": s, **info})
-        runs.append({"T": T, "loss": stages[-1]["loss"], "stages": stages})
+        runs.append({"T": T, "loss": stages[-1]["loss"], "stages": stages, "search": use_search})
     best = min(range(len(runs)), key=lambda i: runs[i]["loss"])
     T_hat = runs[best]["T"]
     info: dict = {
         "best_start": best,
+        "start_used_search": [u["search"] for u in runs],
         "start_eigenvalues": start_lams,
         "starts": [{"loss": u["loss"], "stages": u["stages"]} for u in runs],
         "start_poses": [u["T"].cpu() for u in runs],

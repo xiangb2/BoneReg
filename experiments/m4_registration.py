@@ -163,6 +163,9 @@ def main() -> None:
     ap.add_argument("--search-cycles", type=int, default=2)
     ap.add_argument("--search-half-mm", type=float, default=30.0)
     ap.add_argument("--search-step-mm", type=float, default=5.0)
+    ap.add_argument("--search-starts", default="alternate", choices=["alternate", "all", "none"])
+    ap.add_argument("--trust-trans-mm", type=float, default=20.0)
+    ap.add_argument("--trust-rot-deg", type=float, default=30.0)
     ap.add_argument("--light-step-factor", type=float, default=0.5)
     ap.add_argument("--n0", type=float, default=1e4)
     ap.add_argument("--photon-count", type=float, default=1e4)
@@ -187,7 +190,9 @@ def main() -> None:
     candidates = args.cases if args.cases else split[args.split]
     reg_cfg = RegConfig(scales=tuple(args.scales), max_iter=args.max_iter, patience=args.patience, n_starts=args.n_starts,
                         start_rms_mm=args.start_rms_mm, polish=not args.no_polish, search_cycles=args.search_cycles,
-                        search_half_mm=args.search_half_mm, search_step_mm=args.search_step_mm)
+                        search_half_mm=args.search_half_mm, search_step_mm=args.search_step_mm,
+                        trust_trans_mm=args.trust_trans_mm, trust_rot_deg=args.trust_rot_deg,
+                        search_starts=args.search_starts)
     cfg = vars(args) | {"reg_config": reg_cfg.to_dict(), "candidates": candidates}
     out = start_run(args.out, cfg, seed=args.seed)
     run_cache = Path(args.cache) / (args.cache_name or Path(args.out).name)
@@ -247,6 +252,7 @@ def main() -> None:
                         "volume_cm3": scene.volumes_cm3[k], "K": K,
                         "init_mtre": init[k][0], "adam_mtre": adam_best[k][0], "final_mtre": fin[k][0], "final_maxtre": fin[k][1],
                         "start0_mtre": per_start[0][k][0], "best_start": info["best_start"],
+                        "start_used_search": "".join("1" if u else "0" for u in info["start_used_search"]),
                         **{f"start{i}_mtre": ps[k][0] for i, ps in enumerate(per_start)},
                         **{f"start{i}_loss": st["loss"] for i, st in enumerate(info["starts"])},
                         "final_loss": info.get("polish", {}).get("loss", info["starts"][info["best_start"]]["loss"]),
