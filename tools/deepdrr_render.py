@@ -16,6 +16,14 @@ Input  <scene_dir>/scene.json
     scatter  null | {spr, sigma_px}
     noise    null | {photon_count}
     seed     int
+    bone_mask   (optional) NIfTI uint8 on the volume grid: with deepdrr.materials = "labels+threshold"
+             bone material = (HU > 350) OR mask (DeepDRR's thresholds alone make cancellous bone,
+             150-350 HU, "soft tissue" material); air / soft tissue as DeepDRR's thresholds elsewhere
+    batch    (optional) {output_sizes: [s, ...], scatter_decimate: d (default 1), view_seeds: [int per view]}
+             processes the views one at a time (memory) and writes only
+             pyramid_<s>.npy (V, s, s) float64 = -log(area mean of intensity / I0) at each size;
+             with view_seeds, numpy is re-seeded before each view's noise (a view's image then does not
+             depend on the other views in the call); scatter blur on a d-times decimated image
 Output (same dir; image index [view, row r = v, column c = u], our layout)
     intensity.npy          (V, H, W) float32  final detector intensity (primary [+ scatter] [+ noise])
     intensity_clean.npy    (V, H, W) float32  primary only, noise free  [keV per incident photon]
@@ -161,13 +169,18 @@ def load_hu(scene_dir: Path, scene: dict) -> tuple[np.ndarray, np.ndarray, float
     return hu, A, gap
 
 
-def deepdrr_volume(hu: np.ndarray, affine: np.ndarray, use_thresholding: bool, index_offset_fix: bool) -> tuple[Volume, dict]:
-    """DeepDRR Volume whose rendering puts data[i, j, k] at world affine @ (i, j, k, 1)."""
+def deepdrr_volume(hu: np.ndarray, affine: np.ndarray, use_thresholding: bool, index_offset_fix: bool,
+                   bone_mask: np.ndarray | None = None) -> tuple[Volume, dict]:
+    """DeepDRR Volume whose rendering puts data[i, j, k] at world affine @ (i, j, k, 1).
+
+    With `bone_mask` (same grid), bone material = DeepDRR's threshold bone OR the mask."""
     if not use_thresholding:
         raise NotImplementedError("use_thresholding=False runs DeepDRR's V-Net (downloads weights); not supported")
-    info: dict = {"index_offset_fix": bool(index_offset_fix)}
+    info: dict = {"index_offset_fix": bool(index_offset_fix), "materials": "threshold" if bone_mask is None else "labels+threshold"}
     if index_offset_fix:
         hu = np.pad(hu, [(PAD_BEFORE, PAD_AFTER)] * 3, mode="constant", constant_values=PAD_HU)
+        if bone_mask is not None:
+            bone_mask = np.pad(bone_mask, [(PAD_BEFORE, PAD_AFTER)] * 3, mode="constant", constant_values=0)
         shift = np.eye(4)
         shift[:3, 3] = -(PAD_BEFORE + INDEX_OFFSET)  # leading pad + DeepDRR's sampling offset
         affine = affine @ shift
@@ -179,6 +192,13 @@ def deepdrr_volume(hu: np.ndarray, affine: np.ndarray, use_thresholding: bool, i
         )
     density = Volume._convert_hounsfield_to_density(hu)
     materials = Volume._segment_materials(hu, use_thresholding=True)
+    if bone_mask is not None:
+        m = bone_mask > 0
+        info["bone_voxels_threshold"] = int(materials["bone"].sum())
+        materials["bone"] = materials["bone"] | m
+        materials["soft tissue"] = materials["soft tissue"] & ~m
+        materials["air"] = materials["air"] & ~m
+        info["bone_voxels_with_labels"] = int(materials["bone"].sum())
     vol = Volume(
         density,
         materials,
@@ -304,6 +324,27 @@ def add_scatter(img: np.ndarray, spr: float, sigma_px: float) -> np.ndarray:
     return out
 
 
+def blur(x: np.ndarray, sigma_px: float, decimate: int = 1) -> np.ndarray:
+    """Gaussian blur (reflect, 4 sigma); with decimate d > 1 on a d x d block-averaged image, then
+    linear upsampling (the scatter field is smooth on the scale of sigma, hundreds of pixels)."""
+    if decimate <= 1:
+        return scipy.ndimage.gaussian_filter(x, sigma_px, mode="reflect", truncate=4.0)
+    H, W = x.shape
+    if H % decimate or W % decimate:
+        raise ValueError(f"image {x.shape} not divisible by {decimate}")
+    xs = x.reshape(H // decimate, decimate, W // decimate, decimate).mean((1, 3))
+    bs = scipy.ndimage.gaussian_filter(xs, sigma_px / decimate, mode="reflect", truncate=4.0)
+    return scipy.ndimage.zoom(bs, decimate, order=1, grid_mode=True, mode="nearest")
+
+
+def area_weights(n_in: int, n_out: int) -> np.ndarray:
+    """(n_out, n_in) exact area-averaging weights (as x1nbv.render.measure_sim.area_weights)."""
+    s = n_in / n_out
+    edges = np.arange(n_out + 1) * s
+    j = np.arange(n_in)[None]
+    return np.clip(np.minimum(edges[1:, None], j + 1) - np.maximum(edges[:-1, None], j), 0, None) / s
+
+
 def gpu_used_bytes() -> int:
     free, total = cp.cuda.runtime.memGetInfo()
     return int(total - free)
@@ -322,8 +363,13 @@ def main(scene_dir: Path) -> None:
     hu, A, affine_gap = load_hu(scene_dir, scene)
     t_read = time.perf_counter() - t0
     t0 = time.perf_counter()
-    volume, vol_info = deepdrr_volume(hu, A, settings["use_thresholding"], settings["index_offset_fix"])
-    del hu
+    mask = None
+    if scene.get("bone_mask"):
+        mask = np.asarray(nib.load(str(scene_dir / scene["bone_mask"])).dataobj, dtype=np.uint8)
+        if mask.shape != hu.shape:
+            raise ValueError(f"bone_mask {mask.shape} vs volume {hu.shape}")
+    volume, vol_info = deepdrr_volume(hu, A, settings["use_thresholding"], settings["index_offset_fix"], mask)
+    del hu, mask
     t_volume = time.perf_counter() - t0
 
     mem0 = gpu_used_bytes()
@@ -334,6 +380,9 @@ def main(scene_dir: Path) -> None:
     mem_init = gpu_used_bytes()
 
     projs = list(projector._prepare_project(tuple(camera_projection(v) for v in views)))  # sets max_ray_length
+    if scene.get("batch"):
+        run_batch(scene_dir, scene, views, projs, projector, settings, vol_info, t_start, egl_used, mem0, mem_init)
+        return
     intens, probs, per_view = [], [], []
     mem_peak = mem_init
     for v, proj in zip(views, projs):
@@ -424,6 +473,48 @@ def main(scene_dir: Path) -> None:
             "note": "device-wide used memory (cudaMemGetInfo), includes other processes",
         },
     }
+    (scene_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8", newline="\n")
+
+
+def run_batch(scene_dir: Path, scene: dict, views: list, projs: list, projector, settings: dict, vol_info: dict,
+              t_start: float, egl_used, mem0: int, mem_init: int) -> None:
+    """One view at a time: render, scatter, noise (per-view seed), area-downsample, -log."""
+    batch = scene["batch"]
+    sizes = [int(x) for x in batch["output_sizes"]]
+    dec = int(batch.get("scatter_decimate", 1))
+    seeds = batch.get("view_seeds")
+    scatter, noise = scene.get("scatter"), scene.get("noise")
+    I0 = flat_field(settings["spectrum"])
+    H, W = int(views[0]["height"]), int(views[0]["width"])
+    Wr = {s: area_weights(H, s) for s in sizes}
+    Wc = {s: area_weights(W, s) for s in sizes}
+    out = {s: np.empty((len(views), s, s)) for s in sizes}
+    t_render, t_post = [], []
+    for i, proj in enumerate(projs):
+        t0 = time.perf_counter()
+        inten, prob = projector._render_single(proj)
+        t_render.append(time.perf_counter() - t0)
+        t0 = time.perf_counter()
+        I, pr = inten.astype(np.float64), prob.astype(np.float64)
+        if scatter:
+            spr, sig = float(scatter["spr"]), float(scatter["sigma_px"])
+            I, pr = I + spr * blur(I, sig, dec), pr + spr * blur(pr, sig, dec)
+        if noise:
+            if seeds is not None:
+                np.random.seed(int(seeds[i]))
+            I = analytic_generators.add_noise(I[None], pr[None], float(noise["photon_count"]))[0]
+        for s in sizes:
+            out[s][i] = -np.log(np.maximum((Wr[s] @ I @ Wc[s].T) / I0, 1e-6))
+        t_post.append(time.perf_counter() - t0)
+    projector.free()
+    for s in sizes:
+        np.save(scene_dir / f"pyramid_{s}.npy", out[s])
+    meta = {"versions": {"deepdrr": version("deepdrr"), "numpy": np.__version__}, "toolchain": TOOLCHAIN,
+            "settings": settings, "scatter": scatter, "noise": noise, "batch": batch, "n_views": len(views), "egl": egl_used,
+            "flat_field_I0_keV": I0, "convention_transforms": vol_info,
+            "timing_s": {"render_per_view_median": float(np.median(t_render)), "post_per_view_median": float(np.median(t_post)),
+                         "total": time.perf_counter() - t_start},
+            "gpu_memory_bytes": {"before_initialize": mem0, "after_initialize": mem_init}}
     (scene_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8", newline="\n")
 
 

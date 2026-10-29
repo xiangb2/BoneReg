@@ -51,6 +51,7 @@ OUTPUT_ARRAYS = (
     "photon_prob_expected",
     "flat_field",
 )
+BONE_MASK_FILE = "bone_mask.nii.gz"
 
 
 def deepdrr_python() -> str:
@@ -136,6 +137,8 @@ def write_scene(
     noise: dict[str, float] | None = None,
     seed: int = 0,
     check_root: bool = True,
+    bone_mask: Volume | None = None,
+    batch: dict[str, Any] | None = None,
 ) -> Path:
     """Write volume_hu.nii.gz and scene.json; returns the scene dir. Old outputs there are removed.
 
@@ -145,10 +148,18 @@ def write_scene(
     """
     d = check_scene_dir(scene_dir) if check_root else Path(scene_dir).resolve()
     d.mkdir(parents=True, exist_ok=True)
-    for name in (*OUTPUT_ARRAYS, "meta"):
+    for name in (*OUTPUT_ARRAYS, "meta", "pyramid_*"):
         for f in d.glob(f"{name}.*"):
             f.unlink()
     scene = scene_dict(volume_hu.affine, views, deepdrr, scatter, noise, seed)
+    if bone_mask is not None:
+        if bone_mask.shape != volume_hu.shape or not np.allclose(bone_mask.affine, volume_hu.affine):
+            raise ValueError("bone_mask must be on the volume grid")
+        write_nifti(d / BONE_MASK_FILE, Volume(bone_mask.data.astype(np.uint8), bone_mask.affine))
+        scene["bone_mask"] = BONE_MASK_FILE
+        scene["deepdrr"]["materials"] = "labels+threshold"
+    if batch is not None:
+        scene["batch"] = batch
     write_nifti(d / VOLUME_FILE, volume_hu)
     (d / "scene.json").write_text(json.dumps(scene, indent=1), encoding="utf-8", newline="\n")
     return d
@@ -173,6 +184,8 @@ def read_outputs(scene_dir: str | Path) -> dict[str, Any]:
         f = d / f"{name}.npy"
         if f.exists():
             out[name] = np.load(f)
+    for f in sorted(d.glob("pyramid_*.npy")):
+        out[f.stem] = np.load(f)
     out["meta"] = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     out["scene"] = json.loads((d / "scene.json").read_text(encoding="utf-8"))
     return out
