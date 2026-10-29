@@ -1,0 +1,157 @@
+subject01: v0 107, 10 view sets, partners 36
+  set 0 views [107, 36]: init [23.1, 31.5, 13.4] -> abs [0.416, 0.191, 0.848] rel [0.875, 0.498] mm, map_spectral bound [0.567, 0.393, 0.453] (21 s)
+  set 1 views [107, 53]: init [20.3, 16.5, 23.8] -> abs [10.77, 0.325, 0.473] rel [20.285, 15.573] mm, map_spectral bound [0.905, 0.559, 1.409] (23 s)
+  set 2 views [107, 8]: init [10.7, 11.3, 9.1] -> abs [0.5, 0.803, 0.948] rel [0.812, 0.469] mm, map_spectral bound [0.979, 0.857, 0.616] (20 s)
+  set 3 views [107, 68]: init [22.7, 27.4, 27.4] -> abs [0.493, 1.212, 1.059] rel [0.716, 0.373] mm, map_spectral bound [0.94, 0.618, 0.721] (21 s)
+  set 4 views [107, 4]: init [19.4, 11.0, 7.5] -> abs [0.347, 0.724, 0.696] rel [0.829, 0.754] mm, map_spectral bound [0.802, 0.92, 0.472] (20 s)
+  set 5 views [107, 67]: init [10.9, 28.6, 18.0] -> abs [0.361, 0.598, 0.708] rel [0.569, 0.425] mm, map_spectral bound [0.56, 0.535, 0.514] (20 s)
+  set 6 views [107, 27, 38]: init [20.8, 22.1, 16.9] -> abs [0.45, 0.776, 0.643] rel [0.739, 0.528] mm, map_spectral bound [0.61, 0.682, 0.345] (24 s)
+  set 7 views [107, 22, 66]: init [9.0, 12.7, 19.5] -> abs [0.278, 0.528, 0.325] rel [0.561, 0.376] mm, map_spectral bound [0.434, 0.283, 0.531] (26 s)
+  set 8 views [107, 69, 91]: init [15.3, 17.7, 28.7] -> abs [0.378, 0.164, 1.303] rel [0.805, 1.522] mm, map_spectral bound [0.494, 0.31, 0.834] (28 s)
+  set 9 views [107, 46, 54]: init [20.0, 20.1, 20.7] -> abs [0.327, 0.426, 0.468] rel [0.644, 0.31] mm, map_spectral bound [0.816, 0.517, 1.159] (32 s)
+subject02: v0 57, 10 view sets, partners 36
+  set 0 views [57, 50]: init [18.9, 19.8, 22.6] -> abs [0.476, 0.578, 0.988] rel [1.551, 0.955] mm, map_spectral bound [1.883, 0.805, 3.064] (24 s)
+  set 1 views [57, 64]: init [19.0, 13.4, 12.7] -> abs [0.573, 0.391, 0.697] rel [0.991, 0.839] mm, map_spectral bound [1.172, 0.592, 2.615] (29 s)
+  set 2 views [57, 81]: init [15.6, 20.8, 16.1] -> abs [0.514, 0.387, 0.416] rel [1.193, 1.323] mm, map_spectral bound [0.497, 0.552, 0.627] (21 s)
+  set 3 views [57, 91]: init [19.0, 14.0, 12.3] -> abs [0.457, 0.992, 1.15] rel [1.703, 0.953] mm, map_spectral bound [1.988, 1.595, 1.496] (21 s)
+  set 4 views [57, 102]: init [11.8, 23.5, 13.0] -> abs [0.526, 0.444, 0.403] rel [1.365, 1.29] mm, map_spectral bound [0.661, 0.627, 0.713] (23 s)
+  set 5 views [57, 93]: init [14.0, 12.1, 14.6] -> abs [0.95, 0.409, 0.266] rel [1.42, 1.099] mm, map_spectral bound [2.088, 1.432, 1.834] (22 s)
+  set 6 views [57, 44, 103]: init [14.6, 16.6, 11.1] -> abs [0.567, 0.28, 0.403] rel [1.022, 1.262] mm, map_spectral bound [0.776, 0.381, 0.884] (25 s)
+  set 7 views [57, 79, 80]: init [9.5, 12.6, 15.5] -> abs [0.366, 0.377, 0.207] rel [1.081, 0.479] mm, map_spectral bound [0.392, 0.384, 0.383] (24 s)
+  set 8 views [57, 63, 99]: init [11.8, 13.0, 10.3] -> abs [0.355, 0.359, 0.475] rel [1.086, 0.795] mm, map_spectral bound [0.473, 0.327, 0.599] (27 s)
+  set 9 views [57, 51, 85]: init [14.9, 12.3, 26.2] -> abs [0.515, 0.385, 0.142] rel [1.385, 0.878] mm, map_spectral bound [0.846, 0.759, 0.953] (27 s)
+subject03: v0 17, 7 view sets, partners 0
+  set 0 views [17, 3]: init [16.0, 15.5, 16.6] -> abs [2.23, 1.884, 0.301] rel [1.079, 1.514] mm, map_spectral bound [1.574, 1.275, 0.811] (15 s)
+  set 1 views [17, 1]: init [15.7, 14.5, 21.2] -> abs [1.046, 1.038, 0.199] rel [0.777, 0.804] mm, map_spectral bound [1.45, 1.172, 1.142] (18 s)
+  set 2 views [17, 16]: init [15.9, 21.9, 13.4] -> abs [0.812, 3.474, 3.489] rel [4.185, 3.881] mm, map_spectral bound [1.6, 6.821, 0.69] (25 s)
+  set 3 views [17, 0]: init [8.1, 33.8, 11.7] -> abs [1.36, 1.326, 0.278] rel [0.706, 1.13] mm, map_spectral bound [1.44, 1.015, 0.976] (21 s)
+  set 4 views [17, 4]: init [8.2, 28.3, 13.9] -> abs [0.838, 1.08, 0.785] rel [0.66, 1.233] mm, map_spectral bound [1.569, 1.297, 0.802] (22 s)
+  set 5 views [17, 23]: init [25.2, 19.5, 13.1] -> abs [1.236, 1.464, 0.196] rel [0.623, 0.953] mm, map_spectral bound [1.467, 1.044, 0.963] (21 s)
+  set 6 views [17, 16, 1]: init [6.3, 11.9, 23.0] -> abs [0.718, 1.311, 3.196] rel [0.546, 2.691] mm, map_spectral bound [1.011, 1.146, 0.671] (22 s)
+subject04: v0 45, 10 view sets, partners 14
+  set 0 views [45, 44]: init [12.3, 17.9, 18.2] -> abs [0.944, 0.561, 7.106] rel [1.262, 5.835] mm, map_spectral bound [1.039, 0.43, 17.458] (27 s)
+  set 1 views [45, 35]: init [12.1, 22.9, 18.5] -> abs [0.885, 0.545, 50.198] rel [1.215, 50.982] mm, map_spectral bound [0.69, 0.399, 2.081] (30 s)
+  set 2 views [45, 18]: init [11.8, 14.3, 16.3] -> abs [0.479, 0.496, 0.132] rel [1.277, 0.458] mm, map_spectral bound [0.527, 0.397, 0.968] (24 s)
+  set 3 views [45, 7]: init [20.1, 12.7, 12.3] -> abs [0.802, 1.949, 0.218] rel [1.58, 1.369] mm, map_spectral bound [0.581, 1.176, 0.966] (21 s)
+  set 4 views [45, 20]: init [20.5, 13.4, 12.3] -> abs [0.712, 2.389, 0.679] rel [2.479, 0.764] mm, map_spectral bound [1.741, 1.951, 1.681] (22 s)
+  set 5 views [45, 36]: init [16.9, 10.4, 14.9] -> abs [1.016, 0.57, 8.084] rel [1.401, 6.757] mm, map_spectral bound [0.699, 0.365, 17.477] (29 s)
+  set 6 views [45, 18, 42]: init [16.3, 22.0, 16.3] -> abs [0.385, 0.46, 0.133] rel [1.04, 0.5] mm, map_spectral bound [0.506, 0.345, 0.987] (31 s)
+  set 7 views [45, 20, 33]: init [20.2, 22.7, 15.4] -> abs [0.588, 1.125, 0.487] rel [1.161, 0.728] mm, map_spectral bound [0.692, 0.553, 1.057] (22 s)
+  set 8 views [45, 12, 42]: init [10.3, 26.3, 28.5] -> abs [0.536, 1.235, 0.278] rel [1.095, 0.983] mm, map_spectral bound [0.727, 0.655, 1.485] (27 s)
+  set 9 views [45, 17, 33]: init [18.1, 6.1, 10.8] -> abs [1.052, 0.528, 0.242] rel [1.287, 1.689] mm, map_spectral bound [0.569, 0.402, 1.026] (27 s)
+subject05: v0 36, 10 view sets, partners 27
+  set 0 views [36, 16]: init [32.8, 17.6, 24.3] -> abs [0.477, 0.279, 0.237] rel [0.601, 0.628] mm, map_spectral bound [0.498, 0.261, 0.84] (23 s)
+  set 1 views [36, 23]: init [30.3, 11.4, 10.2] -> abs [0.546, 0.317, 0.172] rel [0.869, 0.904] mm, map_spectral bound [0.425, 0.342, 0.256] (21 s)
+  set 2 views [36, 21]: init [17.0, 14.4, 20.7] -> abs [0.555, 0.367, 0.387] rel [0.861, 1.078] mm, map_spectral bound [0.488, 0.435, 0.305] (21 s)
+  set 3 views [36, 1]: init [14.9, 16.8, 19.1] -> abs [0.969, 0.365, 0.347] rel [1.133, 0.886] mm, map_spectral bound [0.745, 0.406, 0.588] (24 s)
+  set 4 views [36, 40]: init [24.2, 13.8, 17.9] -> abs [0.462, 0.692, 0.29] rel [0.916, 0.555] mm, map_spectral bound [0.876, 0.847, 0.471] (19 s)
+  set 5 views [36, 48]: init [15.5, 18.7, 34.6] -> abs [0.447, 0.443, 0.381] rel [0.636, 0.433] mm, map_spectral bound [0.709, 0.773, 0.626] (19 s)
+  set 6 views [36, 12, 15]: init [12.2, 13.8, 9.8] -> abs [0.563, 0.366, 0.475] rel [0.817, 1.221] mm, map_spectral bound [0.421, 0.253, 0.479] (23 s)
+  set 7 views [36, 17, 52]: init [22.0, 13.2, 13.9] -> abs [0.434, 0.384, 0.924] rel [0.672, 0.691] mm, map_spectral bound [0.458, 0.245, 0.431] (26 s)
+  set 8 views [36, 19, 22]: init [11.1, 15.2, 17.7] -> abs [0.599, 0.272, 0.235] rel [0.817, 0.882] mm, map_spectral bound [0.398, 0.345, 0.252] (23 s)
+  set 9 views [36, 12, 22]: init [19.5, 11.5, 22.6] -> abs [0.527, 0.215, 0.292] rel [0.79, 0.761] mm, map_spectral bound [0.361, 0.271, 0.23] (24 s)
+subject06: v0 10, 10 view sets, partners 9
+  set 0 views [10, 6]: init [9.8, 22.5, 11.4] -> abs [0.27, 0.242, 0.135] rel [0.439, 0.204] mm, map_spectral bound [0.41, 0.331, 0.318] (21 s)
+  set 1 views [10, 21]: init [25.8, 12.5, 12.6] -> abs [3.094, 1.963, 0.565] rel [2.359, 3.93] mm, map_spectral bound [0.593, 1.111, 0.345] (23 s)
+  set 2 views [10, 11]: init [9.5, 28.9, 15.1] -> abs [0.181, 0.803, 0.499] rel [0.628, 0.47] mm, map_spectral bound [0.695, 1.396, 0.496] (18 s)
+  set 3 views [10, 4]: init [23.5, 16.8, 14.1] -> abs [0.162, 0.255, 0.25] rel [0.267, 0.177] mm, map_spectral bound [0.476, 0.397, 0.345] (19 s)
+  set 4 views [10, 20]: init [26.9, 13.3, 16.7] -> abs [0.742, 1.363, 0.646] rel [0.455, 1.082] mm, map_spectral bound [1.597, 0.936, 0.354] (19 s)
+  set 5 views [10, 3]: init [15.7, 22.0, 13.0] -> abs [0.294, 0.479, 0.221] rel [0.76, 0.31] mm, map_spectral bound [0.673, 0.594, 0.44] (17 s)
+  set 6 views [10, 4, 22]: init [17.3, 10.8, 27.3] -> abs [0.294, 0.579, 0.362] rel [0.439, 0.525] mm, map_spectral bound [0.419, 0.383, 0.243] (29 s)
+  set 7 views [10, 4, 20]: init [24.7, 26.5, 18.0] -> abs [0.354, 0.589, 0.371] rel [0.331, 0.515] mm, map_spectral bound [0.55, 0.364, 0.236] (27 s)
+  set 8 views [10, 7, 11]: init [8.8, 10.5, 24.0] -> abs [0.162, 0.243, 0.147] rel [0.328, 0.236] mm, map_spectral bound [0.217, 0.266, 0.199] (24 s)
+  set 9 views [10, 3, 11]: init [9.6, 27.9, 22.9] -> abs [0.229, 0.391, 0.244] rel [0.574, 0.287] mm, map_spectral bound [0.411, 0.56, 0.279] (25 s)
+{
+ "n_registrations": 57,
+ "n_body_rows": 114,
+ "true_mtre": {
+  "median": 0.8500340337922733,
+  "p90": 1.698694345461738,
+  "max": 50.98195296282826
+ },
+ "landmark_tre_max": {
+  "median": 1.3386393198070672,
+  "max": 63.236434991965574
+ },
+ "raw_coverage_alpha1": {
+  "map_white": 0.8421052631578947,
+  "map_kappa": 1.0,
+  "map_spectral": 0.6491228070175439,
+  "crb_white": 0.6842105263157895,
+  "crb_kappa": 0.9912280701754386
+ },
+ "alpha_real_data": {
+  "map_white": 1.6031071776131527,
+  "map_kappa": 0.0014633654616158672,
+  "map_spectral": 3.422208650978962,
+  "crb_white": 2.8636970592738744,
+  "crb_kappa": 0.020421650049526143
+ },
+ "coverage_with_synthetic_alpha": {
+  "deepdrr": {
+   "map_white": {
+    "alpha_synthetic": 0.14006959792270446,
+    "body_coverage": 0.3333333333333333,
+    "case_coverage": 0.22807017543859648,
+    "median_bound_mm": 0.5668516403492975
+   },
+   "map_kappa": {
+    "alpha_synthetic": 0.0001032230090778669,
+    "body_coverage": 0.24561403508771928,
+    "case_coverage": 0.19298245614035087,
+    "median_bound_mm": 0.4795537469967
+   },
+   "map_spectral": {
+    "alpha_synthetic": 0.4882113709480002,
+    "body_coverage": 0.47368421052631576,
+    "case_coverage": 0.42105263157894735,
+    "median_bound_mm": 0.7374012736600918
+   },
+   "crb_white": {
+    "alpha_synthetic": 0.28102179851304315,
+    "body_coverage": 0.3508771929824561,
+    "case_coverage": 0.2807017543859649,
+    "median_bound_mm": 0.6036824329315271
+   },
+   "crb_kappa": {
+    "alpha_synthetic": 0.000601661016578553,
+    "body_coverage": 0.2543859649122807,
+    "case_coverage": 0.10526315789473684,
+    "median_bound_mm": 0.5890015336176444
+   }
+  },
+  "light_noisy": {
+   "map_white": {
+    "alpha_synthetic": 0.030920028332048596,
+    "body_coverage": 0.02631578947368421,
+    "case_coverage": 0.0,
+    "median_bound_mm": 0.26632835604093463
+   },
+   "map_kappa": {
+    "alpha_synthetic": 2.343852525098905e-05,
+    "body_coverage": 0.017543859649122806,
+    "case_coverage": 0.0,
+    "median_bound_mm": 0.22851471555321928
+   },
+   "map_spectral": {
+    "alpha_synthetic": 0.10281739992082192,
+    "body_coverage": 0.07017543859649122,
+    "case_coverage": 0.0,
+    "median_bound_mm": 0.3384022537444653
+   },
+   "crb_white": {
+    "alpha_synthetic": 0.06067167480848432,
+    "body_coverage": 0.017543859649122806,
+    "case_coverage": 0.0,
+    "median_bound_mm": 0.28049913444992997
+   },
+   "crb_kappa": {
+    "alpha_synthetic": 0.00012292410534555252,
+    "body_coverage": 0.0,
+    "case_coverage": 0.0,
+    "median_bound_mm": 0.2662312413079479
+   }
+  }
+ },
+ "synthetic_chosen_predictor": "map_spectral"
+}
