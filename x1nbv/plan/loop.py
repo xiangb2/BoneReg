@@ -106,6 +106,7 @@ class TrajectoryContext:
     execution: Callable | None = None  # view -> executed scene motion C_true (4, 4) (repositioning error)
     view_rt: Callable | None = None  # list of views -> (V, 4, 4) camera-to-world; default: C-arm angle pairs
     view_angle: Callable | None = None  # (view, view) -> angle between the beams (deg); default: C-arm angle pairs
+    sequence: list | None = None  # policy "sequence": acquire exactly these views in order (e.g. PolyPose's published pairs)
 
     def rt(self, views: list) -> torch.Tensor:
         if self.view_rt is not None:
@@ -317,6 +318,8 @@ def choose(policy: str, res: ShotResult, ctx: TrajectoryContext, cfg: LoopConfig
     remaining = [cfg.candidates[i] for i in idx]
     if policy == "fixed":
         return (FIXED_PROTOCOL[shot][1] if shot < len(FIXED_PROTOCOL) else None), {}
+    if policy == "sequence":  # first view = ctx.sequence[0] (set cfg.first_view accordingly)
+        return (ctx.sequence[shot] if ctx.sequence is not None and shot < len(ctx.sequence) else None), {}
     if policy == "random":
         return remaining[int(rng.integers(len(remaining)))], {}
     if policy == "max_angle":

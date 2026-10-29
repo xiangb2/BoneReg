@@ -23,6 +23,7 @@ import os
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import argparse
+import dataclasses
 import json
 import math
 import time
@@ -49,7 +50,8 @@ from x1nbv.scene.fragments import decompose, explicit_body_plan
 from x1nbv.scene.targets import surface_points
 
 DEV = torch.device("cuda")
-POLICIES = ["minimax", "aopt", "dopt", "eopt", "eig_full", "max_angle", "gradient", "random"]
+POLICIES = ["minimax", "aopt", "dopt", "max_angle", "gradient", "random", "polypose"]
+POLYPOSE_PAIRS = {1: [10, 9], 2: [29, 31], 3: [17, 22], 4: [0, 33], 5: [2, 47], 6: [9, 7]}  # brief 5.8 (8): PolyPose's two-view pairs
 
 
 class RealMeasurement:
@@ -186,7 +188,16 @@ def main() -> None:
             for pol in args.policies:
                 for s in (range(args.random_seeds) if pol == "random" else [0]):
                     t0 = time.perf_counter()
-                    rr = run_trajectory(ctx, cfg, pol, np.random.default_rng([args.seed, sid, d, s, POLICY_IDS[pol]]), cache=cache)
+                    if pol == "polypose":  # the published pair, from the same start and prior (a 2-view reference)
+                        pair = [v for v in POLYPOSE_PAIRS[sid] if v in table.index]
+                        if len(pair) < 2:
+                            continue
+                        ctx.sequence = pair
+                        rr = run_trajectory(ctx, dataclasses.replace(cfg, first_view=pair[0], budget=2), "sequence",
+                                            np.random.default_rng(0), cache=cache)
+                        ctx.sequence = None
+                    else:
+                        rr = run_trajectory(ctx, cfg, pol, np.random.default_rng([args.seed, sid, d, s, POLICY_IDS[pol]]), cache=cache)
                     for r in rr:
                         rows.append({"case": name, "subject": sid, "draw": d, "policy": pol, "seed": s, "K": n_free,
                                      **{k: jsonable(v) for k, v in r.items()}})
