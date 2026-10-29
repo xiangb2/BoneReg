@@ -144,6 +144,21 @@ def _path_seed(base: int, key: tuple) -> int:
     return (zlib.crc32(repr(key).encode()) + 1_000_003 * base) % 2**31
 
 
+def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor]) -> dict:
+    """Wrong-basin diagnostics from a registration's starts (pre-polish poses): each start's final 128 px
+    data loss, negative log prior, and per-body mean TRE to the selected start; {} if not available."""
+    sp, best = info.get("start_poses"), info.get("best_start")
+    if sp is None or best is None or info.get("starts") is None:
+        return {}
+    dev = targets_ref[0].device
+    K = len(targets_ref)
+    return {"start_losses": [float(s["loss"]) for s in info["starts"]],
+            "start_prior": [float(prior.neg_log(sp[j].to(dev))) for j in range(len(sp))],
+            "start_dist": [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), targets_ref[k]).mean()) for k in range(K)]
+                           for j in range(len(sp))],
+            "best_start": int(best)}
+
+
 def footprint_correlation(r: MultiBodyRenderer, rt: torch.Tensor, T: torch.Tensor, x: torch.Tensor, y: torch.Tensor,
                           rel_thresh: float = 0.05, dilate: int = 2) -> list[float]:
     """Per body: gradient correlation sum(gx . gy) / sqrt(sum |gx|^2 sum |gy|^2) between the render x and
@@ -196,14 +211,7 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
             d = camera_params(C @ invert_rigid(C_true), ctx.cam_prior.pivot.to(dev))
             extra.update({"cam_rot_err_deg": torch.rad2deg(d[:, :3].norm(dim=1)).tolist(), "cam_trans_err_mm": d[:, 3:].norm(dim=1).tolist()})
     t_reg = time.perf_counter() - t0
-    # wrong-basin diagnostics from the registration starts (pre-polish poses)
-    sp, best = info.get("start_poses"), info.get("best_start")
-    if sp is not None and best is not None:
-        extra["start_losses"] = [float(s["loss"]) for s in info["starts"]]
-        extra["start_prior"] = [float(ctx.prior.neg_log(sp[j].to(dev))) for j in range(len(sp))]
-        extra["start_dist"] = [[float(pose_tre(sp[j][k].to(dev), sp[best][k].to(dev), ctx.targets_ref[k]).mean()) for k in range(K)]
-                               for j in range(len(sp))]
-        extra["best_start"] = int(best)
+    extra.update(start_diagnostics(info, ctx.prior, ctx.targets_ref))
     t0 = time.perf_counter()
     tau = info["polish"]["tau"]
     with torch.no_grad():

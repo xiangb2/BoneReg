@@ -277,6 +277,7 @@ class RegConfig:
     obs_ratio: float = 1e-2  # search skips translation axes whose information < obs_ratio x the body's largest
     trust_rot_deg: float = 30.0
     select: str = "data"  # start selection: "data" (lowest 128 px data loss) or "map" (lowest MAP objective; needs a prior)
+    coarse_prior: bool = False  # MAP in every stage (search and Adam): data + tau_s * prior, tau_s re-estimated per stage
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -293,8 +294,14 @@ def adam_stage(
     cfg: RegConfig,
     bg: torch.Tensor,
     lr_scale: float = 1.0,
+    prior: PosePrior | None = None,
+    prior_weight: float = 0.0,
 ) -> tuple[torch.Tensor, dict]:
     """Adam on xi about `base` (K, 4, 4) at the renderer's current resolution.
+
+    Objective: sum_v (1 - similarity) [+ prior_weight * prior.neg_log(poses)] (MAP with the loss
+    temperature prior_weight = tau; Adam's step sizes do not depend on the overall scale). The stage
+    info reports the objective (`loss`) and its data part (`data_loss`) at the best iterate.
 
     Step sizes are cfg.lr_rot and cfg.lr_trans times `lr_scale` (`register` passes coarsest scale /
     current scale, so every scale starts with the same step in pixels). Plateau rule as torch's
@@ -315,16 +322,19 @@ def adam_stage(
     zr = torch.zeros(K, 3, dtype=f64, device=dev, requires_grad=True)
     zt = torch.zeros(K, 3, dtype=f64, device=dev, requires_grad=True)
     opt = torch.optim.Adam([{"params": [zr], "lr": cfg.lr_rot * lr_scale}, {"params": [zt], "lr": cfg.lr_trans * lr_scale}])
-    best, best_xi = math.inf, torch.zeros(K, 6, dtype=f64, device=dev)
+    best, best_xi, best_data = math.inf, torch.zeros(K, 6, dtype=f64, device=dev), math.inf
     ref, bad, n_plateau, it = math.inf, 0, 0, 0
+    use_prior = prior is not None and prior_weight > 0
+    prior = prior.to(dev) if use_prior else None
     t0 = time.perf_counter()
     for it in range(1, cfg.max_iter + 1):
         opt.zero_grad()
         xi = torch.cat([zr, zt], 1)
-        L = (1.0 - loss(multibody_image(r, rt_inv, xi, base, bg), y)).sum()
+        Ld = (1.0 - loss(multibody_image(r, rt_inv, xi, base, bg), y)).sum()
+        L = Ld + prior_weight * prior.neg_log(body_poses(r, xi, base)).to(Ld) if use_prior else Ld
         Lf = float(L.detach())
         if Lf < best:
-            best, best_xi = Lf, xi.detach().clone()
+            best, best_xi, best_data = Lf, xi.detach().clone(), float(Ld.detach())
         if Lf < ref * (1.0 - cfg.rel_tol):
             ref, bad = Lf, 0
         else:
@@ -347,8 +357,8 @@ def adam_stage(
         at_bound = int(((best_xi[:, 3:].norm(dim=1) >= 0.999 * cfg.trust_trans_mm * lr_scale)
                         | (best_xi[:, :3].norm(dim=1) >= 0.999 * math.radians(cfg.trust_rot_deg) * lr_scale)).sum()) \
             if cfg.trust_trans_mm > 0 else 0
-    return T, {"loss": best, "n_iter": it, "n_plateaus": n_plateau, "n_at_trust_bound": at_bound,
-               "seconds": time.perf_counter() - t0}
+    return T, {"loss": best, "data_loss": best_data, "n_iter": it, "n_plateaus": n_plateau, "n_at_trust_bound": at_bound,
+               "prior_weight": prior_weight if use_prior else 0.0, "seconds": time.perf_counter() - t0}
 
 
 def translation_search(
@@ -362,9 +372,13 @@ def translation_search(
     cfg: RegConfig,
     axes: torch.Tensor | None = None,
     searched: torch.Tensor | None = None,
+    prior: PosePrior | None = None,
+    prior_weight: float = 0.0,
 ) -> tuple[torch.Tensor, dict]:
     """Exhaustive search of body k's translation on a grid (including 0) with the other bodies fixed
-    at T; returns T with body k moved to the grid point of lowest loss.
+    at T; returns T with body k moved to the grid point of lowest loss (with `prior` and
+    prior_weight = tau > 0: lowest data loss + tau * body k's negative log prior; a world offset o
+    adds o to the body's prior translation, x1nbv.reg.prior).
 
     Grid: +-search_half_mm in search_step_mm steps along the world axes, or along the columns of
     `axes` (3, 3) with only the axes flagged in `searched` (3,) bool (the others held at 0: directions
@@ -381,7 +395,12 @@ def translation_search(
     else:
         grids = [ax if bool(searched[i]) else zero for i in range(3)]
         offs = torch.cartesian_prod(*grids) @ axes.to(dev, f64).T
+    use_prior = prior is not None and prior_weight > 0
     with torch.no_grad():
+        if use_prior:
+            prior = prior.to(dev)
+            th, tk = prior.delta(T)
+            th_k, t_k = th[k], tk[k]
         others = bg.clone()
         for i in range(r.n_bodies):
             if i != k:
@@ -398,6 +417,9 @@ def translation_search(
             img = r.render_fragment(k, cams, poses).reshape(V, B, 1, r.height, r.width) + others[:, None]
             yy = y[:, None].expand(V, B, *y.shape[1:])
             vals = (1.0 - loss(img.reshape(V * B, 1, r.height, r.width), yy.reshape(V * B, *y.shape[1:]))).reshape(V, B).sum(0)
+            if use_prior:
+                pk = 0.5 * (th_k**2 / prior.sigma_rot**2 + ((t_k[None] + o) ** 2).sum(-1) / prior.sigma_trans**2)
+                vals = vals + prior_weight * pk.to(vals)
             j = int(torch.argmin(vals))
             if float(vals[j]) < best_val:
                 best_val, best_off = float(vals[j]), o[j].clone()
@@ -476,7 +498,10 @@ def register(
     With `prior`, the final polish minimizes the MAP objective sum_v L_v / tau + prior (tau from the
     residual at the selected start, `fisher.predict.estimate_tau` with the spectral residual model):
     needed when the views leave directions unobserved (one view: depth). The coarse stages stay
-    data-only; the translation search skips directions the views do not observe (`observed_axes`).
+    data-only unless cfg.coarse_prior (then every search and Adam stage minimizes data + tau_s x prior,
+    tau_s estimated from the residual at the stage's start); the translation search skips directions
+    the views do not observe (`observed_axes`). cfg.select = "map" picks the start with the lowest
+    MAP objective (data loss / tau + prior) instead of the lowest data loss.
 
     Args:
         r: float32 renderer (Triton); its resolution is switched to each scale.
@@ -513,6 +538,18 @@ def register(
                 starts.append(body_poses(r, d, T0))
     runs = []
     s0 = cfg.scales[0]
+    use_cp = cfg.coarse_prior and prior is not None
+
+    def stage_tau(T: torch.Tensor, y: torch.Tensor) -> float:
+        """Loss temperature at the renderer's current scale from the residual at T (misfit included:
+        large early in the pipeline, which weights the prior more while the bodies are far off)."""
+        from ..fisher.predict import data_terms, estimate_tau, residual_model
+
+        with torch.no_grad():
+            x = r(rt_inv, T)
+        terms = data_terms(flat(jacobian_fd(r, rt_inv, T)), x[:, 0], residual_model(x[:, 0], y.to(dev)[:, 0]), loss)
+        return estimate_tau(terms.H, terms.V["spectral"])
+
     for i_start, T in enumerate(starts):
         stages = []
         use_search = cfg.search_cycles > 0 and (cfg.search_starts == "all" or (cfg.search_starts == "alternate" and i_start % 2 == 1))
@@ -520,6 +557,7 @@ def register(
         for cyc in range(cfg.search_cycles if use_search else 1):
             r.set_intrinsics(intr_full.resized(s0))
             y0 = pyramid[s0].to(dev, r.dtype)
+            pw = stage_tau(T, y0) if use_cp else 0.0
             if use_search:
                 t0 = time.perf_counter()
                 with torch.no_grad():
@@ -528,16 +566,18 @@ def register(
                 found = []
                 for k in sorted(range(r.n_bodies), key=lambda i: -signal[i]):  # most visible body first
                     ax_k, sea_k = axes[k]
-                    T, sinfo = translation_search(r, rt_inv, y0, loss, T, k, bgs[s0], cfg, ax_k, sea_k)
+                    T, sinfo = translation_search(r, rt_inv, y0, loss, T, k, bgs[s0], cfg, ax_k, sea_k, prior=prior, prior_weight=pw)
                     found.append({"body": k, "n_axes": 3 if ax_k is None else int(sea_k.sum()), **sinfo})
                 stages.append({"scale": s0, "search": found, "seconds": time.perf_counter() - t0})
-            T, info = adam_stage(r, rt_inv, y0, loss, T, cfg, bgs[s0])
+            T, info = adam_stage(r, rt_inv, y0, loss, T, cfg, bgs[s0], prior=prior, prior_weight=pw)
             stages.append({"scale": s0, **info})
         for s in cfg.scales[1:]:
             r.set_intrinsics(intr_full.resized(s))
-            T, info = adam_stage(r, rt_inv, pyramid[s].to(dev, r.dtype), loss, T, cfg, bgs[s], lr_scale=s0 / s)
+            ys = pyramid[s].to(dev, r.dtype)
+            pw = stage_tau(T, ys) if use_cp else 0.0
+            T, info = adam_stage(r, rt_inv, ys, loss, T, cfg, bgs[s], lr_scale=s0 / s, prior=prior, prior_weight=pw)
             stages.append({"scale": s, **info})
-        runs.append({"T": T, "loss": stages[-1]["loss"], "stages": stages, "search": use_search})
+        runs.append({"T": T, "loss": stages[-1]["data_loss"], "stages": stages, "search": use_search})
     best = min(range(len(runs)), key=lambda i: runs[i]["loss"])
     sel: dict = {}
     if cfg.select == "map" and prior is not None and len(runs) > 1:

@@ -35,6 +35,7 @@ import torch
 import yaml
 
 from experiments.m4_registration import COND_IDS, load_hu_mu, measurements, moved_volume, tre_stats
+from x1nbv.plan.loop import footprint_correlation, start_diagnostics
 from x1nbv.plan.measure import LightMeasurement
 from x1nbv.render.measure_sim import LightSimConfig
 from x1nbv.render.realistic_noise import NoisyMeasurement, RealisticNoise
@@ -210,15 +211,23 @@ def main() -> None:
                 init = tre_stats(I, T_gt, q_ref)
                 maha = prior.mahalanobis(T_hat).tolist()
                 case_true = max(t[0] for t in true)
+                sdiag = start_diagnostics(info, prior, q_ref)  # wrong-basin diagnostics (M7)
+                with torch.no_grad():
+                    x128 = r64(rt, T_hat)[:, 0]
+                fpc = footprint_correlation(r32, rt, T_hat, x128, pyr[sizes[-1]][:, 0])
+                del x128
                 regs.append({"case": name, "condition": cond, "view_set": vs, "n_views": len(idx), "K": K, "tau": tau,
                              "true_case_max_mtre": case_true, **{f"{p}_case_bound": bounds[p]["case_bound"] for p in PREDICTORS},
                              "rel_var": json.dumps(noise["rel_var"]), "kappa": json.dumps(noise["kappa"]),
                              "best_start": info["best_start"], "reg_seconds": t_reg,
+                             **{k: json.dumps(v) for k, v in sdiag.items() if k != "best_start"},
+                             "start_objectives": json.dumps(info.get("start_objectives")),
                              "gpu_reserved_gb": torch.cuda.memory_reserved() / 1e9, "gpu_max_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "pred_seconds": t_pred, "meas_seconds": t_meas})
                 for k in range(K):
                     rows.append({"case": name, "condition": cond, "view_set": vs, "n_views": len(idx), "body": k,
                                  "body_name": scene.names[k], "volume_cm3": scene.volumes_cm3[k], "K": K,
                                  "init_mtre": init[k][0], "true_mtre": true[k][0], "true_maxtre": true[k][1], "prior_mahalanobis": maha[k],
+                                 "fp_corr": fpc[k], "tau": tau, **({"start_dist": json.dumps([d[k] for d in sdiag["start_dist"]])} if sdiag else {}),
                                  **{f"{p}_bound": bounds[p]["bound"][k] for p in PREDICTORS},
                                  **{f"{p}_rms": bounds[p]["rms_tre"][k] for p in PREDICTORS},
                                  **{f"{p}_median": bounds[p]["median"][k] for p in PREDICTORS}})
