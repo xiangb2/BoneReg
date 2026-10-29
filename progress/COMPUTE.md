@@ -72,3 +72,11 @@ Takeaways: Triton is 5–10x faster than torch for forward and 2–100x for fwd+
 | 2026-10-29 | M6 planner gate attempts 1-2 (out of memory at 6 views; see DECISIONS) | Local RTX 5070 | 2.0 | <= 0.06 and <= 1.0 (04:59-05:03, 05:04-06:05; end times are upper bounds) | Not reported. |
 | 2026-10-29 | M6 planner gate `results/m6_planner` (5 dev cases x 13 trajectories x 6 shots, light simulator) | Local RTX 5070 | 2.0 (pilot: about 17 s per shot) | 1.99 (06:05:58-08:05:11) | 65 trajectories, about 2 min each. |
 | 2026-10-29 | M6 second-view landscape `results/m6_view_landscape` | Local RTX 5070 | 0.2 | 0.04 (08:05:59-08:08:13) | |
+| 2026-10-29 | M7 real-image residual statistics `results/m7_real_residuals` (DeepFluoro Protocol B, 57 views) | Local RTX 5070 | 0.2 | 0.12 (09:00:55-09:08:23) | |
+| 2026-10-29 | M7 realism check attempt 1 (A = 1, 3.654; stopped after 1 case to run A = 0.5, 1) | Local RTX 5070 | 1.0 | 0.13 (09:12:33-09:20:20) | Not reported; `cache/stopped_runs/m7_realism_check_attempt1`. |
+| 2026-10-29 | M7 realism check `results/m7_realism_check` (6 dev cases x 4 view sets x A = 0.5, 1; original registration) | Local RTX 5070 | 0.8 | 0.53 (09:20:34-09:52:20) | 48 registrations, 4 starts. |
+| 2026-10-29 | M7 failure diagnostic `results/m7_failure_diagnostic` (stopped by design after pengwin002) | Local RTX 5070 | 2.5 | 0.13 (09:52:47-10:00:19) | 6 registrations x 2. |
+| 2026-10-29 | M7 realism check, MAP in every stage `results/m7_realism_check_map` (2 starts) | Local RTX 5070 | 0.6 | 0.43 (10:00:50-10:26:44) | |
+| 2026-10-29 | M7 failure diagnostic, MAP registration `results/m7_failure_diagnostic_map` (15 gross failures) | Local RTX 5070 | 0.4 | 0.26 (10:27:29-10:42:49) | |
+| 2026-10-29 | M7 realism check with body hop: out of memory (64 px search batch), then untempered run stopped | Local RTX 5070 | - | 0.2 (10:48:33-10:49:30, 10:50:38-11:01:23) | Not reported; `cache/stopped_runs/m7_realism_check_hop_*`. |
+| 2026-10-29 | M7 realism check, tempered registration `results/m7_realism_check_temper4` (4 starts, body hop, temper 4) | Local RTX 5070 | 0.8 | 0.75 (11:01:42-11:46:36) | 56 s per registration. |
