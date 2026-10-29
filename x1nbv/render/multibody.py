@@ -45,6 +45,7 @@ class MultiBodyRenderer(torch.nn.Module):
         self.dtype = dtype
         self.backend = backend
         self.supersample = int(supersample)
+        self.max_samples_torch = 3e7  # per torch-backend call (~1 GB in float64); see _render
         bg = decomposition.background
         self.step_mm = float(step_mm if step_mm is not None else bg.spacing.min())
         vol_dtype = torch.float64 if dtype == torch.float64 else torch.float32
@@ -81,6 +82,15 @@ class MultiBodyRenderer(torch.nn.Module):
         """
         B = rt_inv.shape[0]
         s = self.supersample
+        rays = self.height * s * self.width * s
+        # nanodrr's torch backend materializes every sample (coordinates + values, ~32 bytes each in
+        # float64): render the batch in chunks of at most `max_samples_torch` samples (whole views; at
+        # least one). The fused Triton kernel streams the samples and needs no chunking.
+        chunk = B
+        if self.backend == "torch" or (self.backend == "auto" and self.device.type != "cuda"):
+            chunk = max(1, int(self.max_samples_torch // (rays * n_samples)))
+        if chunk < B:
+            return torch.cat([self._render(subject, rt_inv[i : i + chunk], n_samples) for i in range(0, B, chunk)])
         k_inv = self.k_inv.to(self.dtype).expand(B, 3, 3)
         sdd = torch.full((B,), self.intrinsics.sdd, dtype=self.dtype, device=self.device)
         img = render(

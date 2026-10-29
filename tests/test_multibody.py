@@ -146,3 +146,24 @@ def test_triton_matches_torch_backend():
     a = MultiBodyRenderer(dec, intr, device="cuda", step_mm=0.3, backend="triton")(rt, T)
     b = MultiBodyRenderer(dec, intr, device="cuda", step_mm=0.3, backend="torch")(rt, T)
     assert rel(a, b) < 1e-4
+
+
+def test_torch_backend_view_chunking_is_exact():
+    import numpy as np
+    import torch
+
+    from tests.phantoms import phantom, small_detector
+    from x1nbv.render.multibody import MultiBodyRenderer
+    from x1nbv.scene.carm import carm_rt_inv
+    from x1nbv.scene.fragments import decompose, explicit_body_plan
+
+    vol, lab = phantom(True)
+    dec = decompose(vol, lab, explicit_body_plan({"b2": [2]}, static_labels=[1, 3]))
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    r = MultiBodyRenderer(dec, small_detector(32, 128.0), device=dev, dtype=torch.float64, backend="torch", supersample=2)
+    rt = torch.from_numpy(np.stack([carm_rt_inv(o, 0, vol.center(), 600.0) for o in (0, 20, 40)]))
+    with torch.no_grad():
+        a = r(rt)
+        r.max_samples_torch = 1  # forces one view per call
+        b = r(rt)
+    assert torch.allclose(a, b, rtol=1e-12, atol=1e-14)  # same per-view computation, round-off only
