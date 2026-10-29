@@ -42,7 +42,13 @@ for entry in PENGWIN_CT_train_labels.zip:77b3a29d528c719a917e6f90eb9b20d4 \
              PENGWIN_CT_train_images_part2.zip:308a619a9c24fbcfbd197127c4cb39fb; do
   z=${entry%%:*}; md5=${entry##*:}; f=data/pengwin/zips/$z
   if [ -f "$f.ok" ]; then continue; fi
-  curl -fL --retry 5 --retry-delay 10 -C - -o "$f" "$BASE/$z?download=1"
+  # Zenodo gives about 1.5 MB/s per connection: use 8 parallel ranges (aria2c) when possible (75 MB/s on RunPod)
+  command -v aria2c > /dev/null || { [ "$(id -u)" = 0 ] && apt-get update -qq && apt-get install -y -qq aria2 > /dev/null; } || true
+  if command -v aria2c > /dev/null; then
+    aria2c -q -x 8 -s 8 -k 20M --max-tries=10 --retry-wait=5 -d "$(dirname "$f")" -o "$z" "$BASE/$z?download=1"
+  else
+    curl -fL --retry 5 --retry-delay 10 -C - -o "$f" "$BASE/$z?download=1"
+  fi
   got=$(md5sum "$f" | cut -d" " -f1)
   if [ "$got" != "$md5" ]; then echo "md5 mismatch for $z ($got); delete it and rerun"; exit 1; fi
   touch "$f.ok"
