@@ -1,0 +1,70 @@
+out: results/m6_planner
+split: dev
+n_cases: 5
+cases:
+- 2
+- 4
+- 8
+- 18
+- 26
+policies:
+- minimax
+- fixed
+- random
+- max_angle
+random_seeds: 10
+budget: 6
+threshold_mm: 2.0
+maha_threshold: 4.1
+alpha_from: results/m5_analysis/summary.json
+alpha_condition: light_noisy
+n_starts: 2
+sigma_rot_deg: 5.0
+sigma_trans_mm: 10.0
+n_targets: 300
+sid: 769.1883809383519
+seed: 0
+gpu_mem_fraction: 0.85
+alpha: 0.10281739992082192
+reg_config:
+  scales:
+  - 32
+  - 64
+  - 128
+  lr_rot: 0.01
+  lr_trans: 1.0
+  max_iter: 300
+  patience: 10
+  factor: 0.1
+  max_plateaus: 2
+  rel_tol: 0.0001
+  n_starts: 2
+  start_rms_mm: 5.0
+  polish: true
+  polish_tol_mm: 0.0001
+  polish_max_iter: 100
+  rot_scale: 50.0
+  search_cycles: 2
+  search_starts: alternate
+  search_half_mm: 30.0
+  search_step_mm: 5.0
+  search_chunk: 256
+  trust_trans_mm: 20.0
+  obs_ratio: 0.01
+  trust_rot_deg: 30.0
+light:
+  n0: 10000.0
+  spr: 0.5
+  scatter_sigma_mm: 50.0
+  detector_blur_px: 0.5
+  electronic_sigma: 2.0
+  noise: true
+  gain:
+  - 0.5
+  - 2.0
+  offset:
+  - -1.0
+  - 1.0
+  gamma:
+  - 0.9
+  - 1.1

@@ -1,0 +1,179 @@
+{
+  "n_cases": 5,
+  "n_trajectories": 65,
+  "mean_shots": {
+    "fixed": {
+      "to_certified": 1.8,
+      "to_true_below": 1.0
+    },
+    "max_angle": {
+      "to_certified": 1.8,
+      "to_true_below": 1.0
+    },
+    "minimax": {
+      "to_certified": 1.8,
+      "to_true_below": 1.0
+    },
+    "random": {
+      "to_certified": 1.8,
+      "to_true_below": 1.0
+    }
+  },
+  "per_case": [
+    {
+      "case": "pengwin002",
+      "policy": "fixed",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin002",
+      "policy": "max_angle",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin002",
+      "policy": "minimax",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin002",
+      "policy": "random",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin004",
+      "policy": "fixed",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin004",
+      "policy": "max_angle",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin004",
+      "policy": "minimax",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin004",
+      "policy": "random",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin008",
+      "policy": "fixed",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin008",
+      "policy": "max_angle",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin008",
+      "policy": "minimax",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin008",
+      "policy": "random",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin018",
+      "policy": "fixed",
+      "cert": 1.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin018",
+      "policy": "max_angle",
+      "cert": 1.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin018",
+      "policy": "minimax",
+      "cert": 1.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin018",
+      "policy": "random",
+      "cert": 1.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin026",
+      "policy": "fixed",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin026",
+      "policy": "max_angle",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin026",
+      "policy": "minimax",
+      "cert": 2.0,
+      "true": 1.0
+    },
+    {
+      "case": "pengwin026",
+      "policy": "random",
+      "cert": 2.0,
+      "true": 1.0
+    }
+  ],
+  "false_certifications": {
+    "fixed": 0,
+    "max_angle": 1,
+    "minimax": 0,
+    "random": 0
+  },
+  "gate_no_more_shots_than": {
+    "fixed": {
+      "certified": true,
+      "true_below": true
+    },
+    "random": {
+      "certified": true,
+      "true_below": true
+    }
+  },
+  "depth_sanity": {
+    "weak_dir_angle_to_ray_deg_max": 1.8900558524376516,
+    "weak_dir_angle_to_ray_deg_median": 0.8189666608091182,
+    "pred_worst_rms_drop_shot1_to_2": {
+      "pengwin002": 21.659921015459833,
+      "pengwin004": 35.90092035424882,
+      "pengwin008": 25.450518381786495,
+      "pengwin018": 6.170398293724668,
+      "pengwin026": 25.29857988259437
+    },
+    "second_view_angle_from_AP_deg": [
+      45.21761500123496,
+      45.0,
+      46.920482858129056,
+      57.202248668942815,
+      46.920482858129056
+    ],
+    "pass": true
+  }
+}
