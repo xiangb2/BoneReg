@@ -54,7 +54,7 @@ from x1nbv.scene.synth import PENGWIN_INTR, build_pengwin_scene, initial_poses
 from x1nbv.scene.volume import Volume
 
 DEV = torch.device("cuda")
-COND_IDS = {"inverse_crime": 0, "light_clean": 1, "deepdrr": 2, "light_noisy": 3}
+COND_IDS = {"inverse_crime": 0, "light_clean": 1, "deepdrr": 2, "light_noisy": 3, "light_real": 4}
 
 
 def load_hu_mu(cid: int) -> tuple[Volume, Volume, np.ndarray]:

@@ -34,7 +34,10 @@ import pandas as pd
 import torch
 import yaml
 
-from experiments.m4_registration import COND_IDS, load_hu_mu, measurements, tre_stats
+from experiments.m4_registration import COND_IDS, load_hu_mu, measurements, moved_volume, tre_stats
+from x1nbv.plan.measure import LightMeasurement
+from x1nbv.render.measure_sim import LightSimConfig
+from x1nbv.render.realistic_noise import NoisyMeasurement, RealisticNoise
 from x1nbv.fisher.fisher import flat
 from x1nbv.fisher.jacobian import current_pivots, jacobian_fd
 from x1nbv.fisher.predict import crb_covariance, data_terms, map_covariance, prior_hessian, residual_model, tre_bounds
@@ -119,6 +122,8 @@ def main() -> None:
     ap.add_argument("--gamma", type=float, nargs=2, default=[0.9, 1.1])
     ap.add_argument("--spectrum", default="90KV_AL40")
     ap.add_argument("--deepdrr-step", type=float, default=0.1)
+    ap.add_argument("--noise-amplitude", type=float, default=1.0, help="light_real: realistic noise amplitude A")
+    ap.add_argument("--residuals", default="results/m7_real_residuals/summary.json")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gpu-mem-fraction", type=float, default=0.85,
                     help="cap the caching allocator: on WSL2 a full GPU spills into system RAM and slows 10x")
@@ -170,7 +175,19 @@ def main() -> None:
         cache.mkdir(parents=True, exist_ok=True)
         for cond in args.conditions:
             t0 = time.perf_counter()
-            pyr_all, minfo = measurements(cond, scene5, hu, lab, r32, rt_all, sizes, args, cache, np.random.default_rng([args.seed, cid, COND_IDS[cond]]))
+            if cond == "light_real":  # the M7 planner's measurement: light simulator + realistic noise, seeded per view
+                light = LightSimConfig(n0=args.n0, spr=args.spr, scatter_sigma_mm=args.scatter_sigma_mm, detector_blur_px=args.det_blur_px,
+                                       electronic_sigma=args.electronic_sigma, noise=True, gain=tuple(args.gain), offset=tuple(args.offset),
+                                       gamma=tuple(args.gamma))
+                base = LightMeasurement(moved_volume(scene.dec, scene.T_gt, 0.0), PENGWIN_INTR, scene.isocenter, args.sid, light,
+                                        sizes, seed=args.seed * 1000 + cid, device=DEV)
+                meas = NoisyMeasurement(base, RealisticNoise.from_summary(args.residuals, args.noise_amplitude), seed=args.seed * 1000 + cid)
+                pys = [meas.pyramid(angles[n]) for n in vnames]
+                pyr_all = {s: torch.cat([q[s] for q in pys]).to(DEV) for s in sizes}
+                minfo = {"noise_amplitude": args.noise_amplitude}
+                del base, meas
+            else:
+                pyr_all, minfo = measurements(cond, scene5, hu, lab, r32, rt_all, sizes, args, cache, np.random.default_rng([args.seed, cid, COND_IDS[cond]]))
             t_meas = time.perf_counter() - t0
             torch.cuda.empty_cache()
             for vs in args.view_sets:
