@@ -95,4 +95,5 @@ Always load through `x1nbv.io.deepfluoro_xvr` / `deepfluoro_h5`; never re-derive
 - Run all repo scripts from WSL; git in WSL needs `git config --global --add safe.directory /mnt/c/BoneReg` (done).
 - Python reading downloaded data: run with `-I` from a directory that is not inside `data/`.
 - **Long jobs: launch with the Bash tool's `run_in_background`** (keeps a `wsl.exe` session attached). A job detached with `&` inside `wsl -e bash -lc '...'` dies when WSL stops the idle distro.
+- **GPU memory on WSL2 never OOMs, it spills into system RAM and everything slows 10x** (seen in M4/M5: 30 s registrations became 300-700 s). Long experiment scripts set `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (before torch loads), `torch.cuda.set_per_process_memory_fraction(0.85)`, and call `torch.cuda.empty_cache()` after each registration. Log `torch.cuda.max_memory_allocated()` per registration (reset the peak first).
 - WSL has ~15 GB RAM: never build full-volume float64 coordinate arrays (a refined femur grid crashed WSL, needing `wsl --shutdown`). `fragments.sample_moved` works in slabs.

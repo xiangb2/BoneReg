@@ -38,6 +38,7 @@ from ..fisher.jacobian import body_poses, current_pivots, jacobian_fd
 from ..fisher.tre import tre_metric
 from ..geometry import Intrinsics, apply
 from ..render.multibody import MultiBodyRenderer
+from .pose import fragment_poses
 from .prior import PosePrior
 
 f64 = torch.float64
@@ -50,6 +51,42 @@ def multibody_image(r: MultiBodyRenderer, rt_inv: torch.Tensor, xi: torch.Tensor
     for k in range(r.n_bodies):
         img = img + r.render_fragment(k, rt_inv, poses[k])
     return img
+
+
+def loss_and_gradient(
+    r: MultiBodyRenderer,
+    rt_inv: torch.Tensor,
+    xi: torch.Tensor,
+    base: torch.Tensor | None,
+    bg: torch.Tensor,
+    loss: torch.nn.Module,
+    targets: torch.Tensor,
+    data_scale: float = 1.0,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """data_scale * sum_v (1 - similarity) and its gradient (K, 6), computed body by body.
+
+    dL/dxi_k = <dL/dimage, dR_k/dxi_k>: the loss gradient with respect to the image is taken once,
+    then each body's render is differentiated on its own, so only one body's graph is alive at a time
+    (a joint float64 torch-backend graph of K bodies x V views needs several GB; same gradient).
+    """
+    K = r.n_bodies
+    dev = r.device
+    with torch.no_grad():
+        poses = body_poses(r, xi, base)
+        img = bg + sum(r.render_fragment(k, rt_inv, poses[k]) for k in range(K))
+    img = img.detach().requires_grad_(True)
+    L = data_scale * (1.0 - loss(img, targets)).sum().double()
+    (g_img,) = torch.autograd.grad(L, img)
+    c_now = current_pivots(r, base)
+    base64 = None if base is None else base.to(dev, torch.float64)
+    g = torch.zeros(K, 6, dtype=torch.float64, device=dev)
+    for k in range(K):
+        vk = xi[k : k + 1].detach().clone().requires_grad_(True)
+        Pk = fragment_poses(vk, c_now[k : k + 1], None if base64 is None else base64[k : k + 1])[0]
+        s = (r.render_fragment(k, rt_inv, Pk) * g_img).sum()
+        (gk,) = torch.autograd.grad(s, vk)
+        g[k] = gk[0]
+    return L.detach(), g
 
 
 def refine_newton(
@@ -98,10 +135,13 @@ def refine_newton(
         return out
 
     def value_grad(v):
-        v = v.clone().requires_grad_(True)
-        L = value(v)
-        (g,) = torch.autograd.grad(L, v)
-        return L.detach(), g.flatten()
+        L, g = loss_and_gradient(r, rt_inv, v, base, bg, loss, targets, data_scale)
+        if prior is not None:
+            vv = v.clone().requires_grad_(True)
+            Lp = prior.neg_log(body_poses(r, vv, base))
+            (gp,) = torch.autograd.grad(Lp, vv)
+            g, L = g + gp, L + Lp.detach()
+        return L, g.flatten()
 
     L, g = value_grad(xi)
     n_eval, it, step_norm, n_updates = 1, 0, float("inf"), 0
@@ -228,7 +268,7 @@ class RegConfig:
     search_starts: str = "alternate"  # which starts search: "alternate" (odd starts), "all", "none"
     search_half_mm: float = 30.0  # grid half-width per axis (world axes, about the body's current pose)
     search_step_mm: float = 5.0
-    search_chunk: int = 256  # candidates per batched render
+    search_chunk: int = 256  # candidates per batched render at 3 views (scaled by 3 / V)
     trust_trans_mm: float = 20.0  # per-body Adam trust radius at the coarsest scale (x coarsest/current); 0 = off
     obs_ratio: float = 1e-2  # search skips translation axes whose information < obs_ratio x the body's largest
     trust_rot_deg: float = 30.0
@@ -342,8 +382,9 @@ def translation_search(
             if i != k:
                 others = others + r.render_fragment(i, rt_inv, T[i])
         best_val, best_off = math.inf, torch.zeros(3, dtype=f64, device=dev)
-        for c0 in range(0, offs.shape[0], cfg.search_chunk):
-            o = offs[c0 : c0 + cfg.search_chunk]
+        chunk = max(16, cfg.search_chunk * 3 // V)  # about search_chunk x 3 images per batch, whatever V (memory)
+        for c0 in range(0, offs.shape[0], chunk):
+            o = offs[c0 : c0 + chunk]
             B = o.shape[0]
             P = T[k].expand(B, 4, 4).clone()
             P[:, :3, 3] = P[:, :3, 3] + o

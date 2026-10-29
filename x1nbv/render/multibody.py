@@ -129,6 +129,40 @@ class MultiBodyRenderer(torch.nn.Module):
         return total
 
 
+class FixedExtrasRenderer(MultiBodyRenderer):
+    """Multi-body renderer whose bodies n_free.. are not estimated: they are rendered at fixed,
+    per-view poses as part of the background (e.g. DeepFluoro femurs, which move between shots and
+    whose per-view ground-truth poses are known, while the pelvic pieces are registered).
+
+    Set `fixed_poses` (E, V, 4, 4) for the current view set before rendering; E = number of fixed
+    bodies, V = the number of cameras passed to `render_background`. Everything that iterates over
+    `n_bodies` (registration, Jacobians, Fisher information) sees only the free bodies.
+    """
+
+    def __init__(self, decomposition: Decomposition, intrinsics: Intrinsics, n_free: int, **kwargs) -> None:
+        super().__init__(decomposition, intrinsics, **kwargs)
+        if not 0 < n_free <= len(self.fragments):
+            raise ValueError(f"n_free {n_free} not in 1..{len(self.fragments)}")
+        self.n_free = int(n_free)
+        self.pivots = self.pivots[: self.n_free].clone()
+        self.fixed_poses: torch.Tensor | None = None
+
+    @property
+    def n_bodies(self) -> int:
+        return self.n_free
+
+    def render_background(self, rt_inv: torch.Tensor, n_samples: int | None = None) -> torch.Tensor:
+        bg = super().render_background(rt_inv, n_samples)
+        n_fixed = len(self.fragments) - self.n_free
+        if n_fixed == 0:
+            return bg
+        if self.fixed_poses is None or self.fixed_poses.shape[:2] != (n_fixed, rt_inv.shape[0]):
+            raise ValueError(f"fixed_poses must be ({n_fixed}, {rt_inv.shape[0]}, 4, 4) for this view set")
+        for e in range(n_fixed):
+            bg = bg + self.render_fragment(self.n_free + e, rt_inv, self.fixed_poses[e])
+        return bg
+
+
 def render_volume(
     volume: Volume,
     intrinsics: Intrinsics,

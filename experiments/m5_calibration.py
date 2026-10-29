@@ -18,6 +18,10 @@ cross-validation are in experiments/m5_analysis.py). True errors: mTRE over 300 
 
 from __future__ import annotations
 
+import os
+
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")  # before torch loads
+
 import argparse
 import dataclasses
 import json
@@ -113,8 +117,11 @@ def main() -> None:
     ap.add_argument("--spectrum", default="90KV_AL40")
     ap.add_argument("--deepdrr-step", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--gpu-mem-fraction", type=float, default=0.85,
+                    help="cap the caching allocator: on WSL2 a full GPU spills into system RAM and slows 10x")
     ap.add_argument("--cache", default="cache/m5")
     args = ap.parse_args()
+    torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction)
     if args.sid is None:
         geo = json.loads(Path("results/m2_carm_geometry/summary.json").read_text(encoding="utf-8"))
         args.sid = geo["per_subject_median_of_source_to_pelvis_centroid"]
@@ -162,11 +169,13 @@ def main() -> None:
             t0 = time.perf_counter()
             pyr_all, minfo = measurements(cond, scene5, hu, lab, r32, rt_all, sizes, args, cache, np.random.default_rng([args.seed, cid, COND_IDS[cond]]))
             t_meas = time.perf_counter() - t0
+            torch.cuda.empty_cache()
             for vs in args.view_sets:
                 idx = [vnames.index(n) for n in VIEW_SETS[vs]]
                 rt = rt_all[idx]
                 pyr = {s: pyr_all[s][idx] for s in sizes}
                 r32.set_intrinsics(PENGWIN_INTR.resized(sizes[-1]))
+                torch.cuda.reset_peak_memory_stats()
                 t0 = time.perf_counter()
                 T_hat, info = register(r32, PENGWIN_INTR, rt, pyr, I, loss, reg_cfg, q_ref, r_polish=r64, prior=prior)
                 t_reg = time.perf_counter() - t0
@@ -175,6 +184,7 @@ def main() -> None:
                 gen = torch.Generator().manual_seed(int(np.random.default_rng([args.seed, cid, COND_IDS[cond], len(rows)]).integers(2**31)))
                 bounds, noise = predict_all(r32, r64, rt, pyr[sizes[-1]], T_hat, loss, prior, tau, q_ref, args.n_mc, gen)
                 t_pred = time.perf_counter() - t0
+                torch.cuda.empty_cache()
                 true = tre_stats(T_hat, T_gt, q_ref)
                 init = tre_stats(I, T_gt, q_ref)
                 maha = prior.mahalanobis(T_hat).tolist()
@@ -182,7 +192,8 @@ def main() -> None:
                 regs.append({"case": name, "condition": cond, "view_set": vs, "n_views": len(idx), "K": K, "tau": tau,
                              "true_case_max_mtre": case_true, **{f"{p}_case_bound": bounds[p]["case_bound"] for p in PREDICTORS},
                              "rel_var": json.dumps(noise["rel_var"]), "kappa": json.dumps(noise["kappa"]),
-                             "best_start": info["best_start"], "reg_seconds": t_reg, "pred_seconds": t_pred, "meas_seconds": t_meas})
+                             "best_start": info["best_start"], "reg_seconds": t_reg,
+                             "gpu_reserved_gb": torch.cuda.memory_reserved() / 1e9, "gpu_max_alloc_gb": torch.cuda.max_memory_allocated() / 1e9, "pred_seconds": t_pred, "meas_seconds": t_meas})
                 for k in range(K):
                     rows.append({"case": name, "condition": cond, "view_set": vs, "n_views": len(idx), "body": k,
                                  "body_name": scene.names[k], "volume_cm3": scene.volumes_cm3[k], "K": K,

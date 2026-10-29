@@ -234,7 +234,7 @@ def loss_hessian_autograd(J: torch.Tensor, x: torch.Tensor, loss: torch.nn.Modul
     return 0.5 * (H + H.transpose(1, 2))
 
 
-def score_matrix_autograd(J: torch.Tensor, x: torch.Tensor, loss: torch.nn.Module) -> torch.Tensor:
+def score_matrix_autograd(J: torch.Tensor, x: torch.Tensor, loss: torch.nn.Module, chunk_size: int | None = 8) -> torch.Tensor:
     """A = J^T d^2 L / (dx dy) at y = x, (B, p, H*W): the xi-gradient of the loss is A n for y = x + n."""
     J, x = J.to(f64), x.to(f64)
     out = []
@@ -245,7 +245,7 @@ def score_matrix_autograd(J: torch.Tensor, x: torch.Tensor, loss: torch.nn.Modul
             gx = torch.func.grad(lambda z: 1.0 - loss(z[None, None], y[None, None])[0])(xb)
             return (J[b] * gx).sum((-2, -1))  # (p,)
 
-        out.append(torch.func.jacrev(score)(xb.clone()).flatten(1))  # (p, H*W)
+        out.append(torch.func.jacrev(score, chunk_size=chunk_size)(xb.clone()).flatten(1))  # (p, H*W)
     return torch.stack(out)
 
 

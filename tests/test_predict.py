@@ -45,12 +45,19 @@ def test_prior_neg_log_of_a_known_perturbation():
 
 
 def test_residual_fit_removes_gain_and_offset():
-    x = torch.rand(2, 16, 16, dtype=f64)
-    n = 0.01 * torch.randn(2, 16, 16, dtype=f64)
+    g = torch.Generator().manual_seed(5)
+    x = torch.rand(2, 16, 16, generator=g, dtype=f64)
+    n = 0.01 * torch.randn(2, 16, 16, generator=g, dtype=f64)
     y = 3.0 * (x + n) - 1.5
     r, a, b = residual_fit(x, y)
-    assert torch.allclose(a, torch.full((2,), 3.0, dtype=f64), rtol=0.05)
-    assert torch.allclose(r, n - n.mean((-2, -1), keepdim=True), atol=2e-3)
+    # exact: with (gamma, beta) the least-squares fit of n on [1, x] and e its residual,
+    # a = 3 (1 + beta), b = -1.5 + 3 gamma and r = e / (1 + beta)
+    for v in range(2):
+        X = torch.stack([torch.ones(256, dtype=f64), x[v].flatten()], 1)
+        coef = torch.linalg.lstsq(X, n[v].flatten()[:, None]).solution[:, 0]
+        e = n[v].flatten() - X @ coef
+        assert abs(float(a[v]) - 3 * (1 + float(coef[1]))) < 1e-10
+        assert torch.allclose(r[v].flatten(), e / (1 + coef[1]), atol=1e-12)
 
 
 def test_spectral_score_covariance_white_and_blurred():
@@ -169,3 +176,49 @@ def test_map_newton_without_data_returns_the_prior_mean_and_with_data_agrees():
     with torch.no_grad():
         loss_at_truth = float((1 - GMNCC(standardize=True)(y, y)).sum())  # > 0: flat patches have NCC < 1
     assert abs(info2["data_loss"] - loss_at_truth) < 1e-6
+
+
+def test_fixed_extras_renderer_matches_the_full_renderer():
+    from x1nbv.render.multibody import FixedExtrasRenderer
+
+    vol, lab = phantom(True, blur=1.0)
+    dec = decompose(vol, lab, explicit_body_plan({"b2": [2], "b3": [3]}, static_labels=[1]))
+    intr = small_detector(32, 128.0)
+    rt = torch.from_numpy(np.stack([carm_rt_inv(o, a, vol.center(), 600.0) for o, a in ((0, 0), (40, 0))])).to(DEV)
+    full = MultiBodyRenderer(dec, intr, device=DEV, dtype=f64, backend="torch")
+    fx = FixedExtrasRenderer(dec, intr, n_free=1, device=DEV, dtype=f64, backend="torch")
+    assert fx.n_bodies == 1 and fx.pivots.shape == (1, 3)
+    # body 1 fixed at a different pose in each view
+    P = torch.eye(4, dtype=f64, device=DEV).repeat(2, 1, 1)
+    P[0, :3, 3] = torch.tensor([2.0, 0.0, 0.0], dtype=f64)
+    P[1, :3, 3] = torch.tensor([0.0, -3.0, 1.0], dtype=f64)
+    fx.fixed_poses = P[None]
+    T0 = torch.eye(4, dtype=f64, device=DEV)[None]
+    with torch.no_grad():
+        a = fx(rt, T0)
+        b = torch.cat([full(rt[v : v + 1], torch.stack([T0[0], P[v]])) for v in range(2)])
+    assert torch.allclose(a, b, rtol=1e-10, atol=1e-12)
+
+
+def test_body_by_body_gradient_equals_joint_autograd():
+    from x1nbv.fisher.jacobian import body_poses
+    from x1nbv.reg.register import loss_and_gradient, multibody_image
+
+    vol, lab = phantom(True, blur=1.0)
+    dec = decompose(vol, lab, explicit_body_plan({"b2": [2], "b3": [3]}, static_labels=[1]))
+    intr = small_detector(32, 128.0)
+    rt = torch.from_numpy(np.stack([carm_rt_inv(o, a, vol.center(), 600.0) for o, a in ((0, 0), (40, 0))])).to(DEV)
+    r = MultiBodyRenderer(dec, intr, device=DEV, dtype=f64, backend="torch", supersample=2)
+    base = torch.eye(4, dtype=f64, device=DEV).repeat(2, 1, 1)
+    base[1, :3, 3] = torch.tensor([1.0, -2.0, 0.5], dtype=f64)
+    with torch.no_grad():
+        y = r(rt, base) + 0.01 * torch.randn(2, 1, 32, 32, dtype=f64, device=DEV, generator=torch.Generator(device=DEV).manual_seed(0))
+        bg = r.render_background(rt)
+    loss = GMNCC(standardize=True)
+    xi = torch.tensor([[0.01, -0.02, 0.005, 0.5, -0.3, 0.2], [-0.01, 0.01, 0.02, -0.4, 0.6, 0.1]], dtype=f64, device=DEV)
+    v = xi.clone().requires_grad_(True)
+    Lj = 2.5 * (1 - loss(multibody_image(r, rt, v, base, bg), y)).sum()
+    (gj,) = torch.autograd.grad(Lj, v)
+    L, g = loss_and_gradient(r, rt, xi, base, bg, loss, y, 2.5)
+    assert abs(float(L - Lj)) < 1e-12
+    assert torch.allclose(g, gj, rtol=1e-9, atol=1e-12)
