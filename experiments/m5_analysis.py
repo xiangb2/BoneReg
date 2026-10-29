@@ -17,6 +17,11 @@ measurement condition and predictor (bounds computed at alpha = 1):
 Predictor choice (fixed before the calib run, DECISIONS): on the main condition (deepdrr), among
 predictors whose CV body coverage lies in [0.85, 0.99], the one with the smallest held-out median
 calibrated bound. Gate (brief M5): its CV coverage on held-out cases lies in [0.85, 0.99].
+Exploratory (added after the logged calib run, see DECISIONS; thresholds from first principles, not
+tuned): prior plausibility check. A body whose estimate lies more than sqrt(chi2_6(q)) prior sigmas
+from the prior mean (`prior_mahalanobis`, q = 0.99 and 0.999) is flagged and its registration is not
+certified. Reported: flagged correct bodies, flagged bodies with true mTRE > threshold, and the
+false-certification count with the check.
 Alpha, the CV and the gate use registrations with >= --min-views views (default 2): with one view the
 bounds are dominated by the prior (depth unobserved) and are almost always met, which would make the
 gate easy; one-view registrations are reported separately with the alpha fitted on >= 2 views.
@@ -129,6 +134,31 @@ def main() -> None:
                                                           "max": float(g.true_mtre.max()), "n": len(g)} for k, g in bc_all.groupby("n_views")}
         summary[cond]["gross_errors_gt_5mm"] = bc[bc.true_mtre > 5][["case", "view_set", "body_name", "volume_cm3", "true_mtre",
                                                                       "map_spectral_bound", "crb_white_bound"]].round(3).to_dict("records")
+    plaus = {}
+    for cond, bc_all in body.groupby("condition"):
+        bc = bc_all[bc_all.n_views >= args.min_views]
+        rc = reg[(reg.condition == cond) & (reg.n_views >= args.min_views)].copy()
+        mah = bc.groupby(["case", "view_set"]).prior_mahalanobis.max()
+        rc["max_mahalanobis"] = [float(mah.loc[(c, v)]) for c, v in zip(rc.case, rc.view_set)]
+        a = summary[cond]["map_spectral"]["alpha_cv_folds"]
+        fold_of = {c: i % args.folds for i, c in enumerate([c for c in case_order if c in set(bc.case)])}
+        rc["bound_cal"] = rc["map_spectral_case_bound"] * np.sqrt(rc.case.map(fold_of).map(lambda f: a[f]))
+        res = {}
+        for q in (0.99, 0.999):
+            thr = float(np.sqrt(stats.chi2.ppf(q, 6)))
+            flag = bc.prior_mahalanobis > thr
+            cert = (rc.bound_cal <= args.threshold_mm) & (rc.max_mahalanobis <= thr)
+            res[str(q)] = {"threshold_sigma": thr,
+                           "correct_bodies_flagged": int((flag & (bc.true_mtre <= args.threshold_mm)).sum()),
+                           "n_correct_bodies": int((bc.true_mtre <= args.threshold_mm).sum()),
+                           "failed_bodies_flagged": int((flag & (bc.true_mtre > args.threshold_mm)).sum()),
+                           "n_failed_bodies": int((bc.true_mtre > args.threshold_mm).sum()),
+                           "n_certified": int(cert.sum()),
+                           "n_false_certified": int((cert & (rc.true_case_max_mtre > args.threshold_mm)).sum())}
+        res["without_check"] = {"n_certified": int((rc.bound_cal <= args.threshold_mm).sum()),
+                                "n_false_certified": int(((rc.bound_cal <= args.threshold_mm) & (rc.true_case_max_mtre > args.threshold_mm)).sum())}
+        plaus[cond] = res
+    summary["exploratory_prior_plausibility_map_spectral"] = plaus
     main = summary.get(args.main_condition, {})
     lo, hi = args.coverage_range
     ok = {p: v for p, v in main.items() if p in PREDICTORS and lo <= v["cv_coverage"] <= hi}
