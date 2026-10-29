@@ -110,6 +110,7 @@ def main() -> None:
     ap.add_argument("--untracked-rounds", type=int, default=2)
     ap.add_argument("--n-starts", type=int, default=2)
     ap.add_argument("--select", choices=["data", "map"], default="data", help="registration start selection")
+    ap.add_argument("--coarse-prior", action="store_true", help="MAP in every registration stage")
     ap.add_argument("--sigma-rot-deg", type=float, default=5.0)
     ap.add_argument("--sigma-trans-mm", type=float, default=10.0)
     ap.add_argument("--n-targets", type=int, default=300)
@@ -128,7 +129,7 @@ def main() -> None:
         args.alpha = json.loads(Path(args.alpha_from).read_text(encoding="utf-8"))[args.alpha_condition]["map_spectral"]["alpha_all"]
     split = yaml.safe_load(Path("configs/splits/pengwin.yaml").read_text(encoding="utf-8"))
     cases = args.cases if args.cases else split[args.split][: args.n_cases]
-    reg_cfg = RegConfig(n_starts=args.n_starts, select=args.select)
+    reg_cfg = RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior)
     light = LightSimConfig(n0=1e4, spr=0.5, scatter_sigma_mm=50.0, detector_blur_px=0.5, electronic_sigma=2.0, noise=True,
                            gain=(0.5, 2.0), offset=(-1.0, 1.0), gamma=(0.9, 1.1))  # as M4/M5 light_noisy
     noise = RealisticNoise.from_summary(args.residuals, args.noise_amplitude) if args.noise_amplitude > 0 else None
