@@ -61,4 +61,4 @@ Takeaways: Triton is 5–10x faster than torch for forward and 2–100x for fwd+
 | 2026-10-28 | M4 DeepDRR geometry check `results/m4_deepdrr_geometry` (phantom + PENGWIN 002, 4 views) | Local RTX 5070 | 0.1 (dev runs) | 0.05 (18:53:40-18:56:27) | DeepDRR 0.4-1.5 s per 1436 px view (step 0.1 mm). |
 | 2026-10-28 | M4 gate attempt 1 (commit 27a2406; stopped after 1 case, see DECISIONS) | Local RTX 5070 | 3.0 | 0.3 (stopped) | Output kept in `cache/stopped_runs/`, not reported. |
 | 2026-10-28 | M4 gate `results/m4_registration` (revised registration; 20 calib cases; 4 conditions at s = 1 + DeepDRR capture ladder of 6 init scales) | Local RTX 5070 | 3.5 (dev check `cache/pilot/m4_p7`: 25-60 s per registration, 9 per case, K up to 6) | | |
-| 2026-10-28 | M4 ablation `results/m4_registration_nosearch` (same cases and DeepDRR measurements, capture ladder without the translation search) | Local RTX 5070 | 1.0 (about 20-25 s per registration without search) | | |
+| 2026-10-28 | M4 ablation `results/m4_registration_nosearch` | Local RTX 5070 | 1.0 | not run | Replaced by the start-subset analysis of the gate's own registrations (`experiments/m4_analysis.py`, CPU). |
