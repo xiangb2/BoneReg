@@ -287,6 +287,10 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
         extra.update({"bound_local": b["bound"], "case_bound_local": b["case_bound"]})
     certified = b["case_bound"] <= cfg.threshold_mm and plausible and not flagged
     true = [float(pose_tre(T[k], ctx.T_gt[k], ctx.targets_ref[k]).mean()) for k in range(K)]
+    # sequential stability: how far each body moved when the newest view was added (mean TRE between the
+    # previous shot's estimate, the warm start, and this one), and the estimate itself
+    extra["shift_from_previous"] = [float(pose_tre(T[k], T_warm[k].to(T), ctx.targets_ref[k]).mean()) for k in range(K)]
+    extra["poses"] = T.cpu().numpy().round(6).tolist()
     # depth sanity: largest translation uncertainty of each body vs the first view's ray through it
     src = rt[0, :3, 3]
     weak = []
