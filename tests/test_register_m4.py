@@ -228,3 +228,32 @@ def test_body_hop_moves_a_body_out_of_a_wrong_basin():
     T2, info = body_hop(r, intr, rt, pyr, T, GMNCC(standardize=True), cfg, prior, 1e-3, qd)
     assert [a["body"] for a in info["accepted"]] == [1]
     assert float(pose_tre(T2[1], I[1], qd[1]).mean()) < 1.0
+
+
+def test_temper_scales_the_estimator_temperature():
+    import math
+
+    from x1nbv.reg.prior import PosePrior
+
+    vol, dec, intr, rt, q = _scene()
+    rt = rt.to(DEV)
+    piv = torch.from_numpy(dec.pivots())
+    I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(2, 1, 1)
+    r = MultiBodyRenderer(dec, intr.resized(32), device=DEV, backend=BACKEND, supersample=2)
+    r64 = MultiBodyRenderer(dec, intr.resized(32), device=DEV, dtype=torch.float64, backend="torch", supersample=2)
+    pyr = {}
+    with torch.no_grad():
+        for s in (16, 32):
+            r.set_intrinsics(intr.resized(s))
+            x = r(rt, I).double()  # with noise: a zero residual has no temperature
+            pyr[s] = x + 0.02 * x.std() * torch.randn(x.shape, generator=torch.Generator(device=DEV).manual_seed(s), dtype=x.dtype, device=DEV)
+    prior = PosePrior(I.clone(), piv.to(DEV), math.radians(5), 10.0)
+    qd = [x.to(DEV) for x in q]
+    out = {}
+    for kappa in (1.0, 4.0):
+        cfg = RegConfig(scales=(16, 32), n_starts=2, search_cycles=1, search_half_mm=4.0, search_step_mm=2.0, select="map_polished",
+                        coarse_prior=True, temper=kappa)
+        _, info = register(r, intr, rt, pyr, I, GMNCC(standardize=True), cfg, qd, r_polish=r64, prior=prior)
+        out[kappa] = info["polish"]
+        assert info["polish"]["temper"] == kappa and abs(info["polish"]["tau"] - kappa * info["polish"]["tau_est"]) < 1e-12 * info["polish"]["tau"]
+        assert all(st["prior_weight"] > 0 for u in info["starts"] for st in u["stages"] if "search" not in st)

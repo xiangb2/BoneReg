@@ -116,6 +116,7 @@ def main() -> None:
     ap.add_argument("--select", choices=["data", "map", "map_polished"], default="data", help="registration start selection")
     ap.add_argument("--coarse-prior", action="store_true", help="MAP in every registration stage")
     ap.add_argument("--body-hop", action="store_true", help="per-body global MAP search after the starts")
+    ap.add_argument("--temper", type=float, default=1.0, help="estimator temperature factor (calibrated Gibbs posterior)")
     ap.add_argument("--sigma-rot-deg", type=float, default=5.0)
     ap.add_argument("--sigma-trans-mm", type=float, default=10.0)
     ap.add_argument("--n-targets", type=int, default=300)
@@ -128,7 +129,7 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
     torch.cuda.set_per_process_memory_fraction(args.gpu_mem_fraction)
-    reg_cfg = RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop)
+    reg_cfg = RegConfig(n_starts=args.n_starts, select=args.select, coarse_prior=args.coarse_prior, body_hop=args.body_hop, temper=args.temper)
     sizes = list(reg_cfg.scales)
     m5 = pd.read_csv(args.alpha_source)
     alphas = {s: loso_alpha(m5, s) for s in args.subjects}

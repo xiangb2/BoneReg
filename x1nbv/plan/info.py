@@ -59,6 +59,7 @@ class PosteriorState:
     targets: list[torch.Tensor]  # per body (M_k, 3) at the estimate
     pivots: torch.Tensor  # (K, 3) at the estimate
     residual: ResidualModel | None = None
+    temper: float = 1.0  # tau = temper x the residual tau (tempered estimator, x1nbv.reg.register)
 
     @property
     def K(self) -> int:
@@ -97,6 +98,7 @@ def posterior_state(
     targets_ref: list[torch.Tensor],
     cam_prior=None,
     unregistered: list[int] | None = None,
+    temper: float = 1.0,
 ) -> PosteriorState:
     """x, y: (V, H, W) renders at the estimate and measurements at the working resolution; rt_inv the
     (estimated) cameras. With `cam_prior` (x1nbv.reg.camera.CameraPrior) the state includes each view's
@@ -129,7 +131,7 @@ def posterior_state(
     q_now = [apply(T[k], targets_ref[k].to(T)) for k in range(T.shape[0])]
     c_now = current_pivots(r32, T)
     M = torch.stack([tre_metric(q_now[k], c_now[k]) for k in range(T.shape[0])])
-    return PosteriorState(H / tau + P, H, Vs, P, tau, alpha, float(res.rel_var.mean()), M, q_now, c_now, res)
+    return PosteriorState(H / tau + P, H, Vs, P, tau, alpha, float(res.rel_var.mean()), M, q_now, c_now, res, temper)
 
 
 def candidate_hessians(
@@ -170,7 +172,7 @@ def predicted_covariances(state: PosteriorState, Hv: torch.Tensor) -> torch.Tens
         Hp[:, :nb, :nb] = Hv
         Hv = Hp
     G = state.G[None] + Hv / tau
-    Vinfo = (state.V[None] + tau * Hv) / tau**2
+    Vinfo = (state.V[None] + (tau / state.temper) * Hv) / tau**2  # the new view's score covariance: residual tau x H_v
     return sandwich_alpha(G, Vinfo, state.P[None].expand_as(G), state.alpha)
 
 

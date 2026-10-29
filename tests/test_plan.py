@@ -204,3 +204,26 @@ def test_unregistered_body_keeps_the_prior():
     assert float(S[:6, 6:].abs().max()) < 1e-12  # no coupling left
     st0 = posterior_state(r, x, y, rt, I, GMNCC(standardize=True), prior, 1e-4, 2.0, q)
     assert float(torch.trace(st0.body_covariance()[6:, 6:])) < 1e-2 * float(torch.trace(S[6:, 6:]))
+
+
+def test_tempered_state_with_matching_alpha_is_the_tempered_posterior():
+    """Estimator temperature tau = temper x tau_est, actual score covariance V = tau_est H, alpha = temper:
+    the sandwich is the tempered posterior (H / tau + P)^-1, now and after any candidate view."""
+    g = torch.Generator().manual_seed(3)
+    p, kappa, tau_est = 12, 4.0, 0.3
+    A = torch.randn(p, p, generator=g, dtype=f64)
+    H = A @ A.T / p
+    P = torch.diag(torch.rand(p, generator=g, dtype=f64) * 0.1 + 0.01)
+    tau = kappa * tau_est
+    q = [torch.randn(50, 3, generator=g, dtype=f64) * 20 for _ in range(2)]
+    c = torch.stack([x.mean(0) for x in q])
+    from x1nbv.fisher.tre import tre_metric
+
+    M = torch.stack([tre_metric(q[k], c[k]) for k in range(2)])
+    st = PosteriorState(H / tau + P, H, tau_est * H, P, tau, kappa, 0.01, M, q, c, None, kappa)
+    assert torch.allclose(st.covariance(), torch.linalg.inv(H / tau + P), rtol=1e-10, atol=1e-12)
+    B = torch.randn(3, p, p, generator=g, dtype=f64)
+    Hv = B @ B.transpose(1, 2) / p
+    S = predicted_covariances(st, Hv)
+    for n in range(3):
+        assert torch.allclose(S[n], torch.linalg.inv((H + Hv[n]) / tau + P), rtol=1e-9, atol=1e-12)

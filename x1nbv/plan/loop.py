@@ -171,24 +171,28 @@ def start_diagnostics(info: dict, prior, targets_ref: list[torch.Tensor]) -> dic
                 "hop_accepted": info["hop"]["accepted"], "hop_seconds": info["hop"]["seconds"]} if info.get("hop") else {})}
 
 
-def ambiguous_bodies(diag: dict, tau: float, alpha: float, min_mm: float, nats: float) -> tuple[list[bool], list[float]]:
+def ambiguous_bodies(diag: dict, tau_est: float, alpha: float, min_mm: float, nats: float,
+                     tau_used: float | None = None) -> tuple[list[bool], list[float]]:
     """Per body: is there a polished start (or a per-body global-search alternative, `hop_alts`) whose
-    optimum of this body is >= min_mm (mean TRE) from the selected one with a tempered MAP objective
-    within `nats` of the best? Tempered objective = data
-    loss / (alpha tau) + prior (the calibrated Gibbs posterior: alpha scales the data term's
-    variance), so exp(-difference) is the ratio of the two optima's posterior densities. Returns the
-    flags and, per body, the smallest tempered difference over distant optima (inf if none)."""
+    optimum of this body is >= min_mm (mean TRE) from the selected one with a calibrated objective
+    within `nats` of the best? Calibrated objective = data loss / (alpha tau_est) + prior: the Gibbs
+    posterior whose data term has the calibrated score covariance alpha V (V = tau_est H in the efficient
+    case), so exp(-difference) is the ratio of the two optima's posterior densities. tau_used = the
+    estimator's (tempered) temperature with which the polished objectives (data / tau_used + prior) were
+    computed (default tau_est). Returns the flags and, per body, the smallest difference over distant
+    optima (inf if none)."""
     O, D, dist = diag.get("polished_objectives"), diag.get("polished_data_loss"), diag.get("polished_dist")
     if O is None or D is None or dist is None:
         return [], []
+    tu = tau_est if tau_used is None else tau_used
     b = int(diag["best_start"])
     K = len(dist[0])
-    pri = [O[j] - D[j] / tau for j in range(len(O))]
-    dt = [(D[j] - D[b]) / (alpha * tau) + (pri[j] - pri[b]) for j in range(len(O))]
+    pri = [O[j] - D[j] / tu for j in range(len(O))]
+    dt = [(D[j] - D[b]) / (alpha * tau_est) + (pri[j] - pri[b]) for j in range(len(O))]
     gap = [min([dt[j] for j in range(len(O)) if j != b and dist[j][k] >= min_mm], default=float("inf")) for k in range(K)]
     for k, d_data, d_prior, d_mm in diag.get("hop_alts", []):  # alternatives of the per-body global search
         if d_mm >= min_mm:
-            gap[k] = min(gap[k], d_data / (alpha * tau) + d_prior)
+            gap[k] = min(gap[k], d_data / (alpha * tau_est) + d_prior)
     return [g < nats for g in gap], gap
 
 
@@ -247,23 +251,25 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     t_reg = time.perf_counter() - t0
     extra.update(start_diagnostics(info, ctx.prior, ctx.targets_ref))
     t0 = time.perf_counter()
-    tau = info["polish"]["tau"]
+    tau = info["polish"]["tau"]  # the estimator's (tempered) temperature
+    temper = float(info["polish"].get("temper", 1.0))
+    tau_est = tau / temper  # the residual's own: the calibrated posterior's temperature is alpha x tau_est
     with torch.no_grad():
         x = ctx.r64(rt, T)[:, 0]
     y = pyr[sizes[-1]][:, 0]
     maha = ctx.prior.mahalanobis(T).tolist()
     plausible = max(maha) <= cfg.maha_threshold
-    amb, gap = ambiguous_bodies(extra, tau, cfg.alpha, cfg.ambiguity_mm, cfg.ambiguity_nats)
+    amb, gap = ambiguous_bodies(extra, tau_est, cfg.alpha, cfg.ambiguity_mm, cfg.ambiguity_nats, tau_used=tau)
     flagged = [k for k in range(K) if maha[k] > cfg.maha_threshold or (amb and amb[k])]
     extra.update({"ambiguous": amb, "ambiguity_gap": gap, "flagged": flagged})
     cam = None if cfg.tracked else ctx.cam_prior
     state = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref, cam_prior=cam,
-                            unregistered=flagged if cfg.flag_unregistered else None)
+                            unregistered=flagged if cfg.flag_unregistered else None, temper=temper)
     Sig = state.body_covariance()
     gen = torch.Generator().manual_seed(_path_seed(cfg.mc_seed, key))
     b = tre_bounds(Sig, state.targets, state.pivots, n_mc=cfg.n_mc, generator=gen)
     if cfg.flag_unregistered and flagged:  # also the local bounds (no flags), for the predictor's own coverage
-        st0 = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref, cam_prior=cam)
+        st0 = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref, cam_prior=cam, temper=temper)
         b0 = tre_bounds(st0.body_covariance(), st0.targets, st0.pivots, n_mc=cfg.n_mc,
                         generator=torch.Generator().manual_seed(_path_seed(cfg.mc_seed, key)))
         extra.update({"bound_local": b0["bound"], "case_bound_local": b0["case_bound"]})
@@ -282,7 +288,7 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     t_post = time.perf_counter() - t0
     row = {"shot": len(key), "view": key[-1], "views": [list(v) if isinstance(v, tuple) else v for v in key], "true_mtre": true, "true_max": max(true),
            "bound": b["bound"], "case_bound": b["case_bound"], "pred_rms": b["rms_tre"], "maha": maha,
-           "plausible": plausible, "certified": certified, "tau": tau, "rel_var": state.rel_var,
+           "plausible": plausible, "certified": certified, "tau": tau, "tau_est": tau_est, "rel_var": state.rel_var,
            "pred_rms_max": max(b["rms_tre"]), "weak_dir_angle_to_first_ray_deg": weak,
            "reg_seconds": t_reg, "post_seconds": t_post, **extra}
     torch.cuda.empty_cache()

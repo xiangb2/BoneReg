@@ -280,6 +280,7 @@ class RegConfig:
     # "map_polished" (polish every start with a common tau, keep the lowest polished MAP objective)
     coarse_prior: bool = False  # MAP in every stage (search and Adam): data + tau_s * prior, tau_s re-estimated per stage
     body_hop: bool = False  # after the starts: per-body global MAP translation search with local refinement (`body_hop`)
+    temper: float = 1.0  # estimator temperature = temper x the residual tau (calibrated Gibbs posterior; see `register`)
     hop_scale: int = 64  # resolution of the per-body grid search
     hop_top: int = 2  # alternatives refined per body
     hop_min_sep_mm: float = 7.5  # alternatives at least this far from the current pose and from each other
@@ -528,7 +529,7 @@ def body_hop(
     def explore(k: int, T: torch.Tensor, O_cur: float, D_cur: float, P_cur: float) -> tuple[list[dict], tuple | None]:
         """Refined alternatives of body k (others at T) and the best improving one (O, D, P, T1) or None."""
         r.set_intrinsics(intr_full.resized(sh))
-        tau_h = loss_temperature(r, rt_inv, T, y_h, loss)
+        tau_h = cfg.temper * loss_temperature(r, rt_inv, T, y_h, loss)
         chunk = max(16, int(cfg.search_chunk * (s0 / sh) ** 2))  # search_chunk is sized for the coarsest scale
         vals = translation_values(r, rt_inv, y_h, loss, T, k, bg_h, offs, chunk, prior, tau_h)
         far = offs.norm(dim=1) >= cfg.hop_min_sep_mm
@@ -659,7 +660,12 @@ def register(
     data-only unless cfg.coarse_prior (then every search and Adam stage minimizes data + tau_s x prior,
     tau_s estimated from the residual at the stage's start); the translation search skips directions
     the views do not observe (`observed_axes`). cfg.select = "map" picks the start with the lowest
-    MAP objective (data loss / tau + prior) instead of the lowest data loss.
+    MAP objective (data loss / tau + prior) instead of the lowest data loss. cfg.temper multiplies
+    every tau estimated from the residual (the loss temperature of a MAP stage, the selection, the
+    polish): the estimator is then the mode of the tempered (calibrated) Gibbs posterior
+    exp(-sum_v L_v / (temper tau) - prior) (Syring & Martin 2019), whose prior holds weakly informed
+    bodies against noise-induced optima; temper = 1 is the plain MAP of M5/M6. info["polish"] reports
+    the tempered tau ("tau"), the residual's own ("tau_est") and the factor.
 
     Args:
         r: float32 renderer (Triton); its resolution is switched to each scale.
@@ -717,7 +723,7 @@ def register(
         for cyc in range(cfg.search_cycles if use_search else 1):
             r.set_intrinsics(intr_full.resized(s0))
             y0 = pyramid[s0].to(dev, r.dtype)
-            pw = stage_tau(T, y0) if use_cp else 0.0
+            pw = cfg.temper * stage_tau(T, y0) if use_cp else 0.0
             if use_search:
                 t0 = time.perf_counter()
                 with torch.no_grad():
@@ -734,7 +740,7 @@ def register(
         for s in cfg.scales[1:]:
             r.set_intrinsics(intr_full.resized(s))
             ys = pyramid[s].to(dev, r.dtype)
-            pw = stage_tau(T, ys) if use_cp else 0.0
+            pw = cfg.temper * stage_tau(T, ys) if use_cp else 0.0
             T, info = adam_stage(r, rt_inv, ys, loss, T, cfg, bgs[s], lr_scale=s0 / s, prior=prior, prior_weight=pw)
             stages.append({"scale": s, **info})
         runs.append({"T": T, "loss": stages[-1]["data_loss"], "stages": stages, "search": use_search})
@@ -750,7 +756,7 @@ def register(
         with torch.no_grad():
             xb = r(rt_inv, Tb)
         terms_b = data_terms(flat(jacobian_fd(r, rt_inv, Tb)), xb[:, 0], residual_model(xb[:, 0], pyramid[fine].to(dev)[:, 0]), loss)
-        tau_sel = estimate_tau(terms_b.H, terms_b.V["spectral"])
+        tau_sel = cfg.temper * estimate_tau(terms_b.H, terms_b.V["spectral"])
         pr = prior.to(dev)
         objs = [float(u["loss"]) / tau_sel + float(pr.neg_log(u["T"])) for u in runs]
         sel = {"best_start_data": best, "select_tau": tau_sel, "start_objectives": objs}
@@ -785,10 +791,11 @@ def register(
 
             res = residual_model(x[:, 0], pyramid[fine].to(dev)[:, 0])
             terms = data_terms(J, x[:, 0], res, loss)
-            tau = estimate_tau(terms.H, terms.V["spectral"]) if tau_fixed is None else tau_fixed
+            tau = cfg.temper * estimate_tau(terms.H, terms.V["spectral"]) if tau_fixed is None else tau_fixed
             P = prior_hessian(prior, r, T0p)
             metric = terms.H / tau + P
-            map_info = {"tau": tau, "rel_var": res.rel_var.tolist(), "kappa": res.kappa.tolist()}
+            map_info = {"tau": tau, "tau_est": tau / cfg.temper, "temper": cfg.temper, "rel_var": res.rel_var.tolist(),
+                        "kappa": res.kappa.tolist()}
         # the metric only sets the convergence rate; a tiny ridge keeps it invertible when a body
         # has no signal (e.g. it left the detector), which then simply does not move
         metric = metric + 1e-6 * torch.diagonal(metric).mean() * torch.eye(metric.shape[0], dtype=f64, device=dev)
