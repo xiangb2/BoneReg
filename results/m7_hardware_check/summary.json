@@ -1,0 +1,38 @@
+{
+  "a": "results/m7_main",
+  "b": "results/m7_hwcheck_parts/pengwin031",
+  "gpus": [
+    "NVIDIA GeForce RTX 5070",
+    "NVIDIA GeForce RTX 5090"
+  ],
+  "cases": [
+    "pengwin031"
+  ],
+  "n_shots": 83,
+  "n_trajectories": 14,
+  "same_views_fraction_by_shot": {
+    "1": 1.0,
+    "2": 1.0,
+    "3": 0.9285714285714286,
+    "4": 0.9285714285714286,
+    "5": 0.9285714285714286,
+    "6": 0.7692307692307693
+  },
+  "same_path_fraction": 0.7857142857142857,
+  "abs_diff_true_max_mm": {
+    "median": 0.01033529757243079,
+    "p95": 2.5799033692932234,
+    "max": 17.65245045736834
+  },
+  "abs_diff_true_max_same_views_mm": {
+    "median": 0.008570316896054031,
+    "max": 16.879516255429397
+  },
+  "same_certification_fraction": 0.9759036144578314,
+  "same_shots_to_true_t2.0": 1.0,
+  "same_shots_to_cert_t2.0": 0.9285714285714286,
+  "mean_shots_to_true_t2.0": {
+    "a": 3.357142857142857,
+    "b": 3.357142857142857
+  }
+}

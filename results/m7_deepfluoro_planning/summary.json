@@ -1,0 +1,54 @@
+{
+  "n_cases": 20,
+  "loso_alpha": {
+    "1": 9.39197148263975,
+    "2": 9.39197148263975,
+    "4": 9.39197148263975,
+    "5": 3.7588983114134877,
+    "6": 3.9797544892161096
+  },
+  "per_policy": {
+    "aopt": {
+      "mean_shots_to_certified": 2.2,
+      "mean_shots_to_true_below": 1.4,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "dopt": {
+      "mean_shots_to_certified": 2.55,
+      "mean_shots_to_true_below": 1.4,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "gradient": {
+      "mean_shots_to_certified": 2.55,
+      "mean_shots_to_true_below": 1.4,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "max_angle": {
+      "mean_shots_to_certified": 3.0,
+      "mean_shots_to_true_below": 1.55,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "minimax": {
+      "mean_shots_to_certified": 2.2,
+      "mean_shots_to_true_below": 1.4,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "polypose": {
+      "mean_shots_to_certified": 4.4,
+      "mean_shots_to_true_below": 2.55,
+      "certified_within_budget": 0.4,
+      "false_certified_shots": 0
+    },
+    "random": {
+      "mean_shots_to_certified": 4.316666666666667,
+      "mean_shots_to_true_below": 1.7666666666666668,
+      "certified_within_budget": 0.65,
+      "false_certified_shots": 0
+    }
+  }
+}

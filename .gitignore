@@ -41,3 +41,6 @@ results/**/*.pdf
 results/**/*.gif
 figures/**
 !figures/.gitkeep
+
+# Per-machine parts of merged M7 studies (the merged folders are committed; their meta.json lists every part)
+results/*_parts/

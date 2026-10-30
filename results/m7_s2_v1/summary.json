@@ -1,0 +1,37 @@
+{
+  "n_cases": 15,
+  "n_trajectories": 105,
+  "per_policy": {
+    "aopt": {
+      "mean_shots_to_certified": 5.066666666666666,
+      "mean_shots_to_true_below": 4.933333333333334,
+      "certified_within_budget": 0.6666666666666666,
+      "false_certified_shots": 8
+    },
+    "fixed": {
+      "mean_shots_to_certified": 6.4,
+      "mean_shots_to_true_below": 5.4,
+      "certified_within_budget": 0.2,
+      "false_certified_shots": 2
+    },
+    "max_angle": {
+      "mean_shots_to_certified": 6.266666666666667,
+      "mean_shots_to_true_below": 6.4,
+      "certified_within_budget": 0.26666666666666666,
+      "false_certified_shots": 3
+    },
+    "minimax": {
+      "mean_shots_to_certified": 5.533333333333333,
+      "mean_shots_to_true_below": 5.0,
+      "certified_within_budget": 0.5333333333333333,
+      "false_certified_shots": 2
+    },
+    "random": {
+      "mean_shots_to_certified": 6.088888888888889,
+      "mean_shots_to_true_below": 5.311111111111112,
+      "certified_within_budget": 0.4,
+      "false_certified_shots": 8
+    }
+  },
+  "n_parts": 15
+}

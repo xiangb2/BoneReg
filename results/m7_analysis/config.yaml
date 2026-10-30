@@ -1,0 +1,14 @@
+runs:
+- results/m7_s1
+- results/m7_s2
+- results/m7_s3
+- results/m7_deepfluoro_planning
+- results/m7_s2_v1
+out: results/m7_analysis
+thresholds:
+- 2.0
+- 1.0
+- 3.0
+reference: minimax
+n_boot: 10000
+seed: 0

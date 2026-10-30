@@ -1,0 +1,259 @@
+subject01: 109 views, v0 107, LOSO alpha 9.392
+  subject01_d0 minimax seed 0: cert at 2, true max per shot [1.09, 0.85, 0.41, 0.35, 0.29], bound [10.94, 1.49, 0.82, 0.66, 0.65] (112 s)
+  subject01_d0 aopt seed 0: cert at 2, true max per shot [1.09, 0.85, 0.41, 0.31, 0.33], bound [10.94, 1.49, 0.82, 0.67, 0.64] (51 s)
+  subject01_d0 dopt seed 0: cert at 3, true max per shot [1.09, 1.22, 0.4, 0.43, 0.48], bound [10.94, 2.33, 0.96, 0.8, 0.71] (94 s)
+  subject01_d0 max_angle seed 0: cert at 3, true max per shot [1.09, 0.85, 0.59, 0.29, 0.27], bound [10.94, 3.66, 1.52, 1.07, 1.0] (97 s)
+  subject01_d0 gradient seed 0: cert at 3, true max per shot [1.09, 0.85, 0.43, 0.42, 0.38], bound [10.94, 3.66, 1.72, 0.97, 0.83] (71 s)
+  subject01_d0 random seed 0: cert at 4, true max per shot [1.09, 1.3, 1.24, 1.08, 0.74], bound [10.94, 2.88, 2.69, 1.7, 1.29] (89 s)
+  subject01_d0 random seed 1: cert at 3, true max per shot [1.09, 0.88, 0.69, 0.49, 0.58], bound [10.94, 4.66, 1.67, 1.5, 1.46] (98 s)
+  subject01_d0 random seed 2: cert at 5, true max per shot [1.09, 1.63, 1.05, 0.99, 0.7], bound [10.94, 5.32, 2.59, 2.71, 1.76] (98 s)
+  subject01_d0 polypose seed 0: cert at 2, true max per shot [0.92, 0.65], bound [8.58, 1.65] (35 s)
+subject01_d0: 32 registrations, 10 reused, 12.4 min
+  subject01_d1 minimax seed 0: cert at 2, true max per shot [32.92, 0.85, 0.41, 0.35, 0.29], bound [13.0, 1.5, 0.82, 0.66, 0.65] (104 s)
+  subject01_d1 aopt seed 0: cert at 2, true max per shot [32.92, 0.85, 0.41, 0.31, 0.33], bound [13.0, 1.5, 0.82, 0.67, 0.64] (49 s)
+  subject01_d1 dopt seed 0: cert at 2, true max per shot [32.92, 0.85, 0.41, 0.4, 0.33], bound [13.0, 1.5, 0.82, 0.71, 0.63] (57 s)
+  subject01_d1 max_angle seed 0: cert at 3, true max per shot [32.92, 0.84, 0.61, 0.29, 0.28], bound [13.0, 3.66, 1.52, 1.07, 1.0] (101 s)
+  subject01_d1 gradient seed 0: cert at 2, true max per shot [32.92, 0.92, 0.42, 0.42, 0.38], bound [13.0, 1.98, 1.75, 0.97, 0.83] (93 s)
+  subject01_d1 random seed 0: cert at 4, true max per shot [32.92, 36.59, 1.75, 0.79, 0.84], bound [13.0, 8.77, 3.33, 1.82, 1.71] (98 s)
+  subject01_d1 random seed 1: cert at 5, true max per shot [32.92, 0.76, 0.68, 1.11, 0.69], bound [13.0, 8.34, 3.66, 2.72, 1.23] (88 s)
+  subject01_d1 random seed 2: cert at 6, true max per shot [32.92, 0.89, 0.75, 0.41, 0.39], bound [13.0, 3.95, 3.55, 2.85, 2.32] (93 s)
+  subject01_d1 polypose seed 0: cert at 2, true max per shot [0.99, 0.65], bound [8.48, 1.65] (35 s)
+subject01_d1: 31 registrations, 11 reused, 12.0 min
+  subject01_d2 minimax seed 0: cert at 2, true max per shot [3.16, 0.87, 0.41, 0.35, 0.29], bound [10.92, 1.5, 0.82, 0.66, 0.65] (108 s)
+  subject01_d2 aopt seed 0: cert at 2, true max per shot [3.16, 0.87, 0.41, 0.31, 0.33], bound [10.92, 1.5, 0.82, 0.67, 0.64] (52 s)
+  subject01_d2 dopt seed 0: cert at 3, true max per shot [3.16, 1.19, 0.39, 0.43, 0.47], bound [10.92, 2.33, 0.96, 0.8, 0.71] (107 s)
+  subject01_d2 max_angle seed 0: cert at 3, true max per shot [3.16, 0.73, 0.63, 0.29, 0.29], bound [10.92, 3.66, 1.52, 1.07, 1.0] (93 s)
+  subject01_d2 gradient seed 0: cert at 3, true max per shot [3.16, 0.73, 0.42, 0.42, 0.38], bound [10.92, 3.66, 1.72, 0.98, 0.83] (72 s)
+  subject01_d2 random seed 0: cert at 4, true max per shot [3.16, 1.54, 0.89, 0.73, 0.68], bound [10.92, 4.01, 2.0, 1.48, 1.14] (86 s)
+  subject01_d2 random seed 1: cert at 4, true max per shot [3.16, 1.54, 1.5, 1.55, 1.64], bound [10.92, 4.01, 3.64, 1.8, 1.7] (79 s)
+  subject01_d2 random seed 2: cert at 5, true max per shot [3.16, 1.08, 0.94, 1.28, 0.57], bound [10.92, 7.06, 6.64, 5.64, 1.5] (99 s)
+  subject01_d2 polypose seed 0: cert at 2, true max per shot [1.34, 0.68], bound [8.46, 1.65] (33 s)
+subject01_d2: 31 registrations, 11 reused, 12.1 min
+  subject01_d3 minimax seed 0: cert at 2, true max per shot [8.12, 0.85, 0.41, 0.35, 0.29], bound [7.94, 1.49, 0.82, 0.66, 0.65] (105 s)
+  subject01_d3 aopt seed 0: cert at 2, true max per shot [8.12, 0.85, 0.41, 0.31, 0.32], bound [7.94, 1.49, 0.82, 0.67, 0.64] (51 s)
+  subject01_d3 dopt seed 0: cert at 2, true max per shot [8.12, 0.85, 0.41, 0.4, 0.32], bound [7.94, 1.49, 0.82, 0.71, 0.63] (55 s)
+  subject01_d3 max_angle seed 0: cert at 3, true max per shot [8.12, 0.82, 0.6, 0.29, 0.27], bound [7.94, 3.67, 1.52, 1.07, 1.0] (102 s)
+  subject01_d3 gradient seed 0: cert at 3, true max per shot [8.12, 0.82, 0.43, 0.42, 0.38], bound [7.94, 3.67, 1.72, 0.97, 0.83] (74 s)
+  subject01_d3 random seed 0: cert at 6, true max per shot [8.12, 0.66, 0.57, 0.34, 0.36], bound [7.94, 11.65, 5.58, 2.85, 2.62] (89 s)
+  subject01_d3 random seed 1: cert at 4, true max per shot [8.12, 4.47, 0.78, 0.59, 0.28], bound [7.94, 10.97, 2.11, 1.29, 0.86] (95 s)
+  subject01_d3 random seed 2: cert at 5, true max per shot [8.12, 0.75, 0.42, 0.56, 0.71], bound [7.94, 3.14, 2.47, 2.13, 1.57] (93 s)
+  subject01_d3 polypose seed 0: cert at 2, true max per shot [0.92, 0.65], bound [8.59, 1.65] (35 s)
+subject01_d3: 30 registrations, 12 reused, 11.7 min
+subject02: 104 views, v0 57, LOSO alpha 9.392
+  subject02_d0 minimax seed 0: cert at 2, true max per shot [1.4, 0.36, 0.36, 0.33, 0.33], bound [9.92, 1.91, 1.32, 1.06, 0.93] (117 s)
+  subject02_d0 aopt seed 0: cert at 2, true max per shot [1.4, 0.33, 0.36, 0.33, 0.33], bound [9.92, 1.93, 1.56, 1.05, 0.95] (105 s)
+  subject02_d0 dopt seed 0: cert at 2, true max per shot [1.4, 0.36, 0.41, 0.84, 0.86], bound [9.92, 1.91, 1.65, 1.33, 1.16] (87 s)
+  subject02_d0 max_angle seed 0: cert at 2, true max per shot [1.4, 0.33, 0.33, 0.34, 0.33], bound [9.92, 1.93, 1.32, 1.29, 1.31] (73 s)
+  subject02_d0 gradient seed 0: cert at 3, true max per shot [1.4, 0.55, 0.36, 0.32, 0.34], bound [9.92, 2.06, 1.62, 1.26, 0.97] (91 s)
+  subject02_d0 random seed 0: cert at 5, true max per shot [1.4, 0.6, 0.99, 0.61, 1.15], bound [9.92, 2.37, 2.46, 2.33, 1.69] (100 s)
+  subject02_d0 random seed 1: cert at 6, true max per shot [1.4, 0.85, 0.37, 0.5, 0.39], bound [9.92, 7.96, 5.96, 3.43, 3.59] (94 s)
+  subject02_d0 random seed 2: cert at 6, true max per shot [1.4, 1.12, 0.3, 0.31, 0.44], bound [9.92, 5.83, 5.58, 5.62, 4.97] (97 s)
+  subject02_d0 polypose seed 0: cert at 6, true max per shot [8.33, 0.87], bound [22.97, 12.28] (33 s)
+subject02_d0: 33 registrations, 9 reused, 13.3 min
+  subject02_d1 minimax seed 0: cert at 2, true max per shot [1.23, 0.33, 0.33, 0.33, 0.33], bound [9.8, 1.93, 1.32, 1.05, 0.93] (122 s)
+  subject02_d1 aopt seed 0: cert at 2, true max per shot [1.23, 0.33, 0.33, 0.33, 0.33], bound [9.8, 1.93, 1.56, 1.05, 0.95] (94 s)
+  subject02_d1 dopt seed 0: cert at 2, true max per shot [1.23, 0.36, 0.39, 0.82, 0.84], bound [9.8, 1.91, 1.64, 1.33, 1.16] (101 s)
+  subject02_d1 max_angle seed 0: cert at 2, true max per shot [1.23, 0.33, 0.33, 0.34, 0.33], bound [9.8, 1.93, 1.32, 1.29, 1.31] (58 s)
+  subject02_d1 gradient seed 0: cert at 3, true max per shot [1.23, 0.52, 0.36, 0.32, 0.34], bound [9.8, 2.06, 1.62, 1.26, 0.97] (93 s)
+  subject02_d1 random seed 0: cert at 6, true max per shot [1.23, 0.52, 0.46, 0.37, 0.36], bound [9.8, 10.07, 5.72, 5.63, 5.83] (113 s)
+  subject02_d1 random seed 1: cert at 6, true max per shot [1.23, 0.47, 0.67, 0.69, 1.05], bound [9.8, 10.52, 5.78, 5.6, 4.48] (97 s)
+  subject02_d1 random seed 2: cert at 6, true max per shot [1.23, 1.38, 0.51, 1.23, 1.53], bound [9.8, 9.75, 9.47, 7.66, 5.7] (104 s)
+  subject02_d1 polypose seed 0: cert at 6, true max per shot [15.28, 1.07], bound [23.01, 12.27] (35 s)
+subject02_d1: 32 registrations, 10 reused, 13.6 min
+  subject02_d2 minimax seed 0: cert at 2, true max per shot [9.32, 0.33, 0.33, 0.33, 0.33], bound [18.37, 1.93, 1.32, 1.05, 0.93] (130 s)
+  subject02_d2 aopt seed 0: cert at 2, true max per shot [9.32, 0.33, 0.36, 0.33, 0.33], bound [18.37, 1.93, 1.56, 1.05, 0.95] (84 s)
+  subject02_d2 dopt seed 0: cert at 3, true max per shot [9.32, 0.5, 0.41, 0.84, 0.86], bound [18.37, 2.1, 1.69, 1.31, 1.22] (105 s)
+  subject02_d2 max_angle seed 0: cert at 2, true max per shot [9.32, 0.33, 0.33, 0.34, 0.33], bound [18.37, 1.93, 1.32, 1.29, 1.31] (58 s)
+  subject02_d2 gradient seed 0: cert at 3, true max per shot [9.32, 0.55, 0.36, 0.32, 0.34], bound [18.37, 2.06, 1.62, 1.26, 0.97] (108 s)
+  subject02_d2 random seed 0: cert at 6, true max per shot [9.32, 0.34, 0.43, 0.36, 0.79], bound [18.37, 8.23, 4.54, 4.61, 4.45] (92 s)
+  subject02_d2 random seed 1: cert at 6, true max per shot [9.32, 0.89, 0.92, 0.45, 0.25], bound [18.37, 6.53, 4.92, 4.16, 3.83] (89 s)
+  subject02_d2 random seed 2: cert at 6, true max per shot [9.32, 2.11, 0.66, 0.51, 0.37], bound [18.37, 10.25, 5.76, 5.02, 4.78] (95 s)
+  subject02_d2 polypose seed 0: cert at 6, true max per shot [6.82, 0.72], bound [22.96, 12.29] (40 s)
+subject02_d2: 32 registrations, 10 reused, 13.4 min
+  subject02_d3 minimax seed 0: cert at 2, true max per shot [1.15, 0.36, 0.36, 0.33, 0.33], bound [9.99, 1.91, 1.32, 1.06, 0.93] (124 s)
+  subject02_d3 aopt seed 0: cert at 2, true max per shot [1.15, 0.33, 0.35, 0.33, 0.33], bound [9.99, 1.93, 1.56, 1.05, 0.95] (100 s)
+  subject02_d3 dopt seed 0: cert at 2, true max per shot [1.15, 0.36, 0.41, 0.83, 0.86], bound [9.99, 1.91, 1.64, 1.33, 1.16] (86 s)
+  subject02_d3 max_angle seed 0: cert at 2, true max per shot [1.15, 0.33, 0.33, 0.34, 0.33], bound [9.99, 1.93, 1.32, 1.29, 1.31] (77 s)
+  subject02_d3 gradient seed 0: cert at 3, true max per shot [1.15, 0.54, 0.35, 0.32, 0.34], bound [9.99, 2.06, 1.62, 1.26, 0.97] (98 s)
+  subject02_d3 random seed 0: cert at 5, true max per shot [1.15, 0.41, 0.87, 0.38, 0.36], bound [9.99, 8.53, 5.93, 2.03, 1.88] (94 s)
+  subject02_d3 random seed 1: cert at 5, true max per shot [1.15, 0.9, 1.14, 1.06, 0.33], bound [9.99, 8.33, 7.57, 7.68, 1.47] (89 s)
+  subject02_d3 random seed 2: cert at 6, true max per shot [1.15, 1.13, 0.64, 0.43, 0.35], bound [9.99, 4.93, 4.19, 3.92, 3.83] (104 s)
+  subject02_d3 polypose seed 0: cert at 6, true max per shot [14.21, 1.02], bound [23.05, 12.26] (37 s)
+subject02_d3: 33 registrations, 9 reused, 13.5 min
+subject04: 46 views, v0 45, LOSO alpha 9.392
+  subject04_d0 minimax seed 0: cert at 3, true max per shot [5.38, 0.49, 0.47, 0.36, 0.35], bound [20.17, 2.84, 1.38, 1.26, 1.13] (117 s)
+  subject04_d0 aopt seed 0: cert at 3, true max per shot [5.38, 0.49, 0.46, 0.35, 0.31], bound [20.17, 2.84, 1.28, 1.17, 1.01] (80 s)
+  subject04_d0 dopt seed 0: cert at 3, true max per shot [5.38, 0.49, 0.47, 0.41, 0.35], bound [20.17, 2.84, 1.44, 1.28, 1.15] (88 s)
+  subject04_d0 max_angle seed 0: cert at 5, true max per shot [5.38, 5.21, 0.56, 0.61, 0.61], bound [20.17, 20.07, 4.7, 3.09, 1.97] (106 s)
+  subject04_d0 gradient seed 0: cert at 3, true max per shot [5.38, 0.51, 0.51, 0.39, 0.39], bound [20.17, 3.19, 1.49, 1.38, 1.41] (93 s)
+  subject04_d0 random seed 0: cert at 6, true max per shot [5.38, 3.47, 2.06, 2.07, 2.07], bound [20.17, 7.4, 5.24, 4.31, 4.11] (98 s)
+  subject04_d0 random seed 1: cert at 6, true max per shot [5.38, 1.87, 2.09, 1.88, 1.89], bound [20.17, 3.93, 3.49, 2.72, 2.81] (101 s)
+  subject04_d0 random seed 2: cert at 6, true max per shot [5.38, 2.65, 3.67, 7.1, 6.9], bound [20.17, 9.57, 7.69, 6.21, 6.3] (120 s)
+  subject04_d0 polypose seed 0: cert at 6, true max per shot [20.03, 14.35], bound [29.07, 7.27] (34 s)
+subject04_d0: 33 registrations, 9 reused, 14.0 min
+  subject04_d1 minimax seed 0: cert at 3, true max per shot [2.63, 0.5, 0.48, 0.37, 0.35], bound [20.36, 2.84, 1.38, 1.26, 1.13] (117 s)
+  subject04_d1 aopt seed 0: cert at 3, true max per shot [2.63, 0.5, 0.47, 0.36, 0.31], bound [20.36, 2.84, 1.28, 1.17, 1.01] (84 s)
+  subject04_d1 dopt seed 0: cert at 3, true max per shot [2.63, 0.5, 0.48, 0.42, 0.35], bound [20.36, 2.84, 1.44, 1.28, 1.15] (79 s)
+  subject04_d1 max_angle seed 0: cert at 5, true max per shot [2.63, 1.36, 0.57, 0.62, 0.62], bound [20.36, 19.97, 4.7, 3.09, 1.97] (102 s)
+  subject04_d1 gradient seed 0: cert at 3, true max per shot [2.63, 0.52, 0.52, 0.4, 0.4], bound [20.36, 3.19, 1.49, 1.38, 1.41] (106 s)
+  subject04_d1 random seed 0: cert at 6, true max per shot [2.63, 1.74, 1.73, 0.66, 0.5], bound [20.36, 17.51, 16.57, 10.48, 10.15] (109 s)
+  subject04_d1 random seed 1: cert at 3, true max per shot [2.63, 0.52, 0.52, 0.54, 0.5], bound [20.36, 3.19, 1.6, 1.44, 1.4] (74 s)
+  subject04_d1 random seed 2: cert at 6, true max per shot [2.63, 1.12, 0.91, 1.07, 1.1], bound [20.36, 9.82, 9.32, 4.64, 2.1] (106 s)
+  subject04_d1 polypose seed 0: cert at 6, true max per shot [21.94, 14.5], bound [29.25, 7.28] (37 s)
+subject04_d1: 32 registrations, 10 reused, 13.6 min
+  subject04_d2 minimax seed 0: cert at 3, true max per shot [7.92, 0.5, 0.47, 0.37, 0.35], bound [20.31, 2.84, 1.38, 1.26, 1.13] (123 s)
+  subject04_d2 aopt seed 0: cert at 3, true max per shot [7.92, 0.5, 0.46, 0.35, 0.31], bound [20.31, 2.84, 1.28, 1.17, 1.01] (80 s)
+  subject04_d2 dopt seed 0: cert at 3, true max per shot [7.92, 0.5, 0.48, 0.42, 0.35], bound [20.31, 2.84, 1.44, 1.28, 1.15] (76 s)
+  subject04_d2 max_angle seed 0: cert at 5, true max per shot [7.92, 7.89, 0.56, 0.62, 0.62], bound [20.31, 19.86, 4.7, 3.09, 1.96] (110 s)
+  subject04_d2 gradient seed 0: cert at 3, true max per shot [7.92, 0.51, 0.51, 0.39, 0.39], bound [20.31, 3.19, 1.49, 1.38, 1.42] (103 s)
+  subject04_d2 random seed 0: cert at 6, true max per shot [7.92, 3.15, 2.57, 1.76, 1.74], bound [20.31, 8.92, 5.78, 3.55, 3.53] (103 s)
+  subject04_d2 random seed 1: cert at 5, true max per shot [7.92, 4.77, 3.55, 0.8, 0.84], bound [20.31, 17.06, 16.75, 11.99, 1.94] (101 s)
+  subject04_d2 random seed 2: cert at 6, true max per shot [7.92, 7.32, 5.17, 4.74, 4.88], bound [20.31, 19.5, 11.95, 12.48, 12.3] (136 s)
+  subject04_d2 polypose seed 0: cert at 6, true max per shot [19.64, 14.28], bound [29.23, 7.3] (32 s)
+subject04_d2: 33 registrations, 9 reused, 14.4 min
+  subject04_d3 minimax seed 0: cert at 3, true max per shot [3.33, 0.5, 0.48, 0.37, 0.35], bound [20.3, 2.84, 1.38, 1.26, 1.13] (116 s)
+  subject04_d3 aopt seed 0: cert at 3, true max per shot [3.33, 0.5, 0.46, 0.36, 0.31], bound [20.3, 2.84, 1.28, 1.17, 1.01] (77 s)
+  subject04_d3 dopt seed 0: cert at 3, true max per shot [3.33, 0.5, 0.48, 0.42, 0.35], bound [20.3, 2.84, 1.44, 1.28, 1.15] (89 s)
+  subject04_d3 max_angle seed 0: cert at 5, true max per shot [3.33, 3.26, 0.56, 0.62, 0.62], bound [20.3, 20.07, 4.71, 3.09, 1.96] (109 s)
+  subject04_d3 gradient seed 0: cert at 3, true max per shot [3.33, 0.52, 0.52, 0.4, 0.39], bound [20.3, 3.19, 1.49, 1.38, 1.42] (90 s)
+  subject04_d3 random seed 0: cert at 6, true max per shot [3.33, 2.87, 2.71, 2.98, 1.67], bound [20.3, 11.28, 8.45, 7.7, 6.21] (106 s)
+  subject04_d3 random seed 1: cert at 6, true max per shot [3.33, 1.54, 0.6, 0.69, 0.63], bound [20.3, 12.4, 2.53, 2.5, 2.47] (99 s)
+  subject04_d3 random seed 2: cert at 5, true max per shot [3.33, 1.13, 1.19, 1.18, 1.17], bound [20.3, 9.66, 4.64, 3.06, 1.6] (100 s)
+  subject04_d3 polypose seed 0: cert at 6, true max per shot [19.99, 14.5], bound [25.03, 7.3] (38 s)
+subject04_d3: 33 registrations, 9 reused, 13.7 min
+subject05: 55 views, v0 36, LOSO alpha 3.759
+  subject05_d0 minimax seed 0: cert at 2, true max per shot [0.91, 0.31, 0.25, 0.27, 0.31], bound [2.99, 0.67, 0.48, 0.44, 0.38] (105 s)
+  subject05_d0 aopt seed 0: cert at 2, true max per shot [0.91, 0.31, 0.24, 0.26, 0.24], bound [2.99, 0.66, 0.46, 0.42, 0.39] (97 s)
+  subject05_d0 dopt seed 0: cert at 2, true max per shot [0.91, 0.31, 0.22, 0.25, 0.27], bound [2.99, 0.67, 0.5, 0.45, 0.42] (71 s)
+  subject05_d0 max_angle seed 0: cert at 3, true max per shot [0.91, 0.39, 0.26, 0.26, 0.29], bound [2.99, 2.57, 0.49, 0.45, 0.39] (89 s)
+  subject05_d0 gradient seed 0: cert at 2, true max per shot [0.91, 0.39, 0.33, 0.33, 0.31], bound [2.99, 0.88, 0.57, 0.51, 0.43] (83 s)
+  subject05_d0 random seed 0: cert at 3, true max per shot [0.91, 0.45, 0.56, 0.32, 0.31], bound [2.99, 2.24, 1.55, 1.03, 0.77] (93 s)
+  subject05_d0 random seed 1: cert at 3, true max per shot [0.91, 1.33, 0.29, 0.27, 0.31], bound [2.99, 2.09, 1.05, 1.02, 0.48] (84 s)
+  subject05_d0 random seed 2: cert at 2, true max per shot [0.91, 0.31, 0.31, 0.26, 0.27], bound [2.99, 0.67, 0.65, 0.61, 0.6] (74 s)
+  subject05_d0 polypose seed 0: cert at 2, true max per shot [3.52, 1.05], bound [9.06, 1.65] (37 s)
+subject05_d0: 33 registrations, 9 reused, 12.2 min
+  subject05_d1 minimax seed 0: cert at 2, true max per shot [0.91, 0.31, 0.25, 0.27, 0.31], bound [2.99, 0.67, 0.48, 0.44, 0.38] (106 s)
+  subject05_d1 aopt seed 0: cert at 2, true max per shot [0.91, 0.31, 0.24, 0.26, 0.24], bound [2.99, 0.66, 0.46, 0.42, 0.39] (99 s)
+  subject05_d1 dopt seed 0: cert at 2, true max per shot [0.91, 0.31, 0.22, 0.25, 0.27], bound [2.99, 0.67, 0.5, 0.45, 0.42] (71 s)
+  subject05_d1 max_angle seed 0: cert at 3, true max per shot [0.91, 0.39, 0.26, 0.26, 0.29], bound [2.99, 2.57, 0.49, 0.45, 0.39] (86 s)
+  subject05_d1 gradient seed 0: cert at 2, true max per shot [0.91, 0.38, 0.33, 0.33, 0.31], bound [2.99, 0.88, 0.57, 0.51, 0.43] (89 s)
+  subject05_d1 random seed 0: cert at 2, true max per shot [0.91, 0.72, 0.67, 0.62, 0.62], bound [2.99, 1.43, 1.05, 0.81, 0.67] (96 s)
+  subject05_d1 random seed 1: cert at 2, true max per shot [0.91, 0.38, 0.36, 0.23, 0.22], bound [2.99, 0.88, 0.58, 0.48, 0.43] (67 s)
+  subject05_d1 random seed 2: cert at 3, true max per shot [0.91, 0.93, 0.33, 0.27, 0.27], bound [2.99, 2.15, 0.63, 0.49, 0.44] (86 s)
+  subject05_d1 polypose seed 0: cert at 2, true max per shot [3.41, 1.04], bound [8.45, 1.65] (36 s)
+subject05_d1: 33 registrations, 9 reused, 12.2 min
+  subject05_d2 minimax seed 0: cert at 2, true max per shot [0.69, 0.31, 0.25, 0.27, 0.31], bound [3.02, 0.67, 0.48, 0.44, 0.38] (111 s)
+  subject05_d2 aopt seed 0: cert at 2, true max per shot [0.69, 0.31, 0.24, 0.26, 0.24], bound [3.02, 0.66, 0.46, 0.42, 0.39] (95 s)
+  subject05_d2 dopt seed 0: cert at 2, true max per shot [0.69, 0.31, 0.22, 0.25, 0.27], bound [3.02, 0.67, 0.5, 0.45, 0.42] (73 s)
+  subject05_d2 max_angle seed 0: cert at 3, true max per shot [0.69, 0.39, 0.26, 0.26, 0.29], bound [3.02, 2.57, 0.49, 0.45, 0.39] (91 s)
+  subject05_d2 gradient seed 0: cert at 2, true max per shot [0.69, 0.39, 0.33, 0.33, 0.31], bound [3.02, 0.88, 0.57, 0.51, 0.43] (89 s)
+  subject05_d2 random seed 0: cert at 2, true max per shot [0.69, 0.47, 0.3, 0.33, 0.34], bound [3.02, 1.53, 0.88, 0.63, 0.59] (89 s)
+  subject05_d2 random seed 1: cert at 2, true max per shot [0.69, 0.39, 0.39, 0.37, 0.35], bound [3.02, 0.88, 0.62, 0.51, 0.47] (70 s)
+  subject05_d2 random seed 2: cert at 3, true max per shot [0.69, 0.35, 0.43, 0.25, 0.3], bound [3.02, 2.21, 1.4, 0.72, 0.68] (86 s)
+  subject05_d2 polypose seed 0: cert at 2, true max per shot [1.01, 0.99], bound [8.82, 1.65] (34 s)
+subject05_d2: 33 registrations, 9 reused, 12.3 min
+  subject05_d3 minimax seed 0: cert at 2, true max per shot [0.83, 0.31, 0.25, 0.27, 0.31], bound [2.99, 0.67, 0.48, 0.44, 0.38] (111 s)
+  subject05_d3 aopt seed 0: cert at 2, true max per shot [0.83, 0.31, 0.24, 0.26, 0.24], bound [2.99, 0.66, 0.46, 0.42, 0.39] (92 s)
+  subject05_d3 dopt seed 0: cert at 2, true max per shot [0.83, 0.31, 0.22, 0.25, 0.27], bound [2.99, 0.67, 0.5, 0.45, 0.42] (72 s)
+  subject05_d3 max_angle seed 0: cert at 3, true max per shot [0.83, 0.39, 0.26, 0.26, 0.29], bound [2.99, 2.57, 0.49, 0.45, 0.39] (89 s)
+  subject05_d3 gradient seed 0: cert at 2, true max per shot [0.83, 0.39, 0.33, 0.33, 0.31], bound [2.99, 0.88, 0.57, 0.51, 0.43] (93 s)
+  subject05_d3 random seed 0: cert at 2, true max per shot [0.83, 0.38, 0.29, 0.3, 0.25], bound [2.99, 1.32, 0.87, 0.72, 0.44] (91 s)
+  subject05_d3 random seed 1: cert at 3, true max per shot [0.83, 0.46, 0.66, 0.7, 0.61], bound [2.99, 2.25, 1.52, 1.42, 0.82] (83 s)
+  subject05_d3 random seed 2: cert at 3, true max per shot [0.83, 1.3, 0.51, 0.38, 0.41], bound [2.99, 2.09, 0.78, 0.71, 0.66] (87 s)
+  subject05_d3 polypose seed 0: cert at 2, true max per shot [3.75, 1.03], bound [8.51, 1.65] (33 s)
+subject05_d3: 34 registrations, 8 reused, 12.5 min
+subject06: 24 views, v0 10, LOSO alpha 3.980
+  subject06_d0 minimax seed 0: cert at 2, true max per shot [1.23, 0.24, 0.35, 0.34, 0.65], bound [4.27, 0.62, 0.64, 0.49, 0.46] (124 s)
+  subject06_d0 aopt seed 0: cert at 2, true max per shot [1.23, 0.24, 0.44, 0.66, 0.93], bound [4.27, 0.62, 0.64, 0.57, 0.54] (79 s)
+  subject06_d0 dopt seed 0: cert at 3, true max per shot [1.23, 2.16, 0.44, 0.66, 0.93], bound [4.27, 2.21, 0.62, 0.54, 0.52] (95 s)
+  subject06_d0 max_angle seed 0: cert at 2, true max per shot [1.23, 1.36, 0.36, 0.32, 0.32], bound [4.27, 1.86, 0.6, 0.57, 0.55] (99 s)
+  subject06_d0 gradient seed 0: cert at 2, true max per shot [1.23, 0.24, 0.44, 0.33, 0.23], bound [4.27, 0.62, 0.64, 0.6, 0.58] (60 s)
+  subject06_d0 random seed 0: cert at 3, true max per shot [1.23, 0.48, 0.68, 0.76, 0.6], bound [4.27, 2.77, 1.94, 1.63, 0.97] (91 s)
+  subject06_d0 random seed 1: cert at 2, true max per shot [1.23, 0.24, 0.47, 0.47, 0.47], bound [4.27, 0.72, 0.75, 0.71, 0.74] (93 s)
+  subject06_d0 random seed 2: cert at 3, true max per shot [1.23, 2.4, 1.29, 0.7, 0.69], bound [4.27, 2.35, 1.44, 1.07, 1.12] (90 s)
+  subject06_d0 polypose seed 0: cert at 6, true max per shot [8.26, 0.48], bound [23.27, 4.06] (40 s)
+subject06_d0: 32 registrations, 10 reused, 12.8 min
+  subject06_d1 minimax seed 0: cert at 2, true max per shot [1.52, 0.24, 0.34, 0.33, 0.65], bound [4.29, 0.62, 0.64, 0.49, 0.45] (110 s)
+  subject06_d1 aopt seed 0: cert at 2, true max per shot [1.52, 0.24, 0.44, 0.66, 0.92], bound [4.29, 0.62, 0.64, 0.57, 0.54] (77 s)
+  subject06_d1 dopt seed 0: cert at 3, true max per shot [1.52, 2.18, 0.44, 0.66, 0.92], bound [4.29, 2.21, 0.62, 0.54, 0.52] (95 s)
+  subject06_d1 max_angle seed 0: cert at 2, true max per shot [1.52, 1.39, 0.36, 0.32, 0.32], bound [4.29, 1.86, 0.6, 0.57, 0.55] (102 s)
+  subject06_d1 gradient seed 0: cert at 2, true max per shot [1.52, 0.24, 0.44, 0.33, 0.23], bound [4.29, 0.62, 0.64, 0.6, 0.58] (58 s)
+  subject06_d1 random seed 0: cert at 3, true max per shot [1.52, 1.41, 1.39, 0.71, 0.83], bound [4.29, 4.23, 1.88, 0.95, 0.84] (93 s)
+  subject06_d1 random seed 1: cert at 3, true max per shot [1.52, 2.15, 0.34, 0.66, 0.45], bound [4.29, 2.25, 0.61, 0.56, 0.5] (97 s)
+  subject06_d1 random seed 2: cert at 3, true max per shot [1.52, 0.61, 0.27, 0.22, 0.24], bound [4.29, 2.28, 0.67, 0.62, 0.6] (92 s)
+  subject06_d1 polypose seed 0: cert at 6, true max per shot [27.89, 0.24], bound [28.6, 4.15] (41 s)
+subject06_d1: 32 registrations, 10 reused, 12.8 min
+  subject06_d2 minimax seed 0: cert at 2, true max per shot [1.29, 0.24, 0.34, 0.34, 0.65], bound [4.26, 0.62, 0.64, 0.49, 0.46] (107 s)
+  subject06_d2 aopt seed 0: cert at 2, true max per shot [1.29, 0.24, 0.44, 0.66, 0.93], bound [4.26, 0.62, 0.64, 0.57, 0.54] (77 s)
+  subject06_d2 dopt seed 0: cert at 3, true max per shot [1.29, 2.09, 0.44, 0.66, 0.93], bound [4.26, 2.22, 0.62, 0.54, 0.52] (97 s)
+  subject06_d2 max_angle seed 0: cert at 2, true max per shot [1.29, 1.35, 0.36, 0.32, 0.32], bound [4.26, 1.86, 0.6, 0.57, 0.55] (104 s)
+  subject06_d2 gradient seed 0: cert at 2, true max per shot [1.29, 0.24, 0.44, 0.33, 0.23], bound [4.26, 0.62, 0.64, 0.6, 0.58] (57 s)
+  subject06_d2 random seed 0: cert at 4, true max per shot [1.29, 2.29, 3.0, 1.42, 0.7], bound [4.26, 2.32, 2.21, 1.27, 0.93] (100 s)
+  subject06_d2 random seed 1: cert at 4, true max per shot [1.29, 0.4, 0.68, 0.58, 0.51], bound [4.26, 2.15, 2.04, 1.71, 1.71] (89 s)
+  subject06_d2 random seed 2: cert at 3, true max per shot [1.29, 0.45, 0.51, 0.51, 0.66], bound [4.26, 2.77, 0.97, 0.96, 0.79] (105 s)
+  subject06_d2 polypose seed 0: cert at 6, true max per shot [16.87, 0.28], bound [27.07, 4.07] (33 s)
+subject06_d2: 32 registrations, 10 reused, 12.8 min
+  subject06_d3 minimax seed 0: cert at 2, true max per shot [1.1, 0.24, 0.34, 0.34, 0.65], bound [4.27, 0.62, 0.64, 0.49, 0.46] (108 s)
+  subject06_d3 aopt seed 0: cert at 2, true max per shot [1.1, 0.24, 0.44, 0.66, 0.93], bound [4.27, 0.62, 0.64, 0.57, 0.54] (75 s)
+  subject06_d3 dopt seed 0: cert at 3, true max per shot [1.1, 2.1, 0.44, 0.66, 0.93], bound [4.27, 2.22, 0.62, 0.54, 0.52] (107 s)
+  subject06_d3 max_angle seed 0: cert at 2, true max per shot [1.1, 1.33, 0.36, 0.32, 0.32], bound [4.27, 1.86, 0.6, 0.57, 0.55] (106 s)
+  subject06_d3 gradient seed 0: cert at 2, true max per shot [1.1, 0.24, 0.44, 0.33, 0.23], bound [4.27, 0.62, 0.64, 0.6, 0.58] (60 s)
+  subject06_d3 random seed 0: cert at 4, true max per shot [1.1, 0.46, 0.46, 0.57, 0.39], bound [4.27, 2.77, 2.07, 0.94, 0.49] (90 s)
+  subject06_d3 random seed 1: cert at 3, true max per shot [1.1, 2.1, 0.64, 0.83, 0.83], bound [4.27, 2.22, 1.0, 0.86, 0.85] (84 s)
+  subject06_d3 random seed 2: cert at 3, true max per shot [1.1, 2.09, 0.34, 0.23, 0.23], bound [4.27, 2.25, 0.61, 0.58, 0.6] (112 s)
+  subject06_d3 polypose seed 0: cert at 6, true max per shot [24.37, 0.34], bound [25.43, 4.08] (33 s)
+subject06_d3: 31 registrations, 11 reused, 12.9 min
+{
+ "n_cases": 20,
+ "loso_alpha": {
+  "1": 9.39197148263975,
+  "2": 9.39197148263975,
+  "4": 9.39197148263975,
+  "5": 3.7588983114134877,
+  "6": 3.9797544892161096
+ },
+ "per_policy": {
+  "aopt": {
+   "mean_shots_to_certified": 2.2,
+   "mean_shots_to_true_below": 1.4,
+   "certified_within_budget": 1.0,
+   "false_certified_shots": 0
+  },
+  "dopt": {
+   "mean_shots_to_certified": 2.55,
+   "mean_shots_to_true_below": 1.4,
+   "certified_within_budget": 1.0,
+   "false_certified_shots": 0
+  },
+  "gradient": {
+   "mean_shots_to_certified": 2.55,
+   "mean_shots_to_true_below": 1.4,
+   "certified_within_budget": 1.0,
+   "false_certified_shots": 0
+  },
+  "max_angle": {
+   "mean_shots_to_certified": 3.0,
+   "mean_shots_to_true_below": 1.55,
+   "certified_within_budget": 1.0,
+   "false_certified_shots": 0
+  },
+  "minimax": {
+   "mean_shots_to_certified": 2.2,
+   "mean_shots_to_true_below": 1.4,
+   "certified_within_budget": 1.0,
+   "false_certified_shots": 0
+  },
+  "polypose": {
+   "mean_shots_to_certified": 4.4,
+   "mean_shots_to_true_below": 2.55,
+   "certified_within_budget": 0.4,
+   "false_certified_shots": 0
+  },
+  "random": {
+   "mean_shots_to_certified": 4.316666666666667,
+   "mean_shots_to_true_below": 1.7666666666666668,
+   "certified_within_budget": 0.65,
+   "false_certified_shots": 0
+  }
+ }
+}

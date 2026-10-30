@@ -1,0 +1,10 @@
+runs:
+- results/m7_s1
+out: results/m7_analysis_h4
+thresholds:
+- 2.0
+- 1.0
+- 3.0
+reference: eig_full
+n_boot: 10000
+seed: 0

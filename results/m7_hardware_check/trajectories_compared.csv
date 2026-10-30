@@ -1,0 +1,15 @@
+case,policy,seed,same_path,true_a,true_b,cert_a,cert_b
+pengwin031,aopt,0,True,3,3,4,4
+pengwin031,dopt,0,True,6,6,4,4
+pengwin031,eig_diag,0,False,3,3,3,3
+pengwin031,eig_full,0,False,4,4,4,4
+pengwin031,eopt,0,True,3,3,6,6
+pengwin031,fixed,0,True,5,5,5,5
+pengwin031,gradient,0,True,3,3,6,6
+pengwin031,max_angle,0,True,6,6,6,5
+pengwin031,minimax,0,False,3,3,3,3
+pengwin031,random,0,True,2,2,3,3
+pengwin031,random,1,True,2,2,4,4
+pengwin031,random,2,True,2,2,4,4
+pengwin031,random,3,True,3,3,5,5
+pengwin031,random,4,True,2,2,4,4

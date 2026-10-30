@@ -1,0 +1,66 @@
+{
+  "n_cases": 3,
+  "n_trajectories": 42,
+  "per_policy": {
+    "aopt": {
+      "mean_shots_to_certified": 3.6666666666666665,
+      "mean_shots_to_true_below": 3.0,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "dopt": {
+      "mean_shots_to_certified": 4.0,
+      "mean_shots_to_true_below": 3.6666666666666665,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 2
+    },
+    "eig_diag": {
+      "mean_shots_to_certified": 3.6666666666666665,
+      "mean_shots_to_true_below": 3.0,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 1
+    },
+    "eig_full": {
+      "mean_shots_to_certified": 4.0,
+      "mean_shots_to_true_below": 3.0,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "eopt": {
+      "mean_shots_to_certified": 5.0,
+      "mean_shots_to_true_below": 2.6666666666666665,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "fixed": {
+      "mean_shots_to_certified": 5.333333333333333,
+      "mean_shots_to_true_below": 3.3333333333333335,
+      "certified_within_budget": 0.6666666666666666,
+      "false_certified_shots": 0
+    },
+    "gradient": {
+      "mean_shots_to_certified": 5.0,
+      "mean_shots_to_true_below": 2.3333333333333335,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "max_angle": {
+      "mean_shots_to_certified": 5.333333333333333,
+      "mean_shots_to_true_below": 5.0,
+      "certified_within_budget": 0.6666666666666666,
+      "false_certified_shots": 0
+    },
+    "minimax": {
+      "mean_shots_to_certified": 3.6666666666666665,
+      "mean_shots_to_true_below": 3.3333333333333335,
+      "certified_within_budget": 1.0,
+      "false_certified_shots": 0
+    },
+    "random": {
+      "mean_shots_to_certified": 4.6000000000000005,
+      "mean_shots_to_true_below": 2.5333333333333337,
+      "certified_within_budget": 0.9333333333333332,
+      "false_certified_shots": 5
+    }
+  }
+}

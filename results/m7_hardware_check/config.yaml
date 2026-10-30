@@ -1,0 +1,4 @@
+a: results/m7_main
+b: results/m7_hwcheck_parts/pengwin031
+out: results/m7_hardware_check
+threshold_mm: 2.0

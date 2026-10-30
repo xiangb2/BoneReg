@@ -1,0 +1,52 @@
+pengwin031: K=5 ['left_hip:12', 'right_hip:21', 'right_hip:22', 'right_hip:23', 'right_hip:24'] [15.4, 220.8, 9.3, 44.6, 15.2] cm3
+  minimax seed 0: cert at 3, true<2.0 at 3, false 0, final true max 0.42 (554 s)
+  aopt seed 0: cert at 4, true<2.0 at 3, false 0, final true max 1.01 (465 s)
+  dopt seed 0: cert at 4, true<2.0 at 6, false 2, final true max 0.62 (377 s)
+  eopt seed 0: cert at 6, true<2.0 at 3, false 0, final true max 1.01 (454 s)
+  eig_full seed 0: cert at 4, true<2.0 at 4, false 0, final true max 1.01 (449 s)
+  eig_diag seed 0: cert at 3, true<2.0 at 3, false 1, final true max 18.75 (416 s)
+  fixed seed 0: cert at 5, true<2.0 at 5, false 0, final true max 1.21 (327 s)
+  max_angle seed 0: cert at 6, true<2.0 at 6, false 0, final true max 0.78 (511 s)
+  gradient seed 0: cert at 6, true<2.0 at 3, false 0, final true max 0.89 (449 s)
+  random seed 0: cert at 3, true<2.0 at 2, false 0, final true max 1.06 (457 s)
+  random seed 1: cert at 4, true<2.0 at 2, false 1, final true max 0.46 (473 s)
+  random seed 2: cert at 4, true<2.0 at 2, false 0, final true max 0.66 (449 s)
+  random seed 3: cert at 5, true<2.0 at 3, false 1, final true max 1.24 (515 s)
+  random seed 4: cert at 4, true<2.0 at 2, false 3, final true max 14.38 (487 s)
+pengwin031: 68 registrations, 15 reused, 106.6 min
+pengwin070: K=3 ['sacrum:2', 'left_hip:11', 'left_hip:12'] [31.7, 270.9, 10.9] cm3
+  minimax seed 0: cert at 5, true<2.0 at 5, false 0, final true max 0.83 (313 s)
+  aopt seed 0: cert at 4, true<2.0 at 3, false 0, final true max 1.56 (240 s)
+  dopt seed 0: cert at 5, true<2.0 at 2, false 0, final true max 0.45 (273 s)
+  eopt seed 0: cert at 6, true<2.0 at 3, false 0, final true max 0.49 (278 s)
+  eig_full seed 0: cert at 5, true<2.0 at 3, false 0, final true max 0.86 (312 s)
+  eig_diag seed 0: cert at 5, true<2.0 at 3, false 0, final true max 0.90 (240 s)
+  fixed seed 0: cert at 7, true<2.0 at 2, false 0, final true max 1.10 (194 s)
+  max_angle seed 0: cert at 7, true<2.0 at 6, false 0, final true max 1.15 (317 s)
+  gradient seed 0: cert at 5, true<2.0 at 2, false 0, final true max 0.84 (257 s)
+  random seed 0: cert at 6, true<2.0 at 3, false 0, final true max 0.87 (273 s)
+  random seed 1: cert at 7, true<2.0 at 2, false 0, final true max 0.96 (262 s)
+  random seed 2: cert at 6, true<2.0 at 2, false 0, final true max 0.77 (285 s)
+  random seed 3: cert at 6, true<2.0 at 3, false 0, final true max 0.61 (274 s)
+  random seed 4: cert at 5, true<2.0 at 3, false 0, final true max 0.69 (280 s)
+pengwin070: 68 registrations, 15 reused, 63.5 min
+pengwin090: K=4 ['left_hip:12', 'right_hip:21', 'right_hip:22', 'right_hip:23'] [26.5, 213.0, 25.1, 32.2] cm3
+  minimax seed 0: cert at 3, true<2.0 at 2, false 0, final true max 0.70 (387 s)
+  aopt seed 0: cert at 3, true<2.0 at 3, false 0, final true max 0.67 (345 s)
+  dopt seed 0: cert at 3, true<2.0 at 3, false 0, final true max 0.57 (319 s)
+  eopt seed 0: cert at 3, true<2.0 at 2, false 0, final true max 0.60 (318 s)
+  eig_full seed 0: cert at 3, true<2.0 at 2, false 0, final true max 0.75 (315 s)
+  eig_diag seed 0: cert at 3, true<2.0 at 3, false 0, final true max 0.53 (292 s)
+  fixed seed 0: cert at 4, true<2.0 at 3, false 0, final true max 0.69 (224 s)
+  max_angle seed 0: cert at 3, true<2.0 at 3, false 0, final true max 0.59 (351 s)
+  gradient seed 0: cert at 4, true<2.0 at 2, false 0, final true max 0.56 (322 s)
+  random seed 0: cert at 3, true<2.0 at 3, false 0, final true max 0.83 (301 s)
+  random seed 1: cert at 4, true<2.0 at 2, false 0, final true max 0.47 (323 s)
+  random seed 2: cert at 5, true<2.0 at 4, false 0, final true max 0.88 (331 s)
+  random seed 3: cert at 4, true<2.0 at 3, false 0, final true max 0.53 (299 s)
+  random seed 4: cert at 3, true<2.0 at 2, false 0, final true max 0.71 (307 s)
+pengwin090: 68 registrations, 15 reused, 74.0 min
+pengwin074: K=3 ['sacrum:2', 'right_hip:21', 'right_hip:22'] [40.5, 303.9, 26.7] cm3
+pengwin031: done, skipped
+pengwin070: done, skipped
+pengwin090: done, skipped

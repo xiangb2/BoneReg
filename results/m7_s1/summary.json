@@ -1,0 +1,67 @@
+{
+  "n_cases": 60,
+  "n_trajectories": 840,
+  "per_policy": {
+    "aopt": {
+      "mean_shots_to_certified": 4.55,
+      "mean_shots_to_true_below": 4.316666666666666,
+      "certified_within_budget": 0.6833333333333333,
+      "false_certified_shots": 20
+    },
+    "dopt": {
+      "mean_shots_to_certified": 4.616666666666666,
+      "mean_shots_to_true_below": 3.6666666666666665,
+      "certified_within_budget": 0.7,
+      "false_certified_shots": 10
+    },
+    "eig_diag": {
+      "mean_shots_to_certified": 4.766666666666667,
+      "mean_shots_to_true_below": 3.716666666666667,
+      "certified_within_budget": 0.7166666666666667,
+      "false_certified_shots": 8
+    },
+    "eig_full": {
+      "mean_shots_to_certified": 4.533333333333333,
+      "mean_shots_to_true_below": 3.95,
+      "certified_within_budget": 0.7166666666666667,
+      "false_certified_shots": 14
+    },
+    "eopt": {
+      "mean_shots_to_certified": 4.983333333333333,
+      "mean_shots_to_true_below": 3.716666666666667,
+      "certified_within_budget": 0.6166666666666667,
+      "false_certified_shots": 10
+    },
+    "fixed": {
+      "mean_shots_to_certified": 5.133333333333334,
+      "mean_shots_to_true_below": 4.033333333333333,
+      "certified_within_budget": 0.5833333333333334,
+      "false_certified_shots": 13
+    },
+    "gradient": {
+      "mean_shots_to_certified": 4.966666666666667,
+      "mean_shots_to_true_below": 3.4,
+      "certified_within_budget": 0.7,
+      "false_certified_shots": 6
+    },
+    "max_angle": {
+      "mean_shots_to_certified": 5.616666666666666,
+      "mean_shots_to_true_below": 5.666666666666667,
+      "certified_within_budget": 0.48333333333333334,
+      "false_certified_shots": 34
+    },
+    "minimax": {
+      "mean_shots_to_certified": 4.466666666666667,
+      "mean_shots_to_true_below": 3.8833333333333333,
+      "certified_within_budget": 0.7333333333333333,
+      "false_certified_shots": 16
+    },
+    "random": {
+      "mean_shots_to_certified": 5.320000000000001,
+      "mean_shots_to_true_below": 4.233333333333333,
+      "certified_within_budget": 0.6,
+      "false_certified_shots": 60
+    }
+  },
+  "n_parts": 58
+}
