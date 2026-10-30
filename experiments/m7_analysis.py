@@ -73,6 +73,23 @@ def trajectories(d: pd.DataFrame, t: float, budget: int, rule: str = "local") ->
     return pd.DataFrame(rows)
 
 
+def false_cert_anatomy(d: pd.DataFrame, t: float) -> dict:
+    """What the false certifications are (local rule at t), over unique registrations (case, acquired path)
+    certified while the true worst-body mTRE > t: the violating bodies (true mTRE > t), how many are gross
+    (> 5 mm), their true / bound ratio, and how many of these registrations the stable rule would not have
+    certified."""
+    u = d.drop_duplicates(["case", "path"]).copy()
+    u["cert"] = certify(u, t, "local")
+    u["stable"] = certify(u, t, "stable")
+    f = u[u.cert & (u.true_max > t)]
+    viol = [(tm, b) for _, r in f.iterrows() for tm, b in zip(r.true_mtre, r.bound) if tm > t]
+    ratio = np.array([tm / b for tm, b in viol]) if viol else np.array([np.nan])
+    return {"n_certified_registrations": int(u.cert.sum()), "n_false_registrations": int(len(f)),
+            "n_violating_bodies": len(viol), "n_violating_gross_gt5mm": int(sum(tm > 5 for tm, _ in viol)),
+            "violating_true_over_bound_median": float(np.nanmedian(ratio)),
+            "false_registrations_not_stable": int((~f.stable).sum()) if len(f) else 0}
+
+
 def body_endpoints(d: pd.DataFrame, t: float, budget: int, vols: dict) -> pd.DataFrame:
     """Per (case, policy, seed, body): shots until that body's true mTRE <= t (censored at budget + 1), with its volume."""
     rows = []
@@ -176,6 +193,7 @@ def main() -> None:
                 "paired_shots_to_true": paired(pc, args.reference, "shots_to_true", args.n_boot, rng),
                 "paired_shots_to_cert": paired(pc, args.reference, "shots_to_cert", args.n_boot, rng),
                 "curve_true": curve(tr, "shots_to_true", budget), "curve_cert": curve(tr, "shots_to_cert", budget),
+                "false_cert_anatomy": false_cert_anatomy(d, t),
             }
             if info:
                 # brief 8.1 / H2: per body, shots until that body's true mTRE <= t, by volume class; per case the mean over
