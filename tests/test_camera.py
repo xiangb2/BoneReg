@@ -28,6 +28,25 @@ def test_camera_params_round_trip():
     assert torch.allclose(camera_params(camera_motion(c, p), p), c, atol=1e-10)
 
 
+def test_confine_keeps_composed_corrections_in_the_prior_region():
+    from x1nbv.reg.camera import confine
+
+    p = torch.tensor([10.0, -20.0, 300.0], dtype=f64)
+    prior = CameraPrior(math.radians(1.0), 10.0, p)
+    C = camera_motion(torch.tensor([[0.01, 0.0, -0.01, 5.0, -3.0, 8.0], [0.0] * 6, [0.07, 0.0, 0.0, 30.0, 0.0, 0.0]], dtype=f64), p)
+    d = torch.tensor([[0.002, 0.0, 0.0, 1.0, 0.0, 0.0], [0.0, 0.05, 0.0, 0.0, 60.0, 0.0], [0.0] * 6], dtype=f64)
+    dc = confine(d, C, prior, 4.10)
+    c_before = camera_params(camera_motion(d, p) @ C, p)
+    c_after = camera_params(camera_motion(dc, p) @ C, p)
+    m = prior.mahalanobis(c_after)
+    assert torch.allclose(dc[0], d[0])  # inside: unchanged
+    assert abs(float(m[1]) - 4.10) < 1e-9 and abs(float(m[2]) - 4.10) < 1e-9  # outside (step or start): onto the boundary
+    for i in (1, 2):  # radially: same direction in prior-whitened coordinates
+        s = torch.tensor([prior.sigma_rot] * 3 + [prior.sigma_trans] * 3, dtype=f64)
+        a, b = c_before[i] / s, c_after[i] / s
+        assert float(a @ b / (a.norm() * b.norm())) > 1 - 1e-12
+
+
 def _scene():
     vol, lab = phantom(True, blur=1.0)
     dec = decompose(vol, lab, explicit_body_plan({"b2": [2]}, static_labels=[1, 3]))  # static slab + sphere anchor the camera

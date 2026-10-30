@@ -48,3 +48,14 @@ def test_merge_refuses_duplicates_and_config_changes(tmp_path):
         merge([a, make_part(tmp_path, "b", [31])], tmp_path / "m1")
     with pytest.raises(SystemExit, match="budget"):
         merge([a, make_part(tmp_path, "c", [70], budget=5)], tmp_path / "m2")
+
+
+def test_merge_tolerates_last_bit_float_differences(tmp_path):
+    cal = {"var_factor": 0.8927472374640777, "errors": [0.09313838782471318, 0.0206616366365010]}
+    a = make_part(tmp_path, "a", [31], extra={"noise_calibration": cal})
+    b = make_part(tmp_path, "b", [70], extra={"noise_calibration": {"var_factor": 0.8927472374640768,
+                                                                    "errors": [0.09313838782472, 0.02066163663650052]}})
+    assert merge([a, b], tmp_path / "m")["n_cases"] == 2
+    c = make_part(tmp_path, "c", [90], extra={"noise_calibration": {"var_factor": 0.8927, "errors": cal["errors"]}})
+    with pytest.raises(SystemExit, match="noise_calibration"):
+        merge([a, c], tmp_path / "m2")

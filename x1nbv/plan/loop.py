@@ -22,6 +22,10 @@ repositioning error (`ctx.execution(view)` = the executed scene motion C_true, k
 untracked (`cfg.tracked = False`): the registration starts from the planned pose and estimates each view's
 camera correction (x1nbv.reg.camera.register_untracked); the posterior and the candidate predictions
 marginalize the cameras (x1nbv.plan.info). The estimated cameras of earlier views warm-start later shots.
+`restart_from_prior` adds the prior mean as a body start in both settings (untracked only since
+2026-10-30). Untracked with `camera_region`: the first camera step (before tau is known) keeps every
+camera within that many prior sigmas, and a final camera beyond `maha_threshold` prior sigmas
+(`cam_maha`, logged per view) flags every body, so the shot cannot certify.
 
 Shared work (`PathCache`): a shot's result depends only on the ordered list of acquired views (it fixes
 the images, the warm start and the estimated cameras), so it is computed once per path and reused by
@@ -83,7 +87,10 @@ class LoopConfig:
     untracked_rounds: int = 2
     mc_seed: int = 0  # Monte-Carlo bounds: seeded by (mc_seed, path)
     flag_unregistered: bool = False  # flagged bodies (implausible or ambiguous) keep only the prior in the state
-    restart_from_prior: bool = False  # tracked: also start the registration from the prior mean (CT pose), not only the warm start
+    restart_from_prior: bool = False  # also start the registration from the prior mean (CT pose), not only the warm start
+    # (untracked too since 2026-10-30; before, the untracked branch ignored it: results/m7_untracked_parts)
+    camera_region: float | None = 4.10  # untracked: the first camera step (tau unknown) keeps cameras within this many
+    # prior sigmas; a final camera beyond maha_threshold prior sigmas flags every body (None: neither, the pre-2026-10-30 behaviour)
     ambiguity_mm: float = 2.0  # an alternative optimum of a body at least this far (mean TRE) ...
     ambiguity_nats: float = 2.995732  # ... within this of the best calibrated objective makes the body ambiguous (calibrated on calib)
     flag_alpha: float | None = None  # temperature factor of the ambiguity check (None: the estimator's temper)
@@ -251,9 +258,11 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
         I4 = torch.eye(4, dtype=f64, device=dev)
         C0 = torch.stack([C_prev.get(v, I4) for v in key])
         T, C, info = register_untracked(ctx.r32, ctx.intr_full, rt_plan, pyr, T_warm, C0, ctx.loss, ctx.reg_cfg, ctx.targets_ref,
-                                        ctx.cam_prior, r_polish=ctx.r64, prior=ctx.prior, rounds=cfg.untracked_rounds)
+                                        ctx.cam_prior, r_polish=ctx.r64, prior=ctx.prior, rounds=cfg.untracked_rounds,
+                                        extra_inits=[ctx.T_start] if cfg.restart_from_prior else None, region=cfg.camera_region)
         C_new = {v: C[i] for i, v in enumerate(key)}
         rt = corrected(rt_plan, C)
+        extra["cam_maha"] = ctx.cam_prior.mahalanobis(camera_params(C, ctx.cam_prior.pivot.to(dev))).tolist()
         if C_true is not None:  # estimated vs executed camera, as a scene motion about the pivot
             d = camera_params(C @ invert_rigid(C_true), ctx.cam_prior.pivot.to(dev))
             extra.update({"cam_rot_err_deg": torch.rad2deg(d[:, :3].norm(dim=1)).tolist(), "cam_trans_err_mm": d[:, 3:].norm(dim=1).tolist()})
@@ -271,7 +280,11 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     amb, gap = ambiguous_bodies(extra, tau_est, cfg.flag_alpha if cfg.flag_alpha is not None else temper, cfg.ambiguity_mm,
                                 cfg.ambiguity_nats)
     flagged = [k for k in range(K) if maha[k] > cfg.maha_threshold or (amb and amb[k])]
-    extra.update({"ambiguous": amb, "ambiguity_gap": gap, "flagged": flagged})
+    cam_implausible = cfg.camera_region is not None and max(extra.get("cam_maha", [0.0])) > cfg.maha_threshold
+    if cam_implausible:  # an implausible camera (same rule as a body) leaves every body's pose in doubt
+        flagged = list(range(K))
+        plausible = False
+    extra.update({"ambiguous": amb, "ambiguity_gap": gap, "flagged": flagged, "cam_implausible": cam_implausible})
     cam = None if cfg.tracked else ctx.cam_prior
     state = posterior_state(ctx.r32, x, y, rt, T, ctx.loss, ctx.prior, tau, cfg.alpha, ctx.targets_ref, cam_prior=cam,
                             unregistered=flagged if cfg.flag_unregistered else None, temper=temper)

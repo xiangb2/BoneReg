@@ -45,6 +45,25 @@ class CameraPrior:
     def neg_log(self, c: torch.Tensor) -> torch.Tensor:
         return 0.5 * ((c[:, :3] ** 2).sum() / self.sigma_rot**2 + (c[:, 3:] ** 2).sum() / self.sigma_trans**2)
 
+    def mahalanobis(self, c: torch.Tensor) -> torch.Tensor:
+        """(V, 6) corrections -> (V,) prior Mahalanobis distances (sigmas)."""
+        return torch.sqrt((c[:, :3] ** 2).sum(1) / self.sigma_rot**2 + (c[:, 3:] ** 2).sum(1) / self.sigma_trans**2)
+
+
+def confine(d: torch.Tensor, C: torch.Tensor, prior: CameraPrior, region: float) -> torch.Tensor:
+    """Step d (V, 6) about C (V, 4, 4) changed so that every composed correction camera_params(camera_motion(d) C)
+    lies within `region` prior sigmas: an outside one is scaled back radially onto the boundary."""
+    p = prior.pivot.to(C)
+    c = camera_params(camera_motion(d, p) @ C, p)
+    m = prior.mahalanobis(c)
+    out = m > region
+    if not bool(out.any()):
+        return d
+    c_in = c[out] * (region / m[out])[:, None]
+    d = d.clone()
+    d[out] = camera_params(camera_motion(c_in, p) @ invert_rigid(C[out]), p)
+    return d
+
 
 def camera_motion(c: torch.Tensor, pivot: torch.Tensor) -> torch.Tensor:
     """(V, 6) corrections -> (V, 4, 4) scene motions C_v about the pivot."""
@@ -76,16 +95,24 @@ def adam_cameras(
     lr_scale: float = 1.0,
     prior: CameraPrior | None = None,
     tau: float | None = None,
+    region: float | None = None,
 ) -> tuple[torch.Tensor, dict]:
     """Adam on corrections about the current C (V, 4, 4) at the renderer's resolution; bodies fixed.
 
     Same schedule, plateau rule and trust region as `register.adam_stage`. With `prior` and `tau`,
     the objective is sum_v L_v / tau + prior (the corrections composed with C are penalized as a whole).
+    With `prior` and `region` (used while tau is unknown, so the prior cannot be weighed against the
+    data), every composed correction is kept within `region` prior sigmas after each step (`confine`).
     """
     dev = r.device
     V = rt_plan.shape[0]
     zr = torch.zeros(V, 3, dtype=f64, device=dev, requires_grad=True)
     zt = torch.zeros(V, 3, dtype=f64, device=dev, requires_grad=True)
+    if prior is not None and region is not None:  # a start outside the region (warm start) is moved onto it
+        with torch.no_grad():
+            dc = confine(torch.zeros(V, 6, dtype=f64, device=dev), C, prior, region)
+            zr.copy_(dc[:, :3])
+            zt.copy_(dc[:, 3:])
     opt = torch.optim.Adam([{"params": [zr], "lr": cfg.lr_rot * lr_scale}, {"params": [zt], "lr": cfg.lr_trans * lr_scale}])
     # current corrections as parameters (for the prior): C = camera_motion(c0) exactly, recover c0
     c0 = camera_params(C, pivot)
@@ -119,6 +146,11 @@ def adam_cameras(
                 for z, R in ((zr, math.radians(cfg.trust_rot_deg) * lr_scale), (zt, cfg.trust_trans_mm * lr_scale)):
                     n = z.norm(dim=1, keepdim=True)
                     z.mul_(torch.clamp(R / n.clamp(min=1e-12), max=1.0))
+        if prior is not None and region is not None:
+            with torch.no_grad():
+                dc = confine(torch.cat([zr, zt], 1), C, prior, region)
+                zr.copy_(dc[:, :3])
+                zt.copy_(dc[:, 3:])
     with torch.no_grad():
         C_new = camera_motion(best_d, pivot) @ C
     return C_new, {"loss": best, "n_iter": it, "seconds": time.perf_counter() - t0, "c0_norm": float(c0.norm())}
@@ -147,8 +179,10 @@ def register_cameras(
     cfg: RegConfig,
     prior: CameraPrior,
     tau: float | None = None,
+    region: float | None = None,
 ) -> tuple[torch.Tensor, dict]:
-    """Coarse-to-fine camera step for all views (bodies fixed at T)."""
+    """Coarse-to-fine camera step for all views (bodies fixed at T). Without tau, the prior enters only
+    through `region` (corrections kept within that many prior sigmas; None: unconstrained)."""
     dev = r.device
     C = C0.to(dev, f64)
     s0 = cfg.scales[0]
@@ -156,7 +190,8 @@ def register_cameras(
     for s in cfg.scales:
         r.set_intrinsics(intr_full.resized(s))
         C, st = adam_cameras(r, rt_plan.to(dev, f64), pyramid[s].to(dev, r.dtype), loss, T.to(dev, f64), C, prior.pivot.to(dev),
-                             cfg, lr_scale=s0 / s, prior=prior if tau is not None else None, tau=tau)
+                             cfg, lr_scale=s0 / s, prior=prior if (tau is not None or region is not None) else None, tau=tau,
+                             region=region if tau is None else None)
         info.append({"scale": s, **st})
     r.set_intrinsics(intr_full.resized(cfg.scales[-1]))
     return C, {"stages": info}
@@ -176,15 +211,22 @@ def register_untracked(
     r_polish: MultiBodyRenderer | None = None,
     prior=None,
     rounds: int = 2,
+    extra_inits: list[torch.Tensor] | None = None,
+    region: float | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, dict]:
-    """Alternate camera and body steps; returns (T_hat (K, 4, 4), C_hat (V, 4, 4), info)."""
+    """Alternate camera and body steps; returns (T_hat (K, 4, 4), C_hat (V, 4, 4), info).
+
+    extra_inits: further initial body poses for every body step (as `register`; e.g. the prior mean
+    when T0 is a warm start). region: the first camera step (tau not yet known) keeps every camera
+    within this many prior sigmas (None: unconstrained, the behaviour before 2026-10-30)."""
     dev = r.device
     T, C = T0.to(dev, f64), C0.to(dev, f64)
     tau = None
     rounds_info = []
     for _ in range(rounds):
-        C, ci = register_cameras(r, intr_full, rt_plan, pyramid, T, C, loss, cfg, cam_prior, tau)
-        T, bi = register(r, intr_full, corrected(rt_plan.to(dev, f64), C), pyramid, T, loss, cfg, targets, r_polish=r_polish, prior=prior)
+        C, ci = register_cameras(r, intr_full, rt_plan, pyramid, T, C, loss, cfg, cam_prior, tau, region=region)
+        T, bi = register(r, intr_full, corrected(rt_plan.to(dev, f64), C), pyramid, T, loss, cfg, targets, r_polish=r_polish, prior=prior,
+                         extra_inits=extra_inits)
         tau = bi.get("polish", {}).get("tau", tau)
         rounds_info.append({"camera": ci, "bodies": {k: v for k, v in bi.items() if k not in ("start_poses", "polished_start_poses", "hop")}})
     C, ci = register_cameras(r, intr_full, rt_plan, pyramid, T, C, loss, cfg, cam_prior, tau)
