@@ -1,3 +1,15 @@
-% draft placeholder
 \section{Discussion}
-\todo{discussion: written after the oracle-start ablation and the bibliography check}
+\label{sec:discussion}
+
+\todo{opening: what planning buys, framed by the pre-registered reading of the oracle-start ablation (DECISIONS 2026-10-30)}
+
+\paragraph*{Wrong basins limit both accuracy and certification}
+Under realistic per-view uncertainty the dominant failure is not a large but honest posterior; it is a registration that converges to a wrong basin with a small local covariance. Such failures set the true-error endpoint (they are what keeps a case above 2\,mm after several shots) and they cause almost all false certifications. Local uncertainty, however well calibrated, cannot detect them; the plausibility and ambiguity flags catch part of them, and the sequential stability check catches most of the rest, because a wrong basin rarely survives the next view unchanged. Certification of multi-fragment registration therefore needs global evidence in addition to a local covariance; carrying several pose hypotheses through the sequence is a natural next step.
+
+\paragraph*{Optimal criteria and model trust}
+The rendered-derivative prediction of a candidate's information was accurate in the sense that matters for the planner's own bookkeeping: after acquisition the posterior matched the prediction. Worst-case and trace criteria nonetheless favoured extreme views where the true error exceeded the prediction more often than for D-optimal design. This is the familiar fragility of optimal designs to model misspecification; a robust criterion that discounts views where the local model is least trustworthy (large view changes, heavy overlap, truncation) is a direction we did not pursue here.
+
+\paragraph*{Limitations}
+(i)~The fractures are synthetic: real CT fragments displaced by up to 10$^\circ$ and 15\,mm, which covers common patterns but not complete lateral compression injuries with larger displacement. (ii)~DeepFluoro contains no fractures; the real-image study tests the identifiability of rigidly connected hemipelves, and its femurs moved between acquisitions, which ruled out the planned femur protocol. (iii)~The synthetic per-view uncertainty comes from a stationary noise model matched to real residuals in spectrum and amplitude; real residuals are neither stationary nor Gaussian, and the measured images come from a physics-based simulator rather than Monte-Carlo X-ray transport. (iv)~One calibration factor serves all fragments; bounds were slightly optimistic for large fragments and the synthetic factor did not transfer to real images (a real-data factor, fitted leave-one-specimen-out, did). (v)~The untracked setting assumes repositioning errors of 1$^\circ$ and 10\,mm per axis; reported manual repositioning errors can be larger, and our camera estimation failed in about a third of the untracked registrations, which the camera flag turned into non-certifying shots rather than repaired. (vi)~The real-image registration used a reduced start set chosen on synthetic data; it missed three large-body basins that a translation-grid search recovers. (vii)~Two GPU types gave the same endpoints but not always the same single-shot estimates, a reminder that multi-start non-convex registration is only reproducible up to its basin decisions.
+
+\todo{conclusion paragraph}
