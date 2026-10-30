@@ -1,0 +1,7 @@
+calib: results/m7_deepfluoro_protocolB
+calib_m5: results/m5_deepfluoro
+planning: results/m7_deepfluoro_planning
+out: results/m8_deepfluoro
+thresholds:
+- 2.0
+- 1.0

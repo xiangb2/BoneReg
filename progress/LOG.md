@@ -279,3 +279,26 @@ Issues found and fixed during M7 (DECISIONS):
 - Two queues on one pod could oversubscribe a GPU (6 + 4 jobs at 4 GB each on 32 GB): `queue.py --max-total-per-gpu`.
 
 Open (for the report to the human): (1) the paper's main claim: the evidence supports "planning reaches a calibrated 2 mm certificate with fewer shots" (all settings, real images included) but not "fewer shots to a true 2 mm error than the clinical protocol" on synthetic fractures; (2) the oracle-initialisation ablation (brief 8.2) would separate planning gain from registration failure and test whether H1/H2 hold when registration does not fail; (3) certification rule for the headline (local vs stable; both reported); (4) large-body bounds slightly optimistic (87-89% non-gross coverage >= 35 cm^3); (5) untracked camera registration needs its own search; (6) remaining ablations (brief 8.2) and M8 (S4 covers the DeepFluoro retrospective with Protocol B; Protocol A decision pending).
+
+## 2026-10-30 — M8 DeepFluoro retrospective: PASS (registration and leave-one-specimen-out calibration on all 6 specimens; planning on the real views of 5); no false certification on real images, landmark error at certification 0.5-0.7 mm
+Protocol B only (human decision 2026-10-29: multi-view Protocol A dropped because the femur poses differ between shots). No new registration: `experiments/m8_deepfluoro_report.py` reads the logged real-image runs and adds per-specimen summaries and landmark errors (6 landmarks per hemipelvis: ASIS, GSN, IOF, MOF, IPS, SPS; the true relative pose is the identity). Run `results/m8_deepfluoro` (commit 6759ff3, clean). Figure: `experiments/figures.py` fig7.
+
+Registration and calibration, all 6 specimens (57 view sets of 2-3 real views; map_spectral bound, alpha from the other five specimens):
+
+| Specimen | M5 registration: median mTRE (mm) | landmark max TRE median | held-out coverage | M7 registration: median mTRE | > 5 mm | held-out coverage |
+|---|---|---|---|---|---|---|
+| 01 (17-1882) | 0.67 | 0.72 | 95% | 0.66 | 0 | 100% |
+| 02 (18-1109) | 0.41 | 0.59 | 100% | 0.42 | 0 | 100% |
+| 03 (18-0725) | 1.18 | 1.26 | 86% | 1.17 | 1 (35 mm) | 79% |
+| 04 (18-2799) | 0.54 | 0.88 | 95% | 0.54 | 1 (11.5 mm) | 100% |
+| 05 (18-2800) | 0.36 | 0.43 | 95% | 0.36 | 1 (63 mm) | 90% |
+| 06 (17-1905) | 0.39 | 0.52 | 95% | 0.39 | 1 (38 mm) | 95% |
+
+Held-out alphas: M5 registration 3.55-3.86 (stable); M7 registration 3.70-3.98 when the held-out specimen contains a gross failure, 9.39 otherwise (the failures inflate the 95% quantile of the training specimens). Specimen 03 is the hardest (narrow view span, 10 deg; also excluded from planning by design).
+
+Planning on the real views (S4, `results/m7_deepfluoro_planning`; 4 start draws per specimen; budget 5; certification at 2 mm, local rule):
+- Mean shots to certification at 2 mm, minimax: 2.0 (01), 2.0 (02), 3.0 (04), 2.0 (05), 2.0 (06); A-opt identical; D-opt 2.0-3.0; gradient 2.0-3.0; max-angle 2.0-5.0; random 2.5-5.8; PolyPose's published pairs certify in 2 of 5 specimens (01, 05) and never in 02, 04, 06.
+- At 1 mm: minimax 3.0 / 5.0 / not within 5 shots / 2.0 / 2.0 (specimen 04 never certifies at 1 mm with any policy).
+- No false certification in any specimen or policy (0 of 76 certified shots for minimax). Landmark max TRE at the first certified shot: median 0.61 mm (minimax), 0.54 (A-opt), 0.73 (D-opt), 0.83 (random), 1.11 (PolyPose pairs); over all registrations it drops from 3.7 mm after the first (near-AP) shot to 1.0 mm after two shots and 0.58 mm after five.
+
+Caveats for the paper: DeepFluoro has no fracture fragments (Protocol B tests identifiability of rigidly connected hemipelves with zero true displacement); the calibration is leave-one-specimen-out over 6 specimens; S4's M7 registration misses 3 large-body basins that M5's translation-grid starts find (DECISIONS 2026-10-29).

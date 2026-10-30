@@ -1,0 +1,6 @@
+runs:
+- results/m7_s1
+- results/m7_s3
+- results/m7_s2
+out: results/m7_prediction_check
+edge_deg: 45.0
