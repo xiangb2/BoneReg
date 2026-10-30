@@ -1,3 +1,66 @@
-% draft placeholder
 \section{Results}
-\todo{results: written after the oracle-start ablation and the bibliography check}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\caption{Shots per policy at a 2\,mm threshold (mean over cases; random averaged over seeds within a case). ``True'': shots until the true worst-fragment mTRE is $\le$2\,mm. ``Local'' and ``stable'': shots to certification under the two rules; false/cert.: certified shots whose true worst-fragment mTRE exceeds 2\,mm, over all certified shots; false traj.: fraction of trajectories with at least one false certification. Censored at the budget plus one.}
+\label{tab:main}
+\footnotesize
+\input{generated/tab_main}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Minimax minus each baseline (negative: minimax needs fewer shots), mean over cases with case-bootstrap 95\% confidence interval and Holm-adjusted Wilcoxon signed-rank $p$ over the baselines; threshold 2\,mm, local certification rule.}
+\label{tab:paired}
+\footnotesize
+\input{generated/tab_paired}
+\end{table*}
+
+\subsection{Shots to certification and to accuracy}
+Fig.~\ref{fig:main} and Tables~\ref{tab:main}--\ref{tab:paired} summarise the four settings. In the main synthetic study (S1, \SOneCases{} test cases), minimax certified every fragment below 2\,mm after \SOneMinimaxCert{} shots on average, against \SOneFixedCert{} for the fixed clinical protocol, \SOneRandomCert{} for random views and \SOneMaxAngleCert{} for maximal angular separation (paired differences \SOneDiffCertFixed{} \SOneDiffCertFixedCI, \SOneDiffCertRandom{} \SOneDiffCertRandomCI{} and \SOneDiffCertMaxAngle{} \SOneDiffCertMaxAngleCI{} shots; Holm $p$ \SOneDiffCertFixedHolm, \SOneDiffCertRandomHolm, \SOneDiffCertMaxAngleHolm). It also certified sooner than E-optimal design, diagonal-Fisher information gain and the gradient heuristic, and was statistically indistinguishable from A-optimal design, D-optimal design and full-block information gain. The same ordering held with an untracked C-arm (S2: \STwoMinimaxCert{} versus \STwoFixedCert{} shots for the protocol, Holm $p$ \STwoDiffCertFixedHolm), at half the image-noise amplitude (S3: \SThreeMinimaxCert{} versus \SThreeFixedCert, $p$ \SThreeDiffCertFixedHolm) and on real images (S4: \SFourMinimaxCert{} versus \SFourRandomCert{} for random real views and \SFourPolyPoseCert{} for PolyPose's view pairs).
+
+The brief's primary endpoint, the number of shots until the \emph{true} worst-fragment error is below 2\,mm, separated the policies much less. In S1 minimax needed \SOneMinimaxTrue{} shots, the fixed protocol \SOneFixedTrue{} (difference \SOneDiffTrueFixed{} \SOneDiffTrueFixedCI, Holm $p$ \SOneDiffTrueFixedHolm) and random views \SOneRandomTrue; D-optimal design (\SOneDoptTrue) and the gradient heuristic (\SOneGradientTrue) were numerically ahead of minimax (Holm $p$ \SOneDiffTrueDoptHolm{} and \SOneDiffTrueGradientHolm). Only maximal angular separation was clearly worse (\SOneMaxAngleTrue{} shots, difference \SOneDiffTrueMaxAngle). On real images the true error of the large, intact hemipelves fell below 2\,mm after \SFourMinimaxTrue{} shots for every informed policy, so certification, not accuracy, was the bottleneck there.
+
+\subsection{Fragment size}
+Small fragments dominate the worst-fragment error (Fig.~\ref{fig:volume}). Per fragment, the shots until its own error is below 2\,mm were \SOneVolAMinimax{} for minimax and \SOneVolAFixed{} for the fixed protocol among the \SOneVolABodies{} fragments under 15\,cm$^3$ (D-optimal \SOneVolADopt, E-optimal \SOneVolAEopt), and \SOneVolDMinimax{} versus \SOneVolDFixed{} for the \SOneVolDBodies{} fragments of 100\,cm$^3$ or more. Hypothesis H2, that the worst-fragment criterion helps most for small fragments, is therefore not supported in this setting.
+
+\subsection{Reliability of the certificate}
+The calibrated 95\% bounds covered \SOneCovUnflagged{} of the unflagged fragment registrations in S1, \SThreeCovUnflagged{} in S3, \STwoCovUnflagged{} in S2 and \SFourCovUnflagged{} on real images (Fig.~\ref{fig:calib}). The shortfall in the synthetic settings comes from registrations in a wrong basin: \SOneGrossRate{} of fragment registrations in S1 ended more than 5\,mm from the truth, and among those that did not, coverage was \SOneCovNongross. The flags caught \SOneGrossFlagged{} of the gross failures. Of the \SOneCertRegs{} registrations in S1 that certified under the local rule, \SOneFalseRegs{} were false; \SOneFalseViolGross{} of their \SOneFalseViolBodies{} violating fragments were more than 5\,mm off, with a median error \SOneFalseViolRatio{} times the bound: a local covariance cannot see a wrong basin. The stable rule, which also requires that the newest view did not move any fragment by more than its own bound, would not have certified \SOneFalseNotStable{} of these registrations; it reduced the fraction of S1 trajectories with a false certification from \SOneMinimaxFalseTraj{} to \SOneMinimaxFalseTrajStable{} for minimax, at the cost of later certification (\SOneMinimaxCertStable{} instead of \SOneMinimaxCert{} shots), and kept minimax among the fastest policies. On real images no certification was false under either rule.
+
+\subsection{Does the predicted information materialise?}
+Across all information policies in S1, the posterior after acquiring the chosen view had a worst-fragment RMS error within a few percent of what was predicted before acquisition (median ratio \PredMinimaxPostRatio{} for minimax, \PredDoptPostRatio{} for D-optimal design), so the rendered-derivative prediction of a candidate's information is accurate. The \emph{true} error relative to the prediction, however, differed between criteria: median ratio \PredMinimaxTrueRatio{} for minimax and \PredAoptTrueRatio{} for A-optimal design against \PredDoptTrueRatio{} for D-optimal design. Minimax and A-optimal design often chose views at the edge of the candidate range, where wrong basins were more frequent \todo{oracle-start ablation; edge analysis macros}.
+
+\subsection{Oracle initialisation}
+\todo{results/m7\_oracle and results/m7\_oracle\_compare (pre-registered, DECISIONS 2026-10-30)}
+
+\subsection{Reproducibility and decision time}
+The same case run on two GPU types reached the same shots-to-endpoint in \HwSameTrue{} (true error) and \HwSameCert{} (certification) of trajectories; single shots occasionally differed by up to \HwMaxDiff\,mm when floating-point differences tipped a fragment into another basin. On a single consumer GPU (RTX 5070), one decision took a median of \TimeRegMedian\,s for registering all acquired views, \TimePostMedian\,s for the calibrated posterior and bounds, and \TimePlanMedian\,s for scoring the 361 candidates (Fig.~\ref{fig:time}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_certified_vs_shots_t2}
+\caption{Fraction of cases certified (top) and with a true worst-fragment mTRE $\le$2\,mm (bottom) after each shot, per setting. Gray: A-, D-, E-optimal, information gain (full and diagonal), gradient heuristic and (S4) PolyPose pairs.}
+\label{fig:main}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_fragment_error_by_volume}
+\caption{True fragment mTRE after each shot by fragment volume (S1; median and interquartile range over fragments). Horizontal line: 2\,mm.}
+\label{fig:volume}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_calibration}
+\caption{Calibration. Left, middle: true fragment mTRE against the calibrated 95\% bound for unflagged fragment registrations (S1, S4). Right: coverage of the bounds per shot (horizontal line: 95\%).}
+\label{fig:calib}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig8_decision_time}
+\caption{Median decision time per shot on one RTX 5070 GPU.}
+\label{fig:time}
+\end{figure}

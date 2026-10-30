@@ -75,6 +75,12 @@ def main_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
             M.add(f"{key}FalseViolGross", fa["n_violating_gross_gt5mm"], src, "{:d}")
             M.add(f"{key}FalseViolRatio", fa["violating_true_over_bound_median"], src, "{:.1f}")
             M.add(f"{key}FalseNotStable", pct(fa["false_registrations_not_stable"] / fa["n_false_registrations"]), src)
+        for i, (vb, v) in enumerate(T.get("body_shots_to_true_by_volume", {}).items()):
+            tag = "Vol" + "ABCD"[i]  # [0,15), [15,35), [35,100), [100,inf) cm^3
+            M.add(f"{key}{tag}Bodies", v["n_bodies"], src, "{:d}")
+            for p in ("minimax", "fixed", "dopt", "eopt", "gradient", "aopt"):
+                if p in v["mean_shots_to_true"]:
+                    M.add(f"{key}{tag}{POLMAC[p]}", v["mean_shots_to_true"][p], src)
         order = [p for p in POL if p in T["per_policy"]]
         for p in order:
             v, sv = T["per_policy"][p], St[p]

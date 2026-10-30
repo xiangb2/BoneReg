@@ -955,6 +955,118 @@
   "value": "4.23",
   "source": "results/m7_analysis/summary.json"
  },
+ "SOneVolAAopt": {
+  "value": "3.57",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolABodies": {
+  "value": "48",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolADopt": {
+  "value": "2.97",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolAEopt": {
+  "value": "2.83",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolAFixed": {
+  "value": "3.05",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolAGradient": {
+  "value": "2.99",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolAMinimax": {
+  "value": "3.22",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolBAopt": {
+  "value": "2.55",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolBBodies": {
+  "value": "62",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolBDopt": {
+  "value": "2.10",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolBEopt": {
+  "value": "2.27",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolBFixed": {
+  "value": "2.38",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolBGradient": {
+  "value": "2.21",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolBMinimax": {
+  "value": "2.39",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolCAopt": {
+  "value": "3.16",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolCBodies": {
+  "value": "49",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolCDopt": {
+  "value": "3.18",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolCEopt": {
+  "value": "3.36",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolCFixed": {
+  "value": "3.18",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolCGradient": {
+  "value": "2.72",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolCMinimax": {
+  "value": "3.21",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolDAopt": {
+  "value": "1.43",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolDBodies": {
+  "value": "62",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolDDopt": {
+  "value": "1.39",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolDEopt": {
+  "value": "1.43",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolDFixed": {
+  "value": "1.39",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolDGradient": {
+  "value": "1.41",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneVolDMinimax": {
+  "value": "1.49",
+  "source": "results/m7_analysis/summary.json"
+ },
  "SThreeAoptCert": {
   "value": "3.73",
   "source": "results/m7_analysis/summary.json"
@@ -1215,6 +1327,70 @@
   "value": "3.36",
   "source": "results/m7_analysis/summary.json"
  },
+ "SThreeVolAAopt": {
+  "value": "2.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolABodies": {
+  "value": "11",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolAFixed": {
+  "value": "1.96",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolAMinimax": {
+  "value": "3.04",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolBAopt": {
+  "value": "1.79",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolBBodies": {
+  "value": "19",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolBFixed": {
+  "value": "1.79",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolBMinimax": {
+  "value": "1.79",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolCAopt": {
+  "value": "2.78",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolCBodies": {
+  "value": "9",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolCFixed": {
+  "value": "3.11",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolCMinimax": {
+  "value": "2.78",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolDAopt": {
+  "value": "1.27",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolDBodies": {
+  "value": "15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolDFixed": {
+  "value": "1.27",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeVolDMinimax": {
+  "value": "1.27",
+  "source": "results/m7_analysis/summary.json"
+ },
  "STwoAoptCert": {
   "value": "5.53",
   "source": "results/m7_analysis/summary.json"
@@ -1473,6 +1649,70 @@
  },
  "STwoRandomTrue": {
   "value": "5.22",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolAAopt": {
+  "value": "3.79",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolABodies": {
+  "value": "11",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolAFixed": {
+  "value": "3.35",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolAMinimax": {
+  "value": "3.46",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolBAopt": {
+  "value": "3.10",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolBBodies": {
+  "value": "19",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolBFixed": {
+  "value": "3.32",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolBMinimax": {
+  "value": "2.73",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolCAopt": {
+  "value": "4.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolCBodies": {
+  "value": "9",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolCFixed": {
+  "value": "4.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolCMinimax": {
+  "value": "4.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolDAopt": {
+  "value": "1.87",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolDBodies": {
+  "value": "15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolDFixed": {
+  "value": "2.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoVolDMinimax": {
+  "value": "2.13",
   "source": "results/m7_analysis/summary.json"
  },
  "TimePlanMedian": {
