@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from experiments.m7_merge_runs import same_value
 from x1nbv.runlog import finish_run, start_run
 
 KEY = ["case", "policy", "seed", "shot"]
@@ -45,8 +46,9 @@ def main() -> None:
     A, B = Path(args.a), Path(args.b)
     ca = {k: v for k, v in yaml.safe_load((A / "config.yaml").read_text(encoding="utf-8")).items() if k not in ("out", "resume", "n_cases", "cases", "case_list", "parts")}
     cb = {k: v for k, v in yaml.safe_load((B / "config.yaml").read_text(encoding="utf-8")).items() if k not in ("out", "resume", "n_cases", "cases", "case_list", "parts")}
-    if ca != cb:
-        raise SystemExit(f"configurations differ in {sorted(k for k in set(ca) | set(cb) if ca.get(k) != cb.get(k))}")
+    # Floats to 1e-9 relative: the logged start-up noise calibration differs in the last bits across GPUs.
+    if not same_value(ca, cb):
+        raise SystemExit(f"configurations differ in {sorted(k for k in set(ca) | set(cb) if not same_value(ca.get(k), cb.get(k)))}")
     budget = int(ca["budget"])
     m = load(A).merge(load(B), on=KEY, suffixes=("_a", "_b"))
     if m.empty:

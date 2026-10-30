@@ -13,8 +13,10 @@ of --reference against every other policy over cases: mean difference (reference
 fewer shots for the reference) with a case-bootstrap 95% CI, Wilcoxon signed-rank p (Pratt; zero
 differences kept for ranking), Holm-adjusted over the baselines, wins / ties / losses.
 Curves: fraction of cases whose endpoint is reached by each shot (random: mean over seeds).
-Per-body: true mTRE by shot and volume class; coverage of the calibrated 95% bounds (unflagged bodies
-and all bodies), over unique registrations (case, acquired path).
+Per-body: shots until each body's true mTRE <= t by volume class (H2; per case the mean over its bodies in
+the class, paired over cases); true mTRE by shot and volume class; coverage of the calibrated 95% bounds
+(unflagged bodies and all bodies; split by volume and, as a diagnostic, by gross failure), over unique
+registrations (case, acquired path).
 """
 
 from __future__ import annotations
@@ -68,6 +70,21 @@ def trajectories(d: pd.DataFrame, t: float, budget: int, rule: str = "local") ->
                      "false_cert_traj": bool((g.cert & ~g.ok).any()),
                      "true_at_cert": float(g.true_max[g.cert].iloc[0]) if g.cert.any() else np.nan,
                      "final_true": float(g.true_max.iloc[-1]), "n_shots": int(g.shot.max())})
+    return pd.DataFrame(rows)
+
+
+def body_endpoints(d: pd.DataFrame, t: float, budget: int, vols: dict) -> pd.DataFrame:
+    """Per (case, policy, seed, body): shots until that body's true mTRE <= t (censored at budget + 1), with its volume."""
+    rows = []
+    for (case, pol, seed), g in d.groupby(["case", "policy", "seed"]):
+        g = g.sort_values("shot")
+        tm = np.array(g.true_mtre.tolist(), dtype=float)
+        shots = g.shot.to_numpy()
+        v = vols.get(case, [np.nan] * tm.shape[1])
+        for k in range(tm.shape[1]):
+            hit = tm[:, k] <= t
+            rows.append({"case": case, "policy": pol, "seed": seed, "body": k, "volume_cm3": v[k],
+                         "shots_to_true": int(shots[hit][0]) if hit.any() else budget + 1})
     return pd.DataFrame(rows)
 
 
@@ -129,6 +146,11 @@ def main() -> None:
         d = load(run)
         res: dict = {"run_commit": meta.get("commit"), "n_cases": int(d.case.nunique()), "policies": sorted(d.policy.unique()),
                      "alpha": cfg.get("alpha"), "budget": budget}
+        info = {}
+        for p in sorted(run.glob("cases/*.json")):
+            j = json.loads(p.read_text(encoding="utf-8"))
+            if "volumes_cm3" in j:
+                info[p.stem] = j["volumes_cm3"]
         for t in args.thresholds:
             for rule in ("stable",):  # the stability rule's certification endpoints (primary rule below)
                 trs = trajectories(d, t, budget, rule)
@@ -155,13 +177,20 @@ def main() -> None:
                 "paired_shots_to_cert": paired(pc, args.reference, "shots_to_cert", args.n_boot, rng),
                 "curve_true": curve(tr, "shots_to_true", budget), "curve_cert": curve(tr, "shots_to_cert", budget),
             }
+            if info:
+                # brief 8.1 / H2: per body, shots until that body's true mTRE <= t, by volume class; per case the mean over
+                # its bodies in the class (and random's seeds), then paired over cases as above
+                be = body_endpoints(d, t, budget, info)
+                be["vbin"] = pd.cut(be.volume_cm3, VOLUME_BINS, right=False)
+                byv = {}
+                for vb, g in be.groupby("vbin", observed=True):
+                    pcb = g.groupby(["case", "policy"]).shots_to_true.mean().reset_index()
+                    byv[str(vb)] = {"n_bodies": int(g[["case", "body"]].drop_duplicates().shape[0]), "n_cases": int(g.case.nunique()),
+                                    "mean_shots_to_true": {p: float(x.shots_to_true.mean()) for p, x in pcb.groupby("policy")},
+                                    "paired_shots_to_true": paired(pcb, args.reference, "shots_to_true", args.n_boot, rng)}
+                res[f"t={t}"]["body_shots_to_true_by_volume"] = byv
         # per body over unique registrations (case, acquired path)
         u = d.drop_duplicates(["case", "path"])
-        info = {}
-        for p in sorted(run.glob("cases/*.json")):
-            j = json.loads(p.read_text(encoding="utf-8"))
-            if "volumes_cm3" in j:
-                info[p.stem] = j["volumes_cm3"]
         rows = []
         for _, r in u.iterrows():
             vols = info.get(r.case, [np.nan] * len(r.true_mtre))
@@ -177,6 +206,13 @@ def main() -> None:
             "coverage_unflagged": float((b.true[~b.flagged] <= b.bound[~b.flagged]).mean()) if (~b.flagged).any() else None,
             "coverage_all": float((b.true <= b.bound).mean()),
             "coverage_unflagged_by_shot": {int(s): float((g.true <= g.bound).mean()) for s, g in b[~b.flagged].groupby("shot")},
+            # diagnostic split by the truth (not available at run time): gross = true mTRE > 5 mm (wrong basin)
+            "coverage_unflagged_nongross": float((b.true <= b.bound)[~b.flagged & (b.true <= 5)].mean()) if (~b.flagged & (b.true <= 5)).any() else None,
+            "gross_rate_unflagged": float((b.true > 5)[~b.flagged].mean()) if (~b.flagged).any() else None,
+            "coverage_unflagged_by_volume": {str(k): {"n": int(len(g)), "coverage": float((g.true <= g.bound).mean()),
+                                                      "coverage_nongross": float((g.true <= g.bound)[g.true <= 5].mean()) if (g.true <= 5).any() else None,
+                                                      "gross_rate": float((g.true > 5).mean())}
+                                             for k, g in b[~b.flagged].groupby("vbin", observed=True)},
             "flag_rate": float(b.flagged.mean()),
             "gross_gt5mm_rate": float((b.true > 5).mean()), "gross_flagged": int(((b.true > 5) & b.flagged).sum()), "n_gross": int((b.true > 5).sum()),
             "true_median_by_shot_and_volume": {str(k): {int(s): float(x.true.median()) for s, x in g.groupby("shot")}
