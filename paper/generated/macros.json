@@ -1,0 +1,1410 @@
+{
+ "CalibAlpha": {
+  "value": "2.41",
+  "source": "results/m7_calibration_analysis/summary.json"
+ },
+ "DFFiveCoverage": {
+  "value": "95\\%",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFFiveMtre": {
+  "value": "0.36",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFFourCoverage": {
+  "value": "95\\%",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFFourMtre": {
+  "value": "0.54",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFMinimaxLandmarkAtCert": {
+  "value": "0.61",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFOneCoverage": {
+  "value": "95\\%",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFOneMtre": {
+  "value": "0.67",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFSixCoverage": {
+  "value": "95\\%",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFSixMtre": {
+  "value": "0.39",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFThreeCoverage": {
+  "value": "86\\%",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFThreeMtre": {
+  "value": "1.18",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFTwoCoverage": {
+  "value": "100\\%",
+  "source": "results/m8_deepfluoro"
+ },
+ "DFTwoMtre": {
+  "value": "0.41",
+  "source": "results/m8_deepfluoro"
+ },
+ "HwMaxDiff": {
+  "value": "17.7",
+  "source": "results/m7_hardware_check"
+ },
+ "HwSameCert": {
+  "value": "93\\%",
+  "source": "results/m7_hardware_check"
+ },
+ "HwSameTrue": {
+  "value": "100\\%",
+  "source": "results/m7_hardware_check"
+ },
+ "PredAoptPostRatio": {
+  "value": "1.04",
+  "source": "results/m7_prediction_check"
+ },
+ "PredAoptTrueRatio": {
+  "value": "1.70",
+  "source": "results/m7_prediction_check"
+ },
+ "PredDoptPostRatio": {
+  "value": "1.03",
+  "source": "results/m7_prediction_check"
+ },
+ "PredDoptTrueRatio": {
+  "value": "1.07",
+  "source": "results/m7_prediction_check"
+ },
+ "PredEigDiagPostRatio": {
+  "value": "1.02",
+  "source": "results/m7_prediction_check"
+ },
+ "PredEigDiagTrueRatio": {
+  "value": "1.10",
+  "source": "results/m7_prediction_check"
+ },
+ "PredEigFullPostRatio": {
+  "value": "1.02",
+  "source": "results/m7_prediction_check"
+ },
+ "PredEigFullTrueRatio": {
+  "value": "1.17",
+  "source": "results/m7_prediction_check"
+ },
+ "PredEoptPostRatio": {
+  "value": "1.02",
+  "source": "results/m7_prediction_check"
+ },
+ "PredEoptTrueRatio": {
+  "value": "1.13",
+  "source": "results/m7_prediction_check"
+ },
+ "PredMinimaxPostRatio": {
+  "value": "1.04",
+  "source": "results/m7_prediction_check"
+ },
+ "PredMinimaxTrueRatio": {
+  "value": "1.32",
+  "source": "results/m7_prediction_check"
+ },
+ "SFourAoptCert": {
+  "value": "2.20",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourAoptCertStable": {
+  "value": "2.90",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourAoptFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourAoptFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourAoptFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourAoptTrue": {
+  "value": "1.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourCases": {
+  "value": "20",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourCovNongross": {
+  "value": "97\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourCovUnflagged": {
+  "value": "96\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertAopt": {
+  "value": "+0.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertAoptCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertDopt": {
+  "value": "$-$0.35",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertDoptCI": {
+  "value": "[$-$0.55, $-$0.15]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertDoptHolm": {
+  "value": "0.024",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertGradient": {
+  "value": "$-$0.35",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertGradientCI": {
+  "value": "[$-$0.55, $-$0.15]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertGradientHolm": {
+  "value": "0.024",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertMaxAngle": {
+  "value": "$-$0.80",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertMaxAngleCI": {
+  "value": "[$-$1.15, $-$0.50]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertMaxAngleHolm": {
+  "value": "0.003",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertPolyPose": {
+  "value": "$-$2.20",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertPolyPoseCI": {
+  "value": "[$-$2.95, $-$1.40]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertPolyPoseHolm": {
+  "value": "0.003",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertRandom": {
+  "value": "$-$2.12",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertRandomCI": {
+  "value": "[$-$2.63, $-$1.60]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffCertRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueAopt": {
+  "value": "+0.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueAoptCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueDopt": {
+  "value": "+0.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueDoptCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueGradient": {
+  "value": "+0.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueGradientCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueMaxAngle": {
+  "value": "$-$0.15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueMaxAngleCI": {
+  "value": "[$-$0.30, 0.00]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueMaxAngleHolm": {
+  "value": "0.333",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTruePolyPose": {
+  "value": "$-$1.15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTruePolyPoseCI": {
+  "value": "[$-$1.85, $-$0.50]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTruePolyPoseHolm": {
+  "value": "0.032",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueRandom": {
+  "value": "$-$0.37",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueRandomCI": {
+  "value": "[$-$0.77, $-$0.07]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDiffTrueRandomHolm": {
+  "value": "0.074",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDoptCert": {
+  "value": "2.55",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDoptCertStable": {
+  "value": "3.05",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDoptFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDoptFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDoptFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourDoptTrue": {
+  "value": "1.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGradientCert": {
+  "value": "2.55",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGradientCertStable": {
+  "value": "3.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGradientFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGradientFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGradientFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGradientTrue": {
+  "value": "1.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGrossFlagged": {
+  "value": "33\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourGrossRate": {
+  "value": "3\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMaxAngleCert": {
+  "value": "3.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMaxAngleCertStable": {
+  "value": "3.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMaxAngleFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMaxAngleFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMaxAngleFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMaxAngleTrue": {
+  "value": "1.55",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMinimaxCert": {
+  "value": "2.20",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMinimaxCertStable": {
+  "value": "2.70",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMinimaxFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMinimaxFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMinimaxFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourMinimaxTrue": {
+  "value": "1.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourPolyPoseCert": {
+  "value": "4.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourPolyPoseCertStable": {
+  "value": "5.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourPolyPoseFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourPolyPoseFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourPolyPoseFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourPolyPoseTrue": {
+  "value": "2.55",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourRandomCert": {
+  "value": "4.32",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourRandomCertStable": {
+  "value": "4.53",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourRandomFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourRandomFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourRandomFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SFourRandomTrue": {
+  "value": "1.77",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneAoptCert": {
+  "value": "4.55",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneAoptCertStable": {
+  "value": "5.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneAoptFalsePerCert": {
+  "value": "14\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneAoptFalseTraj": {
+  "value": "20\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneAoptFalseTrajStable": {
+  "value": "2\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneAoptTrue": {
+  "value": "4.32",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneCases": {
+  "value": "60",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneCovNongross": {
+  "value": "91\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneCovUnflagged": {
+  "value": "83\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertAopt": {
+  "value": "$-$0.08",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertAoptCI": {
+  "value": "[$-$0.33, 0.15]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertAoptHolm": {
+  "value": "0.657",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertDopt": {
+  "value": "$-$0.15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertDoptCI": {
+  "value": "[$-$0.33, 0.05]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertDoptHolm": {
+  "value": "0.140",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEigDiag": {
+  "value": "$-$0.30",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEigDiagCI": {
+  "value": "[$-$0.50, $-$0.08]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEigDiagHolm": {
+  "value": "0.005",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEigFull": {
+  "value": "$-$0.07",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEigFullCI": {
+  "value": "[$-$0.22, 0.10]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEigFullHolm": {
+  "value": "0.386",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEopt": {
+  "value": "$-$0.52",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEoptCI": {
+  "value": "[$-$0.80, $-$0.27]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertEoptHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertFixed": {
+  "value": "$-$0.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertFixedCI": {
+  "value": "[$-$0.92, $-$0.43]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertFixedHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertGradient": {
+  "value": "$-$0.50",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertGradientCI": {
+  "value": "[$-$0.73, $-$0.27]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertGradientHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertMaxAngle": {
+  "value": "$-$1.15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertMaxAngleCI": {
+  "value": "[$-$1.48, $-$0.83]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertRandom": {
+  "value": "$-$0.85",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertRandomCI": {
+  "value": "[$-$1.07, $-$0.64]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffCertRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueAopt": {
+  "value": "$-$0.43",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueAoptCI": {
+  "value": "[$-$0.82, $-$0.07]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueAoptHolm": {
+  "value": "0.230",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueDopt": {
+  "value": "+0.22",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueDoptCI": {
+  "value": "[$-$0.13, 0.58]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueDoptHolm": {
+  "value": "0.732",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEigDiag": {
+  "value": "+0.17",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEigDiagCI": {
+  "value": "[$-$0.17, 0.52]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEigFull": {
+  "value": "$-$0.07",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEigFullCI": {
+  "value": "[$-$0.40, 0.27]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEopt": {
+  "value": "+0.17",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEoptCI": {
+  "value": "[$-$0.23, 0.57]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueEoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueFixed": {
+  "value": "$-$0.15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueFixedCI": {
+  "value": "[$-$0.62, 0.32]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueGradient": {
+  "value": "+0.48",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueGradientCI": {
+  "value": "[0.10, 0.88]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueGradientHolm": {
+  "value": "0.230",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueMaxAngle": {
+  "value": "$-$1.78",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueMaxAngleCI": {
+  "value": "[$-$2.22, $-$1.37]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueRandom": {
+  "value": "$-$0.35",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueRandomCI": {
+  "value": "[$-$0.67, $-$0.04]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDiffTrueRandomHolm": {
+  "value": "0.413",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDoptCert": {
+  "value": "4.62",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDoptCertStable": {
+  "value": "5.13",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDoptFalsePerCert": {
+  "value": "7\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDoptFalseTraj": {
+  "value": "10\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDoptFalseTrajStable": {
+  "value": "2\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneDoptTrue": {
+  "value": "3.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigDiagCert": {
+  "value": "4.77",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigDiagCertStable": {
+  "value": "5.22",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigDiagFalsePerCert": {
+  "value": "6\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigDiagFalseTraj": {
+  "value": "10\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigDiagFalseTrajStable": {
+  "value": "2\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigDiagTrue": {
+  "value": "3.72",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigFullCert": {
+  "value": "4.53",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigFullCertStable": {
+  "value": "5.20",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigFullFalsePerCert": {
+  "value": "10\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigFullFalseTraj": {
+  "value": "18\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigFullFalseTrajStable": {
+  "value": "2\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEigFullTrue": {
+  "value": "3.95",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEoptCert": {
+  "value": "4.98",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEoptCertStable": {
+  "value": "5.52",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEoptFalsePerCert": {
+  "value": "8\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEoptFalseTraj": {
+  "value": "13\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEoptFalseTrajStable": {
+  "value": "3\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneEoptTrue": {
+  "value": "3.72",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFixedCert": {
+  "value": "5.13",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFixedCertStable": {
+  "value": "5.77",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFixedFalsePerCert": {
+  "value": "18\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFixedFalseTraj": {
+  "value": "17\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFixedFalseTrajStable": {
+  "value": "5\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFixedTrue": {
+  "value": "4.03",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGradientCert": {
+  "value": "4.97",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGradientCertStable": {
+  "value": "5.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGradientFalsePerCert": {
+  "value": "5\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGradientFalseTraj": {
+  "value": "10\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGradientFalseTrajStable": {
+  "value": "3\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGradientTrue": {
+  "value": "3.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGrossFlagged": {
+  "value": "41\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneGrossRate": {
+  "value": "15\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMaxAngleCert": {
+  "value": "5.62",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMaxAngleCertStable": {
+  "value": "6.45",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMaxAngleFalsePerCert": {
+  "value": "46\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMaxAngleFalseTraj": {
+  "value": "35\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMaxAngleFalseTrajStable": {
+  "value": "5\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMaxAngleTrue": {
+  "value": "5.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMinimaxCert": {
+  "value": "4.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMinimaxCertStable": {
+  "value": "5.20",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMinimaxFalsePerCert": {
+  "value": "11\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMinimaxFalseTraj": {
+  "value": "20\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMinimaxFalseTrajStable": {
+  "value": "3\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneMinimaxTrue": {
+  "value": "3.88",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneRandomCert": {
+  "value": "5.32",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneRandomCertStable": {
+  "value": "5.68",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneRandomFalsePerCert": {
+  "value": "12\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneRandomFalseTraj": {
+  "value": "15\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneRandomFalseTrajStable": {
+  "value": "5\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneRandomTrue": {
+  "value": "4.23",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeAoptCert": {
+  "value": "3.73",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeAoptCertStable": {
+  "value": "4.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeAoptFalsePerCert": {
+  "value": "8\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeAoptFalseTraj": {
+  "value": "20\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeAoptFalseTrajStable": {
+  "value": "13\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeAoptTrue": {
+  "value": "3.27",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeCases": {
+  "value": "15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeCovNongross": {
+  "value": "93\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeCovUnflagged": {
+  "value": "88\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertAopt": {
+  "value": "+0.07",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertAoptCI": {
+  "value": "[$-$0.20, 0.33]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertAoptHolm": {
+  "value": "0.655",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertFixed": {
+  "value": "$-$0.87",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertFixedCI": {
+  "value": "[$-$1.33, $-$0.47]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertFixedHolm": {
+  "value": "0.007",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertMaxAngle": {
+  "value": "$-$1.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertMaxAngleCI": {
+  "value": "[$-$1.93, $-$0.80]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertMaxAngleHolm": {
+  "value": "0.006",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertRandom": {
+  "value": "$-$1.09",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertRandomCI": {
+  "value": "[$-$1.67, $-$0.60]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffCertRandomHolm": {
+  "value": "0.007",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueAopt": {
+  "value": "+0.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueAoptCI": {
+  "value": "[$-$0.80, 0.73]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueFixed": {
+  "value": "+0.27",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueFixedCI": {
+  "value": "[$-$0.47, 1.07]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueMaxAngle": {
+  "value": "$-$1.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueMaxAngleCI": {
+  "value": "[$-$1.93, $-$0.73]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueMaxAngleHolm": {
+  "value": "0.014",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueRandom": {
+  "value": "$-$0.09",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueRandomCI": {
+  "value": "[$-$0.73, 0.62]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeDiffTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFixedCert": {
+  "value": "4.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFixedCertStable": {
+  "value": "4.93",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFixedFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFixedFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFixedFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFixedTrue": {
+  "value": "3.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeGrossFlagged": {
+  "value": "41\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeGrossRate": {
+  "value": "10\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMaxAngleCert": {
+  "value": "5.13",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMaxAngleCertStable": {
+  "value": "5.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMaxAngleFalsePerCert": {
+  "value": "8\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMaxAngleFalseTraj": {
+  "value": "13\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMaxAngleFalseTrajStable": {
+  "value": "7\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMaxAngleTrue": {
+  "value": "4.60",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMinimaxCert": {
+  "value": "3.80",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMinimaxCertStable": {
+  "value": "4.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMinimaxFalsePerCert": {
+  "value": "6\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMinimaxFalseTraj": {
+  "value": "20\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMinimaxFalseTrajStable": {
+  "value": "13\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeMinimaxTrue": {
+  "value": "3.27",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeRandomCert": {
+  "value": "4.89",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeRandomCertStable": {
+  "value": "5.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeRandomFalsePerCert": {
+  "value": "7\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeRandomFalseTraj": {
+  "value": "9\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeRandomFalseTrajStable": {
+  "value": "2\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeRandomTrue": {
+  "value": "3.36",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoAoptCert": {
+  "value": "5.53",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoAoptCertStable": {
+  "value": "5.93",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoAoptFalsePerCert": {
+  "value": "20\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoAoptFalseTraj": {
+  "value": "20\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoAoptFalseTrajStable": {
+  "value": "13\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoAoptTrue": {
+  "value": "5.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoCases": {
+  "value": "15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoCovNongross": {
+  "value": "88\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoCovUnflagged": {
+  "value": "76\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertAopt": {
+  "value": "$-$0.07",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertAoptCI": {
+  "value": "[$-$0.40, 0.27]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertAoptHolm": {
+  "value": "0.705",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertFixed": {
+  "value": "$-$1.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertFixedCI": {
+  "value": "[$-$1.60, $-$0.53]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertFixedHolm": {
+  "value": "0.013",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertMaxAngle": {
+  "value": "$-$1.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertMaxAngleCI": {
+  "value": "[$-$1.73, $-$0.33]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertMaxAngleHolm": {
+  "value": "0.033",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertRandom": {
+  "value": "$-$0.71",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertRandomCI": {
+  "value": "[$-$1.20, $-$0.31]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffCertRandomHolm": {
+  "value": "0.013",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueAopt": {
+  "value": "$-$0.53",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueAoptCI": {
+  "value": "[$-$1.20, 0.00]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueAoptHolm": {
+  "value": "0.275",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueFixed": {
+  "value": "+0.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueFixedCI": {
+  "value": "[$-$0.93, 0.93]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueFixedHolm": {
+  "value": "0.882",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueMaxAngle": {
+  "value": "$-$1.40",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueMaxAngleCI": {
+  "value": "[$-$2.20, $-$0.73]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueMaxAngleHolm": {
+  "value": "0.009",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueRandom": {
+  "value": "$-$0.29",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueRandomCI": {
+  "value": "[$-$0.80, 0.20]",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoDiffTrueRandomHolm": {
+  "value": "0.713",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFixedCert": {
+  "value": "6.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFixedCertStable": {
+  "value": "6.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFixedFalsePerCert": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFixedFalseTraj": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFixedFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFixedTrue": {
+  "value": "4.93",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoGrossFlagged": {
+  "value": "65\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoGrossRate": {
+  "value": "28\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMaxAngleCert": {
+  "value": "6.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMaxAngleCertStable": {
+  "value": "7.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMaxAngleFalsePerCert": {
+  "value": "67\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMaxAngleFalseTraj": {
+  "value": "13\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMaxAngleFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMaxAngleTrue": {
+  "value": "6.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMinimaxCert": {
+  "value": "5.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMinimaxCertStable": {
+  "value": "6.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMinimaxFalsePerCert": {
+  "value": "5\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMinimaxFalseTraj": {
+  "value": "7\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMinimaxFalseTrajStable": {
+  "value": "0\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoMinimaxTrue": {
+  "value": "4.93",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoRandomCert": {
+  "value": "6.18",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoRandomCertStable": {
+  "value": "6.29",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoRandomFalsePerCert": {
+  "value": "3\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoRandomFalseTraj": {
+  "value": "2\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoRandomFalseTrajStable": {
+  "value": "2\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoRandomTrue": {
+  "value": "5.22",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "TimePlanMedian": {
+  "value": "4.7",
+  "source": "results/m7_main"
+ },
+ "TimePostMedian": {
+  "value": "1.1",
+  "source": "results/m7_main"
+ },
+ "TimeRegMedian": {
+  "value": "67",
+  "source": "results/m7_main"
+ }
+}

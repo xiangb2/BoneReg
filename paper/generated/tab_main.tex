@@ -1,0 +1,37 @@
+\begin{tabular}{llrrrrr}
+\toprule
+Setting & Policy & \multicolumn{1}{c}{True $\le$ 2\,mm} & \multicolumn{3}{c}{Local rule} & Stable rule \\
+ & & shots & shots & false/cert. & & shots, false traj. \\
+\midrule
+S1 tracked, synthetic ($n=60$) & Minimax (ours) & 3.88 & 4.47 & 16/148 & & 5.20, 3\% \\
+ & A-optimal & 4.32 & 4.55 & 20/138 & & 5.40, 2\% \\
+ & D-optimal & 3.67 & 4.62 & 10/141 & & 5.13, 2\% \\
+ & E-optimal & 3.72 & 4.98 & 10/118 & & 5.52, 3\% \\
+ & EIG (full) & 3.95 & 4.53 & 14/147 & & 5.20, 2\% \\
+ & EIG (diagonal) & 3.72 & 4.77 & 8/132 & & 5.22, 2\% \\
+ & Gradient heuristic & 3.40 & 4.97 & 6/121 & & 5.33, 3\% \\
+ & Fixed protocol & 4.03 & 5.13 & 13/74 & & 5.77, 5\% \\
+ & Max angle & 5.67 & 5.62 & 34/74 & & 6.45, 5\% \\
+ & Random & 4.23 & 5.32 & 60/499 & & 5.68, 5\% \\
+\midrule
+S2 untracked, synthetic ($n=15$) & Minimax (ours) & 4.93 & 5.47 & 1/22 & & 6.00, 0\% \\
+ & A-optimal & 5.47 & 5.53 & 4/20 & & 5.93, 13\% \\
+ & Fixed protocol & 4.93 & 6.47 & 0/5 & & 6.67, 0\% \\
+ & Max angle & 6.33 & 6.47 & 2/3 & & 7.00, 0\% \\
+ & Random & 5.22 & 6.18 & 1/36 & & 6.29, 2\% \\
+\midrule
+S3 lower noise, synthetic ($n=15$) & Minimax (ours) & 3.27 & 3.80 & 3/47 & & 4.33, 13\% \\
+ & A-optimal & 3.27 & 3.73 & 4/49 & & 4.33, 13\% \\
+ & Fixed protocol & 3.00 & 4.67 & 0/25 & & 4.93, 0\% \\
+ & Max angle & 4.60 & 5.13 & 2/25 & & 5.47, 7\% \\
+ & Random & 3.36 & 4.89 & 6/92 & & 5.33, 2\% \\
+\midrule
+S4 real images ($n=20$) & Minimax (ours) & 1.40 & 2.20 & 0/76 & & 2.70, 0\% \\
+ & A-optimal & 1.40 & 2.20 & 0/76 & & 2.90, 0\% \\
+ & D-optimal & 1.40 & 2.55 & 0/69 & & 3.05, 0\% \\
+ & Gradient heuristic & 1.40 & 2.55 & 0/69 & & 3.00, 0\% \\
+ & Max angle & 1.55 & 3.00 & 0/60 & & 3.40, 0\% \\
+ & Random & 1.77 & 4.32 & 0/101 & & 4.53, 0\% \\
+ & PolyPose pairs & 2.55 & 4.40 & 0/8 & & 5.00, 0\% \\
+\bottomrule
+\end{tabular}

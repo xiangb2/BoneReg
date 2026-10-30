@@ -1,0 +1,50 @@
+% Draft. Build: tectonic main.tex (or pdflatex + bibtex). Numbers come from generated/ (experiments/tables.py).
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\input{generated/macros}
+
+% notation
+\newcommand{\T}{\mathsf{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\vxi}{\bm{\xi}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{Where to Shoot Next: Uncertainty-Driven Sequential C-arm View Planning with Calibrated Certification for Multi-Fragment 2D/3D Registration}
+
+\author{\todo{authors}}
+
+\maketitle
+
+\begin{abstract}
+\todo{after the oracle-start ablation (DECISIONS 2026-10-30); the framing follows its pre-registered readings}
+\end{abstract}
+
+\begin{IEEEkeywords}
+2D/3D registration, view planning, Fisher information, uncertainty calibration, fluoroscopy, pelvic fracture
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/methods}
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/discussion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
