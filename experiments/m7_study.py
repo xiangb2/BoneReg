@@ -14,6 +14,10 @@ differs from the planned one by a per-view repositioning error, known to the reg
 "untracked" (the registration estimates each view's camera correction under the camera prior
 --cam-sigma-*; the execution error, if any, is unknown).
 
+Ablation --oracle-start (tracked only): every shot's registration starts at the ground truth alone
+(x1nbv.plan.loop, `LoopConfig.oracle_start`); separates the planners' information gain from
+registration failures. Not a deployable method.
+
 Resumable: each finished case writes cases/<case>_shots.csv, cases/<case>_traj.csv and cases/<case>.json;
 with --resume, finished cases are skipped. Resuming requires the same commit and configuration (the
 run's meta.json records every resume).
@@ -132,6 +136,7 @@ def main() -> None:
     ap.add_argument("--restart-from-prior", action="store_true", help="also start each registration from the prior mean")
     ap.add_argument("--ambiguity-nats", type=float, default=float(np.log(20.0)))
     ap.add_argument("--calib-summary", default=None, help="m7_calibration_analysis summary: its chosen ambiguity threshold overrides --ambiguity-nats")
+    ap.add_argument("--oracle-start", action="store_true", help="ablation: register every shot from the ground truth alone")
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
     if args.calib_summary:
@@ -157,7 +162,7 @@ def main() -> None:
     noise = RealisticNoise.from_summary(args.residuals, args.noise_amplitude) if args.noise_amplitude > 0 else None
     cfg = LoopConfig(budget=args.budget, threshold_mm=args.threshold_mm, maha_threshold=args.maha_threshold, alpha=args.alpha,
                      n_mc=args.n_mc, flag_unregistered=args.flag_unregistered, ambiguity_nats=args.ambiguity_nats, restart_from_prior=args.restart_from_prior, candidates=grid_angles(), tracked=args.setting == "tracked",
-                     untracked_rounds=args.untracked_rounds, mc_seed=args.seed)
+                     untracked_rounds=args.untracked_rounds, mc_seed=args.seed, oracle_start=args.oracle_start)
     config = vars(args) | {"reg_config": reg_cfg.to_dict(), "light": light.to_dict(), "case_list": cases,
                            "noise_calibration": noise.calibration if noise is not None else None}
     out = resume_or_start(Path(args.out), config, args.seed, args.resume)

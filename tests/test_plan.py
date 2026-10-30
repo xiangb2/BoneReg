@@ -168,6 +168,52 @@ def test_loop_path_cache_shares_and_reproduces_shots():
     assert rows["fixed"][1]["views"][1] == list(FIXED_PROTOCOL[1][1])
 
 
+def test_oracle_start_registers_every_shot_from_the_truth_alone(monkeypatch):
+    import x1nbv.plan.loop as loop
+    from x1nbv.plan.loop import LoopConfig, PathCache, TrajectoryContext, run_trajectory
+    from x1nbv.reg.pose import fragment_poses
+    from x1nbv.reg.register import RegConfig
+    from x1nbv.scene.targets import surface_points
+
+    vol, lab = phantom(True, blur=1.0)
+    dec = decompose(vol, lab, explicit_body_plan({"b2": [2], "b3": [3]}, static_labels=[1]))
+    intr = small_detector(32, 128.0)
+    iso, sid = vol.center(), 600.0
+    r = MultiBodyRenderer(dec, intr, device=DEV, backend=BACKEND, supersample=2)
+    r64 = MultiBodyRenderer(dec, intr, device=DEV, dtype=f64, backend="torch", supersample=2)
+    piv = torch.from_numpy(dec.pivots())
+    xi_gt = torch.tensor([[0.03, -0.02, 0.01, 1.5, -1.0, 0.5], [-0.02, 0.03, 0.0, -1.0, 1.5, -1.0]], dtype=f64)
+    T_gt = fragment_poses(xi_gt, piv).to(DEV)
+    I = torch.eye(4, dtype=f64, device=DEV).repeat(2, 1, 1)
+    q = [torch.from_numpy(surface_points(f.mask, 100, seed=0)).to(DEV) for f in dec.fragments]
+    prior = PosePrior(I.clone(), piv.to(DEV), math.radians(5), 10.0)
+    reg_cfg = RegConfig(scales=(16, 32), n_starts=2, search_cycles=1, search_half_mm=6.0, search_step_mm=2.0, body_hop=True)
+    meas = _ToyMeasurement(MultiBodyRenderer(dec, intr, device=DEV, backend=BACKEND, supersample=2), intr, iso, sid, T_gt, [16, 32])
+    ctx = TrajectoryContext(r, r64, intr, iso, sid, I, T_gt, q, prior, GMNCC(standardize=True), reg_cfg, meas)
+    calls = []
+    real = loop.register
+
+    def spy(r_, intr_, rt_, pyr_, T0, loss_, cfg_, targets_, **kw):
+        calls.append((T0.clone(), cfg_.n_starts, cfg_.body_hop, kw.get("extra_inits")))
+        return real(r_, intr_, rt_, pyr_, T0, loss_, cfg_, targets_, **kw)
+
+    monkeypatch.setattr(loop, "register", spy)
+    cfg = LoopConfig(budget=2, alpha=1.0, n_mc=500, candidates=grid_angles(45, 15), restart_from_prior=True, oracle_start=True)
+    rows = run_trajectory(ctx, cfg, "fixed", np.random.default_rng(0), cache=PathCache())
+    assert len(calls) == 2  # one registration per shot, each from the truth alone
+    for T0, n, hop, inits in calls:
+        assert torch.allclose(T0, T_gt) and n == 1 and not hop and inits is None
+    assert ctx.reg_cfg.n_starts == 2 and ctx.reg_cfg.body_hop  # the context's configuration is untouched
+    # one view leaves depth to the prior (MAP pulls it toward the prior mean); two views pin both bodies
+    assert max(rows[1]["true_mtre"]) < 0.5, rows[1]["true_mtre"]
+    assert len(rows[0]["start_losses"]) == 1
+    import pytest
+
+    with pytest.raises(ValueError):
+        run_trajectory(ctx, LoopConfig(budget=1, candidates=grid_angles(45, 15), tracked=False, oracle_start=True), "fixed",
+                       np.random.default_rng(0), cache=PathCache())
+
+
 def test_ambiguous_bodies_rule():
     from x1nbv.plan.loop import ambiguous_bodies
 

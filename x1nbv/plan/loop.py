@@ -33,6 +33,12 @@ every policy that reaches the same path (all policies share shot 1). The Monte-C
 by the path, not by the policy, so a reused result is identical to a recomputed one. The candidate
 Hessians at a path's estimate are cached too (shared by all information-based policies).
 
+Oracle start (`cfg.oracle_start`, ablation, brief 8.2; not a deployable method): every shot's
+registration starts at the ground-truth poses alone (one start, no per-body global search, no prior-mean
+restart; the coarse-to-fine stages, the tempered MAP polish, the posterior and the flags are unchanged),
+so the estimate stays in the truth's basin unless the objective itself prefers another. It separates the
+planner's information gain from registration failures (wrong basins). Tracked setting only.
+
 Views are C-arm angle pairs (orbital, angular) by default. A context can instead use other view ids
 (e.g. the real views of a DeepFluoro specimen) by giving `view_rt` (views -> cameras) and `view_angle`
 (angle between two views' beams); the "fixed" policy needs angle-pair views.
@@ -48,7 +54,7 @@ from __future__ import annotations
 
 import time
 import zlib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Callable, Protocol
 
 import numpy as np
@@ -94,6 +100,7 @@ class LoopConfig:
     ambiguity_mm: float = 2.0  # an alternative optimum of a body at least this far (mean TRE) ...
     ambiguity_nats: float = 2.995732  # ... within this of the best calibrated objective makes the body ambiguous (calibrated on calib)
     flag_alpha: float | None = None  # temperature factor of the ambiguity check (None: the estimator's temper)
+    oracle_start: bool = False  # ablation: register every shot from the ground truth alone (module docstring)
 
 
 @dataclass
@@ -250,10 +257,15 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     ctx.r32.set_intrinsics(ctx.intr_full.resized(sizes[-1]))
     extra: dict = {}
     C_new: dict = {}
+    reg_cfg, T_init, inits = ctx.reg_cfg, T_warm, ([ctx.T_start] if cfg.restart_from_prior else None)
+    if cfg.oracle_start:
+        if not cfg.tracked:
+            raise ValueError("oracle_start is implemented for the tracked setting only")
+        reg_cfg, T_init, inits = replace(ctx.reg_cfg, n_starts=1, body_hop=False), ctx.T_gt.to(T_warm), None
     if cfg.tracked:
         rt = rt_plan if C_true is None else invert_rigid(C_true) @ rt_plan  # the executed pose is known
-        T, info = register(ctx.r32, ctx.intr_full, rt, pyr, T_warm, ctx.loss, ctx.reg_cfg, ctx.targets_ref, r_polish=ctx.r64, prior=ctx.prior,
-                           extra_inits=[ctx.T_start] if cfg.restart_from_prior else None)
+        T, info = register(ctx.r32, ctx.intr_full, rt, pyr, T_init, ctx.loss, reg_cfg, ctx.targets_ref, r_polish=ctx.r64, prior=ctx.prior,
+                           extra_inits=inits)
     else:
         I4 = torch.eye(4, dtype=f64, device=dev)
         C0 = torch.stack([C_prev.get(v, I4) for v in key])
