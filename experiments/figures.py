@@ -211,18 +211,25 @@ def fig7(res: Path, out: Path, t: float = 2.0) -> list[str]:
     d = d[d.t == t]
     pols = ["minimax", "aopt", "dopt", "gradient", "max_angle", "random", "polypose"]
     subs = sorted(d.subject.unique())
-    fig, axes = plt.subplots(1, len(subs), figsize=(7.16, 2.0), sharey=True)
+    budget = int(np.nanmax(d.shots_to_cert))  # censored value = budget + 1
+    fig, axes = plt.subplots(1, len(subs), figsize=(7.16, 1.9), sharey=True)
+    y = np.arange(len(pols))[::-1]
     for ax, sid in zip(axes, subs):
         g = d[d.subject == sid].set_index("policy")
-        x = np.arange(len(pols))
-        y = [g.loc[p, "shots_to_cert"] if p in g.index else np.nan for p in pols]
+        v = np.array([g.loc[p, "shots_to_cert"] if p in g.index else np.nan for p in pols])
         cols = [SLOT.get(p, OTHER) for p in pols]
-        ax.bar(x, y, width=0.6, color=cols, edgecolor="white", linewidth=0.8)
-        ax.set_xticks(x)
-        ax.set_xticklabels([LABEL[p] for p in pols], rotation=60, ha="right")
+        ax.barh(y, v, height=0.62, color=cols, edgecolor="white", linewidth=0.8)
+        ax.set_yticks(y)
+        ax.set_yticklabels([LABEL[p] for p in pols])
         ax.set_title(f"Specimen {sid:02d}")
-        ax.set_ylim(0, 6.2)
-    axes[0].set_ylabel(f"Shots to certification ({t:g} mm)")
+        ax.set_xlim(0, budget + 0.3)
+        ax.set_xticks(range(0, budget + 1, 2))
+        ax.grid(True, axis="x")
+        ax.grid(False, axis="y")
+        ax.set_axisbelow(True)
+        ax.set_xlabel("Shots")
+    fig.suptitle(f"Shots to certification at {t:g} mm (mean over start draws; {budget} = not certified within {budget - 1} shots)",
+                 fontsize=7.5, color=INK2, y=1.02)
     fig.tight_layout()
     return save(fig, out, f"fig7_deepfluoro_per_specimen_t{t:g}")
 
