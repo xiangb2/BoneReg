@@ -67,6 +67,14 @@ def main_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
             M.add(f"{key}CovNongross", pct(b["coverage_unflagged_nongross"]), src)
         M.add(f"{key}GrossRate", pct(b["gross_gt5mm_rate"]), src)
         M.add(f"{key}GrossFlagged", pct(b["gross_flagged"] / max(b["n_gross"], 1)), src)
+        fa = r[f"t={t}"]["false_cert_anatomy"]
+        M.add(f"{key}FalseRegs", fa["n_false_registrations"], src, "{:d}")
+        M.add(f"{key}CertRegs", fa["n_certified_registrations"], src, "{:d}")
+        if fa["n_violating_bodies"]:
+            M.add(f"{key}FalseViolBodies", fa["n_violating_bodies"], src, "{:d}")
+            M.add(f"{key}FalseViolGross", fa["n_violating_gross_gt5mm"], src, "{:d}")
+            M.add(f"{key}FalseViolRatio", fa["violating_true_over_bound_median"], src, "{:.1f}")
+            M.add(f"{key}FalseNotStable", pct(fa["false_registrations_not_stable"] / fa["n_false_registrations"]), src)
         order = [p for p in POL if p in T["per_policy"]]
         for p in order:
             v, sv = T["per_policy"][p], St[p]

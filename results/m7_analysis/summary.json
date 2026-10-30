@@ -593,6 +593,14 @@
           0.6
         ]
       },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 1559,
+        "n_false_registrations": 187,
+        "n_violating_bodies": 204,
+        "n_violating_gross_gt5mm": 146,
+        "violating_true_over_bound_median": 6.251491811714077,
+        "false_registrations_not_stable": 151
+      },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
           "n_bodies": 48,
@@ -1712,6 +1720,14 @@
           0.05,
           0.07333333333333332
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 224,
+        "n_false_registrations": 1,
+        "n_violating_bodies": 1,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": 1.8827435762057847,
+        "false_registrations_not_stable": 0
       },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
@@ -2833,6 +2849,14 @@
           0.8133333333333332
         ]
       },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 2379,
+        "n_false_registrations": 402,
+        "n_violating_bodies": 450,
+        "n_violating_gross_gt5mm": 382,
+        "violating_true_over_bound_median": 6.637077403240037,
+        "false_registrations_not_stable": 328
+      },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
           "n_bodies": 48,
@@ -3784,6 +3808,14 @@
           0.3111111111111111
         ]
       },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 83,
+        "n_false_registrations": 7,
+        "n_violating_bodies": 8,
+        "n_violating_gross_gt5mm": 2,
+        "violating_true_over_bound_median": 1.8157168993283297,
+        "false_registrations_not_stable": 4
+      },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
           "n_bodies": 11,
@@ -4329,6 +4361,14 @@
           0.0
         ]
       },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 6,
+        "n_false_registrations": 0,
+        "n_violating_bodies": 0,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": NaN,
+        "false_registrations_not_stable": 0
+      },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
           "n_bodies": 11,
@@ -4873,6 +4913,14 @@
           0.4222222222222222,
           0.48888888888888893
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 163,
+        "n_false_registrations": 38,
+        "n_violating_bodies": 46,
+        "n_violating_gross_gt5mm": 31,
+        "violating_true_over_bound_median": 4.3198244542941895,
+        "false_registrations_not_stable": 31
       },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
@@ -5545,6 +5593,14 @@
           0.6666666666666666
         ]
       },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 230,
+        "n_false_registrations": 15,
+        "n_violating_bodies": 16,
+        "n_violating_gross_gt5mm": 13,
+        "violating_true_over_bound_median": 8.352317761721247,
+        "false_registrations_not_stable": 9
+      },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
           "n_bodies": 11,
@@ -6090,6 +6146,14 @@
           0.08888888888888888
         ]
       },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 30,
+        "n_false_registrations": 0,
+        "n_violating_bodies": 0,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": NaN,
+        "false_registrations_not_stable": 0
+      },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
           "n_bodies": 11,
@@ -6634,6 +6698,14 @@
           0.8444444444444444,
           0.9111111111111111
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 328,
+        "n_false_registrations": 39,
+        "n_violating_bodies": 44,
+        "n_violating_gross_gt5mm": 40,
+        "violating_true_over_bound_median": 6.952960609642475,
+        "false_registrations_not_stable": 28
       },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
@@ -7411,6 +7483,14 @@
           0.5166666666666666,
           0.6666666666666666
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 418,
+        "n_false_registrations": 0,
+        "n_violating_bodies": 0,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": NaN,
+        "false_registrations_not_stable": 0
       }
     },
     "t=1.0_stable": {
@@ -7798,6 +7878,14 @@
           0.2833333333333333,
           0.38333333333333336
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 240,
+        "n_false_registrations": 0,
+        "n_violating_bodies": 0,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": NaN,
+        "false_registrations_not_stable": 0
       }
     },
     "t=3.0_stable": {
@@ -8185,6 +8273,14 @@
           0.6666666666666666,
           0.75
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 480,
+        "n_false_registrations": 1,
+        "n_violating_bodies": 1,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": 1.3564282949433086,
+        "false_registrations_not_stable": 1
       }
     },
     "bodies": {
@@ -8502,6 +8598,14 @@
           0.24444444444444444,
           0.4
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 102,
+        "n_false_registrations": 22,
+        "n_violating_bodies": 24,
+        "n_violating_gross_gt5mm": 12,
+        "violating_true_over_bound_median": 2.706930545070035,
+        "false_registrations_not_stable": 14
       },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
@@ -9048,6 +9152,14 @@
           0.0
         ]
       },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 6,
+        "n_false_registrations": 0,
+        "n_violating_bodies": 0,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": NaN,
+        "false_registrations_not_stable": 0
+      },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {
           "n_bodies": 11,
@@ -9592,6 +9704,14 @@
           0.48888888888888893,
           0.6888888888888888
         ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 193,
+        "n_false_registrations": 63,
+        "n_violating_bodies": 82,
+        "n_violating_gross_gt5mm": 57,
+        "violating_true_over_bound_median": 4.704383236179481,
+        "false_registrations_not_stable": 48
       },
       "body_shots_to_true_by_volume": {
         "[0.0, 15.0)": {

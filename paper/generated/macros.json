@@ -143,6 +143,10 @@
   "value": "20",
   "source": "results/m7_analysis/summary.json"
  },
+ "SFourCertRegs": {
+  "value": "418",
+  "source": "results/m7_analysis/summary.json"
+ },
  "SFourCovNongross": {
   "value": "97\\%",
   "source": "results/m7_analysis/summary.json"
@@ -319,6 +323,10 @@
   "value": "1.40",
   "source": "results/m7_analysis/summary.json"
  },
+ "SFourFalseRegs": {
+  "value": "0",
+  "source": "results/m7_analysis/summary.json"
+ },
  "SFourGradientCert": {
   "value": "2.55",
   "source": "results/m7_analysis/summary.json"
@@ -473,6 +481,10 @@
  },
  "SOneCases": {
   "value": "60",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneCertRegs": {
+  "value": "1559",
   "source": "results/m7_analysis/summary.json"
  },
  "SOneCovNongross": {
@@ -795,6 +807,26 @@
   "value": "3.72",
   "source": "results/m7_analysis/summary.json"
  },
+ "SOneFalseNotStable": {
+  "value": "81\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFalseRegs": {
+  "value": "187",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFalseViolBodies": {
+  "value": "204",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFalseViolGross": {
+  "value": "146",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SOneFalseViolRatio": {
+  "value": "6.3",
+  "source": "results/m7_analysis/summary.json"
+ },
  "SOneFixedCert": {
   "value": "5.13",
   "source": "results/m7_analysis/summary.json"
@@ -951,6 +983,10 @@
   "value": "15",
   "source": "results/m7_analysis/summary.json"
  },
+ "SThreeCertRegs": {
+  "value": "230",
+  "source": "results/m7_analysis/summary.json"
+ },
  "SThreeCovNongross": {
   "value": "93\\%",
   "source": "results/m7_analysis/summary.json"
@@ -1053,6 +1089,26 @@
  },
  "SThreeDiffTrueRandomHolm": {
   "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFalseNotStable": {
+  "value": "60\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFalseRegs": {
+  "value": "15",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFalseViolBodies": {
+  "value": "16",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFalseViolGross": {
+  "value": "13",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SThreeFalseViolRatio": {
+  "value": "8.4",
   "source": "results/m7_analysis/summary.json"
  },
  "SThreeFixedCert": {
@@ -1187,6 +1243,10 @@
   "value": "15",
   "source": "results/m7_analysis/summary.json"
  },
+ "STwoCertRegs": {
+  "value": "83",
+  "source": "results/m7_analysis/summary.json"
+ },
  "STwoCovNongross": {
   "value": "88\\%",
   "source": "results/m7_analysis/summary.json"
@@ -1289,6 +1349,26 @@
  },
  "STwoDiffTrueRandomHolm": {
   "value": "0.713",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFalseNotStable": {
+  "value": "57\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFalseRegs": {
+  "value": "7",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFalseViolBodies": {
+  "value": "8",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFalseViolGross": {
+  "value": "2",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "STwoFalseViolRatio": {
+  "value": "1.8",
   "source": "results/m7_analysis/summary.json"
  },
  "STwoFixedCert": {
