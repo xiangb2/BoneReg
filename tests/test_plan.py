@@ -232,3 +232,17 @@ def test_tempered_state_with_matching_alpha_is_the_tempered_posterior():
     S = predicted_covariances(st, Hv)
     for n in range(3):
         assert torch.allclose(S[n], torch.linalg.inv((H + Hv[n]) / tau + P), rtol=1e-9, atol=1e-12)
+
+
+def test_gradient_policy_separation_relaxes_for_clustered_views():
+    from x1nbv.plan.loop import separated_views
+
+    acquired = [(0.0, 0.0), (10.0, 0.0)]
+    views = [(0.0, 0.0), (5.0, 0.0), (12.0, 0.0), (35.0, 0.0), (8.0, 0.0)]
+    ang = lambda v: min(view_angle_deg(v, a) for a in acquired)  # noqa: E731
+    ok, thr = separated_views(views[1:], ang, 20.0)  # a view 20 deg away exists: unchanged rule
+    assert thr == 20.0 and ok == [(35.0, 0.0)]
+    ok, thr = separated_views([(5.0, 0.0), (12.0, 0.0), (8.0, 0.0)], ang, 20.0)  # none: 20 -> 10 -> 5 -> 2.5
+    assert thr == 2.5 and set(ok) == {(5.0, 0.0)}
+    ok, thr = separated_views([(10.2, 0.0)], ang, 20.0)  # 0.2 deg only: all remaining views
+    assert thr == 0.0 and ok == [(10.2, 0.0)]

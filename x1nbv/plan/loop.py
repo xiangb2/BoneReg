@@ -316,6 +316,19 @@ def all_candidate_hessians(ctx: TrajectoryContext, cfg: LoopConfig, res: ShotRes
     return candidate_hessians(ctx.r32, rt_c, res.T, ctx.loss, res.state.rel_var, cam_prior=cam, tau=res.state.tau)
 
 
+def separated_views(remaining: list, min_angle: Callable, min_sep: float) -> tuple[list, float]:
+    """The views at least `min_sep` deg from every acquired view (`min_angle(v)`), for the gradient
+    policy. When no view is (clustered real views, e.g. DeepFluoro after a few shots), the threshold
+    is halved until one is, and 0 (all remaining views) below 0.5 deg. Returns (views, threshold)."""
+    sep = [min_angle(v) for v in remaining]
+    thr = float(min_sep)
+    while thr >= 0.5 and not any(s >= thr for s in sep):
+        thr /= 2.0
+    if thr < 0.5:
+        thr = 0.0
+    return [v for v, s in zip(remaining, sep) if s >= thr], thr
+
+
 def choose(policy: str, res: ShotResult, ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, rng: np.random.Generator,
            shot: int, hv_all: Callable[[], torch.Tensor] | None = None) -> tuple[tuple[float, float] | None, dict]:
     """Next view (None: the policy has no further view) and selection info. `hv_all()` returns the
@@ -333,7 +346,7 @@ def choose(policy: str, res: ShotResult, ctx: TrajectoryContext, cfg: LoopConfig
         return remaining[int(np.argmax(sep))], {"min_angle": float(sep.max())}
     T = res.T
     if policy == "gradient":
-        ok = [v for v in remaining if ctx.min_angle(v, acquired) >= cfg.min_sep_gradient]
+        ok, thr = separated_views(remaining, lambda v: ctx.min_angle(v, acquired), cfg.min_sep_gradient)
         rt_c = ctx.rt(ok)
         with torch.no_grad():
             sc = []
@@ -342,7 +355,7 @@ def choose(policy: str, res: ShotResult, ctx: TrajectoryContext, cfg: LoopConfig
                 x = (x - x.mean((-2, -1), keepdim=True)) / x.std((-2, -1), keepdim=True)
                 sc.append(sobel(x).norm(dim=1).mean((-2, -1)))  # (B, 2, H, W) -> (B,)
             sc = torch.cat(sc)
-        return ok[int(torch.argmax(sc))], {"score": float(sc.max())}
+        return ok[int(torch.argmax(sc))], {"score": float(sc.max()), "min_sep_used": thr}
     if policy in INFO_POLICIES:
         Hall = hv_all() if hv_all is not None else all_candidate_hessians(ctx, cfg, res)
         Hv = Hall[torch.as_tensor(idx, device=Hall.device)]
