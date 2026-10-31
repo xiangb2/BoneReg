@@ -1,0 +1,10 @@
+run: results/m7_s1
+out: results/m7_overlap
+res: 128
+thresholds:
+- 2.0
+- 1.0
+n_boot: 10000
+seed: 0
+analysis_only: false
+cases: null
