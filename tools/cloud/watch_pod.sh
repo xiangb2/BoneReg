@@ -1,20 +1,22 @@
 #!/bin/bash
 # Local (WSL): copy the pod's result parts and job logs every --interval seconds; exit with a message
 # when a job attempt fails or the queue finishes (after a final copy). Usage: bash tools/cloud/watch_pod.sh [host] [interval]
+# PARTS (env) = the results/ part folders to copy (default: the M7 studies); LOGS (env) = the local log copy.
 HOST=${1:-x1pod}
 INTERVAL=${2:-1800}
+PARTS=${PARTS:-"m7_main_parts m7_untracked_parts m7_noise05_parts m7_hwcheck_parts"}
+LOGS=${LOGS:-cache/cloud_logs}
 REMOTE=/workspace/BoneReg
 cd /mnt/c/BoneReg
-mkdir -p cache/cloud_logs
+mkdir -p "$LOGS"
 sync_back() {
-  rsync -a "$HOST:$REMOTE/results/m7_main_parts" "$HOST:$REMOTE/results/m7_untracked_parts" "$HOST:$REMOTE/results/m7_noise05_parts" \
-    "$HOST:$REMOTE/results/m7_hwcheck_parts" results/ 2>/dev/null
-  rsync -a "$HOST:$REMOTE/cloud_logs/" cache/cloud_logs/ 2>/dev/null
+  for p in $PARTS; do rsync -a "$HOST:$REMOTE/results/$p" results/ 2>/dev/null; done
+  rsync -a "$HOST:$REMOTE/cloud_logs/" "$LOGS/" 2>/dev/null
 }
 seen=0
 while true; do
   sync_back
-  q=cache/cloud_logs/queue.out
+  q=$LOGS/queue.out
   failed=$(grep -c FAILED "$q" 2>/dev/null)
   done_jobs=$(grep -c "FAILED\|rc 0" "$q" 2>/dev/null)
   if [ "${failed:-0}" -gt "$seen" ]; then
