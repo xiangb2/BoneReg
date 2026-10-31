@@ -6,8 +6,8 @@ Reads results/ and writes paper/generated/:
                     rules), false certifications (results/m7_analysis)
   tab_paired.tex    minimax minus each baseline at 2 mm, both endpoints, bootstrap CI, Holm p (S1, S4)
   tab_deepfluoro.tex  per specimen: registration, calibration, planning (results/m8_deepfluoro)
-  tab_oracle.tex    oracle-start ablation vs the deployable start on the same 30 S1 cases (results/m7_analysis_oracle,
-                    m7_oracle_compare)
+  tab_oracle.tex    oracle-start and oracle-basin ablations vs the deployable registration on the same 30 S1 cases
+                    (results/m7_analysis_oracle{,_basin}, m7_oracle{,_basin}_compare)
 Every macro is also written to paper/generated/macros.json (name -> value, source) for checking.
 """
 
@@ -155,46 +155,78 @@ def deepfluoro_table(res: Path, out: Path, M: Macros) -> None:
     M.add("DFMinimaxLandmarkAtCert", lm["minimax"], src)
 
 
-def oracle_tables(res: Path, out: Path, M: Macros) -> None:
-    """Oracle-start ablation (30 S1 cases): macros prefixed Orc, deployable S1 on the same cases OrcDep, tab_oracle.tex."""
-    src = "results/m7_analysis_oracle/summary.json"
-    s = json.loads((res / "m7_analysis_oracle" / "summary.json").read_text(encoding="utf-8"))["m7_oracle"]
-    c = json.loads((res / "m7_oracle_compare" / "summary.json").read_text(encoding="utf-8"))
-    M.add("OrcCases", s["n_cases"], src, "{:d}")
-    sign = lambda x: f"{x:+.2f}".replace("-", "$-$")
-    ci = lambda v: f"[{v[0]:.2f}, {v[1]:.2f}]".replace("-", "$-$")
+SIGN = lambda x: f"{x:+.2f}".replace("-", "$-$")
+CI = lambda v: f"[{v[0]:.2f}, {v[1]:.2f}]".replace("-", "$-$")
+# oracle ablations on the first 30 S1 test cases: macro prefix, run, its m7_analysis folder, its comparison with S1
+ORACLES = {"Orc": ("m7_oracle", "m7_analysis_oracle", "m7_oracle_compare"),
+           "Ob": ("m7_oracle_basin", "m7_analysis_oracle_basin", "m7_oracle_basin_compare")}
+
+
+def oracle_run_macros(res: Path, M: Macros, pre: str) -> tuple[dict, dict]:
+    """One oracle ablation: endpoints and paired tests (prefix pre), S1 on the same cases (pre + Dep), gross rates,
+    false certifications (also S1's on the same cases), coverage, and the failure cost (S1 - oracle, per policy)."""
+    study, adir, cdir = ORACLES[pre]
+    src, csrc = f"results/{adir}/summary.json", f"results/{cdir}"
+    s = json.loads((res / adir / "summary.json").read_text(encoding="utf-8"))[study]
+    c = json.loads((res / cdir / "summary.json").read_text(encoding="utf-8"))
+    M.add(f"{pre}Cases", s["n_cases"], src, "{:d}")
     for t, sfx in ((2.0, ""), (1.0, "OneMm")):
         T = s[f"t={t}"]
         for p, v in T["per_policy"].items():
-            M.add(f"Orc{POLMAC[p]}True{sfx}", v["mean_shots_to_true"], src)
-            M.add(f"Orc{POLMAC[p]}Cert{sfx}", v["mean_shots_to_cert"], src)
+            M.add(f"{pre}{POLMAC[p]}True{sfx}", v["mean_shots_to_true"], src)
+            M.add(f"{pre}{POLMAC[p]}Cert{sfx}", v["mean_shots_to_cert"], src)
         for ep, tag in (("paired_shots_to_true", "True"), ("paired_shots_to_cert", "Cert")):
             for p, v in T[ep].items():
-                M.add(f"OrcDiff{tag}{POLMAC[p]}{sfx}", sign(v["mean_diff"]), src)
-                M.add(f"OrcDiff{tag}{POLMAC[p]}{sfx}CI", ci(v["ci95"]), src)
-                M.add(f"OrcDiff{tag}{POLMAC[p]}{sfx}Holm", pval(v["holm_p"]), src)
+                M.add(f"{pre}Diff{tag}{POLMAC[p]}{sfx}", SIGN(v["mean_diff"]), src)
+                M.add(f"{pre}Diff{tag}{POLMAC[p]}{sfx}CI", CI(v["ci95"]), src)
+                M.add(f"{pre}Diff{tag}{POLMAC[p]}{sfx}Holm", pval(v["holm_p"]), src)
         for p, v in c[f"t={t}"]["per_policy"].items():
-            M.add(f"OrcDep{POLMAC[p]}True{sfx}", v["deployable_mean"], "results/m7_oracle_compare")
+            M.add(f"{pre}Dep{POLMAC[p]}True{sfx}", v["deployable_mean"], csrc)
+            M.add(f"{pre}Cost{POLMAC[p]}{sfx}", v["failure_cost_mean"], csrc)
+        costs = [v["failure_cost_mean"] for v in c[f"t={t}"]["per_policy"].values()]
+        M.add(f"{pre}CostMin{sfx}", min(costs), csrc)
+        M.add(f"{pre}CostMax{sfx}", max(costs), csrc)
     b = s["bodies"]
-    M.add("OrcGrossRate", pct(b["gross_gt5mm_rate"]), src)
-    M.add("OrcCovNongross", pct(b["coverage_unflagged_nongross"]), src)
+    M.add(f"{pre}GrossRate", pct(b["gross_gt5mm_rate"]), src)
+    M.add(f"{pre}CovUnflagged", pct(b["coverage_unflagged"]), src)
+    M.add(f"{pre}CovNongross", pct(b["coverage_unflagged_nongross"]), src)
     g = c["gross"]
-    M.add("OrcGrossRateCmp", pct(g["oracle"]["gross_gt5mm_rate"]), "results/m7_oracle_compare")
-    M.add("OrcDepGrossRate", pct(g["deployable"]["gross_gt5mm_rate"]), "results/m7_oracle_compare")
-    M.add("OrcGrossShotSix", pct(g["oracle"]["by_shot"]["6"]), "results/m7_oracle_compare")
-    M.add("OrcDepGrossShotSix", pct(g["deployable"]["by_shot"]["6"]), "results/m7_oracle_compare")
+    M.add(f"{pre}GrossRateCmp", pct(g["oracle"]["gross_gt5mm_rate"]), csrc)
+    M.add(f"{pre}DepGrossRate", pct(g["deployable"]["gross_gt5mm_rate"]), csrc)
+    for k, name in (("1", "One"), ("2", "Two"), ("3", "Three"), ("6", "Six")):
+        M.add(f"{pre}GrossShot{name}", pct(g["oracle"]["by_shot"][k]), csrc)
+        M.add(f"{pre}DepGrossShot{name}", pct(g["deployable"]["by_shot"][k]), csrc)
     fa = s["t=2.0"]["false_cert_anatomy"]
-    M.add("OrcCertRegs", fa["n_certified_registrations"], src, "{:d}")
-    M.add("OrcFalseRegs", fa["n_false_registrations"], src, "{:d}")
-    M.add("OrcFalseViolBodies", fa["n_violating_bodies"], src, "{:d}")
-    M.add("OrcFalseViolGross", fa["n_violating_gross_gt5mm"], src, "{:d}")
-    for run, study, pre in (("m7_prediction_check", "m7_s1", "Pred"), ("m7_prediction_check_oracle", "m7_oracle", "OrcPred")):
+    M.add(f"{pre}CertRegs", fa["n_certified_registrations"], src, "{:d}")
+    M.add(f"{pre}FalseRegs", fa["n_false_registrations"], src, "{:d}")
+    M.add(f"{pre}FalsePct", pct(fa["n_false_registrations"] / fa["n_certified_registrations"]), src)
+    M.add(f"{pre}FalseViolBodies", fa["n_violating_bodies"], src, "{:d}")
+    M.add(f"{pre}FalseViolGross", fa["n_violating_gross_gt5mm"], src, "{:d}")
+    M.add(f"{pre}FalseViolRatio", fa["violating_true_over_bound_median"], src, "{:.1f}")
+    M.add(f"{pre}FalseNotStable", pct(fa["false_registrations_not_stable"] / fa["n_false_registrations"]), src)
+    fd = c["t=2.0"]["false_cert"]["deployable"]  # S1 on the same cases
+    M.add(f"{pre}DepCertRegs", fd["n_certified_registrations"], csrc, "{:d}")
+    M.add(f"{pre}DepFalseRegs", fd["n_false_registrations"], csrc, "{:d}")
+    M.add(f"{pre}DepFalsePct", pct(fd["n_false_registrations"] / fd["n_certified_registrations"]), csrc)
+    return s, c
+
+
+def oracle_tables(res: Path, out: Path, M: Macros) -> None:
+    """Oracle ablations (first 30 S1 test cases): oracle start (macros Orc), oracle basin (Ob), S1 on the same cases
+    (OrcDep / ObDep); wrong-basin diagnostic (Diag); prediction checks; tab_oracle.tex."""
+    so, _ = oracle_run_macros(res, M, "Orc")
+    sb, cb = oracle_run_macros(res, M, "Ob")
+    for run, study, pre in (("m7_prediction_check", "m7_s1", "Pred"), ("m7_prediction_check_oracle", "m7_oracle", "OrcPred"),
+                            ("m7_prediction_check_oracle_basin", "m7_oracle_basin", "ObPred")):
         pc = json.loads((res / run / "summary.json").read_text(encoding="utf-8"))[study]
         e = pc["minimax_by_edge"]
         M.add(f"{pre}MinimaxEdgeTrueRatio", e["True"]["true_over_predicted"]["median"], f"results/{run}")
         M.add(f"{pre}MinimaxCenterTrueRatio", e["False"]["true_over_predicted"]["median"], f"results/{run}")
         M.add(f"{pre}MinimaxEdgeFrac", pct(pc["per_policy"]["minimax"]["edge_fraction"]), f"results/{run}")
         M.add(f"{pre}MinimaxShotTwoTrueRatio", pc["minimax_by_shot"]["2"]["true_over_predicted"]["median"], f"results/{run}")
+        if pre != "Pred":
+            for p, v in pc["per_policy"].items():
+                M.add(f"{pre}{POLMAC[p]}TrueRatio", v["true_over_predicted"]["median"], f"results/{run}")
     dg = res / "m7_oracle_failure_diagnostic" / "summary.json"
     if dg.exists():  # wrong-basin diagnostic: does the objective prefer the truth's basin?
         # Three classes by the calibrated objective gap dO = O(true-basin optimum) - O(estimate), in the planner's
@@ -217,16 +249,19 @@ def oracle_tables(res: Path, out: Path, M: Macros) -> None:
             M.add(f"{pre}CertN", int(pr.certified.sum()), dsrc, "{:d}")
             M.add(f"{pre}CertOptClear", int((pr.certified & opt).sum()), dsrc, "{:d}")
             M.add(f"{pre}TrueBasinMedian", pr.worst_true_basin.median(), dsrc, "{:.1f}")
-    # table: deployable vs oracle start, same 30 cases, 2 mm
-    T, C = s["t=2.0"], c["t=2.0"]["per_policy"]
-    lines = [r"\begin{tabular}{lrrrrlr}", r"\toprule",
-             r" & Deployable start & \multicolumn{5}{c}{Oracle start} \\",
-             r"Policy & true $\le$ 2\,mm & true $\le$ 2\,mm & certified & \multicolumn{3}{c}{minimax $-$ policy (true)} \\",
-             r" & shots & shots & shots & diff. & 95\% CI & Holm $p$ \\", r"\midrule"]
-    for p in [q for q in POL if q in T["per_policy"]]:
-        v, d = T["per_policy"][p], T["paired_shots_to_true"].get(p)
-        tail = f"{sign(d['mean_diff'])} & {ci(d['ci95'])} & {pval(d['holm_p'])}" if d else "-- & & "
-        lines.append(f"{POL[p]} & {C[p]['deployable_mean']:.2f} & {v['mean_shots_to_true']:.2f} & {v['mean_shots_to_cert']:.2f} & {tail} \\\\")
+    # table: same 30 cases, 2 mm: shots to true <= 2 mm under the three registrations; oracle basin: certification
+    # and minimax - policy on the true endpoint
+    To, Tb, C = so["t=2.0"]["per_policy"], sb["t=2.0"], cb["t=2.0"]["per_policy"]
+    lines = [r"\begin{tabular}{lrrrrrlr}", r"\toprule",
+             r" & \multicolumn{3}{c}{Shots to true $\le$ 2\,mm} & \multicolumn{4}{c}{Oracle basin} \\",
+             r"\cmidrule(lr){2-4}\cmidrule(lr){5-8}",
+             r"Policy & deployable & oracle start & oracle basin & certified & \multicolumn{3}{c}{minimax $-$ policy (true)} \\",
+             r" & & & & shots & diff. & 95\% CI & Holm $p$ \\", r"\midrule"]
+    for p in [q for q in POL if q in Tb["per_policy"]]:
+        v, d = Tb["per_policy"][p], Tb["paired_shots_to_true"].get(p)
+        tail = f"{SIGN(d['mean_diff'])} & {CI(d['ci95'])} & {pval(d['holm_p'])}" if d else "-- & & "
+        lines.append(f"{POL[p]} & {C[p]['deployable_mean']:.2f} & {To[p]['mean_shots_to_true']:.2f} & "
+                     f"{v['mean_shots_to_true']:.2f} & {v['mean_shots_to_cert']:.2f} & {tail} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_oracle.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 

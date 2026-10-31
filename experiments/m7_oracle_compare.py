@@ -9,7 +9,8 @@ oracle over cases (the registration-failure cost of that policy; case-bootstrap 
 signed-rank p). Also the interaction: (reference - baseline) under the deployable registration minus
 (reference - baseline) under the oracle, i.e. how much registration failures change the reference
 policy's advantage over each baseline (case bootstrap CI). Gross failures (true body mTRE > 5 mm) per
-body registration in each run, over unique registrations (case, acquired path).
+body registration in each run, over unique registrations (case, acquired path); false certifications
+(local rule) in each run on the common cases (m7_analysis.false_cert_anatomy).
 The within-run policy comparisons (paired tests, Holm) come from experiments/m7_analysis.py.
 """
 
@@ -24,7 +25,7 @@ import pandas as pd
 import yaml
 from scipy import stats
 
-from experiments.m7_analysis import load
+from experiments.m7_analysis import false_cert_anatomy, load
 from x1nbv.runlog import finish_run, start_run
 
 
@@ -104,6 +105,7 @@ def main() -> None:
             res["interaction"][p] = {"advantage_deployable": float(a_d.mean()), "advantage_oracle": float(a_o.mean()),
                                      "advantage_oracle_ci95": boot_ci(a_o, args.n_boot, rng),
                                      "difference": float((a_d - a_o).mean()), "difference_ci95": boot_ci(a_d - a_o, args.n_boot, rng)}
+        res["false_cert"] = {"oracle": false_cert_anatomy(do, t), "deployable": false_cert_anatomy(dd, t)}
         summary[f"t={t}"] = res
     finish_run(out, summary)
     for t in args.thresholds:
