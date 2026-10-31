@@ -144,13 +144,17 @@ def main() -> None:
             o_gt, d_gt, p_gt = objective(r64, rt, T_gt, y, loss, tau, prior)
             e_hat, e_loc = tre_stats(T_hat, T_gt, q), tre_stats(T_loc, T_gt, q)
             logged = json.loads(row.true_mtre)
-            if max(abs(a[0] - b) for a, b in zip(e_hat, logged)) > 1e-3:  # the rebuilt scene must reproduce the logged errors
+            if max(abs(a[0] - b) for a, b in zip(e_hat, logged)) > 1e-2:  # the rebuilt scene must reproduce the logged errors
+                # (logged poses are rounded to 1e-6, which moves the mTRE by up to ~1e-3 mm)
                 raise RuntimeError(f"{name} {views}: rebuilt TRE {[e[0] for e in e_hat]} != logged {logged}")
             regs.append({"study": row.study, "case": name, "K": K, "shot": int(row.shot), "views": row.views, "tau": tau,
                          "O_hat": o_hat, "O_true_basin": o_loc, "O_truth": o_gt,
                          "data_hat": d_hat, "data_true_basin": d_loc, "data_truth": d_gt,
                          "prior_hat": p_hat, "prior_true_basin": p_loc, "prior_truth": p_gt,
                          "kind": "optimization" if o_loc < o_hat else "estimator",
+                         "data_prefers_estimate": d_hat < d_loc,
+                         # calibrated objective (the ambiguity check's): data / (alpha tau_est) + prior, tau_est = tau / temper
+                         "dO_calibrated": (d_loc - d_hat) / (c["alpha"] * tau / reg_cfg.temper) + (p_loc - p_hat),
                          "worst_hat": max(e[0] for e in e_hat), "worst_true_basin": max(e[0] for e in e_loc),
                          "certified": bool(row.certified), "flagged": row.flagged})
             for k in range(K):
@@ -182,6 +186,8 @@ def main() -> None:
                        "true_basin_worst_mtre_median": float(g.worst_true_basin.median()),
                        "true_basin_worst_below_2mm": float((g.worst_true_basin <= 2.0).mean()),
                        "dO_median": float((g.O_true_basin - g.O_hat).median()),
+                       "estimator_data_prefers_estimate": int((g.data_prefers_estimate & (g.kind == "estimator")).sum()),
+                       "estimator_within_ln20_calibrated": int(((g.kind == "estimator") & (g.dO_calibrated < math.log(20))).sum()),
                        "certified_failures": int(g.certified.sum()),
                        "certified_optimization": int((g.certified & (g.kind == "optimization")).sum()),
                        "n_failing_bodies": len(b), "bodies_swap_improves": int((b.dO_swap < 0).sum()) if len(b) else 0,
