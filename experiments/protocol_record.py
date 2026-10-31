@@ -42,6 +42,7 @@ DECISIONS = [
     ("S2 deviation found; re-run", "S2 (untracked) did not run"),
     ("Oracle-start ablation (pre-specified)", "Oracle-start ablation (brief 8.2)"),
     ("Oracle-basin ablation (post hoc)", "Oracle-basin ablation: designed"),
+    ("Common five-shot horizon; false stops (post hoc)", "Reporting corrected after an internal review"),
 ]
 CASE_RE = re.compile(r"pengwin(\d{3})")
 LOCAL_UTC_OFFSET = timedelta(hours=5)  # America/Chicago, CDT, until 2026-11-01
