@@ -1,7 +1,8 @@
 """M7 ablation (brief 8.2): oracle start vs the deployable registration, per policy, on the same cases.
 
-Input: an oracle-start study (experiments/m7_study.py --oracle-start) and the matching study without it
-(the same setting; e.g. S1), each with per_shot.csv; compared on their common cases. Per policy and
+Input: an oracle-start or oracle-basin study (experiments/m7_study.py --oracle-start / --oracle-basin) and a
+matching study (the same setting; e.g. S1, or the oracle-start run for the oracle-basin one), each with
+per_shot.csv; compared on their common cases ("oracle" = the first, "deployable" = the second). Per policy and
 threshold t: shots until the true worst-body mTRE <= t (censored at budget + 1; random averaged over the
 seeds both runs have, within a case) under each registration, and the paired difference deployable -
 oracle over cases (the registration-failure cost of that policy; case-bootstrap 95% CI, Wilcoxon
@@ -68,8 +69,8 @@ def main() -> None:
     O, D = Path(args.oracle), Path(args.deployable)
     co = yaml.safe_load((O / "config.yaml").read_text(encoding="utf-8"))
     cd = yaml.safe_load((D / "config.yaml").read_text(encoding="utf-8"))
-    if not co.get("oracle_start"):
-        raise SystemExit(f"{O} is not an oracle-start run")
+    if not (co.get("oracle_start") or co.get("oracle_basin")):
+        raise SystemExit(f"{O} is not an oracle-start or oracle-basin run")
     budget = int(co["budget"])
     if int(cd["budget"]) != budget:
         raise SystemExit("budgets differ")
