@@ -396,7 +396,56 @@ def fig8(res: Path, out: Path) -> list[str]:
     return save(fig, out, "fig8_decision_time")
 
 
-FIGS = {"fig1": fig1, "fig2": fig2, "fig3": fig3, "fig4": fig4, "fig5": fig5, "fig6": fig6, "fig7": fig7, "fig8": fig8}
+def graphical_abstract(res: Path, out: Path) -> list[str]:
+    """Medical Image Analysis graphical abstract (13 x 5 cm; >= 1328 x 531 px). Left: the loop; right: S1, minimax
+    vs the clinical protocol, correct certification (stable rule) and true worst error <= 2 mm by shot. Sources:
+    results/m7_robustness/summary.json (curves), results/m7_analysis/summary.json (case count)."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+    s = json.loads((res / "m7_robustness" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
+    n = json.loads((res / "m7_analysis" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["n_cases"]
+    fig = plt.figure(figsize=(13 / 2.54, 5 / 2.54))
+    ax = fig.add_axes([0.0, 0.0, 0.5, 1.0])
+    ax.set_xlim(0, 50)
+    ax.set_ylim(0, 40)
+    ax.axis("off")
+    steps = [(12, 31, "Acquire a view"), (38, 31, "Register all\nfragments"), (38, 10, "Calibrated 95%\nbound per fragment"),
+             (12, 10, "Certified?\nelse plan the view\nminimising the\nworst bound")]
+    for i, (x, y, t) in enumerate(steps):
+        ax.add_patch(FancyBboxPatch((x - 10, y - 7), 20, 14, boxstyle="round,pad=0.3,rounding_size=1.5", fc="white",
+                                    ec=SLOT["minimax"] if i in (2, 3) else BASE, lw=1.1))
+        ax.text(x, y, t, ha="center", va="center", fontsize=6.2, color=INK, linespacing=1.15)
+    for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):
+        (xa, ya, _), (xb, yb, _) = steps[a], steps[b]
+        p = (xa + (10.6 if xb > xa else -10.6 if xb < xa else 0), ya + (-7.6 if yb < ya else 7.6 if yb > ya else 0))
+        q = (xb - (10.6 if xb > xa else -10.6 if xb < xa else 0), yb - (-7.6 if yb < ya else 7.6 if yb > ya else 0))
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, lw=0.8, color=INK2))
+    a2 = fig.add_axes([0.6, 0.2, 0.37, 0.65])
+    x = np.arange(1, s["budget"] + 1)
+    for p, ls in (("minimax", "-"), ("fixed", "-")):
+        k = s["n_shots"][p]
+        a2.plot(x[:k], s["curves"]["correct_stable"][p][:k], color=SLOT[p], lw=1.3, ls="-", marker="o", ms=2.5)
+        a2.plot(x[:k], s["curves"]["true"][p][:k], color=SLOT[p], lw=1.0, ls="--")
+    a2.set_ylim(0, 1)
+    a2.set_xticks(x)
+    a2.set_xlabel("Shots", fontsize=6)
+    a2.set_ylabel("Fraction of cases", fontsize=6)
+    a2.tick_params(labelsize=5.5)
+    a2.set_title(f"{n} synthetic fracture cases", fontsize=6.2)
+    handles = [plt.Line2D([], [], color=SLOT["minimax"], lw=1.3, label="planner"), plt.Line2D([], [], color=SLOT["fixed"], lw=1.3, label="protocol"),
+               plt.Line2D([], [], color=INK2, lw=1.3, label="correctly certified"), plt.Line2D([], [], color=INK2, lw=1.0, ls="--", label="true error $\\leq$ 2 mm")]
+    a2.legend(handles=handles, fontsize=5, loc="upper left", frameon=False, handlelength=1.6)
+    paths = []
+    for ext in ("pdf", "png"):
+        p = out / f"graphical_abstract.{ext}"
+        fig.savefig(p, dpi=400)  # 13 x 5 cm at 400 dpi = 2047 x 787 px
+        paths.append(str(p))
+    plt.close(fig)
+    return paths
+
+
+FIGS = {"fig1": fig1, "fig2": fig2, "fig3": fig3, "fig4": fig4, "fig5": fig5, "fig6": fig6, "fig7": fig7, "fig8": fig8,
+        "graphical_abstract": graphical_abstract}
 
 
 def main() -> None:

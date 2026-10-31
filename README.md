@@ -7,8 +7,10 @@ from rendered derivatives, calibrated on held-out cases, bounds each fragment's 
 case is certified when every bound is below a threshold, otherwise the next view is chosen to minimise the worst
 fragment's predicted error.
 
-The paper is in `paper/` (`main.tex`, supplementary material `supplement.tex`). Every number in it is a macro
-generated from a logged result (`paper/generated/`, written by `experiments/tables.py`).
+The paper is in `paper/`: `main.tex` (Medical Image Analysis, Elsevier two-column), `supplement.tex`
+(supplementary material), `highlights.txt`, `novelty_statement.txt`, graphical abstract `figures/graphical_abstract.*`;
+the earlier IEEE TMI version is git tag `tmi-v1`. Every number in it is a macro generated from a logged result
+(`paper/generated/`, written by `experiments/tables.py`).
 
 ## Layout
 

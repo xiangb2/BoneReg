@@ -397,6 +397,9 @@ def robust_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
     tail = [r"\bottomrule", r"\end{tabular}"]
     _write(out, "tab_main.tex", head_main + rows_by["SOne"] + [r"\midrule"] + rows_by["SFour"] + tail)
     _write(out, "supp_main_s2s3.tex", head_main + rows_by["STwo"] + [r"\midrule"] + rows_by["SThree"] + tail)
+    # MedIA version (no page limit): all four settings in one table
+    allrows = rows_by["SOne"] + [r"\midrule"] + rows_by["STwo"] + [r"\midrule"] + rows_by["SThree"] + [r"\midrule"] + rows_by["SFour"]
+    _write(out, "tab_main_all.tex", head_main + allrows + tail)
     # S1 paired, three endpoints
     def paired_block(x: dict, label: str) -> list[str]:
         hl, hs = x["horizon_local"], x["horizon_stable"]
@@ -711,8 +714,8 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
             a, b = T2["fraction_cases_true_le_t_after_two_views"][p], T1["fraction_cases_true_le_t_after_two_views"][p]
             lines.append(f"{POL[p]} & {pct(a)} & {pct(b)} \\\\")
             M.add(f"Sv{POLMAC[p]}", pct(a), ssrc)
-        lines += [r"\midrule", f"Best of the registered second views (with the truth) & {pct(T2['best_registered'])} & {pct(T1['best_registered'])} \\\\",
-                  f"Best of the five random draws (with the truth) & {pct(T2['best_of_random_draws'])} & {pct(T1['best_of_random_draws'])} \\\\",
+        lines += [r"\midrule", f"Best registered view (with the truth) & {pct(T2['best_registered'])} & {pct(T1['best_registered'])} \\\\",
+                  f"Best of 5 random views (with the truth) & {pct(T2['best_of_random_draws'])} & {pct(T1['best_of_random_draws'])} \\\\",
                   r"\bottomrule", r"\end{tabular}"]
         _write(out, "supp_second_view.tex", lines)
         M.add("SvBest", pct(T2["best_registered"]), ssrc)
@@ -777,7 +780,7 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
             ("Simulator: gain, offset, gamma", f"U{lt['gain']}, U{lt['offset']}, U{lt['gamma']}".replace("[", "[").replace("-", "$-$")),
             ("Realistic noise amplitude $A$", f"{cfg['noise_amplitude']:g} (S3: 0.5)"),
             ("Budget (shots)", f"{cfg['budget']} (S4: 5)")]
-    lines = [r"\begin{tabular}{lp{0.55\textwidth}}", r"\toprule", r"Setting & Value \\", r"\midrule"] + [f"{a} & {b} \\\\" for a, b in rows] + [r"\bottomrule", r"\end{tabular}"]
+    lines = [r"\begin{tabular}{p{0.4\linewidth}p{0.55\linewidth}}", r"\toprule", r"Setting & Value \\", r"\midrule"] + [f"{a} & {b} \\\\" for a, b in rows] + [r"\bottomrule", r"\end{tabular}"]
     _write(out, "supp_config.tex", lines)
 
 

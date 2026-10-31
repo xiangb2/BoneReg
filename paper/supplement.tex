@@ -1,4 +1,5 @@
-% Supplementary material. Build: tectonic supplement.tex. Numbers come from generated/ (experiments/tables.py).
+% Supplementary material (Medical Image Analysis). Build: tectonic -X compile supplement.tex.
+% Numbers come from generated/ (experiments/tables.py).
 \documentclass[10pt]{article}
 \usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb}
@@ -6,8 +7,8 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
-\usepackage{cite}
 \usepackage[font=small,labelfont=bf]{caption}
 
 \input{generated/macros}
@@ -24,89 +25,12 @@
 \begin{document}
 \maketitle
 
-\noindent Settings S1--S4, policies, endpoints and statistics are as defined in the main paper. Every number below is generated from a logged run (code version, configuration, seeds and time recorded) by the same table generator as the paper's numbers. ``Minimax $-$ baseline'' differences are means over cases (random views averaged over seeds within a case; negative: minimax needs fewer shots) with case-bootstrap 95\% confidence intervals (unadjusted) and Wilcoxon signed-rank $p$-values Holm-adjusted over the baselines of a setting and endpoint. \emph{Common horizon}: all policies truncated at five shots, unreached endpoints counted as 6 (the paper's analysis). \emph{Pre-specified horizon}: the budget (6; S4: 5), unreached endpoints counted as budget plus one; the clinical protocol has only five views, so this scores its unreached endpoints as 7 while the other policies get a sixth shot.
+\noindent Settings S1--S4, policies, endpoints and statistics are as defined in the main paper; the protocol record, the pre-specified analysis and the study configuration are in its appendices. Every number below is generated from a logged run (code version, configuration, seeds and time recorded) by the same table generator as the paper's numbers. ``Minimax $-$ baseline'' differences are means over cases (random views averaged over seeds within a case; negative: minimax needs fewer shots) with case-bootstrap 95\% confidence intervals (unadjusted) and Wilcoxon signed-rank $p$-values Holm-adjusted over the baselines of a setting and endpoint. \emph{Common horizon}: all policies truncated at five shots, unreached endpoints counted as 6 (the paper's analysis). \emph{Pre-specified horizon}: the budget (6; S4: 5), unreached endpoints counted as budget plus one, which counts the five-view clinical protocol's unreached endpoints as 7.
 
-\section{Protocol record and deviations}
-\label{sec:protocol}
-All design decisions were recorded, with their reasons, in a dated decision log under version control, and every experiment records the code commit, configuration, seeds and start time. Table~\ref{tab:protocol} lists the decisions that define the evaluation with the commit that introduced each and its time. The study protocol (settings, policies, endpoints, statistical analysis and readings), the amended calibration rule and the stable certification rule were committed before the first run on the test split (\SuppFirstTestRun{} UTC, commit \SuppFirstTestCommit). A scan of all \SuppRunsScanned{} logged runs, including pilots and stopped runs, found \SuppTestUseBefore{} runs that used a test case before that time.
-
+\section{Untracked C-arm and lower noise: paired comparisons}
 \begin{table}[h]
 \centering
-\caption{Protocol record: decisions defining the evaluation, by the commit of the decision log that introduced them. Rows above the marked line were fixed before any test case was used.}
-\label{tab:protocol}
-\small
-\input{generated/supp_protocol}
-\end{table}
-
-\paragraph{Use of the calibration split}
-Besides fitting the calibration factor $\alpha$ and the ambiguity threshold, the 30 calibration cases served two earlier development checks: the registration accuracy across simulators (Section~\ref{sec:validation}) and the calibration of the error predictor across simulators. The first attempt of the registration check was stopped after one calibration case showed a failure mode not seen on the development cases (a small fragment moved away by the coarse translation search under the physics-based simulator); the registration was revised, the revision was checked on development cases, and the check was re-run from scratch.
-
-\paragraph{Deviations from the original study design}
-\begin{enumerate}
-\item The design planned, besides the PENGWIN fractures with several displacement draws per case, 50--100 intact CTs with synthetic fracture lines. The studies used the PENGWIN fracture segmentations only, with one displacement draw per case.
-\item Random views were run with 5 seeds (S1) and 3 seeds (S2--S4) instead of 10. S2 and S3 used the first 15 test cases and five policies.
-\item S1 was registered for the first 40 test cases, with the remaining 20 ``if time remains''. It was cut to 20 cases when the cost on one local GPU was measured, and restored to all 60 when rented GPUs became available; at both changes only cases 1--3 had been run and none had been analysed.
-\item The physics-based simulator DeepDRR \cite{unberath2018deepdrr} was not used in the planning studies, because the realistic per-view noise dominates the measured images; it was used to validate the registration and the calibration (Section~\ref{sec:validation}).
-\item Ablations of the original design that were not run: an oracle view selection, block-diagonal Fisher information inside minimax, no calibration factor, prior strength, finite-difference versus gradient-volume Jacobians in planning, an overlap penalty and the displacement range. The number of fragments is reported as a stratification (Section~\ref{sec:strata}).
-\item The first run of S2 did not follow the registered protocol: the untracked registration did not restart from the prior mean at every shot, and camera corrections were not confined to the camera prior before the loss temperature was known. Both were fixed and S2 was re-run on the same 15 cases; the paper reports the re-run, Table~\ref{tab:s2v1} compares both.
-\item The gradient heuristic crashed on the clustered real views of S4 (no candidate 20$^\circ$ from all acquired views); its separation threshold now halves until a candidate qualifies. S4 was re-run from scratch; on the 361-view synthetic grid the case never occurs, so S1--S3 are unaffected.
-\item Analysis horizon: an internal review after the results found the censoring asymmetry of the pre-specified horizon (see above). The paper compares all policies on the common five-shot horizon and summarises S4 per specimen (its four starting poses per specimen are not independent cases). The pre-specified results are in Section~\ref{sec:prespec}; the conclusions differ only for stable-rule certification against the protocol.
-\item Defined after the results and exploratory: false stops, shots to a correct certification, the comparison of every policy with the protocol, the real-image start-set comparison, the overlap stratification's definition, the wrong-basin analysis and the oracle-basin ablation.
-\end{enumerate}
-
-\paragraph{Ambiguity threshold}
-The calibration rule chooses the largest threshold on a fixed grid ($\ln 20$, 4, 5, 6, 8, 10, 12, 15, 20, 30 nats) whose rate of flagging correctly registered fragments ($\le$5\,mm) on the calibration split is at most 2\%, and $\ln 20$ if none qualifies. No value qualified ($\ln 20$ flagged \SuppCalibNonGrossFlag), so the planner used $\ln 20$.
-
-\section{Pre-specified analysis}
-\label{sec:prespec}
-Tables~\ref{tab:prespec}--\ref{tab:prespecoracle} repeat the paper's main comparisons on the pre-specified horizon. Against the clinical protocol, minimax's certification advantages are larger here than on the common horizon, because the protocol's unreached endpoints count as 7; the stable-rule advantage in S1 is significant here (Table~\ref{tab:stable}) but not on the common horizon. On the true-error endpoint both analyses agree.
-
-\begin{table}[p]
-\centering
-\caption{Pre-specified horizon, 2\,mm: shots until the true worst-fragment mTRE is $\le$2\,mm, to certification under the local rule with false certifications over certified shots, and under the stable rule with the fraction of trajectories with a false certification.}
-\label{tab:prespec}
-\footnotesize
-\input{generated/supp_prespec_main}
-\end{table}
-
-\begin{table}[p]
-\centering
-\caption{Pre-specified horizon, 2\,mm: minimax minus each baseline (S1 and S4; S4 treats the 20 starting poses as cases).}
-\label{tab:prespecpaired}
-\small
-\input{generated/supp_prespec_paired}
-\end{table}
-
-\begin{table}[p]
-\centering
-\caption{Pre-specified horizon: oracle ablations on the first 30 S1 cases (as Table~\ref{tab:oracle}, with shots to certification under the local rule).}
-\label{tab:prespecoracle}
-\small
-\input{generated/supp_prespec_oracle}
-\end{table}
-
-\begin{table}[p]
-\centering
-\caption{Pre-specified horizon, 2\,mm: shots to certification under the stable rule, means and minimax minus each baseline.}
-\label{tab:stable}
-\small
-\input{generated/supp_stable}
-\end{table}
-
-\section{Untracked C-arm and lower noise}
-Table~\ref{tab:s2s3} gives the endpoints of S2 and S3 on the common horizon and Table~\ref{tab:pairedh5} the paired comparisons.
-
-\begin{table}[h]
-\centering
-\caption{S2 (untracked C-arm) and S3 (lower noise), 15 cases each, common horizon; columns as in the paper's Table~I.}
-\label{tab:s2s3}
-\small
-\input{generated/supp_main_s2s3}
-\end{table}
-
-\begin{table}[h]
-\centering
-\caption{S2 and S3, common horizon: minimax minus each baseline.}
+\caption{S2 (untracked C-arm) and S3 (lower noise), 15 cases each, common horizon: minimax minus each baseline. The per-policy means are in the paper's Table~1.}
 \label{tab:pairedh5}
 \scriptsize
 \input{generated/supp_paired_h5}
@@ -139,16 +63,23 @@ Table~\ref{tab:thresholds} gives the endpoints at the 1 and 3\,mm thresholds for
 \input{generated/supp_paired_3mm}
 \end{table}
 
-\section{Fragment volume, projected overlap and fragment count}
+\section{Projected overlap, fragment volume and fragment count}
 \label{sec:strata}
-Fig.~\ref{fig:volume} shows the true fragment error after each shot by fragment volume, and Table~\ref{tab:covvol} the coverage of the bounds by volume: gross failures concentrate in small fragments, and among fragments registered within 5\,mm the single calibration factor is slightly optimistic for the largest fragments.
+\IfFileExists{generated/supp_overlap.tex}{%
+\paragraph{Projected overlap}
+We define the overlap of a fragment in a view as the share of bone attenuation inside its projected footprint (pixels where its own projection exceeds 5\% of its maximum) that belongs to other bone: the other fragments at their true poses and the static bone, without soft tissue. It is 0 when nothing else projects onto the fragment and approaches 1 when the fragment is buried under other bone. Table~\ref{tab:overlap} splits the \SuppOvBodies{} S1 fragments into tertiles of their overlap in the AP view, the first shot of every trajectory. Overlap and volume were correlated (Spearman $\rho=\SuppOvSpearman$): large fragments dominate their own footprints. Gross failures were more frequent for overlapped fragments (\SuppOvHighGross{} in the highest tertile against \SuppOvLowGross{} in the lowest), most clearly among fragments of 35\,cm$^3$ or more (\SuppOvLargeGrossHigh{} against \SuppOvLargeGrossLow; under 35\,cm$^3$: \SuppOvSmallGrossHigh{} against \SuppOvSmallGrossLow). Minimax did not bring overlapped fragments below 2\,mm sooner than D-optimal design (highest tertile: \SuppOvHighDiffDopt{} shots, Holm $p$ \SuppOvHighDiffDoptHolm).
 
-\begin{figure}[h]
+\begin{table}[h]
 \centering
-\includegraphics[width=\textwidth]{fig4_fragment_error_by_volume}
-\caption{True fragment mTRE after each shot by fragment volume (S1; median and interquartile range over fragments). Horizontal line: 2\,mm.}
-\label{fig:volume}
-\end{figure}
+\caption{S1 fragments by tertile of projected overlap in the AP view: mean shots until the fragment's own true mTRE is $\le$2\,mm (per case the mean over its fragments in the tertile; pre-specified horizon, every listed policy has six shots), minimax minus D-optimal design (Holm over the baselines within the tertile), and over unique registrations the rate of gross failures and the coverage of the calibrated 95\% bounds (unflagged fragments; all, and those within 5\,mm of the truth).}
+\label{tab:overlap}
+\small
+\input{generated/supp_overlap}
+\end{table}
+}{}
+
+\paragraph{Coverage by fragment volume}
+Table~\ref{tab:covvol} gives the coverage of the bounds by fragment volume: gross failures concentrate in small fragments, and among fragments registered within 5\,mm the single calibration factor is slightly optimistic for the largest fragments.
 
 \begin{table}[h]
 \centering
@@ -157,19 +88,6 @@ Fig.~\ref{fig:volume} shows the true fragment error after each shot by fragment 
 \small
 \input{generated/supp_coverage_volume}
 \end{table}
-
-\IfFileExists{generated/supp_overlap.tex}{%
-\paragraph{Projected overlap}
-We define the overlap of a fragment in a view as the share of bone attenuation inside its projected footprint (pixels where its own projection exceeds 5\% of its maximum) that belongs to other bone: the other fragments at their true poses and the static bone, without soft tissue. It is 0 when nothing else projects onto the fragment and approaches 1 when the fragment is buried under other bone. Table~\ref{tab:overlap} splits the \SuppOvBodies{} S1 fragments into tertiles of their overlap in the AP view, the first shot of every trajectory. Overlap and volume were correlated (Spearman $\rho=\SuppOvSpearman$): large fragments dominate their own footprints. Gross failures were more frequent for overlapped fragments (\SuppOvHighGross{} in the highest tertile against \SuppOvLowGross{} in the lowest), most clearly among fragments of 35\,cm$^3$ or more (\SuppOvLargeGrossHigh{} against \SuppOvLargeGrossLow; under 35\,cm$^3$: \SuppOvSmallGrossHigh{} against \SuppOvSmallGrossLow). Minimax did not bring overlapped fragments below 2\,mm sooner than D-optimal design (highest tertile: \SuppOvHighDiffDopt{} shots, Holm $p$ \SuppOvHighDiffDoptHolm).
-
-\begin{table}[h]
-\centering
-\caption{S1 fragments by tertile of projected overlap in the AP view: mean shots until the fragment's own true mTRE is $\le$2\,mm (per case the mean over its fragments in the tertile; pre-specified horizon), minimax minus D-optimal design (Holm over the baselines within the tertile), and over unique registrations the rate of gross failures and the coverage of the calibrated 95\% bounds (unflagged fragments; all, and those within 5\,mm of the truth).}
-\label{tab:overlap}
-\small
-\input{generated/supp_overlap}
-\end{table}
-}{}
 
 \paragraph{Number of moving fragments}
 Table~\ref{tab:k} splits the S1 cases by the number $K$ of moving fragments (pre-specified horizon). The certification advantage over the fixed protocol was clear for $K\le4$ (for $K\le3$: \SuppKLowCertDiffFixed{} shots, \SuppKLowCertDiffFixedCI) and smaller for $K\ge5$ (\SuppKHighCertDiffFixed{} shots, \SuppKHighCertDiffFixedCI; \SuppKHighCases{} cases). On the true error no stratum showed a clear difference. The strata are small and were not pre-specified; we draw no conclusion from them.
@@ -182,68 +100,12 @@ Table~\ref{tab:k} splits the S1 cases by the number $K$ of moving fragments (pre
 \input{generated/supp_k}
 \end{table}
 
-\section{Components of the certificate (exploratory)}
-\label{sec:components}
-\paragraph{Covariance form}
-The calibration registrations logged the uncalibrated bounds of five error predictors: the MAP sandwich of the paper with three noise models (the residual's own spectrum, white noise, and white noise scaled by the residual's autocorrelation area) and the Bayesian Cram\'er--Rao bound $(F+P)^{-1}$ with Gaussian Fisher information $F$ for white and scaled noise. Table~\ref{tab:predictors} calibrates each by the planner's rule (same flags, five-fold cross-validation by case). Without calibration the planner's predictor covered \PredSpecCovAlphaOne{} of the correctly registered calibration fragments. After calibration every predictor covered 93--94\% of the held-out fragments; the residual-spectrum sandwich gave the narrowest bounds at that coverage (median \PredSpecMedianBound\,mm) and certified the most registrations (\PredSpecCert, \PredSpecFalseCert{} of them false), and the Cram\'er--Rao bounds were wider (\PredCrbWhiteMedianBound{} and \PredCrbKappaMedianBound\,mm) and certified fewer (\PredCrbWhiteCert{} and \PredCrbKappaCert). Calibration thus matters more than the covariance form, which mainly sets the bounds' sharpness.
-
-\begin{table}[h]
-\centering
-\caption{Error predictors on the calibration split (registrations of 2--3 views, accepted registrations, fragments within 5\,mm of the truth): calibration factor fitted on all cases, coverage without calibration, held-out coverage (five-fold by case), range of held-out coverage over the four volume classes, median calibrated bound, and held-out certifications at 2\,mm (false ones in brackets). The planner uses the first row.}
-\label{tab:predictors}
-\footnotesize
-\input{generated/supp_predictors}
-\end{table}
-
-\IfFileExists{generated/supp_cert_ablation.tex}{%
-\paragraph{Calibration and coupling on the test registrations}
-At each of the \CabRegs{} unique S1 registrations we recomputed the posterior at the logged estimate with the planner run's inputs (the recomputed bounds matched the logged ones: median relative difference \CabValMedian, 99th percentile \CabValPNinetyNine) and formed the bounds without calibration ($\alpha=1$) and without the coupling between fragments (cross-fragment blocks of $H$ and $V$ set to zero, each fragment as if the others were known). Estimates, flags, stability shifts and the planner's views are unchanged, so this ablates the certificate, not the planning (Table~\ref{tab:cabl}).
-
-\begin{table}[h]
-\centering
-\caption{Certificate ablations on the S1 registrations (common five-shot horizon, 2\,mm): coverage of the calibrated 95\% bounds of unflagged fragments (all, and within 5\,mm of the truth) and their median; minimax's false stops (first certificate false, over trajectories that certified) under the local and stable rules; shots to a correct certification (stable rule) for minimax and the fixed protocol.}
-\label{tab:cabl}
-\small
-\input{generated/supp_cert_ablation}
-\end{table}
-}{}
-
-\section{The second view (exploratory)}
-\label{sec:secondview}
-Every S1 trajectory starts with AP, so each case has many registered two-view sets, one per policy and random seed (median \SvPerCase{} distinct second views per case). Table~\ref{tab:secondview} gives the fraction of cases whose true worst-fragment mTRE was within 2 and 1\,mm after two views. The best registered second view reached 2\,mm in \SvBest{} of cases, but the best of the random policy's five draws alone already reached \SvBestRandom: the outcome of a single two-view registration depends much on chance (noise and basin), so picking the best of several with the truth is optimistic. Pooled over all registered second views, those 15--30$^\circ$ from AP reached 2\,mm in \SvSepMid{} of registrations (median true worst error \SvSepMidMedian\,mm), those 30--45$^\circ$ away in \SvSepWide{}, and those 45$^\circ$ or more away, at the edge of the candidate range, in \SvSepFar{} (median \SvSepFarMedian\,mm).
-
-\begin{table}[h]
-\centering
-\caption{S1: fraction of cases whose true worst-fragment mTRE was within 2 and 1\,mm after AP and the second view chosen by each policy (random: mean over seeds), and for the best registered second view of each case, chosen with the truth.}
-\label{tab:secondview}
-\small
-\input{generated/supp_second_view}
-\end{table}
-
-\section{Selected views}
-Fig.~\ref{fig:views} shows where the information criteria placed shots 2--6 in S1. Minimax and A-optimal design chose many views at the edge of the candidate range, most often maximal cranial tilt, where the true error exceeded the predicted error most. D-optimal design spread its views more evenly, and the gradient heuristic chose views about 20$^\circ$ from the acquired ones, its separation constraint.
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{fig6_selected_views}
-\caption{Views acquired at shots 2--6 in S1 per policy (orbital and angular angle, 5$^\circ$ bins; mean number per trajectory). Circles: the fixed protocol's views (AP, inlet, outlet, LAO and RAO 45$^\circ$).}
-\label{fig:views}
-\end{figure}
-
 \section{Real images}
 \label{sec:real}
-Table~\ref{tab:deepfluoro} and Fig.~\ref{fig:deepfluoro} give the real-image results per specimen. Minimax needed fewer shots to certification than random views on every specimen and never more than another policy. PolyPose's pairs have two views; at that horizon minimax certified \RealTwoShotMinimaxCert{} of trajectories, the pairs \RealTwoShotPolyPoseCert.
+Fig.~\ref{fig:deepfluoro} shows the shots to certification per specimen.
 
 \paragraph{Start set on real images (post hoc)}
 The planning studies used a registration with two starts (the previous estimate and the prior mean) and a per-fragment translation search, chosen on synthetic development cases. On the 57 real view sets used for the real-data calibration, this registration left three large hemipelves 35--63\,mm from the truth (maximum \SuppRealRunSetMax\,mm; median error \SuppRealRunSetMedian\,mm). The start set of our earlier calibration experiments (four starts including a translation grid search) recovered all three (maximum \SuppRealGridSetMax\,mm, median \SuppRealGridSetMedian\,mm) at about 1.5 times the registration time, and lowered the real-data calibration factor from \SuppRealRunSetAlpha{} to \SuppRealGridSetAlpha. S4 is reported as registered; for deployment we recommend the larger start set.
-
-\begin{table}[h]
-\centering
-\caption{Real images (DeepFluoro) per specimen: registration of 2--3 real views (median fragment mTRE, median of the per-registration maximum landmark error), held-out coverage of the leave-one-specimen-out calibrated bounds, and mean shots to certification at 2\,mm in S4 (specimen 03 excluded from planning; PolyPose pairs scored on the pre-specified horizon, 6 = not certified).}
-\label{tab:deepfluoro}
-\small
-\input{generated/tab_deepfluoro}
-\end{table}
 
 \begin{figure}[h]
 \centering
@@ -252,21 +114,10 @@ The planning studies used a registration with two starts (the previous estimate 
 \label{fig:deepfluoro}
 \end{figure}
 
-\section{Oracle ablations and reproducibility}
-Table~\ref{tab:oracle} gives the oracle ablations on the common horizon. One test case run on two GPU types (RTX 5070 and RTX 5090) reached the same shots-to-endpoint in \HwSameTrueN{} of \HwTraj{} trajectories (true error) and \HwSameCertN{} of \HwTraj{} (certification); single shots differed by up to \HwMaxDiff\,mm where floating-point differences tipped a fragment into another basin.
-
-\begin{table}[h]
-\centering
-\caption{Oracle ablations on the first \OrcCases{} S1 test cases, common horizon: mean shots until the true worst-fragment mTRE is $\le$2\,mm with the deployable registration, the oracle start and the oracle basin; with the oracle basin, shots to a correct certification (stable rule) and minimax minus each policy on the true-error endpoint.}
-\label{tab:oracle}
-\small
-\input{generated/tab_oracle}
-\end{table}
-
 \section{Validation of the registration and the calibration}
 \label{sec:validation}
 \paragraph{Registration across simulators}
-Before the planning studies, the registration was checked on \SuppMFourCases{} calibration cases with three clinical views and measured images from four sources: the registration's own renderer (inverse crime), the light simulator without and with noise, and DeepDRR \cite{unberath2018deepdrr} with label-based bone materials. The median fragment mTRE of converged registrations was \SuppMFourInverseMedian, \SuppMFourLightCleanMedian, \SuppMFourLightNoisyMedian{} and \SuppMFourDeepdrrMedian\,mm, respectively, and \SuppMFourDeepdrrSuccess{} of fragments ended within 2\,mm under DeepDRR (median \SuppMFourSeconds\,s per registration).
+Before the planning studies, the registration was checked on \SuppMFourCases{} calibration cases with three clinical views and measured images from four sources: the registration's own renderer (inverse crime), the light simulator without and with noise, and DeepDRR \citep{unberath2018deepdrr} with label-based bone materials. The median fragment mTRE of converged registrations was \SuppMFourInverseMedian, \SuppMFourLightCleanMedian, \SuppMFourLightNoisyMedian{} and \SuppMFourDeepdrrMedian\,mm, respectively, and \SuppMFourDeepdrrSuccess{} of fragments ended within 2\,mm under DeepDRR (median \SuppMFourSeconds\,s per registration).
 
 \paragraph{Calibration factors and transfer to real images}
 Without the realistic per-view noise, the calibration factor of the error predictor was \SuppAlphaDeepdrr{} for DeepDRR images and \SuppAlphaLight{} for the light simulator, against \SuppAlphaReal{} on real DeepFluoro images; the DeepDRR factor covered only \SuppRealCovSynthAlpha{} of real fragment registrations. Synthetic simulators thus understate the per-view uncertainty of real fluoroscopy several-fold, which motivated the realistic noise model of the planning studies. With the noise at $\eta=1$, the relative residual variance was \RealismRelVar{} (real images \RealismRealRelVar).
@@ -275,7 +126,7 @@ Without the realistic per-view noise, the calibration factor of the error predic
 The planner's calibration used \SuppCalibRegs{} registrations (\SuppCalibBodies{} fragment registrations) of 2--3 views on the 30 calibration cases. \SuppCalibGrossRate{} of fragment registrations were gross failures (by volume: \SuppCalibGrossVolA{} under 10\,cm$^3$, \SuppCalibGrossVolB{} for 10--30, \SuppCalibGrossVolC{} for 30--100 and \SuppCalibGrossVolD{} from 100\,cm$^3$); the flags caught \SuppCalibGrossFlagged{} of them. Cross-validated by case, the calibrated bounds covered \SuppCalibCvCov{} (95\% CI \SuppCalibCvCovCI) of the correctly registered fragments of accepted registrations, with a median bound of \SuppCalibMedianBound\,mm. Of \SuppCalibCert{} registrations certified at 2\,mm, \SuppCalibFalseCert{} were false, which motivated the stable rule.
 
 \section{First run of the untracked setting}
-Table~\ref{tab:s2v1} compares the first S2 run, which deviated from the protocol (Section~\ref{sec:protocol}), with the re-run reported in the paper. The fix reduced false certifications (\SuppSTwoRunOneFalsePct{} to \SuppSTwoRunTwoFalsePct{} of certified shots) and raised the coverage of unflagged fragments (\SuppSTwoRunOneCov{} to \SuppSTwoRunTwoCov); it turned wrong camera estimates into non-certifying shots rather than repairing them.
+Table~\ref{tab:s2v1} compares the first S2 run, which deviated from the protocol (main paper, Appendix~A), with the re-run reported in the paper. The fix reduced false certifications (\SuppSTwoRunOneFalsePct{} to \SuppSTwoRunTwoFalsePct{} of certified shots) and raised the coverage of unflagged fragments (\SuppSTwoRunOneCov{} to \SuppSTwoRunTwoCov); it turned wrong camera estimates into non-certifying shots rather than repairing them.
 
 \begin{table}[h]
 \centering
@@ -285,16 +136,16 @@ Table~\ref{tab:s2v1} compares the first S2 run, which deviated from the protocol
 \input{generated/supp_s2v1}
 \end{table}
 
-\section{Study configuration}
+\section{Oracle ablations on the pre-specified horizon}
 \begin{table}[h]
 \centering
-\caption{Registration, certification and simulator settings of the planning studies (S1; S2--S4 differ where stated in the paper).}
-\label{tab:config}
+\caption{Pre-specified horizon: oracle ablations on the first 30 S1 cases (as the paper's oracle table, with shots to certification under the local rule).}
+\label{tab:prespecoracle}
 \small
-\input{generated/supp_config}
+\input{generated/supp_prespec_oracle}
 \end{table}
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{elsarticle-harv}
 \bibliography{refs}
 
 \end{document}

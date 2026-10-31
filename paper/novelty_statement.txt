@@ -1,0 +1,11 @@
+Novelty statement (Medical Image Analysis submission; at most 300 words)
+
+Intensity-based 2D/3D registration can locate every fragment of a pelvic fracture in fluoroscopy, but existing systems register the views they are given: none decides which view to acquire next from the current registration, and none states, after each shot, whether every fragment is already accurate enough to stop. This paper makes three contributions.
+
+First, a per-fragment error bound for multi-fragment intensity-based registration that is calibrated on held-out cases: the sandwich covariance of a tempered maximum-a-posteriori estimator, computed from rendered image derivatives and coupling all fragments, combined with flags for implausible and ambiguous fragments and a sequential stability check. We show that one calibration factor, not the choice of covariance form, makes such bounds valid, and that the stability check is what makes the stop decision reliable.
+
+Second, sequential view planning that predicts every candidate view's posterior before acquisition and selects the view minimising the worst fragment's predicted error, compared head to head with A-, D- and E-optimal design, information gain, an image-gradient heuristic, the clinical protocol, maximal angular separation and random views.
+
+Third, an evaluation fixed before the test data were used, on 60 held-out fracture CTs with per-view image uncertainty matched to real fluoroscopy, with a tracked and an untracked C-arm, on real cadaver fluoroscopy, and with oracle ablations that isolate registration failure from view choice. It shows that planning brings earlier certification but not earlier accuracy than the clinical protocol, and that registrations ending in a wrong basin, which no local uncertainty detects, are the bottleneck. These negative findings, with their analysis, locate where uncertainty-driven view planning for multi-fragment registration must improve.
+
+Difference from the authors' earlier work: [TODO: authors]

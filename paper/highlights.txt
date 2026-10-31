@@ -1,0 +1,6 @@
+Highlights
+- Sequential C-arm view planning driven by a calibrated multi-fragment posterior
+- Calibrated per-fragment error bounds certify when the acquired views suffice
+- A stability check under the next view makes false stopping decisions rare
+- No view criterion reached 2 mm accuracy sooner than the clinical protocol
+- Registrations ending in wrong basins, not view choice, limit accuracy
