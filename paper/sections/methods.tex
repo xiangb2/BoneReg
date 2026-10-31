@@ -40,9 +40,9 @@ A local covariance cannot detect a registration that converged to a wrong basin.
 
 \subsection{Predicting a candidate view}
 \label{sec:predict}
-For a candidate view $v$ not yet acquired, we render the scene at the current estimate in that view and compute its Hessian $H_v$ from rendered derivatives exactly as for an acquired view. Its gradient covariance is unknown before acquisition; we model it as $V_v=sH_v$ (the efficient case at the current residual temperature), which gives the predicted posterior
+For a candidate view $v$ not yet acquired, we render the scene at the current estimate in that view and compute its Hessian $H_v$ from rendered derivatives exactly as for an acquired view. Its gradient covariance is unknown before acquisition; we model it as $V_v=sH_v$ (the efficient case at the current residual temperature), which gives, with $G_v=G+H_v/\tau$, the predicted posterior
 \begin{equation}
-\Sigma(v)=G_v^{-1}\Big(\alpha\,\frac{V+sH_v}{\tau^{2}}+P\Big)G_v^{-1},\qquad G_v=G+\frac{H_v}{\tau}.
+\Sigma(v)=G_v^{-1}\Big(\alpha\,\frac{V+sH_v}{\tau^{2}}+P\Big)G_v^{-1}.
 \end{equation}
 Fragments are coupled through the full $6K\times6K$ blocks: a view that pins down one fragment also constrains its neighbours wherever their projections overlap. The predicted RMS TRE of fragment $k$ is $e_k(v)=\sqrt{\mathrm{tr}(W_k\Sigma_{kk}(v))}$ with $W_k=\frac{1}{M_k}\sum_m A_{\bm q_{k,m}}^\T A_{\bm q_{k,m}}$.
 
