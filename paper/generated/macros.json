@@ -6435,6 +6435,46 @@
   "value": "1.70",
   "source": "results/m7_prediction_check"
  },
+ "PredCrbKappaCert": {
+  "value": "17",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbKappaCovAlphaOne": {
+  "value": "100\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbKappaCvCov": {
+  "value": "94\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbKappaFalseCert": {
+  "value": "4",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbKappaMedianBound": {
+  "value": "1.81",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbWhiteCert": {
+  "value": "21",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbWhiteCovAlphaOne": {
+  "value": "88\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbWhiteCvCov": {
+  "value": "93\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbWhiteFalseCert": {
+  "value": "5",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredCrbWhiteMedianBound": {
+  "value": "1.58",
+  "source": "results/m7_predictor_comparison"
+ },
  "PredDoptPostRatio": {
   "value": "1.03",
   "source": "results/m7_prediction_check"
@@ -6467,6 +6507,26 @@
   "value": "1.13",
   "source": "results/m7_prediction_check"
  },
+ "PredKappaCert": {
+  "value": "23",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredKappaCovAlphaOne": {
+  "value": "100\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredKappaCvCov": {
+  "value": "94\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredKappaFalseCert": {
+  "value": "5",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredKappaMedianBound": {
+  "value": "1.68",
+  "source": "results/m7_predictor_comparison"
+ },
  "PredMinimaxCenterTrueRatio": {
   "value": "1.18",
   "source": "results/m7_prediction_check"
@@ -6490,6 +6550,46 @@
  "PredMinimaxTrueRatio": {
   "value": "1.32",
   "source": "results/m7_prediction_check"
+ },
+ "PredSpecCert": {
+  "value": "26",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredSpecCovAlphaOne": {
+  "value": "74\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredSpecCvCov": {
+  "value": "94\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredSpecFalseCert": {
+  "value": "6",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredSpecMedianBound": {
+  "value": "1.53",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredWhiteCert": {
+  "value": "23",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredWhiteCovAlphaOne": {
+  "value": "96\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredWhiteCvCov": {
+  "value": "94\\%",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredWhiteFalseCert": {
+  "value": "5",
+  "source": "results/m7_predictor_comparison"
+ },
+ "PredWhiteMedianBound": {
+  "value": "1.55",
+  "source": "results/m7_predictor_comparison"
  },
  "RealAlphaMax": {
   "value": "9.39",
@@ -8910,6 +9010,106 @@
  "SuppTestUseBefore": {
   "value": "0",
   "source": "results/protocol_record"
+ },
+ "SvAopt": {
+  "value": "27\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvBest": {
+  "value": "68\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvBestRandom": {
+  "value": "53\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvDopt": {
+  "value": "38\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvEigDiag": {
+  "value": "33\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvEigFull": {
+  "value": "30\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvEopt": {
+  "value": "38\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvFixed": {
+  "value": "43\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvGradient": {
+  "value": "47\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvMaxAngle": {
+  "value": "7\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvMinimax": {
+  "value": "32\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvPerCase": {
+  "value": "12",
+  "source": "results/m7_second_view"
+ },
+ "SvRandom": {
+  "value": "28\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvSepFar": {
+  "value": "21\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvSepFarMedian": {
+  "value": "12.4",
+  "source": "results/m7_second_view"
+ },
+ "SvSepFarN": {
+  "value": "313",
+  "source": "results/m7_second_view"
+ },
+ "SvSepMid": {
+  "value": "41\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvSepMidMedian": {
+  "value": "3.4",
+  "source": "results/m7_second_view"
+ },
+ "SvSepMidN": {
+  "value": "178",
+  "source": "results/m7_second_view"
+ },
+ "SvSepNear": {
+  "value": "13\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvSepNearMedian": {
+  "value": "7.2",
+  "source": "results/m7_second_view"
+ },
+ "SvSepNearN": {
+  "value": "30",
+  "source": "results/m7_second_view"
+ },
+ "SvSepWide": {
+  "value": "38\\%",
+  "source": "results/m7_second_view"
+ },
+ "SvSepWideMedian": {
+  "value": "4.0",
+  "source": "results/m7_second_view"
+ },
+ "SvSepWideN": {
+  "value": "232",
+  "source": "results/m7_second_view"
  },
  "TimePlanMedian": {
   "value": "4.7",

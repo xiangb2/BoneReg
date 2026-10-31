@@ -45,3 +45,9 @@ One line per entry: key | what it is | how verified | unverified fields and diff
 - Keys follow lastnameYEARfirstword. For titles starting with "2D-3D"/"3D-2D", the first alphabetic word is used (`hu2016registration`, `uneri2014registration`). Leading articles are skipped (`killeen2023autonomous`, `markelj2012review`).
 - Non-ASCII names are written as LaTeX escapes (classic BibTeX + IEEEtran.bst). The file is UTF-8 with LF line endings.
 - DBLP was not usable (bot-check page), so conference fields were verified with Crossref, Springer book pages, arXiv and OpenAlex instead.
+
+## Added 2026-10-31 (subagent check against Crossref and PubMed; all fields as in the records)
+- `kybic2010bootstrap` | Kybic, bootstrap resampling to estimate the uncertainty of pixel-based registration from the two images alone (SSD, SAD, correlation, MI), compared with a Cramer-Rao approach, IEEE TIP 19(1):64-73 | Crossref 10.1109/tip.2009.2030955 ; PubMed 19709978 | Verified.
+- `risholm2013bayesian` | Risholm et al., Bayesian non-rigid registration with MCMC sampling of the posterior (temperatures marginalised); posterior non-Gaussian and multi-modal at a resection site, MedIA 17(5):538-555 | Crossref 10.1016/j.media.2013.03.002 ; PubMed 23602919 | Verified. Golby's given name Alexandra (PubMed); Crossref has "Alex J.".
+- `smith2006optimizer` | Smith and Winkler, the optimizer's curse: the alternative with the highest estimated value disappoints in expectation even with unbiased estimates; Bayesian shrinkage as the remedy, Management Science 52(3):311-322 | Crossref 10.1287/mnsc.1050.0451 | Verified.
+- `varnavas2015fully` | Varnavas, Carrell, Penney, fully automated vertebra-based CT-to-fluoroscopy registration with automatic verification (similarity features, pose agreement), MedIA 26(1):108-119 | Crossref 10.1016/j.media.2015.08.005 ; PubMed 26387052 | Verified. Companion (not cited): Varnavas et al., IEEE TMI 32(2):387-399, 2013, doi 10.1109/TMI.2012.2227337.

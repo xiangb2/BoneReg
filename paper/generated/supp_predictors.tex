@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Predictor & $\alpha$ & coverage & held-out & coverage range & median & certified \\
+ & & at $\alpha=1$ & coverage & over volumes & bound (mm) & (false) \\
+\midrule
+Sandwich, residual spectrum (ours) & 2.41 & 74\% & 94\% & 12 pts & 1.53 & 26 (6) \\
+Sandwich, white noise & 0.826 & 96\% & 94\% & 12 pts & 1.55 & 23 (5) \\
+Sandwich, white noise $\times$ correlation area & 0.00118 & 100\% & 94\% & 8 pts & 1.68 & 23 (5) \\
+Cram\'er--Rao, white noise & 1.49 & 88\% & 93\% & 15 pts & 1.58 & 21 (5) \\
+Cram\'er--Rao, white noise $\times$ correlation area & 0.00944 & 100\% & 94\% & 11 pts & 1.81 & 17 (4) \\
+\bottomrule
+\end{tabular}

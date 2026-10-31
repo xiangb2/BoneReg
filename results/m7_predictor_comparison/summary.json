@@ -1,0 +1,84 @@
+{
+  "predictors": {
+    "map_spectral": {
+      "alpha_all": 2.411098447180393,
+      "coverage_alpha1": 0.7380952380952381,
+      "cv_coverage": 0.9404761904761905,
+      "cv_coverage_by_volume": {
+        "[0.0, 10.0)": 1.0,
+        "[10.0, 30.0)": 0.9873417721518988,
+        "[30.0, 100.0)": 0.9452054794520548,
+        "[100.0, inf)": 0.8823529411764706
+      },
+      "cv_coverage_volume_range": 0.11764705882352944,
+      "cv_median_bound_mm": 1.5251010241556227,
+      "cv_certified": 26,
+      "cv_false_certified": 6,
+      "n_bodies": 252
+    },
+    "map_white": {
+      "alpha_all": 0.8260924420142396,
+      "coverage_alpha1": 0.9563492063492064,
+      "cv_coverage": 0.9404761904761905,
+      "cv_coverage_by_volume": {
+        "[0.0, 10.0)": 1.0,
+        "[10.0, 30.0)": 0.9873417721518988,
+        "[30.0, 100.0)": 0.9452054794520548,
+        "[100.0, inf)": 0.8823529411764706
+      },
+      "cv_coverage_volume_range": 0.11764705882352944,
+      "cv_median_bound_mm": 1.5463797502566985,
+      "cv_certified": 23,
+      "cv_false_certified": 5,
+      "n_bodies": 252
+    },
+    "map_kappa": {
+      "alpha_all": 0.0011789152505374935,
+      "coverage_alpha1": 1.0,
+      "cv_coverage": 0.9444444444444444,
+      "cv_coverage_by_volume": {
+        "[0.0, 10.0)": 1.0,
+        "[10.0, 30.0)": 0.9746835443037974,
+        "[30.0, 100.0)": 0.9315068493150684,
+        "[100.0, inf)": 0.9176470588235294
+      },
+      "cv_coverage_volume_range": 0.08235294117647063,
+      "cv_median_bound_mm": 1.6834440106883373,
+      "cv_certified": 23,
+      "cv_false_certified": 5,
+      "n_bodies": 252
+    },
+    "crb_white": {
+      "alpha_all": 1.490242785878118,
+      "coverage_alpha1": 0.8809523809523809,
+      "cv_coverage": 0.9285714285714286,
+      "cv_coverage_by_volume": {
+        "[0.0, 10.0)": 1.0,
+        "[10.0, 30.0)": 0.9873417721518988,
+        "[30.0, 100.0)": 0.9452054794520548,
+        "[100.0, inf)": 0.8470588235294118
+      },
+      "cv_coverage_volume_range": 0.15294117647058825,
+      "cv_median_bound_mm": 1.57996681735863,
+      "cv_certified": 21,
+      "cv_false_certified": 5,
+      "n_bodies": 252
+    },
+    "crb_kappa": {
+      "alpha_all": 0.0094421846549684,
+      "coverage_alpha1": 1.0,
+      "cv_coverage": 0.9444444444444444,
+      "cv_coverage_by_volume": {
+        "[0.0, 10.0)": 1.0,
+        "[10.0, 30.0)": 0.9367088607594937,
+        "[30.0, 100.0)": 0.8904109589041096,
+        "[100.0, inf)": 0.9882352941176471
+      },
+      "cv_coverage_volume_range": 0.1095890410958904,
+      "cv_median_bound_mm": 1.8095279843882257,
+      "cv_certified": 17,
+      "cv_false_certified": 4,
+      "n_bodies": 252
+    }
+  }
+}

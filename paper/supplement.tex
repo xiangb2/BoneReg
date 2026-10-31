@@ -182,6 +182,44 @@ Table~\ref{tab:k} splits the S1 cases by the number $K$ of moving fragments (pre
 \input{generated/supp_k}
 \end{table}
 
+\section{Components of the certificate (exploratory)}
+\label{sec:components}
+\paragraph{Covariance form}
+The calibration registrations logged the uncalibrated bounds of five error predictors: the MAP sandwich of the paper with three noise models (the residual's own spectrum, white noise, and white noise scaled by the residual's autocorrelation area) and the Bayesian Cram\'er--Rao bound $(F+P)^{-1}$ with Gaussian Fisher information $F$ for white and scaled noise. Table~\ref{tab:predictors} calibrates each by the planner's rule (same flags, five-fold cross-validation by case). Without calibration the planner's predictor covered \PredSpecCovAlphaOne{} of the correctly registered calibration fragments. After calibration every predictor covered 93--94\% of the held-out fragments; the residual-spectrum sandwich gave the narrowest bounds at that coverage (median \PredSpecMedianBound\,mm) and certified the most registrations (\PredSpecCert, \PredSpecFalseCert{} of them false), and the Cram\'er--Rao bounds were wider (\PredCrbWhiteMedianBound{} and \PredCrbKappaMedianBound\,mm) and certified fewer (\PredCrbWhiteCert{} and \PredCrbKappaCert). Calibration thus matters more than the covariance form, which mainly sets the bounds' sharpness.
+
+\begin{table}[h]
+\centering
+\caption{Error predictors on the calibration split (registrations of 2--3 views, accepted registrations, fragments within 5\,mm of the truth): calibration factor fitted on all cases, coverage without calibration, held-out coverage (five-fold by case), range of held-out coverage over the four volume classes, median calibrated bound, and held-out certifications at 2\,mm (false ones in brackets). The planner uses the first row.}
+\label{tab:predictors}
+\footnotesize
+\input{generated/supp_predictors}
+\end{table}
+
+\IfFileExists{generated/supp_cert_ablation.tex}{%
+\paragraph{Calibration and coupling on the test registrations}
+At each of the \CabRegs{} unique S1 registrations we recomputed the posterior at the logged estimate with the planner run's inputs (the recomputed bounds matched the logged ones: median relative difference \CabValMedian, 99th percentile \CabValPNinetyNine) and formed the bounds without calibration ($\alpha=1$) and without the coupling between fragments (cross-fragment blocks of $H$ and $V$ set to zero, each fragment as if the others were known). Estimates, flags, stability shifts and the planner's views are unchanged, so this ablates the certificate, not the planning (Table~\ref{tab:cabl}).
+
+\begin{table}[h]
+\centering
+\caption{Certificate ablations on the S1 registrations (common five-shot horizon, 2\,mm): coverage of the calibrated 95\% bounds of unflagged fragments (all, and within 5\,mm of the truth) and their median; minimax's false stops (first certificate false, over trajectories that certified) under the local and stable rules; shots to a correct certification (stable rule) for minimax and the fixed protocol.}
+\label{tab:cabl}
+\small
+\input{generated/supp_cert_ablation}
+\end{table}
+}{}
+
+\section{The second view (exploratory)}
+\label{sec:secondview}
+Every S1 trajectory starts with AP, so each case has many registered two-view sets, one per policy and random seed (median \SvPerCase{} distinct second views per case). Table~\ref{tab:secondview} gives the fraction of cases whose true worst-fragment mTRE was within 2 and 1\,mm after two views. The best registered second view reached 2\,mm in \SvBest{} of cases, but the best of the random policy's five draws alone already reached \SvBestRandom: the outcome of a single two-view registration depends much on chance (noise and basin), so picking the best of several with the truth is optimistic. Pooled over all registered second views, those 15--30$^\circ$ from AP reached 2\,mm in \SvSepMid{} of registrations (median true worst error \SvSepMidMedian\,mm), those 30--45$^\circ$ away in \SvSepWide{}, and those 45$^\circ$ or more away, at the edge of the candidate range, in \SvSepFar{} (median \SvSepFarMedian\,mm).
+
+\begin{table}[h]
+\centering
+\caption{S1: fraction of cases whose true worst-fragment mTRE was within 2 and 1\,mm after AP and the second view chosen by each policy (random: mean over seeds), and for the best registered second view of each case, chosen with the truth.}
+\label{tab:secondview}
+\small
+\input{generated/supp_second_view}
+\end{table}
+
 \section{Selected views}
 Fig.~\ref{fig:views} shows where the information criteria placed shots 2--6 in S1. Minimax and A-optimal design chose many views at the edge of the candidate range, most often maximal cranial tilt, where the true error exceeded the predicted error most. D-optimal design spread its views more evenly, and the gradient heuristic chose views about 20$^\circ$ from the acquired ones, its separation constraint.
 

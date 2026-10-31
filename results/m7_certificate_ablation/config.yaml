@@ -1,0 +1,6 @@
+run: results/m7_s1
+out: results/m7_certificate_ablation
+cases: null
+horizon: 5
+t: 2.0
+gpu_mem_fraction: 0.85

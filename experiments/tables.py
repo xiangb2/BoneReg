@@ -678,6 +678,80 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
         M.add(f"SuppReal{nm}Median", d["true_mtre"]["median"], f"results/{run}")
         M.add(f"SuppReal{nm}Max", d["true_mtre"]["max"], f"results/{run}", "{:.1f}")
         M.add(f"SuppReal{nm}Alpha", d["alpha_real_data"]["map_spectral"], f"results/{run}")
+    # error predictors on the calibration split (results/m7_predictor_comparison)
+    pp = res / "m7_predictor_comparison" / "summary.json"
+    if pp.exists():
+        pc = json.loads(pp.read_text(encoding="utf-8"))["predictors"]
+        psrc = "results/m7_predictor_comparison"
+        names = {"map_spectral": "Sandwich, residual spectrum (ours)", "map_white": "Sandwich, white noise",
+                 "map_kappa": "Sandwich, white noise $\\times$ correlation area", "crb_white": "Cram\\'er--Rao, white noise",
+                 "crb_kappa": "Cram\\'er--Rao, white noise $\\times$ correlation area"}
+        tags = {"map_spectral": "Spec", "map_white": "White", "map_kappa": "Kappa", "crb_white": "CrbWhite", "crb_kappa": "CrbKappa"}
+        lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
+                 r"Predictor & $\alpha$ & coverage & held-out & coverage range & median & certified \\",
+                 r" & & at $\alpha=1$ & coverage & over volumes & bound (mm) & (false) \\", r"\midrule"]
+        for k, v in pc.items():
+            lines.append(f"{names[k]} & {v['alpha_all']:.3g} & {pct(v['coverage_alpha1'])} & {pct(v['cv_coverage'])} & "
+                         f"{100 * v['cv_coverage_volume_range']:.0f} pts & {v['cv_median_bound_mm']:.2f} & {v['cv_certified']} ({v['cv_false_certified']}) \\\\")
+            t = tags[k]
+            M.add(f"Pred{t}CovAlphaOne", pct(v["coverage_alpha1"]), psrc)
+            M.add(f"Pred{t}CvCov", pct(v["cv_coverage"]), psrc)
+            M.add(f"Pred{t}MedianBound", v["cv_median_bound_mm"], psrc)
+            M.add(f"Pred{t}Cert", v["cv_certified"], psrc, "{:d}")
+            M.add(f"Pred{t}FalseCert", v["cv_false_certified"], psrc, "{:d}")
+        _write(out, "supp_predictors.tex", lines + [r"\bottomrule", r"\end{tabular}"])
+    # the second view (results/m7_second_view)
+    sp = res / "m7_second_view" / "summary.json"
+    if sp.exists():
+        sv = json.loads(sp.read_text(encoding="utf-8"))
+        ssrc = "results/m7_second_view"
+        T2, T1 = sv["t=2.0"], sv["t=1.0"]
+        lines = [r"\begin{tabular}{lrr}", r"\toprule", r"Second view (after AP) & true $\le$ 2\,mm & true $\le$ 1\,mm \\", r"\midrule"]
+        for p in [q for q in POL if q in T2["fraction_cases_true_le_t_after_two_views"]]:
+            a, b = T2["fraction_cases_true_le_t_after_two_views"][p], T1["fraction_cases_true_le_t_after_two_views"][p]
+            lines.append(f"{POL[p]} & {pct(a)} & {pct(b)} \\\\")
+            M.add(f"Sv{POLMAC[p]}", pct(a), ssrc)
+        lines += [r"\midrule", f"Best of the registered second views (with the truth) & {pct(T2['best_registered'])} & {pct(T1['best_registered'])} \\\\",
+                  f"Best of the five random draws (with the truth) & {pct(T2['best_of_random_draws'])} & {pct(T1['best_of_random_draws'])} \\\\",
+                  r"\bottomrule", r"\end{tabular}"]
+        _write(out, "supp_second_view.tex", lines)
+        M.add("SvBest", pct(T2["best_registered"]), ssrc)
+        M.add("SvBestRandom", pct(T2["best_of_random_draws"]), ssrc)
+        M.add("SvPerCase", sv["second_views_per_case"]["median"], ssrc, "{:.0f}")
+        sep = sv["by_separation_from_AP"]
+        for key, nm in (("[0, 15)", "Near"), ("[15, 30)", "Mid"), ("[30, 45)", "Wide"), ("[45, 64)", "Far")):
+            M.add(f"SvSep{nm}", pct(sep[key]["frac_le_2mm"]), ssrc)
+            M.add(f"SvSep{nm}Median", sep[key]["median_true"], ssrc, "{:.1f}")
+            M.add(f"SvSep{nm}N", sep[key]["n"], ssrc, "{:d}")
+    # certificate ablations on the S1 registrations (results/m7_certificate_ablation)
+    cp = res / "m7_certificate_ablation" / "summary.json"
+    if cp.exists():
+        ca = json.loads(cp.read_text(encoding="utf-8"))
+        csrc = "results/m7_certificate_ablation"
+        names = {"full": "Full (as in the paper)", "alpha1": "No calibration ($\\alpha=1$)", "blockdiag": "No coupling (block-diagonal)"}
+        tags = {"full": "Full", "alpha1": "AlphaOne", "blockdiag": "Block"}
+        lines = [r"\begin{tabular}{lrrrllrr}", r"\toprule",
+                 r" & \multicolumn{3}{c}{Unflagged fragments} & \multicolumn{2}{c}{Minimax false stops} & \multicolumn{2}{c}{Correctly certified (stable)} \\",
+                 r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+                 r"Bound & coverage & non-gross & median (mm) & local & stable & minimax & fixed \\", r"\midrule"]
+        for k in ("full", "alpha1", "blockdiag"):
+            v = ca[k]
+            sl, ss = v["local"]["stop"]["minimax"], v["stable"]["stop"]["minimax"]
+            lines.append(f"{names[k]} & {pct(v['coverage_unflagged'])} & {pct(v['coverage_unflagged_nongross'])} & {v['median_bound']:.2f} & "
+                         f"{sl['n_false_at_stop']}/{sl['n_certified']} & {ss['n_false_at_stop']}/{ss['n_certified']} & "
+                         f"{v['stable']['mean_correct']['minimax']:.2f} & {v['stable']['mean_correct']['fixed']:.2f} \\\\")
+            t = tags[k]
+            M.add(f"Cab{t}Cov", pct(v["coverage_unflagged"]), csrc)
+            M.add(f"Cab{t}CovNongross", pct(v["coverage_unflagged_nongross"]), csrc)
+            M.add(f"Cab{t}MedianBound", v["median_bound"], csrc)
+            M.add(f"Cab{t}FalseStop", f"{sl['n_false_at_stop']}/{sl['n_certified']}", csrc)
+            M.add(f"Cab{t}FalseStopStable", f"{ss['n_false_at_stop']}/{ss['n_certified']}", csrc)
+            M.add(f"Cab{t}MinimaxCorrect", v["stable"]["mean_correct"]["minimax"], csrc)
+        _write(out, "supp_cert_ablation.tex", lines + [r"\bottomrule", r"\end{tabular}"])
+        va = ca["validation"]
+        M.add("CabValMedian", f"{100 * va['bound_rel_diff_median']:.2f}\\%", csrc)
+        M.add("CabValPNinetyNine", f"{100 * va['bound_rel_diff_p99']:.1f}\\%", csrc)
+        M.add("CabRegs", ca["n_unique_registrations"], csrc, "{:d}")
     # study configuration (results/m7_s1/config.yaml)
     import yaml  # local: only the supplement needs it
 

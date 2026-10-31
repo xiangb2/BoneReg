@@ -1,0 +1,5 @@
+run: results/m7_s1
+out: results/m7_second_view
+t:
+- 2.0
+- 1.0
