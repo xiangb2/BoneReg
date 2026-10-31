@@ -2,18 +2,18 @@
 \toprule
  & \multicolumn{3}{c}{Shots to true $\le$ 2\,mm} & \multicolumn{4}{c}{Oracle basin} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-8}
-Policy & deployable & oracle start & oracle basin & certified & \multicolumn{3}{c}{minimax $-$ policy (true)} \\
- & & & & shots & diff. & 95\% CI & Holm $p$ \\
+Policy & deployable & oracle start & oracle basin & correctly & \multicolumn{3}{c}{minimax $-$ policy (true)} \\
+ & & & & certified & diff. & 95\% CI & Holm $p$ \\
 \midrule
-Minimax (ours) & 4.20 & 4.57 & 3.17 & 4.43 & -- & &  \\
-A-optimal & 4.67 & 4.50 & 3.03 & 4.40 & +0.13 & [$-$0.40, 0.63] & 1.000 \\
-D-optimal & 3.93 & 4.27 & 2.60 & 4.47 & +0.57 & [0.13, 1.03] & 0.150 \\
-E-optimal & 3.83 & 4.13 & 2.70 & 4.97 & +0.47 & [0.00, 0.93] & 0.572 \\
-EIG (full) & 4.13 & 4.33 & 3.10 & 4.50 & +0.07 & [$-$0.33, 0.53] & 1.000 \\
-EIG (diagonal) & 3.83 & 4.33 & 2.93 & 4.63 & +0.23 & [$-$0.10, 0.60] & 1.000 \\
-Gradient heuristic & 3.33 & 4.03 & 2.87 & 5.13 & +0.30 & [$-$0.20, 0.80] & 1.000 \\
-Fixed protocol & 4.17 & 4.20 & 3.17 & 5.17 & +0.00 & [$-$0.67, 0.67] & 1.000 \\
-Max angle & 5.80 & 5.73 & 4.00 & 5.47 & $-$0.83 & [$-$1.43, $-$0.30] & 0.062 \\
-Random & 4.28 & 4.47 & 3.16 & 5.24 & +0.01 & [$-$0.43, 0.50] & 1.000 \\
+Minimax (ours) & 3.93 & 4.23 & 3.07 & 4.67 & -- & &  \\
+A-optimal & 4.27 & 4.20 & 3.03 & 4.67 & +0.03 & [$-$0.47, 0.50] & 1.000 \\
+D-optimal & 3.73 & 3.93 & 2.57 & 4.50 & +0.50 & [0.13, 0.90] & 0.160 \\
+E-optimal & 3.60 & 3.83 & 2.67 & 4.93 & +0.40 & [$-$0.03, 0.83] & 0.600 \\
+EIG (full) & 3.90 & 4.10 & 3.00 & 4.60 & +0.07 & [$-$0.27, 0.43] & 1.000 \\
+EIG (diagonal) & 3.70 & 4.07 & 2.93 & 4.67 & +0.13 & [$-$0.17, 0.43] & 1.000 \\
+Gradient heuristic & 3.23 & 3.83 & 2.80 & 4.93 & +0.27 & [$-$0.17, 0.70] & 1.000 \\
+Fixed protocol & 3.80 & 3.83 & 2.97 & 5.17 & +0.10 & [$-$0.47, 0.63] & 1.000 \\
+Max angle & 5.20 & 5.10 & 3.77 & 5.40 & $-$0.70 & [$-$1.20, $-$0.23] & 0.046 \\
+Random & 4.01 & 4.14 & 3.06 & 5.11 & +0.01 & [$-$0.39, 0.43] & 1.000 \\
 \bottomrule
 \end{tabular}

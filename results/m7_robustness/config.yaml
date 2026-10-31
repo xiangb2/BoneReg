@@ -1,0 +1,13 @@
+runs:
+- results/m7_s1
+- results/m7_s2
+- results/m7_s3
+- results/m7_oracle
+- results/m7_oracle_basin
+- results/m7_deepfluoro_planning
+real: results/m7_deepfluoro_planning
+out: results/m7_robustness
+horizon: 5
+t: 2.0
+n_boot: 10000
+seed: 0

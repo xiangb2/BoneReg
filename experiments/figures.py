@@ -83,7 +83,7 @@ def fig1(res: Path, out: Path) -> list[str]:
         "shot": (8.0, 13, "Acquire a view", "AP first, then the\nplanned view"),
         "reg": (27.0, 15, "Register", "all fragments to\nall views (MAP)"),
         "post": (50.0, 21, "Calibrated bounds", "rendered derivatives\n$\\to$ 95% bound per fragment"),
-        "cert": (73.0, 15, "Certified?", "worst bound $\\leq \\tau_c$,\nno fragment flagged"),
+        "cert": (73.0, 15, "Certified?", "worst bound $\\leq \\delta$,\nno fragment flagged"),
         "stop": (90.5, 10, "Stop", "poses and\nbounds"),
     }
     pad = 0.25

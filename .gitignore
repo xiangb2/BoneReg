@@ -47,3 +47,4 @@ results/*_parts/
 
 # Compiled paper (embeds figures derived from patient CT); rebuild with tectonic
 paper/main.pdf
+paper/supplement.pdf

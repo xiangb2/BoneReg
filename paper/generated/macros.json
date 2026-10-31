@@ -187,6 +187,102 @@
   "value": "45",
   "source": "results/fig2_identifiability"
  },
+ "FlagsSFourBlocked": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSFourBlockedFalse": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSFourFalsePctBoundOnly": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSFourFalsePctLocal": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSOneBlocked": {
+  "value": "93",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSOneBlockedFalse": {
+  "value": "85",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSOneFalsePctBoundOnly": {
+  "value": "16\\%",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSOneFalsePctLocal": {
+  "value": "12\\%",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSThreeBlocked": {
+  "value": "18",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSThreeBlockedFalse": {
+  "value": "15",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSThreeFalsePctBoundOnly": {
+  "value": "12\\%",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSThreeFalsePctLocal": {
+  "value": "7\\%",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSTwoBlocked": {
+  "value": "31",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSTwoBlockedFalse": {
+  "value": "21",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSTwoFalsePctBoundOnly": {
+  "value": "25\\%",
+  "source": "results/m7_robustness"
+ },
+ "FlagsSTwoFalsePctLocal": {
+  "value": "8\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSFourShotOne": {
+  "value": "26\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSFourShotTwoPlus": {
+  "value": "1\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSOneShotOne": {
+  "value": "40\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSOneShotTwoPlus": {
+  "value": "14\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSThreeShotOne": {
+  "value": "22\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSThreeShotTwoPlus": {
+  "value": "9\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSTwoShotOne": {
+  "value": "46\\%",
+  "source": "results/m7_robustness"
+ },
+ "GrossSTwoShotTwoPlus": {
+  "value": "28\\%",
+  "source": "results/m7_robustness"
+ },
  "HwMaxDiff": {
   "value": "17.7",
   "source": "results/m7_hardware_check"
@@ -195,9 +291,4305 @@
   "value": "93\\%",
   "source": "results/m7_hardware_check"
  },
+ "HwSameCertN": {
+  "value": "13",
+  "source": "results/m7_hardware_check"
+ },
  "HwSameTrue": {
   "value": "100\\%",
   "source": "results/m7_hardware_check"
+ },
+ "HwSameTrueN": {
+  "value": "14",
+  "source": "results/m7_hardware_check"
+ },
+ "HwTraj": {
+  "value": "14",
+  "source": "results/m7_hardware_check"
+ },
+ "HzObAoptCert": {
+  "value": "4.13",
+  "source": "results/m7_robustness"
+ },
+ "HzObAoptCorrect": {
+  "value": "4.67",
+  "source": "results/m7_robustness"
+ },
+ "HzObAoptTrue": {
+  "value": "3.03",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostAopt": {
+  "value": "1.23",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostDopt": {
+  "value": "1.17",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostEigDiag": {
+  "value": "0.77",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostEigFull": {
+  "value": "0.90",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostEopt": {
+  "value": "0.93",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostFixed": {
+  "value": "0.83",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostGradient": {
+  "value": "0.43",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostMax": {
+  "value": "1.43",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostMaxAngle": {
+  "value": "1.43",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostMin": {
+  "value": "0.43",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostMinimax": {
+  "value": "0.87",
+  "source": "results/m7_robustness"
+ },
+ "HzObCostRandom": {
+  "value": "0.96",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepAoptTrue": {
+  "value": "4.27",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepDoptTrue": {
+  "value": "3.73",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepEigDiagTrue": {
+  "value": "3.70",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepEigFullTrue": {
+  "value": "3.90",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepEoptTrue": {
+  "value": "3.60",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepFixedTrue": {
+  "value": "3.80",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepGradientTrue": {
+  "value": "3.23",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepMaxAngleTrue": {
+  "value": "5.20",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepMinimaxTrue": {
+  "value": "3.93",
+  "source": "results/m7_robustness"
+ },
+ "HzObDepRandomTrue": {
+  "value": "4.01",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertAopt": {
+  "value": "+0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertAoptCI": {
+  "value": "[$-$0.17, 0.23]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertDopt": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertDoptCI": {
+  "value": "[$-$0.23, 0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEigDiag": {
+  "value": "$-$0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEigDiagCI": {
+  "value": "[$-$0.43, 0.03]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEigDiagHolm": {
+  "value": "0.494",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEigFull": {
+  "value": "$-$0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEigFullCI": {
+  "value": "[$-$0.23, 0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEopt": {
+  "value": "$-$0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEoptCI": {
+  "value": "[$-$0.77, $-$0.17]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertEoptHolm": {
+  "value": "0.030",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertFixed": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertFixedCI": {
+  "value": "[$-$0.83, $-$0.37]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertFixedHolm": {
+  "value": "0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertGradient": {
+  "value": "$-$0.63",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertGradientCI": {
+  "value": "[$-$0.93, $-$0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertGradientHolm": {
+  "value": "0.004",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertMaxAngle": {
+  "value": "$-$0.87",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertMaxAngleCI": {
+  "value": "[$-$1.20, $-$0.57]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertRandom": {
+  "value": "$-$0.72",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertRandomCI": {
+  "value": "[$-$0.97, $-$0.49]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCertRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectAopt": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectAoptCI": {
+  "value": "[$-$0.33, 0.30]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectDopt": {
+  "value": "+0.17",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectDoptCI": {
+  "value": "[$-$0.13, 0.47]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEigDiag": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEigDiagCI": {
+  "value": "[$-$0.37, 0.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEigFull": {
+  "value": "+0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEigFullCI": {
+  "value": "[$-$0.20, 0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEopt": {
+  "value": "$-$0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEoptCI": {
+  "value": "[$-$0.63, 0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectEoptHolm": {
+  "value": "0.566",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectFixed": {
+  "value": "$-$0.50",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectFixedCI": {
+  "value": "[$-$0.90, $-$0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectFixedHolm": {
+  "value": "0.167",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectGradient": {
+  "value": "$-$0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectGradientCI": {
+  "value": "[$-$0.60, 0.03]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectGradientHolm": {
+  "value": "0.566",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectMaxAngle": {
+  "value": "$-$0.73",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectMaxAngleCI": {
+  "value": "[$-$1.13, $-$0.30]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectMaxAngleHolm": {
+  "value": "0.010",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectRandom": {
+  "value": "$-$0.44",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectRandomCI": {
+  "value": "[$-$0.77, $-$0.12]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffCorrectRandomHolm": {
+  "value": "0.167",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueAopt": {
+  "value": "+0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueAoptCI": {
+  "value": "[$-$0.47, 0.50]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueDopt": {
+  "value": "+0.50",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueDoptCI": {
+  "value": "[0.13, 0.90]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueDoptHolm": {
+  "value": "0.160",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEigDiag": {
+  "value": "+0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEigDiagCI": {
+  "value": "[$-$0.17, 0.43]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEigFull": {
+  "value": "+0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEigFullCI": {
+  "value": "[$-$0.27, 0.43]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEopt": {
+  "value": "+0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEoptCI": {
+  "value": "[$-$0.03, 0.83]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueEoptHolm": {
+  "value": "0.600",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueFixed": {
+  "value": "+0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueFixedCI": {
+  "value": "[$-$0.47, 0.63]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueGradient": {
+  "value": "+0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueGradientCI": {
+  "value": "[$-$0.17, 0.70]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueMaxAngle": {
+  "value": "$-$0.70",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueMaxAngleCI": {
+  "value": "[$-$1.20, $-$0.23]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueMaxAngleHolm": {
+  "value": "0.046",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueRandom": {
+  "value": "+0.01",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueRandomCI": {
+  "value": "[$-$0.39, 0.43]",
+  "source": "results/m7_robustness"
+ },
+ "HzObDiffTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObDoptCert": {
+  "value": "4.20",
+  "source": "results/m7_robustness"
+ },
+ "HzObDoptCorrect": {
+  "value": "4.50",
+  "source": "results/m7_robustness"
+ },
+ "HzObDoptTrue": {
+  "value": "2.57",
+  "source": "results/m7_robustness"
+ },
+ "HzObEigDiagCert": {
+  "value": "4.37",
+  "source": "results/m7_robustness"
+ },
+ "HzObEigDiagCorrect": {
+  "value": "4.67",
+  "source": "results/m7_robustness"
+ },
+ "HzObEigDiagTrue": {
+  "value": "2.93",
+  "source": "results/m7_robustness"
+ },
+ "HzObEigFullCert": {
+  "value": "4.23",
+  "source": "results/m7_robustness"
+ },
+ "HzObEigFullCorrect": {
+  "value": "4.60",
+  "source": "results/m7_robustness"
+ },
+ "HzObEigFullTrue": {
+  "value": "3.00",
+  "source": "results/m7_robustness"
+ },
+ "HzObEoptCert": {
+  "value": "4.63",
+  "source": "results/m7_robustness"
+ },
+ "HzObEoptCorrect": {
+  "value": "4.93",
+  "source": "results/m7_robustness"
+ },
+ "HzObEoptTrue": {
+  "value": "2.67",
+  "source": "results/m7_robustness"
+ },
+ "HzObFixedCert": {
+  "value": "4.77",
+  "source": "results/m7_robustness"
+ },
+ "HzObFixedCorrect": {
+  "value": "5.17",
+  "source": "results/m7_robustness"
+ },
+ "HzObFixedTrue": {
+  "value": "2.97",
+  "source": "results/m7_robustness"
+ },
+ "HzObGradientCert": {
+  "value": "4.80",
+  "source": "results/m7_robustness"
+ },
+ "HzObGradientCorrect": {
+  "value": "4.93",
+  "source": "results/m7_robustness"
+ },
+ "HzObGradientTrue": {
+  "value": "2.80",
+  "source": "results/m7_robustness"
+ },
+ "HzObMaxAngleCert": {
+  "value": "5.03",
+  "source": "results/m7_robustness"
+ },
+ "HzObMaxAngleCorrect": {
+  "value": "5.40",
+  "source": "results/m7_robustness"
+ },
+ "HzObMaxAngleTrue": {
+  "value": "3.77",
+  "source": "results/m7_robustness"
+ },
+ "HzObMinimaxCert": {
+  "value": "4.17",
+  "source": "results/m7_robustness"
+ },
+ "HzObMinimaxCorrect": {
+  "value": "4.67",
+  "source": "results/m7_robustness"
+ },
+ "HzObMinimaxFalseStop": {
+  "value": "2/21",
+  "source": "results/m7_robustness"
+ },
+ "HzObMinimaxFalseStopStable": {
+  "value": "1/21",
+  "source": "results/m7_robustness"
+ },
+ "HzObMinimaxTrue": {
+  "value": "3.07",
+  "source": "results/m7_robustness"
+ },
+ "HzObRandomCert": {
+  "value": "4.89",
+  "source": "results/m7_robustness"
+ },
+ "HzObRandomCorrect": {
+  "value": "5.11",
+  "source": "results/m7_robustness"
+ },
+ "HzObRandomTrue": {
+  "value": "3.06",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueAopt": {
+  "value": "+0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueDopt": {
+  "value": "$-$0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueDoptHolm": {
+  "value": "0.502",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueEigDiag": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueEigFull": {
+  "value": "+0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueEopt": {
+  "value": "$-$0.30",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueEoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueGradient": {
+  "value": "$-$0.17",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueMaxAngle": {
+  "value": "+0.80",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueMaxAngleHolm": {
+  "value": "0.183",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueMinHolm": {
+  "value": "0.502",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueMinimax": {
+  "value": "+0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueMinimaxHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueRandom": {
+  "value": "+0.09",
+  "source": "results/m7_robustness"
+ },
+ "HzObVsFixedTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcAoptCert": {
+  "value": "4.07",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcAoptCorrect": {
+  "value": "4.90",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcAoptTrue": {
+  "value": "4.20",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostAopt": {
+  "value": "0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostDopt": {
+  "value": "-0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostEigDiag": {
+  "value": "-0.37",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostEigFull": {
+  "value": "-0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostEopt": {
+  "value": "-0.23",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostFixed": {
+  "value": "-0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostGradient": {
+  "value": "-0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostMax": {
+  "value": "0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostMaxAngle": {
+  "value": "0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostMin": {
+  "value": "-0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostMinimax": {
+  "value": "-0.30",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcCostRandom": {
+  "value": "-0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepAoptTrue": {
+  "value": "4.27",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepDoptTrue": {
+  "value": "3.73",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepEigDiagTrue": {
+  "value": "3.70",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepEigFullTrue": {
+  "value": "3.90",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepEoptTrue": {
+  "value": "3.60",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepFixedTrue": {
+  "value": "3.80",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepGradientTrue": {
+  "value": "3.23",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepMaxAngleTrue": {
+  "value": "5.20",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepMinimaxTrue": {
+  "value": "3.93",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDepRandomTrue": {
+  "value": "4.01",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertAopt": {
+  "value": "+0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertAoptCI": {
+  "value": "[0.00, 0.30]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertAoptHolm": {
+  "value": "0.307",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertDopt": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertDoptCI": {
+  "value": "[$-$0.27, 0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertDoptHolm": {
+  "value": "0.959",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEigDiag": {
+  "value": "$-$0.23",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEigDiagCI": {
+  "value": "[$-$0.43, $-$0.03]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEigDiagHolm": {
+  "value": "0.139",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEigFull": {
+  "value": "$-$0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEigFullCI": {
+  "value": "[$-$0.23, 0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEigFullHolm": {
+  "value": "0.959",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEopt": {
+  "value": "$-$0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEoptCI": {
+  "value": "[$-$0.73, $-$0.23]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertEoptHolm": {
+  "value": "0.005",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertFixed": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertFixedCI": {
+  "value": "[$-$0.80, $-$0.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertFixedHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertGradient": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertGradientCI": {
+  "value": "[$-$0.90, $-$0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertGradientHolm": {
+  "value": "0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertMaxAngle": {
+  "value": "$-$0.83",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertMaxAngleCI": {
+  "value": "[$-$1.13, $-$0.53]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertRandom": {
+  "value": "$-$0.68",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertRandomCI": {
+  "value": "[$-$0.90, $-$0.47]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCertRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectAopt": {
+  "value": "+0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectAoptCI": {
+  "value": "[$-$0.20, 0.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectDopt": {
+  "value": "+0.17",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectDoptCI": {
+  "value": "[$-$0.13, 0.47]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEigDiag": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEigDiagCI": {
+  "value": "[$-$0.33, 0.27]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEigFull": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEigFullCI": {
+  "value": "[$-$0.33, 0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEopt": {
+  "value": "$-$0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEoptCI": {
+  "value": "[$-$0.70, $-$0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectEoptHolm": {
+  "value": "0.126",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectFixed": {
+  "value": "$-$0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectFixedCI": {
+  "value": "[$-$0.83, $-$0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectFixedHolm": {
+  "value": "0.297",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectGradient": {
+  "value": "$-$0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectGradientCI": {
+  "value": "[$-$0.50, $-$0.03]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectGradientHolm": {
+  "value": "0.297",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectMaxAngle": {
+  "value": "$-$0.70",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectMaxAngleCI": {
+  "value": "[$-$1.07, $-$0.37]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectMaxAngleHolm": {
+  "value": "0.005",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectRandom": {
+  "value": "$-$0.44",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectRandomCI": {
+  "value": "[$-$0.73, $-$0.18]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffCorrectRandomHolm": {
+  "value": "0.094",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueAopt": {
+  "value": "+0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueAoptCI": {
+  "value": "[$-$0.37, 0.47]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueDopt": {
+  "value": "+0.30",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueDoptCI": {
+  "value": "[$-$0.07, 0.70]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEigDiag": {
+  "value": "+0.17",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEigDiagCI": {
+  "value": "[$-$0.30, 0.63]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEigFull": {
+  "value": "+0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEigFullCI": {
+  "value": "[$-$0.33, 0.53]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEigFullHolm": {
+  "value": "0.980",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEopt": {
+  "value": "+0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEoptCI": {
+  "value": "[$-$0.07, 0.90]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueEoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueFixed": {
+  "value": "+0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueFixedCI": {
+  "value": "[$-$0.07, 0.90]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueGradient": {
+  "value": "+0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueGradientCI": {
+  "value": "[$-$0.03, 0.90]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueGradientHolm": {
+  "value": "0.980",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueMaxAngle": {
+  "value": "$-$0.87",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueMaxAngleCI": {
+  "value": "[$-$1.37, $-$0.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueMaxAngleHolm": {
+  "value": "0.041",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueRandom": {
+  "value": "+0.09",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueRandomCI": {
+  "value": "[$-$0.30, 0.49]",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDiffTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDoptCert": {
+  "value": "4.23",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDoptCorrect": {
+  "value": "4.83",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcDoptTrue": {
+  "value": "3.93",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEigDiagCert": {
+  "value": "4.43",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEigDiagCorrect": {
+  "value": "5.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEigDiagTrue": {
+  "value": "4.07",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEigFullCert": {
+  "value": "4.27",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEigFullCorrect": {
+  "value": "5.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEigFullTrue": {
+  "value": "4.10",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEoptCert": {
+  "value": "4.67",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEoptCorrect": {
+  "value": "5.40",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcEoptTrue": {
+  "value": "3.83",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcFixedCert": {
+  "value": "4.80",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcFixedCorrect": {
+  "value": "5.47",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcFixedTrue": {
+  "value": "3.83",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcGradientCert": {
+  "value": "4.80",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcGradientCorrect": {
+  "value": "5.27",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcGradientTrue": {
+  "value": "3.83",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMaxAngleCert": {
+  "value": "5.03",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMaxAngleCorrect": {
+  "value": "5.70",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMaxAngleTrue": {
+  "value": "5.10",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMinimaxCert": {
+  "value": "4.20",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMinimaxCorrect": {
+  "value": "5.00",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMinimaxFalseStop": {
+  "value": "11/22",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMinimaxFalseStopStable": {
+  "value": "2/16",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcMinimaxTrue": {
+  "value": "4.23",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcRandomCert": {
+  "value": "4.88",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcRandomCorrect": {
+  "value": "5.44",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcRandomTrue": {
+  "value": "4.14",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueAopt": {
+  "value": "+0.37",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueDopt": {
+  "value": "+0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueEigDiag": {
+  "value": "+0.23",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueEigFull": {
+  "value": "+0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueEopt": {
+  "value": "$-$0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueEoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueGradient": {
+  "value": "$-$0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueMaxAngle": {
+  "value": "+1.27",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueMaxAngleHolm": {
+  "value": "0.018",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueMinHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueMinimax": {
+  "value": "+0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueMinimaxHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueRandom": {
+  "value": "+0.31",
+  "source": "results/m7_robustness"
+ },
+ "HzOrcVsFixedTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptCert": {
+  "value": "2.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptCertStable": {
+  "value": "2.90",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptCorrect": {
+  "value": "2.90",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptCorrectLocal": {
+  "value": "2.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptFalseStop": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptFalseStopStable": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptReachedCert": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptReachedTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptTrue": {
+  "value": "1.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourAoptTrueAtStopPNinety": {
+  "value": "0.8",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertAopt": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertAoptCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertDopt": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertDoptCI": {
+  "value": "[$-$0.55, $-$0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertDoptHolm": {
+  "value": "0.024",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertGradient": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertGradientCI": {
+  "value": "[$-$0.55, $-$0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertGradientHolm": {
+  "value": "0.024",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertMaxAngle": {
+  "value": "$-$0.80",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertMaxAngleCI": {
+  "value": "[$-$1.15, $-$0.50]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertMaxAngleHolm": {
+  "value": "0.003",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertPolyPose": {
+  "value": "$-$2.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertPolyPoseCI": {
+  "value": "[$-$3.00, $-$1.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertPolyPoseHolm": {
+  "value": "0.003",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertRandom": {
+  "value": "$-$2.12",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertRandomCI": {
+  "value": "[$-$2.65, $-$1.60]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableAopt": {
+  "value": "$-$0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableAoptCI": {
+  "value": "[$-$0.40, $-$0.05]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableAoptHolm": {
+  "value": "0.091",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableDopt": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableDoptCI": {
+  "value": "[$-$0.60, $-$0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableDoptHolm": {
+  "value": "0.044",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableGradient": {
+  "value": "$-$0.30",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableGradientCI": {
+  "value": "[$-$0.55, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableGradientHolm": {
+  "value": "0.091",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableMaxAngle": {
+  "value": "$-$0.70",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableMaxAngleCI": {
+  "value": "[$-$1.10, $-$0.30]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableMaxAngleHolm": {
+  "value": "0.034",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStablePolyPose": {
+  "value": "$-$2.30",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStablePolyPoseCI": {
+  "value": "[$-$3.00, $-$1.50]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStablePolyPoseHolm": {
+  "value": "0.002",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableRandom": {
+  "value": "$-$1.83",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableRandomCI": {
+  "value": "[$-$2.37, $-$1.32]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCertStableRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectAopt": {
+  "value": "$-$0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectAoptCI": {
+  "value": "[$-$0.40, $-$0.05]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectAoptHolm": {
+  "value": "0.091",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectDopt": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectDoptCI": {
+  "value": "[$-$0.60, $-$0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectDoptHolm": {
+  "value": "0.044",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectGradient": {
+  "value": "$-$0.30",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectGradientCI": {
+  "value": "[$-$0.55, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectGradientHolm": {
+  "value": "0.091",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalAopt": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalAoptCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalDopt": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalDoptCI": {
+  "value": "[$-$0.55, $-$0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalDoptHolm": {
+  "value": "0.024",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalGradient": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalGradientCI": {
+  "value": "[$-$0.55, $-$0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalGradientHolm": {
+  "value": "0.024",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalMaxAngle": {
+  "value": "$-$0.80",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalMaxAngleCI": {
+  "value": "[$-$1.15, $-$0.50]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalMaxAngleHolm": {
+  "value": "0.003",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalPolyPose": {
+  "value": "$-$2.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalPolyPoseCI": {
+  "value": "[$-$3.00, $-$1.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalPolyPoseHolm": {
+  "value": "0.003",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalRandom": {
+  "value": "$-$2.12",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalRandomCI": {
+  "value": "[$-$2.65, $-$1.58]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectLocalRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectMaxAngle": {
+  "value": "$-$0.70",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectMaxAngleCI": {
+  "value": "[$-$1.10, $-$0.30]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectMaxAngleHolm": {
+  "value": "0.034",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectPolyPose": {
+  "value": "$-$2.30",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectPolyPoseCI": {
+  "value": "[$-$3.00, $-$1.50]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectPolyPoseHolm": {
+  "value": "0.002",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectRandom": {
+  "value": "$-$1.83",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectRandomCI": {
+  "value": "[$-$2.35, $-$1.32]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffCorrectRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueAopt": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueAoptCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueDopt": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueDoptCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueGradient": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueGradientCI": {
+  "value": "[0.00, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueMaxAngle": {
+  "value": "$-$0.15",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueMaxAngleCI": {
+  "value": "[$-$0.30, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueMaxAngleHolm": {
+  "value": "0.333",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTruePolyPose": {
+  "value": "$-$1.15",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTruePolyPoseCI": {
+  "value": "[$-$1.85, $-$0.50]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTruePolyPoseHolm": {
+  "value": "0.032",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueRandom": {
+  "value": "$-$0.37",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueRandomCI": {
+  "value": "[$-$0.75, $-$0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDiffTrueRandomHolm": {
+  "value": "0.074",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptCert": {
+  "value": "2.55",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptCertStable": {
+  "value": "3.05",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptCorrect": {
+  "value": "3.05",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptCorrectLocal": {
+  "value": "2.55",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptFalseStop": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptFalseStopStable": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptReachedCert": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptReachedTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptTrue": {
+  "value": "1.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourDoptTrueAtStopPNinety": {
+  "value": "0.5",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientCert": {
+  "value": "2.55",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientCertStable": {
+  "value": "3.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientCorrect": {
+  "value": "3.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientCorrectLocal": {
+  "value": "2.55",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientFalseStop": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientFalseStopStable": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientReachedCert": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientReachedTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientTrue": {
+  "value": "1.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourGradientTrueAtStopPNinety": {
+  "value": "0.5",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleCert": {
+  "value": "3.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleCertStable": {
+  "value": "3.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleCorrect": {
+  "value": "3.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleCorrectLocal": {
+  "value": "3.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleFalseStop": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleFalseStopStable": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleReachedCert": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleReachedTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleTrue": {
+  "value": "1.55",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMaxAngleTrueAtStopPNinety": {
+  "value": "1.3",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxCert": {
+  "value": "2.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxCertStable": {
+  "value": "2.70",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxCorrect": {
+  "value": "2.70",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxCorrectLocal": {
+  "value": "2.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxFalseStop": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxFalseStopStable": {
+  "value": "0/20",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxReachedCert": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxReachedTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxTrue": {
+  "value": "1.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourMinimaxTrueAtStopPNinety": {
+  "value": "0.8",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomCert": {
+  "value": "4.32",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomCertStable": {
+  "value": "4.53",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomCorrect": {
+  "value": "4.53",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomCorrectLocal": {
+  "value": "4.32",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomFalseStop": {
+  "value": "0/40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomFalseStopStable": {
+  "value": "0/40",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomReachedCert": {
+  "value": "67\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomReachedTrue": {
+  "value": "95\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomTrue": {
+  "value": "1.77",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourRandomTrueAtStopPNinety": {
+  "value": "1.2",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptCert": {
+  "value": "4.23",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptCertStable": {
+  "value": "4.95",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptCorrect": {
+  "value": "4.98",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptCorrectLocal": {
+  "value": "4.63",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptFalseStop": {
+  "value": "10/39",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptFalseStopPct": {
+  "value": "26\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptFalseStopStable": {
+  "value": "1/27",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptFalseStopStablePct": {
+  "value": "4\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptReachedCert": {
+  "value": "65\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptReachedTrue": {
+  "value": "65\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptTrue": {
+  "value": "4.02",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneAoptTrueAtStopPNinety": {
+  "value": "10.9",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertAopt": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertAoptCI": {
+  "value": "[$-$0.22, 0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertAoptHolm": {
+  "value": "0.962",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertDopt": {
+  "value": "$-$0.12",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertDoptCI": {
+  "value": "[$-$0.28, 0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertDoptHolm": {
+  "value": "0.405",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEigDiag": {
+  "value": "$-$0.28",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEigDiagCI": {
+  "value": "[$-$0.47, $-$0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEigDiagHolm": {
+  "value": "0.012",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEigFull": {
+  "value": "$-$0.05",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEigFullCI": {
+  "value": "[$-$0.17, 0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEigFullHolm": {
+  "value": "0.877",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEopt": {
+  "value": "$-$0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEoptCI": {
+  "value": "[$-$0.62, $-$0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertEoptHolm": {
+  "value": "0.004",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertFixed": {
+  "value": "$-$0.52",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertFixedCI": {
+  "value": "[$-$0.73, $-$0.32]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertFixedHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertGradient": {
+  "value": "$-$0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertGradientCI": {
+  "value": "[$-$0.68, $-$0.25]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertGradientHolm": {
+  "value": "0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertMaxAngle": {
+  "value": "$-$0.90",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertMaxAngleCI": {
+  "value": "[$-$1.18, $-$0.62]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertRandom": {
+  "value": "$-$0.72",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertRandomCI": {
+  "value": "[$-$0.93, $-$0.52]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableAopt": {
+  "value": "$-$0.08",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableAoptCI": {
+  "value": "[$-$0.30, 0.12]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableDopt": {
+  "value": "+0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableDoptCI": {
+  "value": "[$-$0.07, 0.28]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEigDiag": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEigDiagCI": {
+  "value": "[$-$0.22, 0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEigFull": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEigFullCI": {
+  "value": "[$-$0.20, 0.18]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEopt": {
+  "value": "$-$0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEoptCI": {
+  "value": "[$-$0.38, $-$0.02]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableEoptHolm": {
+  "value": "0.261",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableFixed": {
+  "value": "$-$0.30",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableFixedCI": {
+  "value": "[$-$0.55, $-$0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableFixedHolm": {
+  "value": "0.184",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableGradient": {
+  "value": "$-$0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableGradientCI": {
+  "value": "[$-$0.30, 0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableMaxAngle": {
+  "value": "$-$0.85",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableMaxAngleCI": {
+  "value": "[$-$1.15, $-$0.57]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableRandom": {
+  "value": "$-$0.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableRandomCI": {
+  "value": "[$-$0.51, $-$0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCertStableRandomHolm": {
+  "value": "0.074",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectAopt": {
+  "value": "$-$0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectAoptCI": {
+  "value": "[$-$0.32, 0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectDopt": {
+  "value": "+0.08",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectDoptCI": {
+  "value": "[$-$0.12, 0.28]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEigDiag": {
+  "value": "$-$0.02",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEigDiagCI": {
+  "value": "[$-$0.20, 0.15]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEigFull": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEigFullCI": {
+  "value": "[$-$0.20, 0.18]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEopt": {
+  "value": "$-$0.28",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEoptCI": {
+  "value": "[$-$0.47, $-$0.12]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectEoptHolm": {
+  "value": "0.032",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectFixed": {
+  "value": "$-$0.37",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectFixedCI": {
+  "value": "[$-$0.62, $-$0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectFixedHolm": {
+  "value": "0.043",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectGradient": {
+  "value": "$-$0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectGradientCI": {
+  "value": "[$-$0.28, 0.08]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalAopt": {
+  "value": "+0.02",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalAoptCI": {
+  "value": "[$-$0.25, 0.28]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalDopt": {
+  "value": "+0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalDoptCI": {
+  "value": "[$-$0.10, 0.38]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEigDiag": {
+  "value": "$-$0.03",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEigDiagCI": {
+  "value": "[$-$0.30, 0.23]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEigFull": {
+  "value": "$-$0.02",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEigFullCI": {
+  "value": "[$-$0.32, 0.27]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEopt": {
+  "value": "$-$0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEoptCI": {
+  "value": "[$-$0.52, $-$0.03]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalEoptHolm": {
+  "value": "0.126",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalFixed": {
+  "value": "$-$0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalFixedCI": {
+  "value": "[$-$0.53, 0.02]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalFixedHolm": {
+  "value": "0.290",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalGradient": {
+  "value": "$-$0.08",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalGradientCI": {
+  "value": "[$-$0.33, 0.18]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalGradientHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalMaxAngle": {
+  "value": "$-$0.93",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalMaxAngleCI": {
+  "value": "[$-$1.30, $-$0.58]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalRandom": {
+  "value": "$-$0.46",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalRandomCI": {
+  "value": "[$-$0.73, $-$0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectLocalRandomHolm": {
+  "value": "0.018",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectMaxAngle": {
+  "value": "$-$0.87",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectMaxAngleCI": {
+  "value": "[$-$1.17, $-$0.58]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectRandom": {
+  "value": "$-$0.38",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectRandomCI": {
+  "value": "[$-$0.57, $-$0.19]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffCorrectRandomHolm": {
+  "value": "0.039",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueAopt": {
+  "value": "$-$0.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueAoptCI": {
+  "value": "[$-$0.63, $-$0.05]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueAoptHolm": {
+  "value": "0.179",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueDopt": {
+  "value": "+0.18",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueDoptCI": {
+  "value": "[$-$0.13, 0.50]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueDoptHolm": {
+  "value": "0.718",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEigDiag": {
+  "value": "+0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEigDiagCI": {
+  "value": "[$-$0.20, 0.38]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEigFull": {
+  "value": "$-$0.10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEigFullCI": {
+  "value": "[$-$0.38, 0.18]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEopt": {
+  "value": "+0.18",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEoptCI": {
+  "value": "[$-$0.15, 0.53]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueEoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueFixed": {
+  "value": "$-$0.02",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueFixedCI": {
+  "value": "[$-$0.38, 0.37]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueGradient": {
+  "value": "+0.37",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueGradientCI": {
+  "value": "[0.00, 0.73]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueGradientHolm": {
+  "value": "0.405",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueMaxAngle": {
+  "value": "$-$1.43",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueMaxAngleCI": {
+  "value": "[$-$1.80, $-$1.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueRandom": {
+  "value": "$-$0.30",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueRandomCI": {
+  "value": "[$-$0.58, $-$0.03]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDiffTrueRandomHolm": {
+  "value": "0.565",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptCert": {
+  "value": "4.32",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptCertStable": {
+  "value": "4.77",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptCorrect": {
+  "value": "4.80",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptCorrectLocal": {
+  "value": "4.52",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptFalseStop": {
+  "value": "6/41",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptFalseStopPct": {
+  "value": "15\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptFalseStopStable": {
+  "value": "1/37",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptFalseStopStablePct": {
+  "value": "3\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptReachedCert": {
+  "value": "68\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptReachedTrue": {
+  "value": "78\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptTrue": {
+  "value": "3.50",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneDoptTrueAtStopPNinety": {
+  "value": "6.6",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagCert": {
+  "value": "4.48",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagCertStable": {
+  "value": "4.90",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagCorrect": {
+  "value": "4.90",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagCorrectLocal": {
+  "value": "4.68",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagFalseStop": {
+  "value": "5/38",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagFalseStopPct": {
+  "value": "13\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagFalseStopStable": {
+  "value": "0/32",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagReachedCert": {
+  "value": "63\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagReachedTrue": {
+  "value": "80\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagTrue": {
+  "value": "3.58",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigDiagTrueAtStopPNinety": {
+  "value": "4.2",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullCert": {
+  "value": "4.25",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullCertStable": {
+  "value": "4.87",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullCorrect": {
+  "value": "4.88",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullCorrectLocal": {
+  "value": "4.67",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullFalseStop": {
+  "value": "10/41",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullFalseStopPct": {
+  "value": "24\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullFalseStopStable": {
+  "value": "1/34",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullFalseStopStablePct": {
+  "value": "3\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullReachedCert": {
+  "value": "68\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullReachedTrue": {
+  "value": "77\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullTrue": {
+  "value": "3.78",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEigFullTrueAtStopPNinety": {
+  "value": "19.3",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptCert": {
+  "value": "4.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptCertStable": {
+  "value": "5.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptCorrect": {
+  "value": "5.17",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptCorrectLocal": {
+  "value": "4.92",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptFalseStop": {
+  "value": "8/32",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptFalseStopPct": {
+  "value": "25\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptFalseStopStable": {
+  "value": "2/24",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptFalseStopStablePct": {
+  "value": "8\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptReachedCert": {
+  "value": "53\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptReachedTrue": {
+  "value": "78\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptTrue": {
+  "value": "3.50",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneEoptTrueAtStopPNinety": {
+  "value": "11.6",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedCert": {
+  "value": "4.72",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedCertStable": {
+  "value": "5.17",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedCorrect": {
+  "value": "5.25",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedCorrectLocal": {
+  "value": "4.92",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedFalseStop": {
+  "value": "9/35",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedFalseStopPct": {
+  "value": "26\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedFalseStopStable": {
+  "value": "3/24",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedFalseStopStablePct": {
+  "value": "12\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedReachedCert": {
+  "value": "58\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedReachedTrue": {
+  "value": "67\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedTrue": {
+  "value": "3.70",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneFixedTrueAtStopPNinety": {
+  "value": "10.1",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientCert": {
+  "value": "4.67",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientCertStable": {
+  "value": "4.97",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientCorrect": {
+  "value": "4.98",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientCorrectLocal": {
+  "value": "4.73",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientFalseStop": {
+  "value": "4/37",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientFalseStopPct": {
+  "value": "11\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientFalseStopStable": {
+  "value": "1/29",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientFalseStopStablePct": {
+  "value": "3\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientReachedCert": {
+  "value": "62\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientReachedTrue": {
+  "value": "83\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientTrue": {
+  "value": "3.32",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneGradientTrueAtStopPNinety": {
+  "value": "1.9",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleCert": {
+  "value": "5.10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleCertStable": {
+  "value": "5.72",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleCorrect": {
+  "value": "5.75",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleCorrectLocal": {
+  "value": "5.58",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleFalseStop": {
+  "value": "13/23",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleFalseStopPct": {
+  "value": "57\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleFalseStopStable": {
+  "value": "2/10",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleFalseStopStablePct": {
+  "value": "20\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleReachedCert": {
+  "value": "38\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleReachedTrue": {
+  "value": "35\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleTrue": {
+  "value": "5.12",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMaxAngleTrueAtStopPNinety": {
+  "value": "27.1",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxCert": {
+  "value": "4.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxCertStable": {
+  "value": "4.87",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxCorrect": {
+  "value": "4.88",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxCorrectLocal": {
+  "value": "4.65",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxFalseStop": {
+  "value": "11/38",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxFalseStopPct": {
+  "value": "29\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxFalseStopStable": {
+  "value": "1/29",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxFalseStopStablePct": {
+  "value": "3\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxReachedCert": {
+  "value": "63\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxReachedTrue": {
+  "value": "75\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxTrue": {
+  "value": "3.68",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneMinimaxTrueAtStopPNinety": {
+  "value": "18.6",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomCert": {
+  "value": "4.92",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomCertStable": {
+  "value": "5.19",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomCorrect": {
+  "value": "5.26",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomCorrectLocal": {
+  "value": "5.11",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomFalseStop": {
+  "value": "30/144",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomFalseStopPct": {
+  "value": "21\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomFalseStopStable": {
+  "value": "11/122",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomFalseStopStablePct": {
+  "value": "9\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomReachedCert": {
+  "value": "48\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomReachedTrue": {
+  "value": "68\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomTrue": {
+  "value": "3.98",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneRandomTrueAtStopPNinety": {
+  "value": "8.2",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertAopt": {
+  "value": "$-$0.48",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertAoptCI": {
+  "value": "[$-$0.72, $-$0.28]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertAoptHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertDopt": {
+  "value": "$-$0.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertDoptCI": {
+  "value": "[$-$0.62, $-$0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertDoptHolm": {
+  "value": "0.005",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEigDiag": {
+  "value": "$-$0.23",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEigDiagCI": {
+  "value": "[$-$0.45, $-$0.03]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEigDiagHolm": {
+  "value": "0.294",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEigFull": {
+  "value": "$-$0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEigFullCI": {
+  "value": "[$-$0.67, $-$0.28]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEigFullHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEopt": {
+  "value": "$-$0.12",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEoptCI": {
+  "value": "[$-$0.30, 0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertEoptHolm": {
+  "value": "0.377",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertGradient": {
+  "value": "$-$0.05",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertGradientCI": {
+  "value": "[$-$0.20, 0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertGradientHolm": {
+  "value": "0.627",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertMaxAngle": {
+  "value": "+0.38",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertMaxAngleCI": {
+  "value": "[0.13, 0.65]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertMaxAngleHolm": {
+  "value": "0.015",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertMinimax": {
+  "value": "$-$0.52",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertMinimaxCI": {
+  "value": "[$-$0.72, $-$0.32]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertMinimaxHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertRandom": {
+  "value": "+0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertRandomCI": {
+  "value": "[0.07, 0.34]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedCertRandomHolm": {
+  "value": "0.044",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueAopt": {
+  "value": "+0.32",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueAoptCI": {
+  "value": "[$-$0.05, 0.70]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueAoptHolm": {
+  "value": "0.933",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueDopt": {
+  "value": "$-$0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueDoptCI": {
+  "value": "[$-$0.62, 0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEigDiag": {
+  "value": "$-$0.12",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEigDiagCI": {
+  "value": "[$-$0.50, 0.28]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEigFull": {
+  "value": "+0.08",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEigFullCI": {
+  "value": "[$-$0.25, 0.42]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEopt": {
+  "value": "$-$0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEoptCI": {
+  "value": "[$-$0.58, 0.18]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueEoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueGradient": {
+  "value": "$-$0.38",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueGradientCI": {
+  "value": "[$-$0.70, $-$0.10]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueGradientHolm": {
+  "value": "0.142",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueMaxAngle": {
+  "value": "+1.42",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueMaxAngleCI": {
+  "value": "[1.03, 1.82]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueMinHolm": {
+  "value": "0.142",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueMinimax": {
+  "value": "$-$0.02",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueMinimaxCI": {
+  "value": "[$-$0.40, 0.37]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueMinimaxHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueRandom": {
+  "value": "+0.28",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueRandomCI": {
+  "value": "[$-$0.03, 0.60]",
+  "source": "results/m7_robustness"
+ },
+ "HzSOneVsFixedTrueRandomHolm": {
+  "value": "0.485",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptCert": {
+  "value": "3.67",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptCertStable": {
+  "value": "4.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptCorrect": {
+  "value": "4.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptCorrectLocal": {
+  "value": "3.87",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptFalseStop": {
+  "value": "2/12",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptFalseStopPct": {
+  "value": "17\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptFalseStopStable": {
+  "value": "1/11",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptFalseStopStablePct": {
+  "value": "9\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptReachedCert": {
+  "value": "80\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptReachedTrue": {
+  "value": "80\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptTrue": {
+  "value": "3.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeAoptTrueAtStopPNinety": {
+  "value": "3.9",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertAopt": {
+  "value": "$-$0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertAoptCI": {
+  "value": "[$-$0.27, 0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertAoptHolm": {
+  "value": "0.564",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertFixed": {
+  "value": "$-$0.73",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertFixedCI": {
+  "value": "[$-$1.13, $-$0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertFixedHolm": {
+  "value": "0.011",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertMaxAngle": {
+  "value": "$-$1.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertMaxAngleCI": {
+  "value": "[$-$1.73, $-$0.67]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertMaxAngleHolm": {
+  "value": "0.009",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertRandom": {
+  "value": "$-$0.96",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertRandomCI": {
+  "value": "[$-$1.42, $-$0.51]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertRandomHolm": {
+  "value": "0.010",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableAopt": {
+  "value": "$-$0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableAoptCI": {
+  "value": "[$-$0.33, 0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableAoptHolm": {
+  "value": "0.655",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableFixed": {
+  "value": "$-$0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableFixedCI": {
+  "value": "[$-$0.87, $-$0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableFixedHolm": {
+  "value": "0.099",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableMaxAngle": {
+  "value": "$-$0.93",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableMaxAngleCI": {
+  "value": "[$-$1.60, $-$0.27]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableMaxAngleHolm": {
+  "value": "0.099",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableRandom": {
+  "value": "$-$0.82",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableRandomCI": {
+  "value": "[$-$1.40, $-$0.24]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCertStableRandomHolm": {
+  "value": "0.099",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectAopt": {
+  "value": "$-$0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectAoptCI": {
+  "value": "[$-$0.47, 0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectAoptHolm": {
+  "value": "0.922",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectFixed": {
+  "value": "$-$0.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectFixedCI": {
+  "value": "[$-$0.67, $-$0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectFixedHolm": {
+  "value": "0.179",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalAopt": {
+  "value": "$-$0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalAoptCI": {
+  "value": "[$-$0.47, 0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalAoptHolm": {
+  "value": "0.537",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalFixed": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalFixedCI": {
+  "value": "[$-$1.00, $-$0.27]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalFixedHolm": {
+  "value": "0.026",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalMaxAngle": {
+  "value": "$-$1.27",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalMaxAngleCI": {
+  "value": "[$-$1.93, $-$0.67]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalMaxAngleHolm": {
+  "value": "0.014",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalRandom": {
+  "value": "$-$0.98",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalRandomCI": {
+  "value": "[$-$1.56, $-$0.44]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectLocalRandomHolm": {
+  "value": "0.026",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectMaxAngle": {
+  "value": "$-$0.80",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectMaxAngleCI": {
+  "value": "[$-$1.47, $-$0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectMaxAngleHolm": {
+  "value": "0.179",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectRandom": {
+  "value": "$-$0.69",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectRandomCI": {
+  "value": "[$-$1.27, $-$0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffCorrectRandomHolm": {
+  "value": "0.179",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueAopt": {
+  "value": "+0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueAoptCI": {
+  "value": "[$-$0.67, 0.73]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueFixed": {
+  "value": "+0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueFixedCI": {
+  "value": "[$-$0.40, 1.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueMaxAngle": {
+  "value": "$-$1.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueMaxAngleCI": {
+  "value": "[$-$1.80, $-$0.67]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueMaxAngleHolm": {
+  "value": "0.014",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueRandom": {
+  "value": "$-$0.11",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueRandomCI": {
+  "value": "[$-$0.62, 0.47]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeDiffTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedCert": {
+  "value": "4.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedCertStable": {
+  "value": "4.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedCorrect": {
+  "value": "4.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedCorrectLocal": {
+  "value": "4.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedFalseStop": {
+  "value": "0/10",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedFalseStopStable": {
+  "value": "0/10",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedReachedCert": {
+  "value": "67\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedReachedTrue": {
+  "value": "87\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedTrue": {
+  "value": "2.87",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeFixedTrueAtStopPNinety": {
+  "value": "0.9",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleCert": {
+  "value": "4.80",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleCertStable": {
+  "value": "5.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleCorrect": {
+  "value": "5.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleCorrectLocal": {
+  "value": "5.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleFalseStop": {
+  "value": "1/8",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleFalseStopPct": {
+  "value": "12\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleFalseStopStable": {
+  "value": "0/7",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleReachedCert": {
+  "value": "53\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleReachedTrue": {
+  "value": "73\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleTrue": {
+  "value": "4.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMaxAngleTrueAtStopPNinety": {
+  "value": "2.9",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxCert": {
+  "value": "3.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxCertStable": {
+  "value": "4.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxCorrect": {
+  "value": "4.27",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxCorrectLocal": {
+  "value": "3.73",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxFalseStop": {
+  "value": "1/11",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxFalseStopPct": {
+  "value": "9\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxFalseStopStable": {
+  "value": "1/11",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxFalseStopStablePct": {
+  "value": "9\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxReachedCert": {
+  "value": "73\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxReachedTrue": {
+  "value": "87\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxTrue": {
+  "value": "3.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeMinimaxTrueAtStopPNinety": {
+  "value": "1.4",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomCert": {
+  "value": "4.56",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomCertStable": {
+  "value": "4.96",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomCorrect": {
+  "value": "4.96",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomCorrectLocal": {
+  "value": "4.71",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomFalseStop": {
+  "value": "3/27",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomFalseStopPct": {
+  "value": "11\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomFalseStopStable": {
+  "value": "0/23",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomReachedCert": {
+  "value": "60\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomReachedTrue": {
+  "value": "84\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomTrue": {
+  "value": "3.24",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeRandomTrueAtStopPNinety": {
+  "value": "3.9",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertAopt": {
+  "value": "$-$0.67",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertAoptCI": {
+  "value": "[$-$1.00, $-$0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertAoptHolm": {
+  "value": "0.021",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertMaxAngle": {
+  "value": "+0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertMaxAngleCI": {
+  "value": "[$-$0.00, 0.93]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertMaxAngleHolm": {
+  "value": "0.230",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertMinimax": {
+  "value": "$-$0.73",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertMinimaxCI": {
+  "value": "[$-$1.13, $-$0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertMinimaxHolm": {
+  "value": "0.021",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertRandom": {
+  "value": "+0.22",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertRandomCI": {
+  "value": "[$-$0.18, 0.64]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedCertRandomHolm": {
+  "value": "0.330",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueAopt": {
+  "value": "+0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueAoptCI": {
+  "value": "[$-$0.67, 1.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueMaxAngle": {
+  "value": "+1.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueMaxAngleCI": {
+  "value": "[0.53, 2.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueMaxAngleHolm": {
+  "value": "0.070",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueMinHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueMinimax": {
+  "value": "+0.27",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueMinimaxCI": {
+  "value": "[$-$0.40, 1.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueMinimaxHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueRandom": {
+  "value": "+0.38",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueRandomCI": {
+  "value": "[$-$0.24, 1.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreeVsFixedTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptCert": {
+  "value": "5.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptCertStable": {
+  "value": "5.40",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptCorrect": {
+  "value": "5.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptCorrectLocal": {
+  "value": "5.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptFalseStop": {
+  "value": "3/7",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptFalseStopPct": {
+  "value": "43\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptFalseStopStable": {
+  "value": "1/5",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptFalseStopStablePct": {
+  "value": "20\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptReachedCert": {
+  "value": "47\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptReachedTrue": {
+  "value": "40\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptTrue": {
+  "value": "4.93",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoAoptTrueAtStopPNinety": {
+  "value": "3.6",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertAopt": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertAoptCI": {
+  "value": "[$-$0.27, 0.27]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertFixed": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertFixedCI": {
+  "value": "[$-$1.00, $-$0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertFixedHolm": {
+  "value": "0.060",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertMaxAngle": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertMaxAngleCI": {
+  "value": "[$-$1.20, $-$0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertMaxAngleHolm": {
+  "value": "0.160",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertRandom": {
+  "value": "$-$0.42",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertRandomCI": {
+  "value": "[$-$0.80, $-$0.11]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertRandomHolm": {
+  "value": "0.060",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableAopt": {
+  "value": "+0.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableAoptCI": {
+  "value": "[$-$0.27, 0.47]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableFixed": {
+  "value": "$-$0.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableFixedCI": {
+  "value": "[$-$0.73, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableFixedHolm": {
+  "value": "0.251",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableMaxAngle": {
+  "value": "$-$0.53",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableMaxAngleCI": {
+  "value": "[$-$0.93, $-$0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableMaxAngleHolm": {
+  "value": "0.104",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableRandom": {
+  "value": "$-$0.11",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableRandomCI": {
+  "value": "[$-$0.49, 0.22]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCertStableRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectAopt": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectAoptCI": {
+  "value": "[$-$0.40, 0.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectFixed": {
+  "value": "$-$0.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectFixedCI": {
+  "value": "[$-$0.73, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectFixedHolm": {
+  "value": "0.251",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalAopt": {
+  "value": "$-$0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalAoptCI": {
+  "value": "[$-$0.47, 0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalAoptHolm": {
+  "value": "0.537",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalFixed": {
+  "value": "$-$0.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalFixedCI": {
+  "value": "[$-$0.87, 0.33]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalFixedHolm": {
+  "value": "0.434",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalMaxAngle": {
+  "value": "$-$0.53",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalMaxAngleCI": {
+  "value": "[$-$1.13, 0.07]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalMaxAngleHolm": {
+  "value": "0.419",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalRandom": {
+  "value": "$-$0.20",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalRandomCI": {
+  "value": "[$-$0.80, 0.44]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectLocalRandomHolm": {
+  "value": "0.434",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectMaxAngle": {
+  "value": "$-$0.53",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectMaxAngleCI": {
+  "value": "[$-$0.93, $-$0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectMaxAngleHolm": {
+  "value": "0.104",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectRandom": {
+  "value": "$-$0.16",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectRandomCI": {
+  "value": "[$-$0.51, 0.13]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffCorrectRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueAopt": {
+  "value": "$-$0.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueAoptCI": {
+  "value": "[$-$0.80, 0.00]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueAoptHolm": {
+  "value": "0.251",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueFixed": {
+  "value": "+0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueFixedCI": {
+  "value": "[$-$0.60, 0.93]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueMaxAngle": {
+  "value": "$-$1.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueMaxAngleCI": {
+  "value": "[$-$1.67, $-$0.47]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueMaxAngleHolm": {
+  "value": "0.022",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueRandom": {
+  "value": "$-$0.16",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueRandomCI": {
+  "value": "[$-$0.58, 0.27]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoDiffTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedCert": {
+  "value": "5.67",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedCertStable": {
+  "value": "5.80",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedCorrect": {
+  "value": "5.80",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedCorrectLocal": {
+  "value": "5.67",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedFalseStop": {
+  "value": "0/3",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedFalseStopStable": {
+  "value": "0/2",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedReachedCert": {
+  "value": "20\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedReachedTrue": {
+  "value": "53\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedTrue": {
+  "value": "4.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoFixedTrueAtStopPNinety": {
+  "value": "1.5",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleCert": {
+  "value": "5.67",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleCertStable": {
+  "value": "6.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleCorrect": {
+  "value": "6.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleCorrectLocal": {
+  "value": "5.87",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleFalseStop": {
+  "value": "1/2",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleFalseStopPct": {
+  "value": "50\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleFalseStopStable": {
+  "value": "0/0",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleReachedCert": {
+  "value": "13\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleReachedTrue": {
+  "value": "27\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleTrue": {
+  "value": "5.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMaxAngleTrueAtStopPNinety": {
+  "value": "23.4",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxCert": {
+  "value": "5.07",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxCertStable": {
+  "value": "5.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxCorrect": {
+  "value": "5.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxCorrectLocal": {
+  "value": "5.33",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxFalseStop": {
+  "value": "1/6",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxFalseStopPct": {
+  "value": "17\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxFalseStopStable": {
+  "value": "0/5",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxReachedCert": {
+  "value": "40\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxReachedTrue": {
+  "value": "53\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxTrue": {
+  "value": "4.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoMinimaxTrueAtStopPNinety": {
+  "value": "2.5",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomCert": {
+  "value": "5.49",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomCertStable": {
+  "value": "5.58",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomCorrect": {
+  "value": "5.62",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomCorrectLocal": {
+  "value": "5.53",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomFalseStop": {
+  "value": "1/11",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomFalseStopPct": {
+  "value": "9\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomFalseStopStable": {
+  "value": "1/10",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomFalseStopStablePct": {
+  "value": "10\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomReachedCert": {
+  "value": "24\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomReachedTrue": {
+  "value": "47\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomTrue": {
+  "value": "4.76",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoRandomTrueAtStopPNinety": {
+  "value": "1.4",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertAopt": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertAoptCI": {
+  "value": "[$-$1.00, $-$0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertAoptHolm": {
+  "value": "0.060",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertMaxAngle": {
+  "value": "$-$0.00",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertMaxAngleCI": {
+  "value": "[$-$0.53, 0.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertMaxAngleHolm": {
+  "value": "0.375",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertMinimax": {
+  "value": "$-$0.60",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertMinimaxCI": {
+  "value": "[$-$1.00, $-$0.20]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertMinimaxHolm": {
+  "value": "0.060",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertRandom": {
+  "value": "$-$0.18",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertRandomCI": {
+  "value": "[$-$0.36, $-$0.04]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedCertRandomHolm": {
+  "value": "0.092",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueAopt": {
+  "value": "+0.47",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueAoptCI": {
+  "value": "[$-$0.40, 1.40]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueAoptHolm": {
+  "value": "0.613",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueMaxAngle": {
+  "value": "+1.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueMaxAngleCI": {
+  "value": "[0.53, 1.80]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueMaxAngleHolm": {
+  "value": "0.022",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueMinHolm": {
+  "value": "0.613",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueMinimax": {
+  "value": "+0.13",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueMinimaxCI": {
+  "value": "[$-$0.60, 0.93]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueMinimaxHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueRandom": {
+  "value": "+0.29",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueRandomCI": {
+  "value": "[$-$0.31, 0.96]",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoVsFixedTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_robustness"
+ },
+ "HzShots": {
+  "value": "5",
+  "source": "results/m7_robustness"
  },
  "MCAwareTraceMax": {
   "value": "1.08",
@@ -2099,6 +6491,194 @@
   "value": "1.32",
   "source": "results/m7_prediction_check"
  },
+ "RealAlphaMax": {
+  "value": "9.39",
+  "source": "results/m7_deepfluoro_planning/config.yaml"
+ },
+ "RealAlphaMin": {
+  "value": "3.76",
+  "source": "results/m7_deepfluoro_planning/config.yaml"
+ },
+ "RealRandomCertified": {
+  "value": "67\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecAoptDiff": {
+  "value": "+0.00",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecAoptEqual": {
+  "value": "5",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecAoptFewer": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecAoptMore": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecDoptDiff": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecDoptEqual": {
+  "value": "2",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecDoptFewer": {
+  "value": "3",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecDoptMore": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecGradientDiff": {
+  "value": "$-$0.35",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecGradientEqual": {
+  "value": "3",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecGradientFewer": {
+  "value": "2",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecGradientMore": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecMaxAngleDiff": {
+  "value": "$-$0.80",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecMaxAngleEqual": {
+  "value": "2",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecMaxAngleFewer": {
+  "value": "3",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecMaxAngleMore": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecMoreMax": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecN": {
+  "value": "5",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecPolyPoseDiff": {
+  "value": "$-$2.20",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecPolyPoseEqual": {
+  "value": "2",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecPolyPoseFewer": {
+  "value": "3",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecPolyPoseMore": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecRandomDiff": {
+  "value": "$-$2.12",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecRandomEqual": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecRandomFewer": {
+  "value": "5",
+  "source": "results/m7_robustness"
+ },
+ "RealSpecRandomMore": {
+  "value": "0",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotAoptCert": {
+  "value": "80\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotAoptTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotDoptCert": {
+  "value": "45\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotDoptTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotGradientCert": {
+  "value": "45\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotGradientTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotMaxAngleCert": {
+  "value": "40\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotMaxAngleTrue": {
+  "value": "85\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotMinimaxCert": {
+  "value": "80\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotMinimaxTrue": {
+  "value": "100\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotPolyPoseCert": {
+  "value": "40\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotPolyPoseTrue": {
+  "value": "80\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotRandomCert": {
+  "value": "12\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealTwoShotRandomTrue": {
+  "value": "85\\%",
+  "source": "results/m7_robustness"
+ },
+ "RealismLargeMedian": {
+  "value": "0.45",
+  "source": "results/m7_realism_check_temper4"
+ },
+ "RealismRealMedian": {
+  "value": "0.45",
+  "source": "results/m7_realism_check_temper4"
+ },
+ "RealismRealRelVar": {
+  "value": "0.15",
+  "source": "results/m7_realism_check_temper4"
+ },
+ "RealismRelVar": {
+  "value": "0.19",
+  "source": "results/m7_realism_check_temper4"
+ },
  "SFourAoptCert": {
   "value": "2.20",
   "source": "results/m7_analysis/summary.json"
@@ -3698,6 +8278,638 @@
  "STwoVolDMinimax": {
   "value": "2.13",
   "source": "results/m7_analysis/summary.json"
+ },
+ "SuppAlphaDeepdrr": {
+  "value": "0.49",
+  "source": "results/m5_analysis"
+ },
+ "SuppAlphaLight": {
+  "value": "0.10",
+  "source": "results/m5_analysis"
+ },
+ "SuppAlphaReal": {
+  "value": "3.65",
+  "source": "results/m5_deepfluoro"
+ },
+ "SuppCalibAcceptRate": {
+  "value": "72\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibBodies": {
+  "value": "424",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibCert": {
+  "value": "26",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibCvCov": {
+  "value": "94\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibCvCovCI": {
+  "value": "[89\\%, 98\\%]",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibFalseCert": {
+  "value": "6",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibGrossFlagged": {
+  "value": "33\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibGrossRate": {
+  "value": "18\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibGrossVolA": {
+  "value": "52\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibGrossVolB": {
+  "value": "15\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibGrossVolC": {
+  "value": "23\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibGrossVolD": {
+  "value": "2\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibMedianBound": {
+  "value": "1.67",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibNonGrossFlag": {
+  "value": "3\\%",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppCalibRegs": {
+  "value": "120",
+  "source": "results/m7_calibration_analysis"
+ },
+ "SuppFirstTestCommit": {
+  "value": "\\texttt{b8f2d20}",
+  "source": "results/protocol_record"
+ },
+ "SuppFirstTestRun": {
+  "value": "2026-10-29 20:04",
+  "source": "results/protocol_record"
+ },
+ "SuppKFourCases": {
+  "value": "21",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppKHighCases": {
+  "value": "13",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppKHighCertDiffFixed": {
+  "value": "$-$0.23",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppKHighCertDiffFixedCI": {
+  "value": "[$-$0.77, 0.31]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppKLowCases": {
+  "value": "26",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppKLowCertDiffFixed": {
+  "value": "$-$0.81",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppKLowCertDiffFixedCI": {
+  "value": "[$-$1.19, $-$0.46]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppMFourCases": {
+  "value": "20",
+  "source": "results/m4_analysis"
+ },
+ "SuppMFourDeepdrrMedian": {
+  "value": "0.151",
+  "source": "results/m4_analysis"
+ },
+ "SuppMFourDeepdrrSuccess": {
+  "value": "97\\%",
+  "source": "results/m4_analysis"
+ },
+ "SuppMFourInverseMedian": {
+  "value": "0.0002",
+  "source": "results/m4_analysis"
+ },
+ "SuppMFourLightCleanMedian": {
+  "value": "0.015",
+  "source": "results/m4_analysis"
+ },
+ "SuppMFourLightNoisyMedian": {
+  "value": "0.049",
+  "source": "results/m4_analysis"
+ },
+ "SuppMFourSeconds": {
+  "value": "36",
+  "source": "results/m4_analysis"
+ },
+ "SuppOvBodies": {
+  "value": "221",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvHighCovNongross": {
+  "value": "92\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvHighDiffDopt": {
+  "value": "+0.28",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvHighDiffDoptHolm": {
+  "value": "0.562",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvHighGross": {
+  "value": "26\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvLargeGrossHigh": {
+  "value": "27\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvLargeGrossLow": {
+  "value": "1\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvLowCovNongross": {
+  "value": "91\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvLowDiffDopt": {
+  "value": "$-$0.04",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvLowDiffDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvLowGross": {
+  "value": "5\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvMiddleCovNongross": {
+  "value": "91\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvMiddleDiffDopt": {
+  "value": "+0.25",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvMiddleDiffDoptHolm": {
+  "value": "0.177",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvMiddleGross": {
+  "value": "14\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvSmallGrossHigh": {
+  "value": "25\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvSmallGrossLow": {
+  "value": "14\\%",
+  "source": "results/m7_overlap"
+ },
+ "SuppOvSpearman": {
+  "value": "-0.41",
+  "source": "results/m7_overlap"
+ },
+ "SuppRealCovSynthAlpha": {
+  "value": "39\\%",
+  "source": "results/m5_deepfluoro"
+ },
+ "SuppRealGridSetAlpha": {
+  "value": "3.61",
+  "source": "results/m7_deepfluoro_protocolB_search"
+ },
+ "SuppRealGridSetMax": {
+  "value": "11.5",
+  "source": "results/m7_deepfluoro_protocolB_search"
+ },
+ "SuppRealGridSetMedian": {
+  "value": "0.44",
+  "source": "results/m7_deepfluoro_protocolB_search"
+ },
+ "SuppRealRunSetAlpha": {
+  "value": "4.08",
+  "source": "results/m7_deepfluoro_protocolB"
+ },
+ "SuppRealRunSetMax": {
+  "value": "62.8",
+  "source": "results/m7_deepfluoro_protocolB"
+ },
+ "SuppRealRunSetMedian": {
+  "value": "0.45",
+  "source": "results/m7_deepfluoro_protocolB"
+ },
+ "SuppRunsScanned": {
+  "value": "319",
+  "source": "results/protocol_record"
+ },
+ "SuppSFourStableDiffAopt": {
+  "value": "$-$0.20",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffAoptCI": {
+  "value": "[$-$0.40, $-$0.05]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffAoptHolm": {
+  "value": "0.091",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffDopt": {
+  "value": "$-$0.35",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffDoptCI": {
+  "value": "[$-$0.60, $-$0.10]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffDoptHolm": {
+  "value": "0.044",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffGradient": {
+  "value": "$-$0.30",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffGradientCI": {
+  "value": "[$-$0.55, 0.00]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffGradientHolm": {
+  "value": "0.091",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffMaxAngle": {
+  "value": "$-$0.70",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffMaxAngleCI": {
+  "value": "[$-$1.10, $-$0.30]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffMaxAngleHolm": {
+  "value": "0.034",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffPolyPose": {
+  "value": "$-$2.30",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffPolyPoseCI": {
+  "value": "[$-$3.00, $-$1.50]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffPolyPoseHolm": {
+  "value": "0.002",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffRandom": {
+  "value": "$-$1.83",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffRandomCI": {
+  "value": "[$-$2.37, $-$1.32]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSFourStableDiffRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneDiffCertFixedOneMm": {
+  "value": "$-$0.25",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneDiffCertFixedOneMmHolm": {
+  "value": "0.011",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneDiffCertFixedThreeMm": {
+  "value": "$-$0.53",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneDiffCertFixedThreeMmHolm": {
+  "value": "0.001",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneDiffTrueFixedOneMm": {
+  "value": "$-$0.17",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneDiffTrueFixedOneMmHolm": {
+  "value": "0.978",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneDiffTrueFixedThreeMm": {
+  "value": "$-$0.23",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneDiffTrueFixedThreeMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSOneStableDiffAopt": {
+  "value": "$-$0.20",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffAoptCI": {
+  "value": "[$-$0.47, 0.03]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffAoptHolm": {
+  "value": "0.907",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffDopt": {
+  "value": "+0.07",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffDoptCI": {
+  "value": "[$-$0.13, 0.28]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEigDiag": {
+  "value": "$-$0.02",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEigDiagCI": {
+  "value": "[$-$0.23, 0.20]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEigFull": {
+  "value": "+0.00",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEigFullCI": {
+  "value": "[$-$0.23, 0.23]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEigFullHolm": {
+  "value": "1.000",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEopt": {
+  "value": "$-$0.32",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEoptCI": {
+  "value": "[$-$0.57, $-$0.08]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffEoptHolm": {
+  "value": "0.115",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffFixed": {
+  "value": "$-$0.57",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffFixedCI": {
+  "value": "[$-$0.90, $-$0.25]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffFixedHolm": {
+  "value": "0.006",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffGradient": {
+  "value": "$-$0.13",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffGradientCI": {
+  "value": "[$-$0.38, 0.10]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffGradientHolm": {
+  "value": "0.907",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffMaxAngle": {
+  "value": "$-$1.25",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffMaxAngleCI": {
+  "value": "[$-$1.62, $-$0.92]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffRandom": {
+  "value": "$-$0.48",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffRandomCI": {
+  "value": "[$-$0.69, $-$0.26]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSOneStableDiffRandomHolm": {
+  "value": "0.002",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeDiffCertFixedOneMm": {
+  "value": "$-$0.33",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeDiffCertFixedOneMmHolm": {
+  "value": "0.185",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeDiffCertFixedThreeMm": {
+  "value": "$-$0.47",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeDiffCertFixedThreeMmHolm": {
+  "value": "0.212",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeDiffTrueFixedOneMm": {
+  "value": "+0.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeDiffTrueFixedOneMmHolm": {
+  "value": "0.821",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeDiffTrueFixedThreeMm": {
+  "value": "+0.20",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeDiffTrueFixedThreeMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSThreeStableDiffAopt": {
+  "value": "+0.00",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffAoptCI": {
+  "value": "[$-$0.33, 0.40]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffFixed": {
+  "value": "$-$0.60",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffFixedCI": {
+  "value": "[$-$1.07, $-$0.20]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffFixedHolm": {
+  "value": "0.060",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffMaxAngle": {
+  "value": "$-$1.13",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffMaxAngleCI": {
+  "value": "[$-$1.87, $-$0.40]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffMaxAngleHolm": {
+  "value": "0.060",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffRandom": {
+  "value": "$-$1.00",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffRandomCI": {
+  "value": "[$-$1.71, $-$0.33]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSThreeStableDiffRandomHolm": {
+  "value": "0.060",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoDiffCertFixedOneMm": {
+  "value": "$-$0.07",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoDiffCertFixedOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoDiffCertFixedThreeMm": {
+  "value": "$-$1.00",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoDiffCertFixedThreeMmHolm": {
+  "value": "0.079",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoDiffTrueFixedOneMm": {
+  "value": "$-$0.67",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoDiffTrueFixedOneMmHolm": {
+  "value": "0.631",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoDiffTrueFixedThreeMm": {
+  "value": "$-$0.60",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoDiffTrueFixedThreeMmHolm": {
+  "value": "0.509",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoRunOneCov": {
+  "value": "65\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoRunOneFalsePct": {
+  "value": "22\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoRunTwoCov": {
+  "value": "76\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoRunTwoFalsePct": {
+  "value": "9\\%",
+  "source": "results/m7_analysis/summary.json"
+ },
+ "SuppSTwoStableDiffAopt": {
+  "value": "+0.07",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffAoptCI": {
+  "value": "[$-$0.27, 0.40]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffAoptHolm": {
+  "value": "0.988",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffFixed": {
+  "value": "$-$0.67",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffFixedCI": {
+  "value": "[$-$1.27, $-$0.20]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffFixedHolm": {
+  "value": "0.078",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffMaxAngle": {
+  "value": "$-$1.00",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffMaxAngleCI": {
+  "value": "[$-$1.60, $-$0.40]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffMaxAngleHolm": {
+  "value": "0.036",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffRandom": {
+  "value": "$-$0.29",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffRandomCI": {
+  "value": "[$-$0.80, 0.11]",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppSTwoStableDiffRandomHolm": {
+  "value": "0.988",
+  "source": "results/m7_supplement_analysis"
+ },
+ "SuppTestUseBefore": {
+  "value": "0",
+  "source": "results/protocol_record"
  },
  "TimePlanMedian": {
   "value": "4.7",

@@ -2,12 +2,15 @@
 
 Reads results/ and writes paper/generated/:
   macros.tex        \\newcommand per reported number (names: setting + quantity, letters only)
-  tab_main.tex      per setting and policy: shots to true <= 2 mm, shots to certification (local and stable
-                    rules), false certifications (results/m7_analysis)
-  tab_paired.tex    minimax minus each baseline at 2 mm, both endpoints, bootstrap CI, Holm p (S1, S4)
-  tab_deepfluoro.tex  per specimen: registration, calibration, planning (results/m8_deepfluoro)
+  Paper (common five-shot horizon, results/m7_robustness; the fixed protocol has five views):
+  tab_main.tex      S1 and S4 per policy: shots to true <= 2 mm, certification (local, stable) with false stops,
+                    shots to a correct certification
+  tab_paired.tex    S1: minimax minus each baseline on true, local certification, correct certification
   tab_oracle.tex    oracle-start and oracle-basin ablations vs the deployable registration on the same 30 S1 cases
-                    (results/m7_analysis_oracle{,_basin}, m7_oracle{,_basin}_compare)
+  Supplement (paper/supplement.tex): supp_prespec_{main,paired,oracle}.tex (pre-specified horizon,
+                    results/m7_analysis, m7_oracle{,_basin}_compare), supp_main_s2s3, supp_paired_h5, supp_protocol,
+                    supp_thresholds, supp_paired_{2mm,1mm,3mm}, supp_stable, supp_k, supp_overlap, supp_coverage_volume,
+                    supp_s2v1, supp_config; tab_deepfluoro.tex (per specimen, results/m8_deepfluoro)
 Every macro is also written to paper/generated/macros.json (name -> value, source) for checking.
 """
 
@@ -94,7 +97,8 @@ def main_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
             M.add(f"{key}{pm}FalseTraj", pct(v["false_cert_trajectory_rate"]), src)
             M.add(f"{key}{pm}FalseTrajStable", pct(sv["false_cert_trajectory_rate"]), src)
             rows.append((SETTING[key] + f" ($n={r['n_cases']}$)", POL[p], f"{v['mean_shots_to_true']:.2f}", f"{v['mean_shots_to_cert']:.2f}",
-                         f"{v['false_cert_shots']}/{v['cert_shots']}", f"{sv['mean_shots_to_cert']:.2f}", pct(sv["false_cert_trajectory_rate"])))
+                         f"{v['false_cert_shots']}/{v['cert_shots']}", f"{sv['mean_shots_to_cert']:.2f}", pct(sv["false_cert_trajectory_rate"]),
+                         pct(v["false_cert_trajectory_rate"])))
         for ep, tag in (("paired_shots_to_true", "True"), ("paired_shots_to_cert", "Cert")):
             for p, v in T[ep].items():
                 pm = POLMAC[p]
@@ -102,18 +106,19 @@ def main_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
                 M.add(f"{key}Diff{tag}{pm}CI", f"[{v['ci95'][0]:.2f}, {v['ci95'][1]:.2f}]".replace("-", "$-$"), src)
                 M.add(f"{key}Diff{tag}{pm}Holm", pval(v["holm_p"]), src)
     # table: main comparison
-    lines = [r"\begin{tabular}{llrrrrr}", r"\toprule",
-             r"Setting & Policy & \multicolumn{1}{c}{True $\le$ 2\,mm} & \multicolumn{3}{c}{Local rule} & Stable rule \\",
-             r" & & shots & shots & false/cert. & & shots, false traj. \\", r"\midrule"]
+    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+             r" & & \multicolumn{1}{c}{True $\le$ 2\,mm} & \multicolumn{3}{c}{Local rule} & \multicolumn{2}{c}{Stable rule} \\",
+             r"\cmidrule(lr){3-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}",
+             r"Setting & Policy & shots & shots & false/cert. & false traj. & shots & false traj. \\", r"\midrule"]
     last = None
     for row in rows:
         st = row[0] if row[0] != last else ""
         if row[0] != last and last is not None:
             lines.append(r"\midrule")
         last = row[0]
-        lines.append(f"{st} & {row[1]} & {row[2]} & {row[3]} & {row[4]} & & {row[5]}, {row[6]} \\\\")
+        lines.append(f"{st} & {row[1]} & {row[2]} & {row[3]} & {row[4]} & {row[7]} & {row[5]} & {row[6]} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    (out / "tab_main.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (out / "supp_prespec_main.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     # table: paired comparisons (S1 and S4)
     lines = [r"\begin{tabular}{llrlrrlr}", r"\toprule",
              r" & & \multicolumn{3}{c}{Shots to true $\le$ 2\,mm} & \multicolumn{3}{c}{Shots to certification} \\",
@@ -129,7 +134,7 @@ def main_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
             first = False
         lines.append(r"\midrule" if key == "SOne" else r"\bottomrule")
     lines.append(r"\end{tabular}")
-    (out / "tab_paired.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (out / "supp_prespec_paired.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def deepfluoro_table(res: Path, out: Path, M: Macros) -> None:
@@ -264,7 +269,7 @@ def oracle_tables(res: Path, out: Path, M: Macros) -> None:
         lines.append(f"{POL[p]} & {C[p]['deployable_mean']:.2f} & {To[p]['mean_shots_to_true']:.2f} & "
                      f"{v['mean_shots_to_true']:.2f} & {v['mean_shots_to_cert']:.2f} & {tail} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
-    (out / "tab_oracle.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    (out / "supp_prespec_oracle.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def other_macros(res: Path, M: Macros) -> None:
@@ -274,6 +279,9 @@ def other_macros(res: Path, M: Macros) -> None:
     M.add("HwSameTrue", pct(hw["same_shots_to_true_t2.0"]), "results/m7_hardware_check")
     M.add("HwSameCert", pct(hw["same_shots_to_cert_t2.0"]), "results/m7_hardware_check")
     M.add("HwMaxDiff", hw["abs_diff_true_max_mm"]["max"], "results/m7_hardware_check", "{:.1f}")
+    M.add("HwTraj", hw["n_trajectories"], "results/m7_hardware_check", "{:d}")
+    M.add("HwSameTrueN", round(hw["same_shots_to_true_t2.0"] * hw["n_trajectories"]), "results/m7_hardware_check", "{:d}")
+    M.add("HwSameCertN", round(hw["same_shots_to_cert_t2.0"] * hw["n_trajectories"]), "results/m7_hardware_check", "{:d}")
     pc = json.loads((res / "m7_prediction_check" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["per_policy"]
     for p, v in pc.items():
         M.add(f"Pred{POLMAC[p]}PostRatio", v["posterior_over_predicted"]["median"], "results/m7_prediction_check")
@@ -304,11 +312,399 @@ def other_macros(res: Path, M: Macros) -> None:
     M.add("FigTwoFixedWorstVol", float(w.volume_cm3), "results/fig2_identifiability", "{:.0f}")
     M.add("FigTwoFixedWorstBound", float(w.bound_after_fixed), "results/fig2_identifiability", "{:.1f}")
     M.add("FigTwoFixedWorstMinimax", float(w.bound_after_minimax), "results/fig2_identifiability", "{:.1f}")
+    # realism of the noise model (DECISIONS 2026-10-29: large-body error vs real hemipelves, M7 registration)
+    rc = json.loads((res / "m7_realism_check_temper4" / "summary.json").read_text(encoding="utf-8"))
+    rsrc = "results/m7_realism_check_temper4"
+    M.add("RealismLargeMedian", rc["A=1.0"]["large_mtre_median"], rsrc)
+    M.add("RealismRealMedian", rc["deepfluoro_hemipelvis_mtre"]["median"], rsrc)
+    M.add("RealismRelVar", rc["A=1.0"]["rel_var_median"], rsrc)
+    M.add("RealismRealRelVar", rc["deepfluoro_rel_var_median"], rsrc)
+    import yaml  # only needed here and in the supplement
+
+    lo = yaml.safe_load((res / "m7_deepfluoro_planning" / "config.yaml").read_text(encoding="utf-8"))["loso_alpha"]
+    M.add("RealAlphaMin", min(lo.values()), "results/m7_deepfluoro_planning/config.yaml")
+    M.add("RealAlphaMax", max(lo.values()), "results/m7_deepfluoro_planning/config.yaml")
     d = pd.read_csv(res / "m7_main" / "per_shot.csv")
     u = d[~d.cached.astype(bool)]
     M.add("TimeRegMedian", float(u.reg_seconds.median()), "results/m7_main", "{:.0f}")
     M.add("TimePostMedian", float(u.post_seconds.median()), "results/m7_main", "{:.1f}")
     M.add("TimePlanMedian", float(d[d.plan_seconds > 1.0].plan_seconds.median()), "results/m7_main", "{:.1f}")
+
+
+SHORT = {"SOne": "S1", "STwo": "S2", "SThree": "S3", "SFour": "S4"}
+
+
+def robust_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
+    """Paper tables on the common five-shot horizon (results/m7_robustness; the fixed protocol has five views):
+    tab_main (per policy: true <= 2 mm, local and stable certification with false stops, correct certification),
+    tab_paired (S1: minimax minus each baseline on the three endpoints), tab_oracle (oracle ablations), the
+    supplement's S2/S3 paired table; macros prefixed Hz (horizon), Stop, Flags, Real."""
+    r = json.loads((res / "m7_robustness" / "summary.json").read_text(encoding="utf-8"))
+    src = "results/m7_robustness"
+    M.add("HzShots", r["m7_s1"]["horizon"], src, "{:d}")
+    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+             r" & & \multicolumn{1}{c}{True} & \multicolumn{2}{c}{Local rule} & \multicolumn{3}{c}{Stable rule} \\",
+             r"\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}",
+             r"Setting & Policy & shots & shots & false stops & shots & false stops & correct \\", r"\midrule"]
+    head_main, rows_by = list(lines), {}
+    for i, (key, run) in enumerate(RUNS.items()):
+        x = r[run]
+        hl, hs = x["horizon_local"], x["horizon_stable"]
+        first = True
+        lines = rows_by.setdefault(key, [])
+        for p in [q for q in POL if q in hl["mean"] and q != "polypose"]:
+            sl, ss = hl["stop"][p], hs["stop"][p]
+            lines.append(f"{SHORT[key] if first else ''} & {POL[p]} & {hl['mean'][p]['true']:.2f} & {hl['mean'][p]['cert']:.2f} & "
+                         f"{sl['n_false_at_stop']}/{sl['n_certified']} & {hs['mean'][p]['cert']:.2f} & {ss['n_false_at_stop']}/{ss['n_certified']} & "
+                         f"{hs['mean_correct'][p]:.2f} \\\\")
+            first = False
+            pm = POLMAC[p]
+            M.add(f"Hz{key}{pm}True", hl["mean"][p]["true"], src)
+            M.add(f"Hz{key}{pm}Cert", hl["mean"][p]["cert"], src)
+            M.add(f"Hz{key}{pm}CertStable", hs["mean"][p]["cert"], src)
+            M.add(f"Hz{key}{pm}Correct", hs["mean_correct"][p], src)
+            M.add(f"Hz{key}{pm}CorrectLocal", hl["mean_correct"][p], src)
+            M.add(f"Hz{key}{pm}FalseStop", f"{sl['n_false_at_stop']}/{sl['n_certified']}", src)
+            M.add(f"Hz{key}{pm}FalseStopPct", pct(sl["n_false_at_stop"] / max(sl["n_certified"], 1)), src)
+            M.add(f"Hz{key}{pm}FalseStopStable", f"{ss['n_false_at_stop']}/{ss['n_certified']}", src)
+            M.add(f"Hz{key}{pm}FalseStopStablePct", pct(ss["n_false_at_stop"] / max(ss["n_certified"], 1)), src)
+            M.add(f"Hz{key}{pm}ReachedTrue", pct(hl["reached_within"][p]["true"]), src)
+            M.add(f"Hz{key}{pm}ReachedCert", pct(hl["reached_within"][p]["cert"]), src)
+            M.add(f"Hz{key}{pm}TrueAtStopPNinety", sl["true_at_stop_p90"] if sl["true_at_stop_p90"] is not None else float("nan"), src, "{:.1f}")
+        for ep, d in (("True", hl.get("minimax_vs_true", {})), ("Cert", hl["minimax_vs_cert"]), ("CertStable", hs["minimax_vs_cert"]),
+                      ("Correct", hs["minimax_vs_correct"]), ("CorrectLocal", hl["minimax_vs_correct"])):
+            for p, v in d.items():
+                pm = POLMAC[p]
+                M.add(f"Hz{key}Diff{ep}{pm}", SIGN(v["mean_diff"]), src)
+                M.add(f"Hz{key}Diff{ep}{pm}CI", CI(v["ci95"]), src)
+                M.add(f"Hz{key}Diff{ep}{pm}Holm", pval(v["holm_p"]), src)
+        for ep in ("true", "cert"):
+            for p, v in hl.get(f"vs_fixed_{ep}", {}).items():
+                pm, tag = POLMAC[p], ep.capitalize()
+                M.add(f"Hz{key}VsFixed{tag}{pm}", SIGN(v["mean_diff"]), src)
+                M.add(f"Hz{key}VsFixed{tag}{pm}CI", CI(v["ci95"]), src)
+                M.add(f"Hz{key}VsFixed{tag}{pm}Holm", pval(v["holm_p"]), src)
+        if "vs_fixed_true" in hl:
+            M.add(f"Hz{key}VsFixedTrueMinHolm", pval(min(v["holm_p"] for p, v in hl["vs_fixed_true"].items() if p != "max_angle")), src)
+        fl, g = x["flags"], x["gross"]
+        M.add(f"Flags{key}Blocked", fl["certified_bound_only"] - fl["certified_local"], src, "{:d}")
+        M.add(f"Flags{key}BlockedFalse", fl["false_bound_only"] - fl["false_local"], src, "{:d}")
+        M.add(f"Flags{key}FalsePctBoundOnly", pct(fl["false_bound_only"] / max(fl["certified_bound_only"], 1)), src)
+        M.add(f"Flags{key}FalsePctLocal", pct(fl["false_local"] / max(fl["certified_local"], 1)), src)
+        M.add(f"Gross{key}ShotOne", pct(g["shot1"]), src)
+        M.add(f"Gross{key}ShotTwoPlus", pct(g["shot2plus"]), src)
+    # the paper's table: S1 and S4; the supplement's: S2 and S3
+    tail = [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "tab_main.tex", head_main + rows_by["SOne"] + [r"\midrule"] + rows_by["SFour"] + tail)
+    _write(out, "supp_main_s2s3.tex", head_main + rows_by["STwo"] + [r"\midrule"] + rows_by["SThree"] + tail)
+    # S1 paired, three endpoints
+    def paired_block(x: dict, label: str) -> list[str]:
+        hl, hs = x["horizon_local"], x["horizon_stable"]
+        rows, first = [], True
+        for p in [q for q in POL if q in hl["minimax_vs_true"]]:
+            a, b, c = hl["minimax_vs_true"][p], hl["minimax_vs_cert"][p], hs["minimax_vs_correct"][p]
+            rows.append(f"{label if first else ''} & {POL[p]} & " + " & ".join(f"{SIGN(v['mean_diff'])} & {CI(v['ci95'])} & {pval(v['holm_p'])}" for v in (a, b, c))
+                        + r" \\")
+            first = False
+        return rows
+    head = [r"\begin{tabular}{llrlrrlrrlr}", r"\toprule",
+            r" & & \multicolumn{3}{c}{True $\le$ 2\,mm} & \multicolumn{3}{c}{Certified (local rule)} & \multicolumn{3}{c}{Correctly certified (stable rule)} \\",
+            r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}",
+            r"Setting & Baseline & diff. & 95\% CI & Holm $p$ & diff. & 95\% CI & Holm $p$ & diff. & 95\% CI & Holm $p$ \\", r"\midrule"]
+    _write(out, "tab_paired.tex", head + paired_block(r["m7_s1"], "S1") + [r"\bottomrule", r"\end{tabular}"])
+    _write(out, "supp_paired_h5.tex", head + paired_block(r["m7_s2"], "S2") + [r"\midrule"] + paired_block(r["m7_s3"], "S3")
+           + [r"\bottomrule", r"\end{tabular}"])
+    # real images: two-view horizon (PolyPose pairs) and per specimen
+    re_ = r["real"]
+    for p, v in re_["two_shot"].items():
+        M.add(f"RealTwoShot{POLMAC[p]}Cert", pct(v["cert_by_2"]), src)
+        M.add(f"RealTwoShot{POLMAC[p]}True", pct(v["true_by_2"]), src)
+    for p, v in re_["minimax_minus_by_specimen"].items():
+        M.add(f"RealSpec{POLMAC[p]}Fewer", v["fewer"], src, "{:d}")
+        M.add(f"RealSpec{POLMAC[p]}Equal", v["equal"], src, "{:d}")
+        M.add(f"RealSpec{POLMAC[p]}More", v["more"], src, "{:d}")
+        M.add(f"RealSpec{POLMAC[p]}Diff", SIGN(v["mean"]), src)
+    M.add("RealSpecN", next(iter(re_["minimax_minus_by_specimen"].values()))["n_specimens"], src, "{:d}")
+    M.add("RealSpecMoreMax", max(v["more"] for v in re_["minimax_minus_by_specimen"].values()), src, "{:d}")
+    M.add("RealRandomCertified", pct(r["m7_deepfluoro_planning"]["horizon_local"]["stop"]["random"]["certified_frac"]), src)
+    # oracle ablations on the common horizon
+    ob, oc = r["m7_oracle_basin"], r["m7_oracle"]
+    dep = ob["deployable_same_cases"]
+    lines = [r"\begin{tabular}{lrrrrrlr}", r"\toprule",
+             r" & \multicolumn{3}{c}{Shots to true $\le$ 2\,mm} & \multicolumn{4}{c}{Oracle basin} \\",
+             r"\cmidrule(lr){2-4}\cmidrule(lr){5-8}",
+             r"Policy & deployable & oracle start & oracle basin & correctly & \multicolumn{3}{c}{minimax $-$ policy (true)} \\",
+             r" & & & & certified & diff. & 95\% CI & Holm $p$ \\", r"\midrule"]
+    for p in [q for q in POL if q in ob["horizon_local"]["mean"]]:
+        d = ob["horizon_local"]["minimax_vs_true"].get(p)
+        tail = f"{SIGN(d['mean_diff'])} & {CI(d['ci95'])} & {pval(d['holm_p'])}" if d else "-- & & "
+        lines.append(f"{POL[p]} & {dep[p]['deployable_true']:.2f} & {oc['horizon_local']['mean'][p]['true']:.2f} & "
+                     f"{ob['horizon_local']['mean'][p]['true']:.2f} & {ob['horizon_stable']['mean_correct'][p]:.2f} & {tail} \\\\")
+    _write(out, "tab_oracle.tex", lines + [r"\bottomrule", r"\end{tabular}"])
+    for name, pre in (("m7_oracle", "Orc"), ("m7_oracle_basin", "Ob")):
+        x = r[name]
+        hl, hs = x["horizon_local"], x["horizon_stable"]
+        for p, v in hl["mean"].items():
+            M.add(f"Hz{pre}{POLMAC[p]}True", v["true"], src)
+            M.add(f"Hz{pre}{POLMAC[p]}Cert", v["cert"], src)
+            M.add(f"Hz{pre}{POLMAC[p]}Correct", hs["mean_correct"][p], src)
+        for ep, d in (("True", hl["minimax_vs_true"]), ("Cert", hl["minimax_vs_cert"]), ("Correct", hs["minimax_vs_correct"])):
+            for p, v in d.items():
+                M.add(f"Hz{pre}Diff{ep}{POLMAC[p]}", SIGN(v["mean_diff"]), src)
+                M.add(f"Hz{pre}Diff{ep}{POLMAC[p]}CI", CI(v["ci95"]), src)
+                M.add(f"Hz{pre}Diff{ep}{POLMAC[p]}Holm", pval(v["holm_p"]), src)
+        for p, v in hl["vs_fixed_true"].items():
+            M.add(f"Hz{pre}VsFixedTrue{POLMAC[p]}", SIGN(v["mean_diff"]), src)
+            M.add(f"Hz{pre}VsFixedTrue{POLMAC[p]}Holm", pval(v["holm_p"]), src)
+        M.add(f"Hz{pre}VsFixedTrueMinHolm", pval(min(v["holm_p"] for p, v in hl["vs_fixed_true"].items() if p != "max_angle")), src)
+        costs = {p: v["failure_cost"] for p, v in x["deployable_same_cases"].items()}
+        M.add(f"Hz{pre}CostMin", min(costs.values()), src)
+        M.add(f"Hz{pre}CostMax", max(costs.values()), src)
+        for p, v in costs.items():
+            M.add(f"Hz{pre}Cost{POLMAC[p]}", v, src)
+            M.add(f"Hz{pre}Dep{POLMAC[p]}True", x["deployable_same_cases"][p]["deployable_true"], src)
+        M.add(f"Hz{pre}MinimaxFalseStop", f"{hl['stop']['minimax']['n_false_at_stop']}/{hl['stop']['minimax']['n_certified']}", src)
+        M.add(f"Hz{pre}MinimaxFalseStopStable", f"{hs['stop']['minimax']['n_false_at_stop']}/{hs['stop']['minimax']['n_certified']}", src)
+
+
+def _write(out: Path, name: str, lines: list[str]) -> None:
+    (out / name).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def _paired_rows(T: dict, label: str, ep: str = "both") -> list[str]:
+    rows, first = [], True
+    for p in [q for q in POL if q in T["paired_shots_to_true"]]:
+        a, c = T["paired_shots_to_true"][p], T["paired_shots_to_cert"][p]
+        rows.append(f"{label if first else ''} & {POL[p]} & {SIGN(a['mean_diff'])} & {CI(a['ci95'])} & {pval(a['holm_p'])} & "
+                    f"{SIGN(c['mean_diff'])} & {CI(c['ci95'])} & {pval(c['holm_p'])} \\\\")
+        first = False
+    return rows
+
+
+PAIRED_HEAD = [r"\begin{tabular}{llrlrrlr}", r"\toprule",
+               r" & & \multicolumn{3}{c}{Shots to true $\le t$} & \multicolumn{3}{c}{Shots to certification (local)} \\",
+               r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
+               r"Setting & Baseline & diff. & 95\% CI & Holm $p$ & diff. & 95\% CI & Holm $p$ \\", r"\midrule"]
+
+
+def supplement_tables(res: Path, out: Path, M: Macros) -> None:
+    """Tables and macros for paper/supplement.tex (prefix Supp): protocol record, thresholds 1 and 3 mm, paired
+    comparisons not in the paper, the stable rule, strata by fragment count and projected overlap, coverage by
+    volume, the first S2 run, calibration, simulator and real-image validation, and the study configuration."""
+    s = json.loads((res / "m7_analysis" / "summary.json").read_text(encoding="utf-8"))
+    src = "results/m7_analysis/summary.json"
+    # protocol record
+    pr = json.loads((res / "protocol_record" / "summary.json").read_text(encoding="utf-8"))
+    psrc = "results/protocol_record"
+    first = pr["first_test_study_run"]["start_utc"]
+    lines = [r"\begin{tabular}{lll}", r"\toprule", r"Time (UTC) & Commit & Decision (DECISIONS.md) \\", r"\midrule"]
+    marked = False
+    for d in pr["decisions"]:
+        if not marked and d["utc"] > first:
+            lines.append(r"\midrule")
+            lines.append(f"{first} & \\texttt{{{pr['first_test_run']['commit']}}} & \\emph{{first run on the test split (S1, cases 1--3)}} \\\\")
+            lines.append(r"\midrule")
+            marked = True
+        lines.append(f"{d['utc']} & \\texttt{{{d['commit']}}} & {d['label']} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "supp_protocol.tex", lines)
+    M.add("SuppFirstTestRun", first, psrc)
+    M.add("SuppFirstTestCommit", r"\texttt{" + pr["first_test_run"]["commit"] + "}", psrc)
+    M.add("SuppTestUseBefore", len(pr["test_use_before_study"]), psrc, "{:d}")
+    M.add("SuppRunsScanned", pr["n_runs_scanned"], psrc, "{:d}")
+    # thresholds 1 and 3 mm, all settings
+    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
+             r" & & \multicolumn{3}{c}{$t=1$\,mm} & \multicolumn{3}{c}{$t=3$\,mm} \\", r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
+             r"Setting & Policy & true & certified & false/cert. & true & certified & false/cert. \\", r"\midrule"]
+    for i, (key, run) in enumerate(RUNS.items()):
+        r, first_row = s[run], True
+        for p in [q for q in POL if q in r["t=1.0"]["per_policy"]]:
+            a, b = r["t=1.0"]["per_policy"][p], r["t=3.0"]["per_policy"][p]
+            lines.append(f"{SHORT[key] if first_row else ''} & {POL[p]} & {a['mean_shots_to_true']:.2f} & {a['mean_shots_to_cert']:.2f} & "
+                         f"{a['false_cert_shots']}/{a['cert_shots']} & {b['mean_shots_to_true']:.2f} & {b['mean_shots_to_cert']:.2f} & "
+                         f"{b['false_cert_shots']}/{b['cert_shots']} \\\\")
+            first_row = False
+        lines.append(r"\midrule" if i < len(RUNS) - 1 else r"\bottomrule")
+    lines.append(r"\end{tabular}")
+    _write(out, "supp_thresholds.tex", lines)
+    # paired: S2, S3 at 2 mm; all settings at 1 and 3 mm
+    lines = list(PAIRED_HEAD)
+    for key in ("STwo", "SThree"):
+        lines += _paired_rows(s[RUNS[key]]["t=2.0"], SHORT[key]) + [r"\midrule" if key == "STwo" else r"\bottomrule"]
+    _write(out, "supp_paired_2mm.tex", lines + [r"\end{tabular}"])
+    for t, nm in ((1.0, "1mm"), (3.0, "3mm")):
+        lines = list(PAIRED_HEAD)
+        for i, key in enumerate(RUNS):
+            lines += _paired_rows(s[RUNS[key]][f"t={t}"], SHORT[key]) + [r"\midrule" if i < len(RUNS) - 1 else r"\bottomrule"]
+        _write(out, f"supp_paired_{nm}.tex", lines + [r"\end{tabular}"])
+    for key in RUNS:
+        for t, sfx in ((1.0, "OneMm"), (3.0, "ThreeMm")):
+            for ep, tag in (("paired_shots_to_true", "True"), ("paired_shots_to_cert", "Cert")):
+                v = s[RUNS[key]][f"t={t}"][ep].get("fixed")
+                if v:
+                    M.add(f"Supp{key}Diff{tag}Fixed{sfx}", SIGN(v["mean_diff"]), src)
+                    M.add(f"Supp{key}Diff{tag}Fixed{sfx}Holm", pval(v["holm_p"]), src)
+    # stable rule, paired (m7_supplement_analysis)
+    sa = json.loads((res / "m7_supplement_analysis" / "summary.json").read_text(encoding="utf-8"))
+    ssrc = "results/m7_supplement_analysis"
+    lines = [r"\begin{tabular}{llrrrlr}", r"\toprule",
+             r"Setting & Baseline & minimax & baseline & diff. & 95\% CI & Holm $p$ \\", r"\midrule"]
+    for i, key in enumerate(RUNS):
+        T = sa["stable_paired"][RUNS[key]]["t=2.0"]
+        first_row = True
+        for p in [q for q in POL if q in T["paired_shots_to_cert"]]:
+            v = T["paired_shots_to_cert"][p]
+            lines.append(f"{SHORT[key] if first_row else ''} & {POL[p]} & {T['mean_shots_to_cert']['minimax']:.2f} & "
+                         f"{T['mean_shots_to_cert'][p]:.2f} & {SIGN(v['mean_diff'])} & {CI(v['ci95'])} & {pval(v['holm_p'])} \\\\")
+            M.add(f"Supp{key}StableDiff{POLMAC[p]}", SIGN(v["mean_diff"]), ssrc)
+            M.add(f"Supp{key}StableDiff{POLMAC[p]}CI", CI(v["ci95"]), ssrc)
+            M.add(f"Supp{key}StableDiff{POLMAC[p]}Holm", pval(v["holm_p"]), ssrc)
+            first_row = False
+        lines.append(r"\midrule" if i < len(RUNS) - 1 else r"\bottomrule")
+    _write(out, "supp_stable.tex", lines + [r"\end{tabular}"])
+    # strata by the number of moving fragments (S1, 2 mm; exploratory)
+    lines = [r"\begin{tabular}{llrrrrlrl}", r"\toprule",
+             r"Stratum & Endpoint & minimax & fixed & D-opt. & \multicolumn{2}{c}{minimax $-$ fixed} & \multicolumn{2}{c}{minimax $-$ D-opt.} \\",
+             r"\cmidrule(lr){6-7}\cmidrule(lr){8-9}", r" & & & & & diff. & 95\% CI & diff. & 95\% CI \\", r"\midrule"]
+    ks = sa["k_strata"]["t=2.0"]
+    for i, (name, v) in enumerate(ks.items()):
+        label = name.replace("<=", r"$\le$").replace(">=", r"$\ge$").replace("K", "$K$").replace("$K$$", "$K") + f" ($n={v['n_cases']}$)"
+        for j, (col, ep) in enumerate((("shots_to_true", "true"), ("shots_to_cert", "certified"))):
+            m = v[f"mean_{col}"]
+            f, dd = v["diff"][f"{col}_vs_fixed"], v["diff"][f"{col}_vs_dopt"]
+            lines.append(f"{label if j == 0 else ''} & {ep} & {m['minimax']:.2f} & {m['fixed']:.2f} & {m['dopt']:.2f} & "
+                         f"{SIGN(f['mean_diff'])} & {CI(f['ci95'])} & {SIGN(dd['mean_diff'])} & {CI(dd['ci95'])} \\\\")
+        lines.append(r"\midrule" if i < len(ks) - 1 else r"\bottomrule")
+        M.add("SuppK" + {"K<=3": "Low", "K=4": "Four", "K>=5": "High"}[name] + "Cases", v["n_cases"], ssrc, "{:d}")
+    _write(out, "supp_k.tex", lines + [r"\end{tabular}"])
+    hi = ks["K>=5"]["diff"]["shots_to_cert_vs_fixed"]
+    M.add("SuppKHighCertDiffFixed", SIGN(hi["mean_diff"]), ssrc)
+    M.add("SuppKHighCertDiffFixedCI", CI(hi["ci95"]), ssrc)
+    lo = ks["K<=3"]["diff"]["shots_to_cert_vs_fixed"]
+    M.add("SuppKLowCertDiffFixed", SIGN(lo["mean_diff"]), ssrc)
+    M.add("SuppKLowCertDiffFixedCI", CI(lo["ci95"]), ssrc)
+    # projected overlap (m7_overlap; brief 8.1)
+    ovp = res / "m7_overlap" / "summary.json"
+    if ovp.exists():
+        ov = json.loads(ovp.read_text(encoding="utf-8"))
+        osrc = "results/m7_overlap"
+        e = ov["tertile_edges"]
+        rng_lbl = {"low": f"low ({e[0]:.2f}--{e[1]:.2f})", "middle": f"middle ({e[1]:.2f}--{e[2]:.2f})", "high": f"high ({e[2]:.2f}--{e[3]:.2f})"}
+        lines = [r"\begin{tabular}{lrrrrrlrrr}", r"\toprule",
+                 r"Overlap (AP) & bodies & minimax & D-opt. & A-opt. & \multicolumn{2}{c}{minimax $-$ D-opt.} & gross & \multicolumn{2}{c}{coverage} \\",
+                 r"\cmidrule(lr){6-7}\cmidrule(lr){9-10}", r" & & & & & diff. & Holm $p$ & $>$5\,mm & unflagged & non-gross \\", r"\midrule"]
+        T, R = ov["t=2.0"], ov["registrations_by_tertile"]
+        for tl in ("low", "middle", "high"):
+            v, rr = T[tl], R[tl]
+            m, f = v["mean_shots_to_true"], v["paired_shots_to_true"]["dopt"]
+            lines.append(f"{rng_lbl[tl]} & {v['n_bodies']} & {m['minimax']:.2f} & {m['dopt']:.2f} & {m['aopt']:.2f} & {SIGN(f['mean_diff'])} & "
+                         f"{pval(f['holm_p'])} & {pct(rr['gross_rate'])} & {pct(rr['coverage_unflagged'])} & {pct(rr['coverage_unflagged_nongross'])} \\\\")
+            nm = tl.capitalize()
+            M.add(f"SuppOv{nm}Gross", pct(rr["gross_rate"]), osrc)
+            M.add(f"SuppOv{nm}CovNongross", pct(rr["coverage_unflagged_nongross"]), osrc)
+            M.add(f"SuppOv{nm}DiffDopt", SIGN(f["mean_diff"]), osrc)
+            M.add(f"SuppOv{nm}DiffDoptHolm", pval(f["holm_p"]), osrc)
+        _write(out, "supp_overlap.tex", lines + [r"\bottomrule", r"\end{tabular}"])
+        M.add("SuppOvSpearman", ov["spearman_overlap_volume"], osrc)
+        M.add("SuppOvBodies", ov["n_bodies"], osrc, "{:d}")
+        for vc, nm in (("lt35", "Small"), ("ge35", "Large")):
+            g = ov["gross_rate_by_volume_and_tertile"][vc]
+            M.add(f"SuppOv{nm}GrossLow", pct(g["low"]), osrc)
+            M.add(f"SuppOv{nm}GrossHigh", pct(g["high"]), osrc)
+    # coverage by volume class (unflagged bodies), per setting
+    lines = [r"\begin{tabular}{llrrrr}", r"\toprule",
+             r"Setting & Volume (cm$^3$) & registrations & gross ($>$5\,mm) & coverage & coverage, non-gross \\", r"\midrule"]
+    for i, key in enumerate(RUNS):
+        byv = s[RUNS[key]]["bodies"]["coverage_unflagged_by_volume"]
+        first_row = True
+        for vb, v in byv.items():
+            lo_, hi_ = vb.strip("[)").split(",")
+            lbl = f"$\\ge${float(lo_):.0f}" if "inf" in hi_ else f"{float(lo_):.0f}--{float(hi_):.0f}"
+            cng = pct(v["coverage_nongross"]) if v["coverage_nongross"] is not None else "--"
+            lines.append(f"{SHORT[key] if first_row else ''} & {lbl} & {v['n']} & {pct(v['gross_rate'])} & {pct(v['coverage'])} & {cng} \\\\")
+            first_row = False
+        lines.append(r"\midrule" if i < len(RUNS) - 1 else r"\bottomrule")
+    _write(out, "supp_coverage_volume.tex", lines + [r"\end{tabular}"])
+    # first S2 run (protocol deviation) against the re-run
+    rows = []
+    for run, lbl in (("m7_s2_v1", "first run (deviation)"), ("m7_s2", "re-run (as registered)")):
+        r = s[run]
+        T, b = r["t=2.0"], r["bodies"]
+        fs = sum(v["false_cert_shots"] for v in T["per_policy"].values())
+        cs = sum(v["cert_shots"] for v in T["per_policy"].values())
+        dc = T["paired_shots_to_cert"]["fixed"]
+        rows.append(f"{lbl} & {pct(b['gross_gt5mm_rate'])} & {pct(b['coverage_unflagged'])} & {pct(b['coverage_unflagged_nongross'])} & "
+                    f"{fs}/{cs} & {T['per_policy']['minimax']['mean_shots_to_cert']:.2f} & {SIGN(dc['mean_diff'])} ({pval(dc['holm_p'])}) \\\\")
+        tag = "One" if run == "m7_s2_v1" else "Two"
+        M.add(f"SuppSTwoRun{tag}FalsePct", pct(fs / cs), src)
+        M.add(f"SuppSTwoRun{tag}Cov", pct(b["coverage_unflagged"]), src)
+    lines = [r"\begin{tabular}{lrrrrrl}", r"\toprule",
+             r"S2 run & gross & coverage & coverage, & false/cert. & minimax & minimax $-$ fixed \\",
+             r" & $>$5\,mm & unflagged & non-gross & (all policies) & certified & (Holm $p$) \\", r"\midrule"] + rows + [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "supp_s2v1.tex", lines)
+    # calibration split (m7_calibration_analysis)
+    c = json.loads((res / "m7_calibration_analysis" / "summary.json").read_text(encoding="utf-8"))
+    csrc = "results/m7_calibration_analysis"
+    M.add("SuppCalibRegs", c["n_registrations"], csrc, "{:d}")
+    M.add("SuppCalibBodies", c["n_bodies"], csrc, "{:d}")
+    M.add("SuppCalibAcceptRate", pct(c["acceptance_rate"]), csrc)
+    M.add("SuppCalibCvCov", pct(c["cv_coverage_accepted_non_gross"]), csrc)
+    M.add("SuppCalibCvCovCI", "[" + ", ".join(pct(x) for x in c["cv_coverage_accepted_non_gross_ci"]) + "]", csrc)
+    M.add("SuppCalibMedianBound", c["cv_median_bound_accepted_mm"], csrc)
+    M.add("SuppCalibGrossRate", pct(c["gross_rate_all"]), csrc)
+    M.add("SuppCalibGrossFlagged", pct(c["gross_flagged"] / c["n_gross"]), csrc)
+    M.add("SuppCalibNonGrossFlag", pct(c["non_gross_flag_rate"]), csrc)
+    M.add("SuppCalibCert", c["n_certified_2.0mm"], csrc, "{:d}")
+    M.add("SuppCalibFalseCert", c["n_false_certified_2.0mm"], csrc, "{:d}")
+    for vb, nm in (("[0.0, 10.0)", "A"), ("[10.0, 30.0)", "B"), ("[30.0, 100.0)", "C"), ("[100.0, inf)", "D")):
+        M.add(f"SuppCalibGrossVol{nm}", pct(c["gross_rate_by_volume_cm3"][vb]), csrc)
+    # simulators (M4) and calibration factors (M5): registration accuracy and transfer to real images
+    m4 = json.loads((res / "m4_analysis" / "summary.json").read_text(encoding="utf-8"))
+    m5 = json.loads((res / "m5_analysis" / "summary.json").read_text(encoding="utf-8"))
+    df5 = json.loads((res / "m5_deepfluoro" / "summary.json").read_text(encoding="utf-8"))
+    cb = m4["converged_bodies_mtre_by_condition"]
+    for cond, nm in (("inverse_crime", "Inverse"), ("light_clean", "LightClean"), ("light_noisy", "LightNoisy"), ("deepdrr", "Deepdrr")):
+        M.add(f"SuppMFour{nm}Median", cb[cond]["median"], "results/m4_analysis", "{:.3f}" if cb[cond]["median"] >= 0.001 else "{:.4f}")
+    M.add("SuppMFourCases", m4["n_cases"], "results/m4_analysis", "{:d}")
+    M.add("SuppMFourDeepdrrSuccess", pct(m4["gate_s1"]["deepdrr"]["body_success_2.0mm"]), "results/m4_analysis")
+    M.add("SuppMFourSeconds", m4["seconds_per_registration"]["median"], "results/m4_analysis", "{:.0f}")
+    M.add("SuppAlphaDeepdrr", m5["chosen"]["alpha_all"], "results/m5_analysis", "{:.2f}")
+    M.add("SuppAlphaLight", m5["light_noisy"]["map_spectral"]["alpha_all"], "results/m5_analysis", "{:.2f}")
+    M.add("SuppAlphaReal", df5["alpha_real_data"]["map_spectral"], "results/m5_deepfluoro", "{:.2f}")
+    M.add("SuppRealCovSynthAlpha", pct(df5["coverage_with_synthetic_alpha"]["deepdrr"]["map_spectral"]["body_coverage"]), "results/m5_deepfluoro")
+    # real-image start sets (M7 registration as run vs M5's start set)
+    for run, nm in (("m7_deepfluoro_protocolB", "RunSet"), ("m7_deepfluoro_protocolB_search", "GridSet")):
+        d = json.loads((res / run / "summary.json").read_text(encoding="utf-8"))
+        M.add(f"SuppReal{nm}Median", d["true_mtre"]["median"], f"results/{run}")
+        M.add(f"SuppReal{nm}Max", d["true_mtre"]["max"], f"results/{run}", "{:.1f}")
+        M.add(f"SuppReal{nm}Alpha", d["alpha_real_data"]["map_spectral"], f"results/{run}")
+    # study configuration (results/m7_s1/config.yaml)
+    import yaml  # local: only the supplement needs it
+
+    cfg = yaml.safe_load((res / "m7_s1" / "config.yaml").read_text(encoding="utf-8"))
+    rc, lt = cfg["reg_config"], cfg["light"]
+    rows = [("Pose prior (per axis)", f"{cfg['sigma_rot_deg']:g}$^\\circ$, {cfg['sigma_trans_mm']:g}\\,mm"),
+            ("Working resolutions", ", ".join(f"{x}\\,px" for x in rc["scales"])),
+            ("Adam step sizes (rotation, translation)", f"{rc['lr_rot']:g}\\,rad, {rc['lr_trans']:g}\\,mm (scaled by pixel size per resolution)"),
+            ("Iterations per stage (max.), plateau patience", f"{rc['max_iter']}, {rc['patience']}"),
+            ("Trust region per stage (coarsest)", f"{rc['trust_rot_deg']:g}$^\\circ$, {rc['trust_trans_mm']:g}\\,mm (halved per finer resolution)"),
+            ("Starts", f"{rc['n_starts']} (previous estimate, prior mean); selection by the polished MAP objective"),
+            ("Per-fragment translation search", f"$\\pm${rc['search_half_mm']:g}\\,mm, {rc['search_step_mm']:g}\\,mm grid at {rc['hop_scale']}\\,px; "
+                                                f"{rc['hop_top']} alternatives $\\ge${rc['hop_min_sep_mm']:g}\\,mm apart"),
+            ("Tempering factor $\\gamma$", f"{rc['temper']:g}"),
+            ("Quasi-Newton polish (float64)", f"tolerance {rc['polish_tol_mm']:g}\\,mm, at most {rc['polish_max_iter']} iterations"),
+            ("Calibration factor $\\alpha$", f"{cfg['alpha']:.3f}"),
+            ("Ambiguity threshold", f"{cfg['ambiguity_nats']:.3f} nats ($\\ln 20$)"),
+            ("Plausibility threshold", f"{cfg['maha_threshold']:g} prior standard deviations"),
+            ("Monte-Carlo samples per bound", f"{cfg['n_mc']}"),
+            ("Surface targets per fragment", f"{cfg['n_targets']}"),
+            ("Simulator: photons per pixel, scatter", f"{lt['n0']:.0f}; {lt['spr']:g} $\\times$ Gaussian blur ($\\sigma={lt['scatter_sigma_mm']:g}$\\,mm) of the primary"),
+            ("Simulator: detector blur, electronic noise", f"{lt['detector_blur_px']:g}\\,px, $\\sigma={lt['electronic_sigma']:g}$ counts"),
+            ("Simulator: gain, offset, gamma", f"U{lt['gain']}, U{lt['offset']}, U{lt['gamma']}".replace("[", "[").replace("-", "$-$")),
+            ("Realistic noise amplitude $A$", f"{cfg['noise_amplitude']:g} (S3: 0.5)"),
+            ("Budget (shots)", f"{cfg['budget']} (S4: 5)")]
+    lines = [r"\begin{tabular}{lp{0.55\textwidth}}", r"\toprule", r"Setting & Value \\", r"\midrule"] + [f"{a} & {b} \\\\" for a, b in rows] + [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "supp_config.tex", lines)
 
 
 def main() -> None:
@@ -323,6 +719,8 @@ def main() -> None:
     deepfluoro_table(res, out, M)
     oracle_tables(res, out, M)
     other_macros(res, M)
+    robust_tables(res, out, M)
+    supplement_tables(res, out, M)
     M.write(out)
     print(f"{len(M.m)} macros, tables in {out}")
 

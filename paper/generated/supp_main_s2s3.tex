@@ -1,0 +1,19 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{True} & \multicolumn{2}{c}{Local rule} & \multicolumn{3}{c}{Stable rule} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Setting & Policy & shots & shots & false stops & shots & false stops & correct \\
+\midrule
+S2 & Minimax (ours) & 4.60 & 5.07 & 1/6 & 5.47 & 0/5 & 5.47 \\
+ & A-optimal & 4.93 & 5.07 & 3/7 & 5.40 & 1/5 & 5.47 \\
+ & Fixed protocol & 4.47 & 5.67 & 0/3 & 5.80 & 0/2 & 5.80 \\
+ & Max angle & 5.60 & 5.67 & 1/2 & 6.00 & 0/0 & 6.00 \\
+ & Random & 4.76 & 5.49 & 1/11 & 5.58 & 1/10 & 5.62 \\
+\midrule
+S3 & Minimax (ours) & 3.13 & 3.60 & 1/11 & 4.13 & 1/11 & 4.27 \\
+ & A-optimal & 3.07 & 3.67 & 2/12 & 4.20 & 1/11 & 4.33 \\
+ & Fixed protocol & 2.87 & 4.33 & 0/10 & 4.60 & 0/10 & 4.60 \\
+ & Max angle & 4.33 & 4.80 & 1/8 & 5.07 & 0/7 & 5.07 \\
+ & Random & 3.24 & 4.56 & 3/27 & 4.96 & 0/23 & 4.96 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,5 @@
+out: results/protocol_record
+roots:
+- results
+- cache
+max_mb: 200.0

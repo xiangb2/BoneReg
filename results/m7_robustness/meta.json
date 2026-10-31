@@ -1,0 +1,20 @@
+{
+  "commit": "bb48cf1d9208eaa6fdbcc39490021f58d0ffcb53",
+  "dirty": true,
+  "dirty_files": [
+    "experiments/tables.py",
+    "paper/generated/macros.json",
+    "paper/generated/macros.tex",
+    "paper/refs.bib",
+    "paper/refs_notes.md",
+    "paper/sections/related.tex"
+  ],
+  "code_dirty": true,
+  "timestamp": "2026-10-31T17:17:39",
+  "seed": 0,
+  "host": "A",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "finished": "2026-10-31T17:17:47"
+}
