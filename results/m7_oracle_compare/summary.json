@@ -1,0 +1,838 @@
+{
+  "oracle": "results/m7_oracle",
+  "deployable": "results/m7_s1",
+  "cases": [
+    "pengwin009",
+    "pengwin017",
+    "pengwin019",
+    "pengwin021",
+    "pengwin022",
+    "pengwin028",
+    "pengwin031",
+    "pengwin034",
+    "pengwin035",
+    "pengwin036",
+    "pengwin045",
+    "pengwin047",
+    "pengwin051",
+    "pengwin052",
+    "pengwin055",
+    "pengwin058",
+    "pengwin060",
+    "pengwin062",
+    "pengwin070",
+    "pengwin072",
+    "pengwin074",
+    "pengwin075",
+    "pengwin076",
+    "pengwin079",
+    "pengwin083",
+    "pengwin090",
+    "pengwin092",
+    "pengwin093",
+    "pengwin094",
+    "pengwin097"
+  ],
+  "n_cases": 30,
+  "policies": [
+    "aopt",
+    "dopt",
+    "eig_diag",
+    "eig_full",
+    "eopt",
+    "fixed",
+    "gradient",
+    "max_angle",
+    "minimax",
+    "random"
+  ],
+  "seeds": {
+    "aopt": [
+      0
+    ],
+    "dopt": [
+      0
+    ],
+    "eig_diag": [
+      0
+    ],
+    "eig_full": [
+      0
+    ],
+    "eopt": [
+      0
+    ],
+    "fixed": [
+      0
+    ],
+    "gradient": [
+      0
+    ],
+    "max_angle": [
+      0
+    ],
+    "minimax": [
+      0
+    ],
+    "random": [
+      0,
+      1,
+      2
+    ]
+  },
+  "gross": {
+    "oracle": {
+      "n_body_registrations": 6038,
+      "gross_gt5mm_rate": 0.19708512752567076,
+      "by_shot": {
+        "1": 0.39805825242718446,
+        "2": 0.2775290957923008,
+        "3": 0.22377049180327868,
+        "4": 0.18329278183292783,
+        "5": 0.15815085158150852,
+        "6": 0.12809187279151943
+      }
+    },
+    "deployable": {
+      "n_body_registrations": 6012,
+      "gross_gt5mm_rate": 0.17581503659347972,
+      "by_shot": {
+        "1": 0.3883495145631068,
+        "2": 0.26036036036036037,
+        "3": 0.20066061106523533,
+        "4": 0.16842961757526445,
+        "5": 0.13425549227013833,
+        "6": 0.1
+      }
+    }
+  },
+  "t=2.0": {
+    "per_policy": {
+      "aopt": {
+        "oracle_mean": 4.5,
+        "deployable_mean": 4.666666666666667,
+        "oracle_reached": 0.7,
+        "deployable_reached": 0.6,
+        "failure_cost_mean": 0.16666666666666666,
+        "failure_cost_ci95": [
+          -0.23333333333333334,
+          0.6333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.9311091745907447
+      },
+      "dopt": {
+        "oracle_mean": 4.266666666666667,
+        "deployable_mean": 3.933333333333333,
+        "oracle_reached": 0.6666666666666666,
+        "deployable_reached": 0.8,
+        "failure_cost_mean": -0.3333333333333333,
+        "failure_cost_ci95": [
+          -0.6333333333333333,
+          -0.06666666666666667
+        ],
+        "failure_cost_wilcoxon_p": 0.031137481278113437
+      },
+      "eig_diag": {
+        "oracle_mean": 4.333333333333333,
+        "deployable_mean": 3.8333333333333335,
+        "oracle_reached": 0.7333333333333333,
+        "deployable_reached": 0.8666666666666667,
+        "failure_cost_mean": -0.5,
+        "failure_cost_ci95": [
+          -0.9666666666666667,
+          -0.06666666666666667
+        ],
+        "failure_cost_wilcoxon_p": 0.019034108361068593
+      },
+      "eig_full": {
+        "oracle_mean": 4.333333333333333,
+        "deployable_mean": 4.133333333333334,
+        "oracle_reached": 0.7666666666666667,
+        "deployable_reached": 0.7666666666666667,
+        "failure_cost_mean": -0.2,
+        "failure_cost_ci95": [
+          -0.5333333333333333,
+          0.13333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.3358451668014819
+      },
+      "eopt": {
+        "oracle_mean": 4.133333333333334,
+        "deployable_mean": 3.8333333333333335,
+        "oracle_reached": 0.7,
+        "deployable_reached": 0.7666666666666667,
+        "failure_cost_mean": -0.3,
+        "failure_cost_ci95": [
+          -0.6333333333333333,
+          0.0
+        ],
+        "failure_cost_wilcoxon_p": 0.1077858731026704
+      },
+      "fixed": {
+        "oracle_mean": 4.2,
+        "deployable_mean": 4.166666666666667,
+        "oracle_reached": 0.6333333333333333,
+        "deployable_reached": 0.6333333333333333,
+        "failure_cost_mean": -0.03333333333333333,
+        "failure_cost_ci95": [
+          -0.36666666666666664,
+          0.3333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.3214508275047935
+      },
+      "gradient": {
+        "oracle_mean": 4.033333333333333,
+        "deployable_mean": 3.3333333333333335,
+        "oracle_reached": 0.8,
+        "deployable_reached": 0.9,
+        "failure_cost_mean": -0.7,
+        "failure_cost_ci95": [
+          -1.1,
+          -0.3333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.0016633929891916668
+      },
+      "max_angle": {
+        "oracle_mean": 5.733333333333333,
+        "deployable_mean": 5.8,
+        "oracle_reached": 0.36666666666666664,
+        "deployable_reached": 0.4,
+        "failure_cost_mean": 0.06666666666666667,
+        "failure_cost_ci95": [
+          -0.3333333333333333,
+          0.5
+        ],
+        "failure_cost_wilcoxon_p": 0.5948162094323513
+      },
+      "minimax": {
+        "oracle_mean": 4.566666666666666,
+        "deployable_mean": 4.2,
+        "oracle_reached": 0.6666666666666666,
+        "deployable_reached": 0.7333333333333333,
+        "failure_cost_mean": -0.36666666666666664,
+        "failure_cost_ci95": [
+          -0.7666666666666667,
+          -0.03333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.0726181400643622
+      },
+      "random": {
+        "oracle_mean": 4.466666666666666,
+        "deployable_mean": 4.277777777777778,
+        "oracle_reached": 0.7333333333333333,
+        "deployable_reached": 0.8333333333333334,
+        "failure_cost_mean": -0.18888888888888877,
+        "failure_cost_ci95": [
+          -0.3333333333333332,
+          -0.055555555555555476
+        ],
+        "failure_cost_wilcoxon_p": 0.011402254921006388
+      }
+    },
+    "interaction": {
+      "aopt": {
+        "advantage_deployable": -0.4666666666666667,
+        "advantage_oracle": 0.06666666666666667,
+        "advantage_oracle_ci95": [
+          -0.43333333333333335,
+          0.6
+        ],
+        "difference": -0.5333333333333333,
+        "difference_ci95": [
+          -1.2,
+          0.0
+        ]
+      },
+      "dopt": {
+        "advantage_deployable": 0.26666666666666666,
+        "advantage_oracle": 0.3,
+        "advantage_oracle_ci95": [
+          -0.16666666666666666,
+          0.8
+        ],
+        "difference": -0.03333333333333333,
+        "difference_ci95": [
+          -0.5333333333333333,
+          0.43333333333333335
+        ]
+      },
+      "eig_diag": {
+        "advantage_deployable": 0.36666666666666664,
+        "advantage_oracle": 0.23333333333333334,
+        "advantage_oracle_ci95": [
+          -0.3,
+          0.7666666666666667
+        ],
+        "difference": 0.13333333333333333,
+        "difference_ci95": [
+          -0.5,
+          0.7333333333333333
+        ]
+      },
+      "eig_full": {
+        "advantage_deployable": 0.06666666666666667,
+        "advantage_oracle": 0.23333333333333334,
+        "advantage_oracle_ci95": [
+          -0.36666666666666664,
+          0.7666666666666667
+        ],
+        "difference": -0.16666666666666666,
+        "difference_ci95": [
+          -0.7333333333333333,
+          0.4
+        ]
+      },
+      "eopt": {
+        "advantage_deployable": 0.36666666666666664,
+        "advantage_oracle": 0.43333333333333335,
+        "advantage_oracle_ci95": [
+          -0.13333333333333333,
+          1.0333333333333334
+        ],
+        "difference": -0.06666666666666667,
+        "difference_ci95": [
+          -0.6,
+          0.4
+        ]
+      },
+      "fixed": {
+        "advantage_deployable": 0.03333333333333333,
+        "advantage_oracle": 0.36666666666666664,
+        "advantage_oracle_ci95": [
+          -0.2,
+          1.0
+        ],
+        "difference": -0.3333333333333333,
+        "difference_ci95": [
+          -0.8666666666666667,
+          0.16666666666666666
+        ]
+      },
+      "gradient": {
+        "advantage_deployable": 0.8666666666666667,
+        "advantage_oracle": 0.5333333333333333,
+        "advantage_oracle_ci95": [
+          0.0,
+          1.1
+        ],
+        "difference": 0.3333333333333333,
+        "difference_ci95": [
+          -0.13333333333333333,
+          0.8333333333333334
+        ]
+      },
+      "max_angle": {
+        "advantage_deployable": -1.6,
+        "advantage_oracle": -1.1666666666666667,
+        "advantage_oracle_ci95": [
+          -1.7666666666666666,
+          -0.6
+        ],
+        "difference": -0.43333333333333335,
+        "difference_ci95": [
+          -1.0,
+          0.06666666666666667
+        ]
+      },
+      "random": {
+        "advantage_deployable": -0.0777777777777778,
+        "advantage_oracle": 0.10000000000000007,
+        "advantage_oracle_ci95": [
+          -0.35555555555555557,
+          0.5555555555555557
+        ],
+        "difference": -0.17777777777777784,
+        "difference_ci95": [
+          -0.5333333333333334,
+          0.13333333333333325
+        ]
+      }
+    }
+  },
+  "t=1.0": {
+    "per_policy": {
+      "aopt": {
+        "oracle_mean": 5.466666666666667,
+        "deployable_mean": 5.366666666666666,
+        "oracle_reached": 0.4666666666666667,
+        "deployable_reached": 0.4666666666666667,
+        "failure_cost_mean": -0.1,
+        "failure_cost_ci95": [
+          -0.4666666666666667,
+          0.3
+        ],
+        "failure_cost_wilcoxon_p": 0.31921204599226516
+      },
+      "dopt": {
+        "oracle_mean": 4.933333333333334,
+        "deployable_mean": 4.7,
+        "oracle_reached": 0.5666666666666667,
+        "deployable_reached": 0.6333333333333333,
+        "failure_cost_mean": -0.23333333333333334,
+        "failure_cost_ci95": [
+          -0.4666666666666667,
+          -0.06666666666666667
+        ],
+        "failure_cost_wilcoxon_p": 0.02548755117208554
+      },
+      "eig_diag": {
+        "oracle_mean": 5.333333333333333,
+        "deployable_mean": 5.233333333333333,
+        "oracle_reached": 0.5333333333333333,
+        "deployable_reached": 0.6,
+        "failure_cost_mean": -0.1,
+        "failure_cost_ci95": [
+          -0.5,
+          0.26666666666666666
+        ],
+        "failure_cost_wilcoxon_p": 0.5208561488681943
+      },
+      "eig_full": {
+        "oracle_mean": 5.2,
+        "deployable_mean": 5.166666666666667,
+        "oracle_reached": 0.5333333333333333,
+        "deployable_reached": 0.5,
+        "failure_cost_mean": -0.03333333333333333,
+        "failure_cost_ci95": [
+          -0.3,
+          0.26666666666666666
+        ],
+        "failure_cost_wilcoxon_p": 0.6666519881745638
+      },
+      "eopt": {
+        "oracle_mean": 5.566666666666666,
+        "deployable_mean": 5.166666666666667,
+        "oracle_reached": 0.36666666666666664,
+        "deployable_reached": 0.5,
+        "failure_cost_mean": -0.4,
+        "failure_cost_ci95": [
+          -0.9,
+          0.03333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.13620010774776067
+      },
+      "fixed": {
+        "oracle_mean": 5.266666666666667,
+        "deployable_mean": 5.233333333333333,
+        "oracle_reached": 0.4666666666666667,
+        "deployable_reached": 0.4666666666666667,
+        "failure_cost_mean": -0.03333333333333333,
+        "failure_cost_ci95": [
+          -0.26666666666666666,
+          0.23333333333333334
+        ],
+        "failure_cost_wilcoxon_p": 0.591009789026411
+      },
+      "gradient": {
+        "oracle_mean": 5.266666666666667,
+        "deployable_mean": 5.066666666666666,
+        "oracle_reached": 0.5333333333333333,
+        "deployable_reached": 0.6,
+        "failure_cost_mean": -0.2,
+        "failure_cost_ci95": [
+          -0.4666666666666667,
+          0.0
+        ],
+        "failure_cost_wilcoxon_p": 0.08338673648566837
+      },
+      "max_angle": {
+        "oracle_mean": 6.366666666666666,
+        "deployable_mean": 6.266666666666667,
+        "oracle_reached": 0.2,
+        "deployable_reached": 0.23333333333333334,
+        "failure_cost_mean": -0.1,
+        "failure_cost_ci95": [
+          -0.26666666666666666,
+          0.0
+        ],
+        "failure_cost_wilcoxon_p": 0.15735882751618868
+      },
+      "minimax": {
+        "oracle_mean": 5.6,
+        "deployable_mean": 5.3,
+        "oracle_reached": 0.5333333333333333,
+        "deployable_reached": 0.5666666666666667,
+        "failure_cost_mean": -0.3,
+        "failure_cost_ci95": [
+          -0.6666666666666666,
+          0.0
+        ],
+        "failure_cost_wilcoxon_p": 0.13620010774776067
+      },
+      "random": {
+        "oracle_mean": 5.611111111111111,
+        "deployable_mean": 5.533333333333333,
+        "oracle_reached": 0.4666666666666667,
+        "deployable_reached": 0.4666666666666667,
+        "failure_cost_mean": -0.07777777777777775,
+        "failure_cost_ci95": [
+          -0.19999999999999998,
+          0.022222222222222247
+        ],
+        "failure_cost_wilcoxon_p": 0.1095109374886408
+      }
+    },
+    "interaction": {
+      "aopt": {
+        "advantage_deployable": -0.06666666666666667,
+        "advantage_oracle": 0.13333333333333333,
+        "advantage_oracle_ci95": [
+          -0.26666666666666666,
+          0.5
+        ],
+        "difference": -0.2,
+        "difference_ci95": [
+          -0.7,
+          0.26666666666666666
+        ]
+      },
+      "dopt": {
+        "advantage_deployable": 0.6,
+        "advantage_oracle": 0.6666666666666666,
+        "advantage_oracle_ci95": [
+          0.13333333333333333,
+          1.2333333333333334
+        ],
+        "difference": -0.06666666666666667,
+        "difference_ci95": [
+          -0.5,
+          0.3
+        ]
+      },
+      "eig_diag": {
+        "advantage_deployable": 0.06666666666666667,
+        "advantage_oracle": 0.26666666666666666,
+        "advantage_oracle_ci95": [
+          -0.23333333333333334,
+          0.7666666666666667
+        ],
+        "difference": -0.2,
+        "difference_ci95": [
+          -0.7333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "eig_full": {
+        "advantage_deployable": 0.13333333333333333,
+        "advantage_oracle": 0.4,
+        "advantage_oracle_ci95": [
+          -0.03333333333333333,
+          0.9
+        ],
+        "difference": -0.26666666666666666,
+        "difference_ci95": [
+          -0.8,
+          0.2
+        ]
+      },
+      "eopt": {
+        "advantage_deployable": 0.13333333333333333,
+        "advantage_oracle": 0.03333333333333333,
+        "advantage_oracle_ci95": [
+          -0.5,
+          0.6333333333333333
+        ],
+        "difference": 0.1,
+        "difference_ci95": [
+          -0.5008333333333326,
+          0.7333333333333333
+        ]
+      },
+      "fixed": {
+        "advantage_deployable": 0.06666666666666667,
+        "advantage_oracle": 0.3333333333333333,
+        "advantage_oracle_ci95": [
+          -0.2,
+          0.9333333333333333
+        ],
+        "difference": -0.26666666666666666,
+        "difference_ci95": [
+          -0.7333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "gradient": {
+        "advantage_deployable": 0.23333333333333334,
+        "advantage_oracle": 0.3333333333333333,
+        "advantage_oracle_ci95": [
+          -0.13333333333333333,
+          0.8
+        ],
+        "difference": -0.1,
+        "difference_ci95": [
+          -0.5333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "max_angle": {
+        "advantage_deployable": -0.9666666666666667,
+        "advantage_oracle": -0.7666666666666667,
+        "advantage_oracle_ci95": [
+          -1.1666666666666667,
+          -0.4
+        ],
+        "difference": -0.2,
+        "difference_ci95": [
+          -0.6,
+          0.13333333333333333
+        ]
+      },
+      "random": {
+        "advantage_deployable": -0.23333333333333328,
+        "advantage_oracle": -0.011111111111111087,
+        "advantage_oracle_ci95": [
+          -0.4888888888888888,
+          0.4444444444444444
+        ],
+        "difference": -0.22222222222222227,
+        "difference_ci95": [
+          -0.5555555555555556,
+          0.07777777777777775
+        ]
+      }
+    }
+  },
+  "t=3.0": {
+    "per_policy": {
+      "aopt": {
+        "oracle_mean": 4.0,
+        "deployable_mean": 4.2,
+        "oracle_reached": 0.7333333333333333,
+        "deployable_reached": 0.6666666666666666,
+        "failure_cost_mean": 0.2,
+        "failure_cost_ci95": [
+          -0.2,
+          0.6
+        ],
+        "failure_cost_wilcoxon_p": 0.6304840240477387
+      },
+      "dopt": {
+        "oracle_mean": 3.933333333333333,
+        "deployable_mean": 3.6333333333333333,
+        "oracle_reached": 0.7,
+        "deployable_reached": 0.8,
+        "failure_cost_mean": -0.3,
+        "failure_cost_ci95": [
+          -0.6,
+          -0.03333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.05390818639770382
+      },
+      "eig_diag": {
+        "oracle_mean": 3.7666666666666666,
+        "deployable_mean": 3.6666666666666665,
+        "oracle_reached": 0.8,
+        "deployable_reached": 0.9,
+        "failure_cost_mean": -0.1,
+        "failure_cost_ci95": [
+          -0.7,
+          0.5
+        ],
+        "failure_cost_wilcoxon_p": 0.589383941222127
+      },
+      "eig_full": {
+        "oracle_mean": 3.9,
+        "deployable_mean": 3.933333333333333,
+        "oracle_reached": 0.8,
+        "deployable_reached": 0.7666666666666667,
+        "failure_cost_mean": 0.03333333333333333,
+        "failure_cost_ci95": [
+          -0.4,
+          0.5
+        ],
+        "failure_cost_wilcoxon_p": 0.8908168589035722
+      },
+      "eopt": {
+        "oracle_mean": 3.7666666666666666,
+        "deployable_mean": 3.433333333333333,
+        "oracle_reached": 0.7333333333333333,
+        "deployable_reached": 0.8666666666666667,
+        "failure_cost_mean": -0.3333333333333333,
+        "failure_cost_ci95": [
+          -0.7,
+          0.0
+        ],
+        "failure_cost_wilcoxon_p": 0.16763054188680682
+      },
+      "fixed": {
+        "oracle_mean": 3.966666666666667,
+        "deployable_mean": 3.7666666666666666,
+        "oracle_reached": 0.6666666666666666,
+        "deployable_reached": 0.7,
+        "failure_cost_mean": -0.2,
+        "failure_cost_ci95": [
+          -0.5,
+          0.13333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.07160857132482326
+      },
+      "gradient": {
+        "oracle_mean": 3.533333333333333,
+        "deployable_mean": 2.933333333333333,
+        "oracle_reached": 0.8666666666666667,
+        "deployable_reached": 0.9,
+        "failure_cost_mean": -0.6,
+        "failure_cost_ci95": [
+          -1.0333333333333334,
+          -0.2
+        ],
+        "failure_cost_wilcoxon_p": 0.016359078827684895
+      },
+      "max_angle": {
+        "oracle_mean": 5.6,
+        "deployable_mean": 5.5,
+        "oracle_reached": 0.4,
+        "deployable_reached": 0.4666666666666667,
+        "failure_cost_mean": -0.1,
+        "failure_cost_ci95": [
+          -0.6333333333333333,
+          0.43333333333333335
+        ],
+        "failure_cost_wilcoxon_p": 0.3854982706695721
+      },
+      "minimax": {
+        "oracle_mean": 4.1,
+        "deployable_mean": 3.7333333333333334,
+        "oracle_reached": 0.7,
+        "deployable_reached": 0.7666666666666667,
+        "failure_cost_mean": -0.36666666666666664,
+        "failure_cost_ci95": [
+          -0.8666666666666667,
+          0.03333333333333333
+        ],
+        "failure_cost_wilcoxon_p": 0.2663492630968006
+      },
+      "random": {
+        "oracle_mean": 4.022222222222222,
+        "deployable_mean": 3.8444444444444437,
+        "oracle_reached": 0.7666666666666667,
+        "deployable_reached": 0.8333333333333334,
+        "failure_cost_mean": -0.1777777777777777,
+        "failure_cost_ci95": [
+          -0.3333333333333333,
+          -0.0333333333333332
+        ],
+        "failure_cost_wilcoxon_p": 0.03046970771214467
+      }
+    },
+    "interaction": {
+      "aopt": {
+        "advantage_deployable": -0.4666666666666667,
+        "advantage_oracle": 0.1,
+        "advantage_oracle_ci95": [
+          -0.5,
+          0.7
+        ],
+        "difference": -0.5666666666666667,
+        "difference_ci95": [
+          -1.3666666666666667,
+          0.03333333333333333
+        ]
+      },
+      "dopt": {
+        "advantage_deployable": 0.1,
+        "advantage_oracle": 0.16666666666666666,
+        "advantage_oracle_ci95": [
+          -0.3333333333333333,
+          0.7333333333333333
+        ],
+        "difference": -0.06666666666666667,
+        "difference_ci95": [
+          -0.6,
+          0.4
+        ]
+      },
+      "eig_diag": {
+        "advantage_deployable": 0.06666666666666667,
+        "advantage_oracle": 0.3333333333333333,
+        "advantage_oracle_ci95": [
+          -0.23333333333333334,
+          1.0
+        ],
+        "difference": -0.26666666666666666,
+        "difference_ci95": [
+          -1.0666666666666667,
+          0.4666666666666667
+        ]
+      },
+      "eig_full": {
+        "advantage_deployable": -0.2,
+        "advantage_oracle": 0.2,
+        "advantage_oracle_ci95": [
+          -0.36666666666666664,
+          0.8
+        ],
+        "difference": -0.4,
+        "difference_ci95": [
+          -1.1333333333333333,
+          0.26749999999998786
+        ]
+      },
+      "eopt": {
+        "advantage_deployable": 0.3,
+        "advantage_oracle": 0.3333333333333333,
+        "advantage_oracle_ci95": [
+          -0.16666666666666666,
+          0.9
+        ],
+        "difference": -0.03333333333333333,
+        "difference_ci95": [
+          -0.6,
+          0.4666666666666667
+        ]
+      },
+      "fixed": {
+        "advantage_deployable": -0.03333333333333333,
+        "advantage_oracle": 0.13333333333333333,
+        "advantage_oracle_ci95": [
+          -0.4,
+          0.6666666666666666
+        ],
+        "difference": -0.16666666666666666,
+        "difference_ci95": [
+          -0.7666666666666667,
+          0.36666666666666664
+        ]
+      },
+      "gradient": {
+        "advantage_deployable": 0.8,
+        "advantage_oracle": 0.5666666666666667,
+        "advantage_oracle_ci95": [
+          0.0,
+          1.1666666666666667
+        ],
+        "difference": 0.23333333333333334,
+        "difference_ci95": [
+          -0.36666666666666664,
+          0.8333333333333334
+        ]
+      },
+      "max_angle": {
+        "advantage_deployable": -1.7666666666666666,
+        "advantage_oracle": -1.5,
+        "advantage_oracle_ci95": [
+          -2.2333333333333334,
+          -0.8333333333333334
+        ],
+        "difference": -0.26666666666666666,
+        "difference_ci95": [
+          -0.9674999999999992,
+          0.4
+        ]
+      },
+      "random": {
+        "advantage_deployable": -0.11111111111111112,
+        "advantage_oracle": 0.07777777777777788,
+        "advantage_oracle_ci95": [
+          -0.36666666666666653,
+          0.5222222222222224
+        ],
+        "difference": -0.18888888888888897,
+        "difference_ci95": [
+          -0.6777777777777779,
+          0.2111111111111111
+        ]
+      }
+    }
+  }
+}

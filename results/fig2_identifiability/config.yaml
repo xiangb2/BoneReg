@@ -1,0 +1,5 @@
+study: results/m7_s1
+case: 31
+out: results/fig2_identifiability
+n_mc: 2000
+gpu_mem_fraction: 0.85

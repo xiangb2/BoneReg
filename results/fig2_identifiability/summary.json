@@ -1,0 +1,51 @@
+{
+  "case": "pengwin031",
+  "K": 5,
+  "fragments": [
+    "left_hip:12",
+    "right_hip:21",
+    "right_hip:22",
+    "right_hip:23",
+    "right_hip:24"
+  ],
+  "volumes_cm3": [
+    15.43,
+    220.75,
+    9.3,
+    44.61,
+    15.18
+  ],
+  "choices": {
+    "minimax": [
+      -45.0,
+      10.0
+    ],
+    "fixed": [
+      0.0,
+      25.0
+    ],
+    "max_angle": [
+      -45.0,
+      -45.0
+    ],
+    "dopt": [
+      -45.0,
+      35.0
+    ],
+    "aopt": [
+      -45.0,
+      35.0
+    ]
+  },
+  "case_bound_after_ap": 23.653512291443555,
+  "true_max_after_ap": 8.492435806746313,
+  "case_bound_after": {
+    "minimax": 2.400049551076663,
+    "fixed": 4.813197712945672,
+    "max_angle": 3.2558876055627546,
+    "dopt": 2.63884785298218,
+    "aopt": 2.63884785298218
+  },
+  "fraction_of_candidates_certifying_2mm": 0.0,
+  "rank_of_fixed_inlet": 300
+}

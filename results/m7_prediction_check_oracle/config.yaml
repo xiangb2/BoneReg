@@ -1,0 +1,4 @@
+runs:
+- results/m7_oracle
+out: results/m7_prediction_check_oracle
+edge_deg: 45.0

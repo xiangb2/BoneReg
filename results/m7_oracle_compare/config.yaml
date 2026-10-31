@@ -1,0 +1,10 @@
+oracle: results/m7_oracle
+deployable: results/m7_s1
+out: results/m7_oracle_compare
+thresholds:
+- 2.0
+- 1.0
+- 3.0
+reference: minimax
+n_boot: 10000
+seed: 0
