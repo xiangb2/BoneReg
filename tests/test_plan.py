@@ -194,15 +194,15 @@ def test_oracle_start_registers_every_shot_from_the_truth_alone(monkeypatch):
     real = loop.register
 
     def spy(r_, intr_, rt_, pyr_, T0, loss_, cfg_, targets_, **kw):
-        calls.append((T0.clone(), cfg_.n_starts, cfg_.body_hop, kw.get("extra_inits")))
+        calls.append((T0.clone(), cfg_.n_starts, cfg_.body_hop, kw.get("extra_inits"), cfg_.scales))
         return real(r_, intr_, rt_, pyr_, T0, loss_, cfg_, targets_, **kw)
 
     monkeypatch.setattr(loop, "register", spy)
     cfg = LoopConfig(budget=2, alpha=1.0, n_mc=500, candidates=grid_angles(45, 15), restart_from_prior=True, oracle_start=True)
     rows = run_trajectory(ctx, cfg, "fixed", np.random.default_rng(0), cache=PathCache())
     assert len(calls) == 2  # one registration per shot, each from the truth alone
-    for T0, n, hop, inits in calls:
-        assert torch.allclose(T0, T_gt) and n == 1 and not hop and inits is None
+    for T0, n, hop, inits, sc in calls:
+        assert torch.allclose(T0, T_gt) and n == 1 and not hop and inits is None and sc == (16, 32)
     assert ctx.reg_cfg.n_starts == 2 and ctx.reg_cfg.body_hop  # the context's configuration is untouched
     # one view leaves depth to the prior (MAP pulls it toward the prior mean); two views pin both bodies
     assert max(rows[1]["true_mtre"]) < 0.5, rows[1]["true_mtre"]
@@ -211,6 +211,20 @@ def test_oracle_start_registers_every_shot_from_the_truth_alone(monkeypatch):
 
     with pytest.raises(ValueError):
         run_trajectory(ctx, LoopConfig(budget=1, candidates=grid_angles(45, 15), tracked=False, oracle_start=True), "fixed",
+                       np.random.default_rng(0), cache=PathCache())
+    # oracle basin: the finest stage alone (its own step sizes and trust radii), from the truth
+    calls.clear()
+    cfg = LoopConfig(budget=2, alpha=1.0, n_mc=500, candidates=grid_angles(45, 15), restart_from_prior=True, oracle_basin=True)
+    rows = run_trajectory(ctx, cfg, "fixed", np.random.default_rng(0), cache=PathCache())
+    assert len(calls) == 2
+    for T0, n, hop, inits, sc in calls:
+        assert torch.allclose(T0, T_gt) and n == 1 and not hop and inits is None and sc == (32,)
+    lc = loop.local_fine_config(reg_cfg)
+    assert lc.scales == (32,) and lc.search_cycles == 0 and lc.n_starts == 1 and not lc.body_hop
+    assert math.isclose(lc.lr_trans, reg_cfg.lr_trans * 16 / 32) and math.isclose(lc.trust_trans_mm, reg_cfg.trust_trans_mm * 16 / 32)
+    assert max(rows[1]["true_mtre"]) < 0.5, rows[1]["true_mtre"]
+    with pytest.raises(ValueError):
+        run_trajectory(ctx, LoopConfig(budget=1, candidates=grid_angles(45, 15), tracked=False, oracle_basin=True), "fixed",
                        np.random.default_rng(0), cache=PathCache())
 
 

@@ -38,6 +38,11 @@ registration starts at the ground-truth poses alone (one start, no per-body glob
 restart; the coarse-to-fine stages, the tempered MAP polish, the posterior and the flags are unchanged),
 so the estimate stays in the truth's basin unless the objective itself prefers another. It separates the
 planner's information gain from registration failures (wrong basins). Tracked setting only.
+Result (results/m7_oracle, m7_oracle_failure_diagnostic): the coarse stages (32 and 64 px) often moved small
+pieces out of the truth's basin although it had the lower objective, so the oracle start did not remove
+wrong basins. Oracle basin (`cfg.oracle_basin`, ablation): the pipeline's finest stage alone
+(`local_fine_config`: 128 px Adam with that stage's step sizes and trust radii, then the tempered MAP polish)
+from the ground truth, i.e. the local optimum of the truth's basin at every shot. Tracked setting only.
 
 Views are C-arm angle pairs (orbital, angular) by default. A context can instead use other view ids
 (e.g. the real views of a DeepFluoro specimen) by giving `view_rt` (views -> cameras) and `view_angle`
@@ -101,6 +106,17 @@ class LoopConfig:
     ambiguity_nats: float = 2.995732  # ... within this of the best calibrated objective makes the body ambiguous (calibrated on calib)
     flag_alpha: float | None = None  # temperature factor of the ambiguity check (None: the estimator's temper)
     oracle_start: bool = False  # ablation: register every shot from the ground truth alone (module docstring)
+    oracle_basin: bool = False  # ablation: the pipeline's finest stage alone, from the ground truth (module docstring)
+
+
+def local_fine_config(cfg: RegConfig) -> RegConfig:
+    """The registration's own finest stage alone: one start, no search or hop, Adam at the finest scale with
+    that stage's step sizes and trust radii (the pipeline scales both by coarsest / current scale), then the
+    usual tempered MAP polish. From the ground truth it returns the local optimum of the truth's basin."""
+    ls = cfg.scales[0] / cfg.scales[-1]
+    return replace(cfg, scales=(cfg.scales[-1],), n_starts=1, search_cycles=0, search_starts="none", body_hop=False,
+                   lr_rot=cfg.lr_rot * ls, lr_trans=cfg.lr_trans * ls, trust_trans_mm=cfg.trust_trans_mm * ls,
+                   trust_rot_deg=cfg.trust_rot_deg * ls)
 
 
 @dataclass
@@ -258,10 +274,12 @@ def evaluate_shot(ctx: TrajectoryContext, cfg: LoopConfig, acquired: list, T_war
     extra: dict = {}
     C_new: dict = {}
     reg_cfg, T_init, inits = ctx.reg_cfg, T_warm, ([ctx.T_start] if cfg.restart_from_prior else None)
-    if cfg.oracle_start:
+    if cfg.oracle_start or cfg.oracle_basin:
         if not cfg.tracked:
-            raise ValueError("oracle_start is implemented for the tracked setting only")
+            raise ValueError("oracle_start / oracle_basin are implemented for the tracked setting only")
         reg_cfg, T_init, inits = replace(ctx.reg_cfg, n_starts=1, body_hop=False), ctx.T_gt.to(T_warm), None
+        if cfg.oracle_basin:
+            reg_cfg = local_fine_config(ctx.reg_cfg)
     if cfg.tracked:
         rt = rt_plan if C_true is None else invert_rigid(C_true) @ rt_plan  # the executed pose is known
         T, info = register(ctx.r32, ctx.intr_full, rt, pyr, T_init, ctx.loss, reg_cfg, ctx.targets_ref, r_polish=ctx.r64, prior=ctx.prior,
