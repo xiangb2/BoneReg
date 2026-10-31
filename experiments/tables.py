@@ -6,6 +6,8 @@ Reads results/ and writes paper/generated/:
                     rules), false certifications (results/m7_analysis)
   tab_paired.tex    minimax minus each baseline at 2 mm, both endpoints, bootstrap CI, Holm p (S1, S4)
   tab_deepfluoro.tex  per specimen: registration, calibration, planning (results/m8_deepfluoro)
+  tab_oracle.tex    oracle-start ablation vs the deployable start on the same 30 S1 cases (results/m7_analysis_oracle,
+                    m7_oracle_compare)
 Every macro is also written to paper/generated/macros.json (name -> value, source) for checking.
 """
 
@@ -153,6 +155,60 @@ def deepfluoro_table(res: Path, out: Path, M: Macros) -> None:
     M.add("DFMinimaxLandmarkAtCert", lm["minimax"], src)
 
 
+def oracle_tables(res: Path, out: Path, M: Macros) -> None:
+    """Oracle-start ablation (30 S1 cases): macros prefixed Orc, deployable S1 on the same cases OrcDep, tab_oracle.tex."""
+    src = "results/m7_analysis_oracle/summary.json"
+    s = json.loads((res / "m7_analysis_oracle" / "summary.json").read_text(encoding="utf-8"))["m7_oracle"]
+    c = json.loads((res / "m7_oracle_compare" / "summary.json").read_text(encoding="utf-8"))
+    M.add("OrcCases", s["n_cases"], src, "{:d}")
+    sign = lambda x: f"{x:+.2f}".replace("-", "$-$")
+    ci = lambda v: f"[{v[0]:.2f}, {v[1]:.2f}]".replace("-", "$-$")
+    for t, sfx in ((2.0, ""), (1.0, "OneMm")):
+        T = s[f"t={t}"]
+        for p, v in T["per_policy"].items():
+            M.add(f"Orc{POLMAC[p]}True{sfx}", v["mean_shots_to_true"], src)
+            M.add(f"Orc{POLMAC[p]}Cert{sfx}", v["mean_shots_to_cert"], src)
+        for ep, tag in (("paired_shots_to_true", "True"), ("paired_shots_to_cert", "Cert")):
+            for p, v in T[ep].items():
+                M.add(f"OrcDiff{tag}{POLMAC[p]}{sfx}", sign(v["mean_diff"]), src)
+                M.add(f"OrcDiff{tag}{POLMAC[p]}{sfx}CI", ci(v["ci95"]), src)
+                M.add(f"OrcDiff{tag}{POLMAC[p]}{sfx}Holm", pval(v["holm_p"]), src)
+        for p, v in c[f"t={t}"]["per_policy"].items():
+            M.add(f"OrcDep{POLMAC[p]}True{sfx}", v["deployable_mean"], "results/m7_oracle_compare")
+    b = s["bodies"]
+    M.add("OrcGrossRate", pct(b["gross_gt5mm_rate"]), src)
+    M.add("OrcCovNongross", pct(b["coverage_unflagged_nongross"]), src)
+    g = c["gross"]
+    M.add("OrcGrossRateCmp", pct(g["oracle"]["gross_gt5mm_rate"]), "results/m7_oracle_compare")
+    M.add("OrcDepGrossRate", pct(g["deployable"]["gross_gt5mm_rate"]), "results/m7_oracle_compare")
+    M.add("OrcGrossShotSix", pct(g["oracle"]["by_shot"]["6"]), "results/m7_oracle_compare")
+    M.add("OrcDepGrossShotSix", pct(g["deployable"]["by_shot"]["6"]), "results/m7_oracle_compare")
+    fa = s["t=2.0"]["false_cert_anatomy"]
+    M.add("OrcCertRegs", fa["n_certified_registrations"], src, "{:d}")
+    M.add("OrcFalseRegs", fa["n_false_registrations"], src, "{:d}")
+    M.add("OrcFalseViolBodies", fa["n_violating_bodies"], src, "{:d}")
+    M.add("OrcFalseViolGross", fa["n_violating_gross_gt5mm"], src, "{:d}")
+    for run, study, pre in (("m7_prediction_check", "m7_s1", "Pred"), ("m7_prediction_check_oracle", "m7_oracle", "OrcPred")):
+        pc = json.loads((res / run / "summary.json").read_text(encoding="utf-8"))[study]
+        e = pc["minimax_by_edge"]
+        M.add(f"{pre}MinimaxEdgeTrueRatio", e["True"]["true_over_predicted"]["median"], f"results/{run}")
+        M.add(f"{pre}MinimaxCenterTrueRatio", e["False"]["true_over_predicted"]["median"], f"results/{run}")
+        M.add(f"{pre}MinimaxEdgeFrac", pct(pc["per_policy"]["minimax"]["edge_fraction"]), f"results/{run}")
+        M.add(f"{pre}MinimaxShotTwoTrueRatio", pc["minimax_by_shot"]["2"]["true_over_predicted"]["median"], f"results/{run}")
+    # table: deployable vs oracle start, same 30 cases, 2 mm
+    T, C = s["t=2.0"], c["t=2.0"]["per_policy"]
+    lines = [r"\begin{tabular}{lrrrrlr}", r"\toprule",
+             r" & Deployable start & \multicolumn{5}{c}{Oracle start} \\",
+             r"Policy & true $\le$ 2\,mm & true $\le$ 2\,mm & certified & \multicolumn{3}{c}{minimax $-$ policy (true)} \\",
+             r" & shots & shots & shots & diff. & 95\% CI & Holm $p$ \\", r"\midrule"]
+    for p in [q for q in POL if q in T["per_policy"]]:
+        v, d = T["per_policy"][p], T["paired_shots_to_true"].get(p)
+        tail = f"{sign(d['mean_diff'])} & {ci(d['ci95'])} & {pval(d['holm_p'])}" if d else "-- & & "
+        lines.append(f"{POL[p]} & {C[p]['deployable_mean']:.2f} & {v['mean_shots_to_true']:.2f} & {v['mean_shots_to_cert']:.2f} & {tail} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_oracle.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
 def other_macros(res: Path, M: Macros) -> None:
     c = json.loads((res / "m7_calibration_analysis" / "summary.json").read_text(encoding="utf-8"))
     M.add("CalibAlpha", c["chosen"]["alpha"], "results/m7_calibration_analysis/summary.json")
@@ -164,6 +220,32 @@ def other_macros(res: Path, M: Macros) -> None:
     for p, v in pc.items():
         M.add(f"Pred{POLMAC[p]}PostRatio", v["posterior_over_predicted"]["median"], "results/m7_prediction_check")
         M.add(f"Pred{POLMAC[p]}TrueRatio", v["true_over_predicted"]["median"], "results/m7_prediction_check")
+    # M3 Monte Carlo (ratio = empirical / predicted covariance trace), all noise levels, both case sets
+    tr = {"noise_aware": [], "crb": [], "plain": []}
+    for run in ("m3_monte_carlo", "m3_monte_carlo_ext"):
+        lv = json.loads((res / run / "summary.json").read_text(encoding="utf-8"))["levels"]
+        for k, v in lv.items():
+            for kind in tr:
+                if k.startswith("gmncc_") and k.endswith("_" + kind):
+                    tr[kind] += v["trace_ratio"]
+    msrc = "results/m3_monte_carlo, m3_monte_carlo_ext"
+    M.add("MCAwareTraceMin", min(tr["noise_aware"]), msrc)
+    M.add("MCAwareTraceMax", max(tr["noise_aware"]), msrc)
+    M.add("MCCrbTraceMin", min(tr["crb"]), msrc, "{:.1f}")
+    M.add("MCCrbTraceMax", max(tr["crb"]), msrc, "{:.1f}")
+    M.add("MCPlainTraceMin", min(tr["plain"]), msrc)
+    f2 = json.loads((res / "fig2_identifiability" / "summary.json").read_text(encoding="utf-8"))
+    M.add("FigTwoCase", f2["case"].replace("pengwin", ""), "results/fig2_identifiability")
+    M.add("FigTwoBoundAP", f2["case_bound_after_ap"], "results/fig2_identifiability", "{:.1f}")
+    M.add("FigTwoBoundMinimax", f2["case_bound_after"]["minimax"], "results/fig2_identifiability", "{:.1f}")
+    M.add("FigTwoBoundFixed", f2["case_bound_after"]["fixed"], "results/fig2_identifiability", "{:.1f}")
+    M.add("FigTwoBoundDopt", f2["case_bound_after"]["dopt"], "results/fig2_identifiability", "{:.1f}")
+    M.add("FigTwoFixedRank", f2["rank_of_fixed_inlet"], "results/fig2_identifiability", "{:d}")
+    fr = pd.read_csv(res / "fig2_identifiability" / "fragments.csv")
+    w = fr.loc[fr.bound_after_fixed.idxmax()]  # the fragment the inlet view leaves worst
+    M.add("FigTwoFixedWorstVol", float(w.volume_cm3), "results/fig2_identifiability", "{:.0f}")
+    M.add("FigTwoFixedWorstBound", float(w.bound_after_fixed), "results/fig2_identifiability", "{:.1f}")
+    M.add("FigTwoFixedWorstMinimax", float(w.bound_after_minimax), "results/fig2_identifiability", "{:.1f}")
     d = pd.read_csv(res / "m7_main" / "per_shot.csv")
     u = d[~d.cached.astype(bool)]
     M.add("TimeRegMedian", float(u.reg_seconds.median()), "results/m7_main", "{:.0f}")
@@ -181,6 +263,7 @@ def main() -> None:
     M = Macros()
     main_tables(res, out, M)
     deepfluoro_table(res, out, M)
+    oracle_tables(res, out, M)
     other_macros(res, M)
     M.write(out)
     print(f"{len(M.m)} macros, tables in {out}")

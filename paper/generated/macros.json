@@ -55,6 +55,42 @@
   "value": "0.41",
   "source": "results/m8_deepfluoro"
  },
+ "FigTwoBoundAP": {
+  "value": "23.7",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoBoundDopt": {
+  "value": "2.6",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoBoundFixed": {
+  "value": "4.8",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoBoundMinimax": {
+  "value": "2.4",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoCase": {
+  "value": "031",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoFixedRank": {
+  "value": "300",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoFixedWorstBound": {
+  "value": "4.7",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoFixedWorstMinimax": {
+  "value": "2.0",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoFixedWorstVol": {
+  "value": "45",
+  "source": "results/fig2_identifiability"
+ },
  "HwMaxDiff": {
   "value": "17.7",
   "source": "results/m7_hardware_check"
@@ -66,6 +102,758 @@
  "HwSameTrue": {
   "value": "100\\%",
   "source": "results/m7_hardware_check"
+ },
+ "MCAwareTraceMax": {
+  "value": "1.08",
+  "source": "results/m3_monte_carlo, m3_monte_carlo_ext"
+ },
+ "MCAwareTraceMin": {
+  "value": "0.95",
+  "source": "results/m3_monte_carlo, m3_monte_carlo_ext"
+ },
+ "MCCrbTraceMax": {
+  "value": "3.3",
+  "source": "results/m3_monte_carlo, m3_monte_carlo_ext"
+ },
+ "MCCrbTraceMin": {
+  "value": "1.9",
+  "source": "results/m3_monte_carlo, m3_monte_carlo_ext"
+ },
+ "MCPlainTraceMin": {
+  "value": "0.69",
+  "source": "results/m3_monte_carlo, m3_monte_carlo_ext"
+ },
+ "OrcAoptCert": {
+  "value": "4.33",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcAoptCertOneMm": {
+  "value": "6.53",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcAoptTrue": {
+  "value": "4.50",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcAoptTrueOneMm": {
+  "value": "5.47",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcCases": {
+  "value": "30",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcCertRegs": {
+  "value": "712",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcCovNongross": {
+  "value": "89\\%",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDepAoptTrue": {
+  "value": "4.67",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepAoptTrueOneMm": {
+  "value": "5.37",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepDoptTrue": {
+  "value": "3.93",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepDoptTrueOneMm": {
+  "value": "4.70",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepEigDiagTrue": {
+  "value": "3.83",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepEigDiagTrueOneMm": {
+  "value": "5.23",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepEigFullTrue": {
+  "value": "4.13",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepEigFullTrueOneMm": {
+  "value": "5.17",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepEoptTrue": {
+  "value": "3.83",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepEoptTrueOneMm": {
+  "value": "5.17",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepFixedTrue": {
+  "value": "4.17",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepFixedTrueOneMm": {
+  "value": "5.23",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepGradientTrue": {
+  "value": "3.33",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepGradientTrueOneMm": {
+  "value": "5.07",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepGrossRate": {
+  "value": "18\\%",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepGrossShotSix": {
+  "value": "10\\%",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepMaxAngleTrue": {
+  "value": "5.80",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepMaxAngleTrueOneMm": {
+  "value": "6.27",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepMinimaxTrue": {
+  "value": "4.20",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepMinimaxTrueOneMm": {
+  "value": "5.30",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepRandomTrue": {
+  "value": "4.28",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDepRandomTrueOneMm": {
+  "value": "5.53",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcDiffCertAopt": {
+  "value": "+0.13",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertAoptCI": {
+  "value": "[0.00, 0.30]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertAoptHolm": {
+  "value": "0.307",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertAoptOneMm": {
+  "value": "$-$0.03",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertAoptOneMmCI": {
+  "value": "[$-$0.17, 0.07]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertAoptOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertDopt": {
+  "value": "$-$0.03",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertDoptCI": {
+  "value": "[$-$0.27, 0.20]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertDoptHolm": {
+  "value": "0.959",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertDoptOneMm": {
+  "value": "$-$0.03",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertDoptOneMmCI": {
+  "value": "[$-$0.17, 0.10]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertDoptOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigDiag": {
+  "value": "$-$0.27",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigDiagCI": {
+  "value": "[$-$0.50, $-$0.03]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigDiagHolm": {
+  "value": "0.133",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigDiagOneMm": {
+  "value": "$-$0.20",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigDiagOneMmCI": {
+  "value": "[$-$0.40, $-$0.03]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigDiagOneMmHolm": {
+  "value": "0.319",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigFull": {
+  "value": "$-$0.07",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigFullCI": {
+  "value": "[$-$0.27, 0.10]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigFullHolm": {
+  "value": "0.959",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigFullOneMm": {
+  "value": "$-$0.10",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigFullOneMmCI": {
+  "value": "[$-$0.27, 0.07]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEigFullOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEopt": {
+  "value": "$-$0.50",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEoptCI": {
+  "value": "[$-$0.77, $-$0.27]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEoptHolm": {
+  "value": "0.005",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEoptOneMm": {
+  "value": "$-$0.07",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEoptOneMmCI": {
+  "value": "[$-$0.17, 0.00]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertEoptOneMmHolm": {
+  "value": "0.786",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertFixed": {
+  "value": "$-$0.73",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertFixedCI": {
+  "value": "[$-$1.00, $-$0.47]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertFixedHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertFixedOneMm": {
+  "value": "$-$0.20",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertFixedOneMmCI": {
+  "value": "[$-$0.43, $-$0.03]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertFixedOneMmHolm": {
+  "value": "0.319",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertGradient": {
+  "value": "$-$0.70",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertGradientCI": {
+  "value": "[$-$1.03, $-$0.40]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertGradientHolm": {
+  "value": "0.001",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertGradientOneMm": {
+  "value": "$-$0.07",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertGradientOneMmCI": {
+  "value": "[$-$0.23, 0.07]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertGradientOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertMaxAngle": {
+  "value": "$-$1.03",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertMaxAngleCI": {
+  "value": "[$-$1.40, $-$0.70]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertMaxAngleHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertMaxAngleOneMm": {
+  "value": "$-$0.30",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertMaxAngleOneMmCI": {
+  "value": "[$-$0.60, $-$0.07]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertMaxAngleOneMmHolm": {
+  "value": "0.204",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertRandom": {
+  "value": "$-$0.77",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertRandomCI": {
+  "value": "[$-$1.01, $-$0.52]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertRandomHolm": {
+  "value": "$<$0.001",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertRandomOneMm": {
+  "value": "$-$0.28",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertRandomOneMmCI": {
+  "value": "[$-$0.53, $-$0.08]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffCertRandomOneMmHolm": {
+  "value": "0.130",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueAopt": {
+  "value": "+0.07",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueAoptCI": {
+  "value": "[$-$0.43, 0.57]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueAoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueAoptOneMm": {
+  "value": "+0.13",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueAoptOneMmCI": {
+  "value": "[$-$0.23, 0.50]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueAoptOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueDopt": {
+  "value": "+0.30",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueDoptCI": {
+  "value": "[$-$0.17, 0.77]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueDoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueDoptOneMm": {
+  "value": "+0.67",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueDoptOneMmCI": {
+  "value": "[0.13, 1.20]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueDoptOneMmHolm": {
+  "value": "0.216",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigDiag": {
+  "value": "+0.23",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigDiagCI": {
+  "value": "[$-$0.30, 0.80]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigDiagHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigDiagOneMm": {
+  "value": "+0.27",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigDiagOneMmCI": {
+  "value": "[$-$0.23, 0.77]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigDiagOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigFull": {
+  "value": "+0.23",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigFullCI": {
+  "value": "[$-$0.33, 0.77]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigFullHolm": {
+  "value": "0.806",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigFullOneMm": {
+  "value": "+0.40",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigFullOneMmCI": {
+  "value": "[$-$0.03, 0.87]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEigFullOneMmHolm": {
+  "value": "0.379",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEopt": {
+  "value": "+0.43",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEoptCI": {
+  "value": "[$-$0.13, 1.03]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEoptHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEoptOneMm": {
+  "value": "+0.03",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEoptOneMmCI": {
+  "value": "[$-$0.53, 0.63]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueEoptOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueFixed": {
+  "value": "+0.37",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueFixedCI": {
+  "value": "[$-$0.20, 1.00]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueFixedHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueFixedOneMm": {
+  "value": "+0.33",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueFixedOneMmCI": {
+  "value": "[$-$0.23, 0.93]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueFixedOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueGradient": {
+  "value": "+0.53",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueGradientCI": {
+  "value": "[0.00, 1.10]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueGradientHolm": {
+  "value": "0.807",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueGradientOneMm": {
+  "value": "+0.33",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueGradientOneMmCI": {
+  "value": "[$-$0.13, 0.80]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueGradientOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueMaxAngle": {
+  "value": "$-$1.17",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueMaxAngleCI": {
+  "value": "[$-$1.80, $-$0.60]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueMaxAngleHolm": {
+  "value": "0.009",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueMaxAngleOneMm": {
+  "value": "$-$0.77",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueMaxAngleOneMmCI": {
+  "value": "[$-$1.20, $-$0.40]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueMaxAngleOneMmHolm": {
+  "value": "0.003",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueRandom": {
+  "value": "+0.10",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueRandomCI": {
+  "value": "[$-$0.36, 0.56]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueRandomHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueRandomOneMm": {
+  "value": "$-$0.01",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueRandomOneMmCI": {
+  "value": "[$-$0.47, 0.43]",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDiffTrueRandomOneMmHolm": {
+  "value": "1.000",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDoptCert": {
+  "value": "4.50",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDoptCertOneMm": {
+  "value": "6.53",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDoptTrue": {
+  "value": "4.27",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcDoptTrueOneMm": {
+  "value": "4.93",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigDiagCert": {
+  "value": "4.73",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigDiagCertOneMm": {
+  "value": "6.70",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigDiagTrue": {
+  "value": "4.33",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigDiagTrueOneMm": {
+  "value": "5.33",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigFullCert": {
+  "value": "4.53",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigFullCertOneMm": {
+  "value": "6.60",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigFullTrue": {
+  "value": "4.33",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEigFullTrueOneMm": {
+  "value": "5.20",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEoptCert": {
+  "value": "4.97",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEoptCertOneMm": {
+  "value": "6.57",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEoptTrue": {
+  "value": "4.13",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcEoptTrueOneMm": {
+  "value": "5.57",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcFalseRegs": {
+  "value": "174",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcFalseViolBodies": {
+  "value": "192",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcFalseViolGross": {
+  "value": "158",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcFixedCert": {
+  "value": "5.20",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcFixedCertOneMm": {
+  "value": "6.70",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcFixedTrue": {
+  "value": "4.20",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcFixedTrueOneMm": {
+  "value": "5.27",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcGradientCert": {
+  "value": "5.17",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcGradientCertOneMm": {
+  "value": "6.57",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcGradientTrue": {
+  "value": "4.03",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcGradientTrueOneMm": {
+  "value": "5.27",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcGrossRate": {
+  "value": "20\\%",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcGrossRateCmp": {
+  "value": "20\\%",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcGrossShotSix": {
+  "value": "13\\%",
+  "source": "results/m7_oracle_compare"
+ },
+ "OrcMaxAngleCert": {
+  "value": "5.50",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcMaxAngleCertOneMm": {
+  "value": "6.80",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcMaxAngleTrue": {
+  "value": "5.73",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcMaxAngleTrueOneMm": {
+  "value": "6.37",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcMinimaxCert": {
+  "value": "4.47",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcMinimaxCertOneMm": {
+  "value": "6.50",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcMinimaxTrue": {
+  "value": "4.57",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcMinimaxTrueOneMm": {
+  "value": "5.60",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcPredMinimaxCenterTrueRatio": {
+  "value": "1.70",
+  "source": "results/m7_prediction_check_oracle"
+ },
+ "OrcPredMinimaxEdgeFrac": {
+  "value": "44\\%",
+  "source": "results/m7_prediction_check_oracle"
+ },
+ "OrcPredMinimaxEdgeTrueRatio": {
+  "value": "3.90",
+  "source": "results/m7_prediction_check_oracle"
+ },
+ "OrcPredMinimaxShotTwoTrueRatio": {
+  "value": "3.65",
+  "source": "results/m7_prediction_check_oracle"
+ },
+ "OrcRandomCert": {
+  "value": "5.23",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcRandomCertOneMm": {
+  "value": "6.78",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcRandomTrue": {
+  "value": "4.47",
+  "source": "results/m7_analysis_oracle/summary.json"
+ },
+ "OrcRandomTrueOneMm": {
+  "value": "5.61",
+  "source": "results/m7_analysis_oracle/summary.json"
  },
  "PredAoptPostRatio": {
   "value": "1.04",
@@ -107,8 +895,24 @@
   "value": "1.13",
   "source": "results/m7_prediction_check"
  },
+ "PredMinimaxCenterTrueRatio": {
+  "value": "1.18",
+  "source": "results/m7_prediction_check"
+ },
+ "PredMinimaxEdgeFrac": {
+  "value": "41\\%",
+  "source": "results/m7_prediction_check"
+ },
+ "PredMinimaxEdgeTrueRatio": {
+  "value": "1.54",
+  "source": "results/m7_prediction_check"
+ },
  "PredMinimaxPostRatio": {
   "value": "1.04",
+  "source": "results/m7_prediction_check"
+ },
+ "PredMinimaxShotTwoTrueRatio": {
+  "value": "1.40",
   "source": "results/m7_prediction_check"
  },
  "PredMinimaxTrueRatio": {

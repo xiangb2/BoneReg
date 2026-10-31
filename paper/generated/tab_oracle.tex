@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrrlr}
+\toprule
+ & Deployable start & \multicolumn{5}{c}{Oracle start} \\
+Policy & true $\le$ 2\,mm & true $\le$ 2\,mm & certified & \multicolumn{3}{c}{minimax $-$ policy (true)} \\
+ & shots & shots & shots & diff. & 95\% CI & Holm $p$ \\
+\midrule
+Minimax (ours) & 4.20 & 4.57 & 4.47 & -- & &  \\
+A-optimal & 4.67 & 4.50 & 4.33 & +0.07 & [$-$0.43, 0.57] & 1.000 \\
+D-optimal & 3.93 & 4.27 & 4.50 & +0.30 & [$-$0.17, 0.77] & 1.000 \\
+E-optimal & 3.83 & 4.13 & 4.97 & +0.43 & [$-$0.13, 1.03] & 1.000 \\
+EIG (full) & 4.13 & 4.33 & 4.53 & +0.23 & [$-$0.33, 0.77] & 0.806 \\
+EIG (diagonal) & 3.83 & 4.33 & 4.73 & +0.23 & [$-$0.30, 0.80] & 1.000 \\
+Gradient heuristic & 3.33 & 4.03 & 5.17 & +0.53 & [0.00, 1.10] & 0.807 \\
+Fixed protocol & 4.17 & 4.20 & 5.20 & +0.37 & [$-$0.20, 1.00] & 1.000 \\
+Max angle & 5.80 & 5.73 & 5.50 & $-$1.17 & [$-$1.80, $-$0.60] & 0.009 \\
+Random & 4.28 & 4.47 & 5.23 & +0.10 & [$-$0.36, 0.56] & 1.000 \\
+\bottomrule
+\end{tabular}

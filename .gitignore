@@ -44,3 +44,6 @@ figures/**
 
 # Per-machine parts of merged M7 studies (the merged folders are committed; their meta.json lists every part)
 results/*_parts/
+
+# Compiled paper (embeds figures derived from patient CT); rebuild with tectonic
+paper/main.pdf
