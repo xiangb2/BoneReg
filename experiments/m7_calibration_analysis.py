@@ -52,8 +52,9 @@ def load(run: Path, condition: str) -> tuple[pd.DataFrame, pd.DataFrame, list[st
     return body, reg, order
 
 
-def body_table(body: pd.DataFrame, reg: pd.DataFrame, flag_alpha: float, args) -> pd.DataFrame:
-    """One row per body and registration with its ambiguity gap and Mahalanobis distance."""
+def body_table(body: pd.DataFrame, reg: pd.DataFrame, flag_alpha: float, args, predictor: str = "map_spectral") -> pd.DataFrame:
+    """One row per body and registration with its ambiguity gap and Mahalanobis distance; `bound` and
+    `case_bound_raw` are the uncalibrated bounds of `predictor` (the planner's: map_spectral)."""
     rows = []
     for _, r in reg.iterrows():
         diag = {k: r.get(k) for k in ("polished_data_loss", "polished_prior", "polished_dist", "final_data", "final_prior")}
@@ -63,8 +64,8 @@ def body_table(body: pd.DataFrame, reg: pd.DataFrame, flag_alpha: float, args) -
         bb = body[(body.case == r.case) & (body.view_set == r.view_set)].sort_values("body")
         for k, (_, br) in enumerate(bb.iterrows()):
             rows.append({"case": r.case, "view_set": r.view_set, "n_views": int(r.n_views), "body": int(br.body), "volume_cm3": br.volume_cm3,
-                         "true": br.true_mtre, "bound": br.map_spectral_bound, "maha": br.prior_mahalanobis,
-                         "gap": gap[k] if gap else np.inf, "case_bound_raw": float(r.map_spectral_case_bound),
+                         "true": br.true_mtre, "bound": br[f"{predictor}_bound"], "maha": br.prior_mahalanobis,
+                         "gap": gap[k] if gap else np.inf, "case_bound_raw": float(r[f"{predictor}_case_bound"]),
                          "true_case_max": float(r.true_case_max_mtre)})
     return pd.DataFrame(rows)
 
