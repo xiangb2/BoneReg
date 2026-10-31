@@ -1,0 +1,10 @@
+runs:
+- results/m7_oracle_basin
+out: results/m7_analysis_oracle_basin
+thresholds:
+- 2.0
+- 1.0
+- 3.0
+reference: minimax
+n_boot: 10000
+seed: 0

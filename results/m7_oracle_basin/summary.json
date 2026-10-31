@@ -1,0 +1,67 @@
+{
+  "n_cases": 30,
+  "n_trajectories": 360,
+  "per_policy": {
+    "aopt": {
+      "mean_shots_to_certified": 4.4,
+      "mean_shots_to_true_below": 3.033333333333333,
+      "certified_within_budget": 0.7333333333333333,
+      "false_certified_shots": 6
+    },
+    "dopt": {
+      "mean_shots_to_certified": 4.466666666666667,
+      "mean_shots_to_true_below": 2.6,
+      "certified_within_budget": 0.7333333333333333,
+      "false_certified_shots": 0
+    },
+    "eig_diag": {
+      "mean_shots_to_certified": 4.633333333333334,
+      "mean_shots_to_true_below": 2.933333333333333,
+      "certified_within_budget": 0.7333333333333333,
+      "false_certified_shots": 2
+    },
+    "eig_full": {
+      "mean_shots_to_certified": 4.5,
+      "mean_shots_to_true_below": 3.1,
+      "certified_within_budget": 0.7333333333333333,
+      "false_certified_shots": 0
+    },
+    "eopt": {
+      "mean_shots_to_certified": 4.966666666666667,
+      "mean_shots_to_true_below": 2.7,
+      "certified_within_budget": 0.6666666666666666,
+      "false_certified_shots": 2
+    },
+    "fixed": {
+      "mean_shots_to_certified": 5.166666666666667,
+      "mean_shots_to_true_below": 3.1666666666666665,
+      "certified_within_budget": 0.6,
+      "false_certified_shots": 4
+    },
+    "gradient": {
+      "mean_shots_to_certified": 5.133333333333334,
+      "mean_shots_to_true_below": 2.8666666666666667,
+      "certified_within_budget": 0.6666666666666666,
+      "false_certified_shots": 0
+    },
+    "max_angle": {
+      "mean_shots_to_certified": 5.466666666666667,
+      "mean_shots_to_true_below": 4.0,
+      "certified_within_budget": 0.5666666666666667,
+      "false_certified_shots": 10
+    },
+    "minimax": {
+      "mean_shots_to_certified": 4.433333333333334,
+      "mean_shots_to_true_below": 3.1666666666666665,
+      "certified_within_budget": 0.7333333333333333,
+      "false_certified_shots": 4
+    },
+    "random": {
+      "mean_shots_to_certified": 5.244444444444444,
+      "mean_shots_to_true_below": 3.1555555555555554,
+      "certified_within_budget": 0.6444444444444444,
+      "false_certified_shots": 9
+    }
+  },
+  "n_parts": 30
+}

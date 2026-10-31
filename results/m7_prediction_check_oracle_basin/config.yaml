@@ -1,0 +1,4 @@
+runs:
+- results/m7_oracle_basin
+out: results/m7_prediction_check_oracle_basin
+edge_deg: 45.0

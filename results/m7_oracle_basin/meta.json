@@ -1,0 +1,405 @@
+{
+  "commit": "8054b6c6a236c6fc4d190a2e44a5c3312c98f70e",
+  "dirty": false,
+  "dirty_files": [],
+  "code_dirty": false,
+  "timestamp": "2026-10-31T15:24:52",
+  "seed": 0,
+  "host": "A",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "parts": {
+    "results/m7_oracle_basin_parts/pengwin009": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T17:20:17",
+      "finished": "2026-10-31T18:22:06",
+      "resumes": null,
+      "cases": [
+        "pengwin009"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin017": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T17:37:01",
+      "finished": "2026-10-31T18:44:30",
+      "resumes": null,
+      "cases": [
+        "pengwin017"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin019": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T14:49:34",
+      "finished": "2026-10-31T15:31:36",
+      "resumes": null,
+      "cases": [
+        "pengwin019"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin021": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T18:33:56",
+      "finished": "2026-10-31T19:39:24",
+      "resumes": null,
+      "cases": [
+        "pengwin021"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin022": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T16:40:03",
+      "finished": "2026-10-31T16:57:20",
+      "resumes": null,
+      "cases": [
+        "pengwin022"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin028": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T17:24:38",
+      "finished": "2026-10-31T19:30:20",
+      "resumes": null,
+      "cases": [
+        "pengwin028"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin031": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T13:46:40",
+      "finished": "2026-10-31T15:50:34",
+      "resumes": null,
+      "cases": [
+        "pengwin031"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin034": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T15:50:41",
+      "finished": "2026-10-31T17:01:48",
+      "resumes": null,
+      "cases": [
+        "pengwin034"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin035": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T18:22:14",
+      "finished": "2026-10-31T18:55:01",
+      "resumes": null,
+      "cases": [
+        "pengwin035"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin036": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T17:01:55",
+      "finished": "2026-10-31T18:43:45",
+      "resumes": null,
+      "cases": [
+        "pengwin036"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin045": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T19:30:27",
+      "finished": "2026-10-31T20:15:01",
+      "resumes": null,
+      "cases": [
+        "pengwin045"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin047": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T18:58:38",
+      "finished": "2026-10-31T19:54:15",
+      "resumes": null,
+      "cases": [
+        "pengwin047"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin051": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T14:56:29",
+      "finished": "2026-10-31T16:39:56",
+      "resumes": null,
+      "cases": [
+        "pengwin051"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin052": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T17:11:37",
+      "finished": "2026-10-31T18:33:48",
+      "resumes": null,
+      "cases": [
+        "pengwin052"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin055": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T15:31:45",
+      "finished": "2026-10-31T17:20:10",
+      "resumes": null,
+      "cases": [
+        "pengwin055"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin058": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T14:56:03",
+      "finished": "2026-10-31T16:37:21",
+      "resumes": null,
+      "cases": [
+        "pengwin058"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin060": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T17:58:15",
+      "finished": "2026-10-31T18:58:30",
+      "resumes": null,
+      "cases": [
+        "pengwin060"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin062": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T13:46:50",
+      "finished": "2026-10-31T14:49:26",
+      "resumes": null,
+      "cases": [
+        "pengwin062"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin070": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T13:46:42",
+      "finished": "2026-10-31T14:51:25",
+      "resumes": null,
+      "cases": [
+        "pengwin070"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin072": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T16:57:27",
+      "finished": "2026-10-31T17:36:54",
+      "resumes": null,
+      "cases": [
+        "pengwin072"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin074": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T13:46:47",
+      "finished": "2026-10-31T14:56:21",
+      "resumes": null,
+      "cases": [
+        "pengwin074"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin075": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T18:55:08",
+      "finished": "2026-10-31T20:06:30",
+      "resumes": null,
+      "cases": [
+        "pengwin075"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin076": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T18:43:53",
+      "finished": "2026-10-31T19:49:16",
+      "resumes": null,
+      "cases": [
+        "pengwin076"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin079": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T15:09:58",
+      "finished": "2026-10-31T17:24:29",
+      "resumes": null,
+      "cases": [
+        "pengwin079"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin083": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T14:51:32",
+      "finished": "2026-10-31T16:22:01",
+      "resumes": null,
+      "cases": [
+        "pengwin083"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin090": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T13:46:44",
+      "finished": "2026-10-31T15:09:50",
+      "resumes": null,
+      "cases": [
+        "pengwin090"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin092": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T16:22:07",
+      "finished": "2026-10-31T17:11:30",
+      "resumes": null,
+      "cases": [
+        "pengwin092"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin093": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T13:46:47",
+      "finished": "2026-10-31T14:55:55",
+      "resumes": null,
+      "cases": [
+        "pengwin093"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin094": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T18:44:38",
+      "finished": "2026-10-31T19:46:41",
+      "resumes": null,
+      "cases": [
+        "pengwin094"
+      ]
+    },
+    "results/m7_oracle_basin_parts/pengwin097": {
+      "commit": "fae36e475629209ed671d995327112c0702592ce",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "host": "d13146d755a4",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T16:37:29",
+      "finished": "2026-10-31T17:58:07",
+      "resumes": null,
+      "cases": [
+        "pengwin097"
+      ]
+    }
+  },
+  "finished": "2026-10-31T15:24:56"
+}

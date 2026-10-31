@@ -347,6 +347,24 @@
           0.13333333333333325
         ]
       }
+    },
+    "false_cert": {
+      "oracle": {
+        "n_certified_registrations": 712,
+        "n_false_registrations": 174,
+        "n_violating_bodies": 192,
+        "n_violating_gross_gt5mm": 158,
+        "violating_true_over_bound_median": 7.055784463703643,
+        "false_registrations_not_stable": 154
+      },
+      "deployable": {
+        "n_certified_registrations": 656,
+        "n_false_registrations": 88,
+        "n_violating_bodies": 98,
+        "n_violating_gross_gt5mm": 73,
+        "violating_true_over_bound_median": 6.420416231290516,
+        "false_registrations_not_stable": 73
+      }
     }
   },
   "t=1.0": {
@@ -590,6 +608,24 @@
           0.07777777777777775
         ]
       }
+    },
+    "false_cert": {
+      "oracle": {
+        "n_certified_registrations": 115,
+        "n_false_registrations": 1,
+        "n_violating_bodies": 1,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": 1.8308859271788958,
+        "false_registrations_not_stable": 0
+      },
+      "deployable": {
+        "n_certified_registrations": 114,
+        "n_false_registrations": 1,
+        "n_violating_bodies": 1,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": 1.8827435762057847,
+        "false_registrations_not_stable": 0
+      }
     }
   },
   "t=3.0": {
@@ -832,6 +868,24 @@
           -0.6777777777777779,
           0.2111111111111111
         ]
+      }
+    },
+    "false_cert": {
+      "oracle": {
+        "n_certified_registrations": 1169,
+        "n_false_registrations": 412,
+        "n_violating_bodies": 513,
+        "n_violating_gross_gt5mm": 450,
+        "violating_true_over_bound_median": 6.123401182986841,
+        "false_registrations_not_stable": 375
+      },
+      "deployable": {
+        "n_certified_registrations": 978,
+        "n_false_registrations": 188,
+        "n_violating_bodies": 219,
+        "n_violating_gross_gt5mm": 187,
+        "violating_true_over_bound_median": 6.316147501695728,
+        "false_registrations_not_stable": 161
       }
     }
   }

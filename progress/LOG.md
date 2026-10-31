@@ -337,3 +337,23 @@ Wrong-basin diagnostic (exploratory, defined after the oracle results): `experim
 Paper: oracle subsection, Table `tab_oracle`, introduction, discussion and conclusion updated (numbers only through macros).
 
 Open: the oracle-basin ablation (DECISIONS 2026-10-31; post hoc; needs the human's go-ahead for the GPU time).
+
+## 2026-10-31 — Oracle-basin ablation: reading (b); policies still tie on the true error with every registration in the true basin, minimax still certifies sooner; basin failures cost every policy 0.5-1.8 shots and cause the excess false certifications
+
+Run: `results/m7_oracle_basin` = 30 parts (`results/m7_oracle_basin_parts`, git-ignored) merged; code fae36e4; RunPod 1x RTX 5090, 6 jobs per GPU, 13:46-20:15 UTC, 0 failed attempts; 360 trajectories (10 policies, random x 3, budget 6, first 30 S1 test cases). Design and readings: DECISIONS 2026-10-31 (post hoc, exploratory). Merge at 8054b6c.
+Analyses: `results/m7_analysis_oracle_basin`, `m7_prediction_check_oracle_basin` (8054b6c); `m7_oracle_basin_compare` (vs S1), `m7_oracle_basin_vs_start` (vs the oracle start) and a re-run of `m7_oracle_compare` (6edaebd: adds false certifications per run on the common cases; all earlier numbers unchanged, no macro changed).
+
+- Validity check (first): gross (> 5 mm) body registrations 2.8% (167 of 5988; oracle start 20%, S1 same cases 18%). By shot: 23% / 6.2% / 1.8% / 1.9% / 1.5% / 1.0% (S1: 39 / 26 / 20 / 17 / 13 / 10%). Shot 1 is one view (depth from the prior only). PASS.
+- Shots to true <= 2 mm (minimax - policy, case bootstrap, Holm):
+  - minimax 3.17, fixed 3.17: +0.00 [-0.67, 0.67], Holm 1.000. At 1 mm: 5.23 vs 4.97, +0.27, Holm 1.000.
+  - D-opt 2.60 (+0.57 [0.13, 1.03], Holm 0.150), E-opt 2.70 (+0.47 [0.00, 0.93], 0.572), gradient 2.87 (+0.30, 1.000), A-opt 3.03, EIG full 3.10, EIG diag 2.93, random 3.16, max-angle 4.00 (-0.83 [-1.43, -0.30], 0.062).
+- Certification at 2 mm: minimax 4.43 vs fixed 5.17 (-0.73 [-1.03, -0.43], Holm < 0.001); also sooner than random (-0.81, < 0.001), max-angle (-1.03, < 0.001), gradient (-0.70, 0.004), E-opt (-0.53, 0.029); tied with A-opt, D-opt, EIG.
+- Failure cost (S1 - oracle basin, shots to true <= 2 mm, same cases): every policy, 0.47 (gradient) to 1.80 (max-angle); minimax 1.03, fixed 1.00 (Wilcoxon p <= 0.042 each). Exploratory interaction: minimax's deficit vs the gradient heuristic shrinks from 0.87 (S1) to 0.30 (+0.57 [0.03, 1.13], unadjusted; not in the paper).
+- False certifications (local rule, 2 mm, same 30 cases): 36 of 715 certified registrations (5.0%), S1 88 of 656 (13.4%), oracle start 174 of 712 (24.4%). Violating bodies 37, 5 of them gross; median true/bound 1.6 (S1 6.4, oracle start 7.1). The stable rule would not have certified 21 of the 36.
+- Coverage of the 95% bounds: 88% of body registrations (non-gross 89%); 87-89% at every shot >= 2. Short of nominal also in the true basin (calibration: 94% held out on calib cases, 2-3 views, deployable registrations).
+- Prediction check: true/predicted RMS median minimax 1.16 (edge views 1.26, n = 56 of 150; centre 1.13), A-opt 1.13, D-opt 0.94, E-opt 0.98, EIG full 0.97, EIG diag 0.90; posterior/predicted 1.01-1.04. The edge-view excess persists without wrong basins.
+- Reading: (b). Not (a): minimax - fixed 0.00 (2 mm), +0.27 (1 mm), n.s. Not (c): no Holm p < 0.05 against D-opt, E-opt or the gradient heuristic (D-opt's unadjusted CI excludes 0: a trend, reported numerically). The tie on the true error is not an artefact of registration failures; the certification framing stands without the oracle-start caveat.
+
+Paper: experiments (ablation paragraph: both oracles, oracle basin exploratory), results subsection "Oracle ablations" (oracle-basin paragraph), Table `tab_oracle` (deployable / oracle start / oracle basin; oracle-basin certification and paired tests), discussion (caveat resolved; basin-failure cost and false certifications; edge effect in the true basin), conclusion, introduction, abstract (trimmed to 250 words). New macros `Ob*`, `OrcDep*False*`, `OrcFalsePct` (`experiments/tables.py`, `oracle_run_macros`).
+
+Compute: COMPUTE 2026-10-31 (queue 6.47 h, pod about 7.5 h, about $9; jobs took 1.6x the pilot-based estimate).

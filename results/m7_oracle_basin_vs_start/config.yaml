@@ -1,0 +1,10 @@
+oracle: results/m7_oracle_basin
+deployable: results/m7_oracle
+out: results/m7_oracle_basin_vs_start
+thresholds:
+- 2.0
+- 1.0
+- 3.0
+reference: minimax
+n_boot: 10000
+seed: 0

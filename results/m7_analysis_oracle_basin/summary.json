@@ -1,0 +1,3517 @@
+{
+  "m7_oracle_basin": {
+    "run_commit": "8054b6c6a236c6fc4d190a2e44a5c3312c98f70e",
+    "n_cases": 30,
+    "policies": [
+      "aopt",
+      "dopt",
+      "eig_diag",
+      "eig_full",
+      "eopt",
+      "fixed",
+      "gradient",
+      "max_angle",
+      "minimax",
+      "random"
+    ],
+    "alpha": 2.411098447180393,
+    "budget": 6,
+    "t=2.0_stable": {
+      "aopt": {
+        "mean_shots_to_cert": 4.833333333333333,
+        "false_cert_shots": 2,
+        "cert_shots": 63,
+        "false_cert_trajectory_rate": 0.06666666666666667
+      },
+      "dopt": {
+        "mean_shots_to_cert": 4.766666666666667,
+        "false_cert_shots": 0,
+        "cert_shots": 65,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eig_diag": {
+        "mean_shots_to_cert": 4.866666666666666,
+        "false_cert_shots": 2,
+        "cert_shots": 64,
+        "false_cert_trajectory_rate": 0.03333333333333333
+      },
+      "eig_full": {
+        "mean_shots_to_cert": 4.866666666666666,
+        "false_cert_shots": 0,
+        "cert_shots": 64,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eopt": {
+        "mean_shots_to_cert": 5.2,
+        "false_cert_shots": 2,
+        "cert_shots": 52,
+        "false_cert_trajectory_rate": 0.06666666666666667
+      },
+      "fixed": {
+        "mean_shots_to_cert": 5.633333333333334,
+        "false_cert_shots": 1,
+        "cert_shots": 23,
+        "false_cert_trajectory_rate": 0.03333333333333333
+      },
+      "gradient": {
+        "mean_shots_to_cert": 5.266666666666667,
+        "false_cert_shots": 0,
+        "cert_shots": 52,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "max_angle": {
+        "mean_shots_to_cert": 5.766666666666667,
+        "false_cert_shots": 3,
+        "cert_shots": 33,
+        "false_cert_trajectory_rate": 0.1
+      },
+      "minimax": {
+        "mean_shots_to_cert": 4.866666666666666,
+        "false_cert_shots": 1,
+        "cert_shots": 62,
+        "false_cert_trajectory_rate": 0.03333333333333333
+      },
+      "random": {
+        "mean_shots_to_cert": 5.477777777777779,
+        "false_cert_shots": 4,
+        "cert_shots": 133,
+        "false_cert_trajectory_rate": 0.04444444444444444
+      }
+    },
+    "t=2.0": {
+      "per_policy": {
+        "aopt": {
+          "mean_shots_to_true": 3.033333333333333,
+          "reached_within_budget": 1.0,
+          "mean_shots_to_cert": 4.4,
+          "certified_within_budget": 0.7333333333333333,
+          "false_cert_per_cert_shot": 0.07692307692307693,
+          "false_cert_shots": 6,
+          "cert_shots": 78,
+          "false_cert_trajectory_rate": 0.1,
+          "median_true_at_cert": 1.0496255676816468
+        },
+        "dopt": {
+          "mean_shots_to_true": 2.6,
+          "reached_within_budget": 0.9666666666666667,
+          "mean_shots_to_cert": 4.466666666666667,
+          "certified_within_budget": 0.7333333333333333,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 76,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 1.092441176504809
+        },
+        "eig_diag": {
+          "mean_shots_to_true": 2.933333333333333,
+          "reached_within_budget": 1.0,
+          "mean_shots_to_cert": 4.633333333333334,
+          "certified_within_budget": 0.7333333333333333,
+          "false_cert_per_cert_shot": 0.028169014084507043,
+          "false_cert_shots": 2,
+          "cert_shots": 71,
+          "false_cert_trajectory_rate": 0.03333333333333333,
+          "median_true_at_cert": 0.9882977706482776
+        },
+        "eig_full": {
+          "mean_shots_to_true": 3.1,
+          "reached_within_budget": 0.9,
+          "mean_shots_to_cert": 4.5,
+          "certified_within_budget": 0.7333333333333333,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 75,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.9816440165947309
+        },
+        "eopt": {
+          "mean_shots_to_true": 2.7,
+          "reached_within_budget": 0.9666666666666667,
+          "mean_shots_to_cert": 4.966666666666667,
+          "certified_within_budget": 0.6666666666666666,
+          "false_cert_per_cert_shot": 0.03278688524590164,
+          "false_cert_shots": 2,
+          "cert_shots": 61,
+          "false_cert_trajectory_rate": 0.06666666666666667,
+          "median_true_at_cert": 1.0541087021356728
+        },
+        "fixed": {
+          "mean_shots_to_true": 3.1666666666666665,
+          "reached_within_budget": 0.8,
+          "mean_shots_to_cert": 5.166666666666667,
+          "certified_within_budget": 0.6,
+          "false_cert_per_cert_shot": 0.10810810810810811,
+          "false_cert_shots": 4,
+          "cert_shots": 37,
+          "false_cert_trajectory_rate": 0.13333333333333333,
+          "median_true_at_cert": 1.0300518442377564
+        },
+        "gradient": {
+          "mean_shots_to_true": 2.8666666666666667,
+          "reached_within_budget": 0.9333333333333333,
+          "mean_shots_to_cert": 5.133333333333334,
+          "certified_within_budget": 0.6666666666666666,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 56,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.8709488304667414
+        },
+        "max_angle": {
+          "mean_shots_to_true": 4.0,
+          "reached_within_budget": 0.7666666666666667,
+          "mean_shots_to_cert": 5.466666666666667,
+          "certified_within_budget": 0.5666666666666667,
+          "false_cert_per_cert_shot": 0.21739130434782608,
+          "false_cert_shots": 10,
+          "cert_shots": 46,
+          "false_cert_trajectory_rate": 0.16666666666666666,
+          "median_true_at_cert": 1.2404785693394234
+        },
+        "minimax": {
+          "mean_shots_to_true": 3.1666666666666665,
+          "reached_within_budget": 0.9,
+          "mean_shots_to_cert": 4.433333333333334,
+          "certified_within_budget": 0.7333333333333333,
+          "false_cert_per_cert_shot": 0.05194805194805195,
+          "false_cert_shots": 4,
+          "cert_shots": 77,
+          "false_cert_trajectory_rate": 0.06666666666666667,
+          "median_true_at_cert": 1.1122276391026855
+        },
+        "random": {
+          "mean_shots_to_true": 3.1555555555555554,
+          "reached_within_budget": 0.9,
+          "mean_shots_to_cert": 5.244444444444444,
+          "certified_within_budget": 0.6444444444444444,
+          "false_cert_per_cert_shot": 0.056962025316455694,
+          "false_cert_shots": 9,
+          "cert_shots": 158,
+          "false_cert_trajectory_rate": 0.07777777777777777,
+          "median_true_at_cert": 1.09202633440891
+        }
+      },
+      "paired_shots_to_true": {
+        "aopt": {
+          "mean_diff": 0.13333333333333333,
+          "ci95": [
+            -0.4,
+            0.6333333333333333
+          ],
+          "wilcoxon_p": 0.4854185577224258,
+          "wins": 6,
+          "ties": 15,
+          "losses": 9,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "dopt": {
+          "mean_diff": 0.5666666666666667,
+          "ci95": [
+            0.13333333333333333,
+            1.0333333333333334
+          ],
+          "wilcoxon_p": 0.01875147555876392,
+          "wins": 2,
+          "ties": 18,
+          "losses": 10,
+          "n_cases": 30,
+          "holm_p": 0.15001180447011137
+        },
+        "eig_diag": {
+          "mean_diff": 0.23333333333333334,
+          "ci95": [
+            -0.1,
+            0.6
+          ],
+          "wilcoxon_p": 0.3083565346651741,
+          "wins": 4,
+          "ties": 19,
+          "losses": 7,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eig_full": {
+          "mean_diff": 0.06666666666666667,
+          "ci95": [
+            -0.3333333333333333,
+            0.5333333333333333
+          ],
+          "wilcoxon_p": 0.778597313148545,
+          "wins": 8,
+          "ties": 16,
+          "losses": 6,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eopt": {
+          "mean_diff": 0.4666666666666667,
+          "ci95": [
+            0.0,
+            0.9333333333333333
+          ],
+          "wilcoxon_p": 0.08178531831567669,
+          "wins": 4,
+          "ties": 16,
+          "losses": 10,
+          "n_cases": 30,
+          "holm_p": 0.5724972282097368
+        },
+        "fixed": {
+          "mean_diff": 0.0,
+          "ci95": [
+            -0.6666666666666666,
+            0.6666666666666666
+          ],
+          "wilcoxon_p": 0.8769210370385655,
+          "wins": 8,
+          "ties": 15,
+          "losses": 7,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "gradient": {
+          "mean_diff": 0.3,
+          "ci95": [
+            -0.2,
+            0.8
+          ],
+          "wilcoxon_p": 0.2427690173366045,
+          "wins": 4,
+          "ties": 18,
+          "losses": 8,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "max_angle": {
+          "mean_diff": -0.8333333333333334,
+          "ci95": [
+            -1.4333333333333333,
+            -0.3
+          ],
+          "wilcoxon_p": 0.006860678890681166,
+          "wins": 14,
+          "ties": 13,
+          "losses": 3,
+          "n_cases": 30,
+          "holm_p": 0.06174611001613049
+        },
+        "random": {
+          "mean_diff": 0.011111111111111087,
+          "ci95": [
+            -0.43333333333333335,
+            0.5
+          ],
+          "wilcoxon_p": 0.5202263834054968,
+          "wins": 14,
+          "ties": 7,
+          "losses": 9,
+          "n_cases": 30,
+          "holm_p": 1.0
+        }
+      },
+      "paired_shots_to_cert": {
+        "aopt": {
+          "mean_diff": 0.03333333333333333,
+          "ci95": [
+            -0.16666666666666666,
+            0.23333333333333334
+          ],
+          "wilcoxon_p": 0.7388826803635273,
+          "wins": 4,
+          "ties": 21,
+          "losses": 5,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "dopt": {
+          "mean_diff": -0.03333333333333333,
+          "ci95": [
+            -0.26666666666666666,
+            0.16666666666666666
+          ],
+          "wilcoxon_p": 0.763024600552995,
+          "wins": 6,
+          "ties": 19,
+          "losses": 5,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eig_diag": {
+          "mean_diff": -0.2,
+          "ci95": [
+            -0.43333333333333335,
+            0.03333333333333333
+          ],
+          "wilcoxon_p": 0.12339959584376524,
+          "wins": 8,
+          "ties": 19,
+          "losses": 3,
+          "n_cases": 30,
+          "holm_p": 0.49359838337506096
+        },
+        "eig_full": {
+          "mean_diff": -0.06666666666666667,
+          "ci95": [
+            -0.23333333333333334,
+            0.1
+          ],
+          "wilcoxon_p": 0.47950012218695337,
+          "wins": 5,
+          "ties": 22,
+          "losses": 3,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eopt": {
+          "mean_diff": -0.5333333333333333,
+          "ci95": [
+            -0.9,
+            -0.2
+          ],
+          "wilcoxon_p": 0.005852655017584547,
+          "wins": 10,
+          "ties": 19,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.029263275087922733
+        },
+        "fixed": {
+          "mean_diff": -0.7333333333333333,
+          "ci95": [
+            -1.0333333333333334,
+            -0.43333333333333335
+          ],
+          "wilcoxon_p": 0.00010545406137075608,
+          "wins": 18,
+          "ties": 11,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.0007381784295952925
+        },
+        "gradient": {
+          "mean_diff": -0.7,
+          "ci95": [
+            -1.0333333333333334,
+            -0.36666666666666664
+          ],
+          "wilcoxon_p": 0.0007029874389054882,
+          "wins": 14,
+          "ties": 15,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.004217924633432929
+        },
+        "max_angle": {
+          "mean_diff": -1.0333333333333334,
+          "ci95": [
+            -1.4,
+            -0.7
+          ],
+          "wilcoxon_p": 4.918505214837476e-05,
+          "wins": 17,
+          "ties": 13,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.0003934804171869981
+        },
+        "random": {
+          "mean_diff": -0.8111111111111112,
+          "ci95": [
+            -1.0666666666666669,
+            -0.5555555555555557
+          ],
+          "wilcoxon_p": 1.6329635196505765e-05,
+          "wins": 20,
+          "ties": 10,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.00014696671676855188
+        }
+      },
+      "curve_true": {
+        "aopt": [
+          0.1,
+          0.43333333333333335,
+          0.6666666666666666,
+          0.8333333333333334,
+          0.9333333333333333,
+          1.0
+        ],
+        "dopt": [
+          0.1,
+          0.6,
+          0.8333333333333334,
+          0.9333333333333333,
+          0.9666666666666667,
+          0.9666666666666667
+        ],
+        "eig_diag": [
+          0.1,
+          0.5,
+          0.7333333333333333,
+          0.8333333333333334,
+          0.9,
+          1.0
+        ],
+        "eig_full": [
+          0.1,
+          0.43333333333333335,
+          0.7333333333333333,
+          0.8333333333333334,
+          0.9,
+          0.9
+        ],
+        "eopt": [
+          0.1,
+          0.7,
+          0.7666666666666667,
+          0.8666666666666667,
+          0.9,
+          0.9666666666666667
+        ],
+        "fixed": [
+          0.1,
+          0.6,
+          0.7666666666666667,
+          0.7666666666666667,
+          0.8,
+          0.8
+        ],
+        "gradient": [
+          0.1,
+          0.5666666666666667,
+          0.7666666666666667,
+          0.8333333333333334,
+          0.9333333333333333,
+          0.9333333333333333
+        ],
+        "max_angle": [
+          0.1,
+          0.3,
+          0.5333333333333333,
+          0.6333333333333333,
+          0.6666666666666666,
+          0.7666666666666667
+        ],
+        "minimax": [
+          0.1,
+          0.5333333333333333,
+          0.6666666666666666,
+          0.7666666666666667,
+          0.8666666666666667,
+          0.9
+        ],
+        "random": [
+          0.1,
+          0.5111111111111111,
+          0.6777777777777777,
+          0.8111111111111112,
+          0.8444444444444446,
+          0.9
+        ]
+      },
+      "curve_cert": {
+        "aopt": [
+          0.0,
+          0.2,
+          0.36666666666666664,
+          0.5666666666666667,
+          0.7333333333333333,
+          0.7333333333333333
+        ],
+        "dopt": [
+          0.0,
+          0.13333333333333333,
+          0.3,
+          0.6333333333333333,
+          0.7333333333333333,
+          0.7333333333333333
+        ],
+        "eig_diag": [
+          0.0,
+          0.13333333333333333,
+          0.3333333333333333,
+          0.5333333333333333,
+          0.6333333333333333,
+          0.7333333333333333
+        ],
+        "eig_full": [
+          0.0,
+          0.16666666666666666,
+          0.3333333333333333,
+          0.5333333333333333,
+          0.7333333333333333,
+          0.7333333333333333
+        ],
+        "eopt": [
+          0.0,
+          0.2,
+          0.26666666666666666,
+          0.36666666666666664,
+          0.5333333333333333,
+          0.6666666666666666
+        ],
+        "fixed": [
+          0.0,
+          0.06666666666666667,
+          0.23333333333333334,
+          0.3333333333333333,
+          0.6,
+          0.6
+        ],
+        "gradient": [
+          0.0,
+          0.1,
+          0.13333333333333333,
+          0.36666666666666664,
+          0.6,
+          0.6666666666666666
+        ],
+        "max_angle": [
+          0.0,
+          0.06666666666666667,
+          0.16666666666666666,
+          0.3,
+          0.43333333333333335,
+          0.5666666666666667
+        ],
+        "minimax": [
+          0.0,
+          0.2,
+          0.3333333333333333,
+          0.6,
+          0.7,
+          0.7333333333333333
+        ],
+        "random": [
+          0.0,
+          0.07777777777777777,
+          0.21111111111111108,
+          0.32222222222222224,
+          0.49999999999999994,
+          0.6444444444444444
+        ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 715,
+        "n_false_registrations": 36,
+        "n_violating_bodies": 37,
+        "n_violating_gross_gt5mm": 5,
+        "violating_true_over_bound_median": 1.6380654763266145,
+        "false_registrations_not_stable": 21
+      },
+      "body_shots_to_true_by_volume": {
+        "[0.0, 15.0)": {
+          "n_bodies": 20,
+          "n_cases": 16,
+          "mean_shots_to_true": {
+            "aopt": 2.3958333333333335,
+            "dopt": 2.260416666666667,
+            "eig_diag": 2.4166666666666665,
+            "eig_full": 2.229166666666667,
+            "eopt": 2.2083333333333335,
+            "fixed": 2.541666666666667,
+            "gradient": 2.2916666666666665,
+            "max_angle": 3.0416666666666665,
+            "minimax": 2.90625,
+            "random": 2.375
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.5104166666666666,
+              "ci95": [
+                0.010156250000000202,
+                1.09375
+              ],
+              "wilcoxon_p": 0.06994814770300124,
+              "wins": 1,
+              "ties": 9,
+              "losses": 6,
+              "n_cases": 16,
+              "holm_p": 0.5595851816240099
+            },
+            "dopt": {
+              "mean_diff": 0.6458333333333333,
+              "ci95": [
+                0.14583333333333331,
+                1.1875
+              ],
+              "wilcoxon_p": 0.044050810760032186,
+              "wins": 1,
+              "ties": 9,
+              "losses": 6,
+              "n_cases": 16,
+              "holm_p": 0.3964572968402897
+            },
+            "eig_diag": {
+              "mean_diff": 0.48958333333333337,
+              "ci95": [
+                0.010416666666666685,
+                1.1145833333333335
+              ],
+              "wilcoxon_p": 0.16188344541340638,
+              "wins": 1,
+              "ties": 11,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 0.8094172270670319
+            },
+            "eig_full": {
+              "mean_diff": 0.6770833333333333,
+              "ci95": [
+                0.0,
+                1.46875
+              ],
+              "wilcoxon_p": 0.2655039113415033,
+              "wins": 3,
+              "ties": 8,
+              "losses": 5,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.6979166666666666,
+              "ci95": [
+                0.13541666666666663,
+                1.375
+              ],
+              "wilcoxon_p": 0.07664605629752161,
+              "wins": 1,
+              "ties": 10,
+              "losses": 5,
+              "n_cases": 16,
+              "holm_p": 0.5595851816240099
+            },
+            "fixed": {
+              "mean_diff": 0.3645833333333333,
+              "ci95": [
+                -0.19791666666666669,
+                1.0208333333333333
+              ],
+              "wilcoxon_p": 0.6559128015721598,
+              "wins": 4,
+              "ties": 8,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.6145833333333334,
+              "ci95": [
+                0.07265625000000026,
+                1.2083333333333335
+              ],
+              "wilcoxon_p": 0.112579754073663,
+              "wins": 2,
+              "ties": 8,
+              "losses": 6,
+              "n_cases": 16,
+              "holm_p": 0.675478524441978
+            },
+            "max_angle": {
+              "mean_diff": -0.13541666666666666,
+              "ci95": [
+                -0.6041666666666666,
+                0.3125
+              ],
+              "wilcoxon_p": 0.6449924528397005,
+              "wins": 4,
+              "ties": 9,
+              "losses": 3,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "random": {
+              "mean_diff": 0.53125,
+              "ci95": [
+                -0.14583333333333331,
+                1.375
+              ],
+              "wilcoxon_p": 0.5935729857351791,
+              "wins": 5,
+              "ties": 6,
+              "losses": 5,
+              "n_cases": 16,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[15.0, 35.0)": {
+          "n_bodies": 34,
+          "n_cases": 25,
+          "mean_shots_to_true": {
+            "aopt": 1.8133333333333335,
+            "dopt": 1.6933333333333331,
+            "eig_diag": 1.9533333333333334,
+            "eig_full": 1.9733333333333334,
+            "eopt": 1.6733333333333331,
+            "fixed": 1.873333333333333,
+            "gradient": 1.7933333333333334,
+            "max_angle": 2.1266666666666665,
+            "minimax": 1.8133333333333332,
+            "random": 1.9355555555555555
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                -0.24,
+                0.2
+              ],
+              "wilcoxon_p": 0.4802568084181078,
+              "wins": 2,
+              "ties": 19,
+              "losses": 4,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.12,
+              "ci95": [
+                -0.04,
+                0.28
+              ],
+              "wilcoxon_p": 0.111034674435684,
+              "wins": 1,
+              "ties": 19,
+              "losses": 5,
+              "n_cases": 25,
+              "holm_p": 0.8542014386245397
+            },
+            "eig_diag": {
+              "mean_diff": -0.14,
+              "ci95": [
+                -0.5,
+                0.14
+              ],
+              "wilcoxon_p": 0.8958670733669784,
+              "wins": 4,
+              "ties": 17,
+              "losses": 4,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": -0.16,
+              "ci95": [
+                -0.54,
+                0.12
+              ],
+              "wilcoxon_p": 0.8991793262457184,
+              "wins": 3,
+              "ties": 19,
+              "losses": 3,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.14,
+              "ci95": [
+                -0.04,
+                0.32
+              ],
+              "wilcoxon_p": 0.10677517982806746,
+              "wins": 1,
+              "ties": 19,
+              "losses": 5,
+              "n_cases": 25,
+              "holm_p": 0.8542014386245397
+            },
+            "fixed": {
+              "mean_diff": -0.06,
+              "ci95": [
+                -0.54,
+                0.26
+              ],
+              "wilcoxon_p": 0.20696407700390906,
+              "wins": 1,
+              "ties": 20,
+              "losses": 4,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.02,
+              "ci95": [
+                -0.14,
+                0.18
+              ],
+              "wilcoxon_p": 0.6833176795999524,
+              "wins": 2,
+              "ties": 20,
+              "losses": 3,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": -0.31333333333333335,
+              "ci95": [
+                -0.64,
+                -0.03333333333333334
+              ],
+              "wilcoxon_p": 0.054052407830563115,
+              "wins": 8,
+              "ties": 15,
+              "losses": 2,
+              "n_cases": 25,
+              "holm_p": 0.486471670475068
+            },
+            "random": {
+              "mean_diff": -0.12222222222222225,
+              "ci95": [
+                -0.3866666666666667,
+                0.07111111111111111
+              ],
+              "wilcoxon_p": 0.49210973755893017,
+              "wins": 5,
+              "ties": 17,
+              "losses": 3,
+              "n_cases": 25,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[35.0, 100.0)": {
+          "n_bodies": 18,
+          "n_cases": 18,
+          "mean_shots_to_true": {
+            "aopt": 2.6666666666666665,
+            "dopt": 2.2777777777777777,
+            "eig_diag": 2.1666666666666665,
+            "eig_full": 2.3333333333333335,
+            "eopt": 2.3333333333333335,
+            "fixed": 2.5,
+            "gradient": 2.3333333333333335,
+            "max_angle": 2.6666666666666665,
+            "minimax": 2.8333333333333335,
+            "random": 2.574074074074074
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.16666666666666666,
+              "ci95": [
+                -0.3333333333333333,
+                0.6111111111111112
+              ],
+              "wilcoxon_p": 0.22037318102629955,
+              "wins": 1,
+              "ties": 13,
+              "losses": 4,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.5555555555555556,
+              "ci95": [
+                0.1111111111111111,
+                1.1111111111111112
+              ],
+              "wilcoxon_p": 0.05099459850193928,
+              "wins": 1,
+              "ties": 11,
+              "losses": 6,
+              "n_cases": 18,
+              "holm_p": 0.4589513865174535
+            },
+            "eig_diag": {
+              "mean_diff": 0.6666666666666666,
+              "ci95": [
+                0.05555555555555555,
+                1.3333333333333333
+              ],
+              "wilcoxon_p": 0.11131116975682967,
+              "wins": 2,
+              "ties": 10,
+              "losses": 6,
+              "n_cases": 18,
+              "holm_p": 0.8904893580546374
+            },
+            "eig_full": {
+              "mean_diff": 0.5,
+              "ci95": [
+                -0.05555555555555555,
+                1.1111111111111112
+              ],
+              "wilcoxon_p": 0.2301715910576806,
+              "wins": 3,
+              "ties": 9,
+              "losses": 6,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.5,
+              "ci95": [
+                -0.2222222222222222,
+                1.1680555555555354
+              ],
+              "wilcoxon_p": 0.12723649160490622,
+              "wins": 2,
+              "ties": 9,
+              "losses": 7,
+              "n_cases": 18,
+              "holm_p": 0.8906554412343435
+            },
+            "fixed": {
+              "mean_diff": 0.3333333333333333,
+              "ci95": [
+                -0.1111111111111111,
+                0.8888888888888888
+              ],
+              "wilcoxon_p": 0.3586817663015358,
+              "wins": 2,
+              "ties": 12,
+              "losses": 4,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.5,
+              "ci95": [
+                -0.05555555555555555,
+                1.1666666666666667
+              ],
+              "wilcoxon_p": 0.1477962009153205,
+              "wins": 2,
+              "ties": 10,
+              "losses": 6,
+              "n_cases": 18,
+              "holm_p": 0.8906554412343435
+            },
+            "max_angle": {
+              "mean_diff": 0.16666666666666666,
+              "ci95": [
+                -0.3333333333333333,
+                0.6666666666666666
+              ],
+              "wilcoxon_p": 0.6170750774519738,
+              "wins": 5,
+              "ties": 7,
+              "losses": 6,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "random": {
+              "mean_diff": 0.2592592592592593,
+              "ci95": [
+                -0.38935185185185145,
+                0.9629629629629629
+              ],
+              "wilcoxon_p": 0.9640316344276258,
+              "wins": 6,
+              "ties": 7,
+              "losses": 5,
+              "n_cases": 18,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[100.0, inf)": {
+          "n_bodies": 31,
+          "n_cases": 30,
+          "mean_shots_to_true": {
+            "aopt": 1.4166666666666667,
+            "dopt": 1.4166666666666667,
+            "eig_diag": 1.4166666666666667,
+            "eig_full": 1.4166666666666667,
+            "eopt": 1.4166666666666667,
+            "fixed": 1.45,
+            "gradient": 1.4166666666666667,
+            "max_angle": 1.4166666666666667,
+            "minimax": 1.4166666666666667,
+            "random": 1.4166666666666667
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "eig_diag": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": -0.03333333333333333,
+              "ci95": [
+                -0.1,
+                0.0
+              ],
+              "wilcoxon_p": 0.31731050786291415,
+              "wins": 1,
+              "ties": 29,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "random": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            }
+          }
+        }
+      }
+    },
+    "t=1.0_stable": {
+      "aopt": {
+        "mean_shots_to_cert": 6.6,
+        "false_cert_shots": 0,
+        "cert_shots": 12,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "dopt": {
+        "mean_shots_to_cert": 6.633333333333334,
+        "false_cert_shots": 0,
+        "cert_shots": 11,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eig_diag": {
+        "mean_shots_to_cert": 6.7,
+        "false_cert_shots": 0,
+        "cert_shots": 9,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eig_full": {
+        "mean_shots_to_cert": 6.633333333333334,
+        "false_cert_shots": 0,
+        "cert_shots": 11,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eopt": {
+        "mean_shots_to_cert": 6.6,
+        "false_cert_shots": 0,
+        "cert_shots": 12,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "fixed": {
+        "mean_shots_to_cert": 6.7,
+        "false_cert_shots": 0,
+        "cert_shots": 5,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "gradient": {
+        "mean_shots_to_cert": 6.6,
+        "false_cert_shots": 0,
+        "cert_shots": 12,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "max_angle": {
+        "mean_shots_to_cert": 6.833333333333333,
+        "false_cert_shots": 1,
+        "cert_shots": 4,
+        "false_cert_trajectory_rate": 0.03333333333333333
+      },
+      "minimax": {
+        "mean_shots_to_cert": 6.533333333333333,
+        "false_cert_shots": 0,
+        "cert_shots": 14,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "random": {
+        "mean_shots_to_cert": 6.811111111111112,
+        "false_cert_shots": 0,
+        "cert_shots": 16,
+        "false_cert_trajectory_rate": 0.0
+      }
+    },
+    "t=1.0": {
+      "per_policy": {
+        "aopt": {
+          "mean_shots_to_true": 5.033333333333333,
+          "reached_within_budget": 0.5666666666666667,
+          "mean_shots_to_cert": 6.566666666666666,
+          "certified_within_budget": 0.16666666666666666,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 13,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.4195502787326954
+        },
+        "dopt": {
+          "mean_shots_to_true": 4.766666666666667,
+          "reached_within_budget": 0.7666666666666667,
+          "mean_shots_to_cert": 6.6,
+          "certified_within_budget": 0.13333333333333333,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 12,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.4386665553121478
+        },
+        "eig_diag": {
+          "mean_shots_to_true": 4.7,
+          "reached_within_budget": 0.6666666666666666,
+          "mean_shots_to_cert": 6.666666666666667,
+          "certified_within_budget": 0.1,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 10,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.3930794871549703
+        },
+        "eig_full": {
+          "mean_shots_to_true": 4.733333333333333,
+          "reached_within_budget": 0.6,
+          "mean_shots_to_cert": 6.6,
+          "certified_within_budget": 0.13333333333333333,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 12,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.4342369696488142
+        },
+        "eopt": {
+          "mean_shots_to_true": 5.033333333333333,
+          "reached_within_budget": 0.5666666666666667,
+          "mean_shots_to_cert": 6.566666666666666,
+          "certified_within_budget": 0.16666666666666666,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 13,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.4243467439723262
+        },
+        "fixed": {
+          "mean_shots_to_true": 4.966666666666667,
+          "reached_within_budget": 0.5666666666666667,
+          "mean_shots_to_cert": 6.7,
+          "certified_within_budget": 0.1,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 6,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.6410364357207639
+        },
+        "gradient": {
+          "mean_shots_to_true": 4.9,
+          "reached_within_budget": 0.6666666666666666,
+          "mean_shots_to_cert": 6.566666666666666,
+          "certified_within_budget": 0.13333333333333333,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 13,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.37460768741600914
+        },
+        "max_angle": {
+          "mean_shots_to_true": 5.966666666666667,
+          "reached_within_budget": 0.3333333333333333,
+          "mean_shots_to_cert": 6.8,
+          "certified_within_budget": 0.06666666666666667,
+          "false_cert_per_cert_shot": 0.16666666666666666,
+          "false_cert_shots": 1,
+          "cert_shots": 6,
+          "false_cert_trajectory_rate": 0.03333333333333333,
+          "median_true_at_cert": 0.8912673979605303
+        },
+        "minimax": {
+          "mean_shots_to_true": 5.233333333333333,
+          "reached_within_budget": 0.6,
+          "mean_shots_to_cert": 6.5,
+          "certified_within_budget": 0.2,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 15,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.6476891305768848
+        },
+        "random": {
+          "mean_shots_to_true": 5.311111111111111,
+          "reached_within_budget": 0.5111111111111111,
+          "mean_shots_to_cert": 6.777777777777778,
+          "certified_within_budget": 0.07777777777777777,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 20,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 0.45535034607322933
+        }
+      },
+      "paired_shots_to_true": {
+        "aopt": {
+          "mean_diff": 0.2,
+          "ci95": [
+            -0.26666666666666666,
+            0.7333333333333333
+          ],
+          "wilcoxon_p": 0.673856931847534,
+          "wins": 7,
+          "ties": 15,
+          "losses": 8,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "dopt": {
+          "mean_diff": 0.4666666666666667,
+          "ci95": [
+            -0.2,
+            1.1
+          ],
+          "wilcoxon_p": 0.14012658012400453,
+          "wins": 6,
+          "ties": 10,
+          "losses": 14,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eig_diag": {
+          "mean_diff": 0.5333333333333333,
+          "ci95": [
+            -0.06666666666666667,
+            1.1333333333333333
+          ],
+          "wilcoxon_p": 0.15453906558123506,
+          "wins": 7,
+          "ties": 11,
+          "losses": 12,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eig_full": {
+          "mean_diff": 0.5,
+          "ci95": [
+            -0.06666666666666667,
+            1.1
+          ],
+          "wilcoxon_p": 0.13319916890913944,
+          "wins": 6,
+          "ties": 12,
+          "losses": 12,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eopt": {
+          "mean_diff": 0.2,
+          "ci95": [
+            -0.5,
+            0.9
+          ],
+          "wilcoxon_p": 0.7099604173787976,
+          "wins": 9,
+          "ties": 11,
+          "losses": 10,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "fixed": {
+          "mean_diff": 0.26666666666666666,
+          "ci95": [
+            -0.3333333333333333,
+            0.9333333333333333
+          ],
+          "wilcoxon_p": 0.7242195169544137,
+          "wins": 9,
+          "ties": 12,
+          "losses": 9,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "gradient": {
+          "mean_diff": 0.3333333333333333,
+          "ci95": [
+            -0.3333333333333333,
+            1.0
+          ],
+          "wilcoxon_p": 0.3668876713385203,
+          "wins": 8,
+          "ties": 9,
+          "losses": 13,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "max_angle": {
+          "mean_diff": -0.7333333333333333,
+          "ci95": [
+            -1.3,
+            -0.13333333333333333
+          ],
+          "wilcoxon_p": 0.015942382243655545,
+          "wins": 13,
+          "ties": 14,
+          "losses": 3,
+          "n_cases": 30,
+          "holm_p": 0.1434814401928999
+        },
+        "random": {
+          "mean_diff": -0.07777777777777775,
+          "ci95": [
+            -0.7333333333333335,
+            0.5999999999999999
+          ],
+          "wilcoxon_p": 0.8842119081388559,
+          "wins": 11,
+          "ties": 8,
+          "losses": 11,
+          "n_cases": 30,
+          "holm_p": 1.0
+        }
+      },
+      "paired_shots_to_cert": {
+        "aopt": {
+          "mean_diff": -0.06666666666666667,
+          "ci95": [
+            -0.16666666666666666,
+            0.0
+          ],
+          "wilcoxon_p": 0.15729920705028516,
+          "wins": 2,
+          "ties": 28,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.943795242301711
+        },
+        "dopt": {
+          "mean_diff": -0.1,
+          "ci95": [
+            -0.3,
+            0.03333333333333333
+          ],
+          "wilcoxon_p": 0.3091180353702472,
+          "wins": 3,
+          "ties": 26,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.943795242301711
+        },
+        "eig_diag": {
+          "mean_diff": -0.16666666666666666,
+          "ci95": [
+            -0.4,
+            0.0
+          ],
+          "wilcoxon_p": 0.16997862894841498,
+          "wins": 4,
+          "ties": 25,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.943795242301711
+        },
+        "eig_full": {
+          "mean_diff": -0.1,
+          "ci95": [
+            -0.26666666666666666,
+            0.06666666666666667
+          ],
+          "wilcoxon_p": 0.3091180353702472,
+          "wins": 3,
+          "ties": 26,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.943795242301711
+        },
+        "eopt": {
+          "mean_diff": -0.06666666666666667,
+          "ci95": [
+            -0.16666666666666666,
+            0.0
+          ],
+          "wilcoxon_p": 0.15729920705028516,
+          "wins": 2,
+          "ties": 28,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.943795242301711
+        },
+        "fixed": {
+          "mean_diff": -0.2,
+          "ci95": [
+            -0.43333333333333335,
+            -0.03333333333333333
+          ],
+          "wilcoxon_p": 0.045633246484393285,
+          "wins": 4,
+          "ties": 26,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.319432725390753
+        },
+        "gradient": {
+          "mean_diff": -0.06666666666666667,
+          "ci95": [
+            -0.23333333333333334,
+            0.06666666666666667
+          ],
+          "wilcoxon_p": 0.5504530127544928,
+          "wins": 2,
+          "ties": 27,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.943795242301711
+        },
+        "max_angle": {
+          "mean_diff": -0.3,
+          "ci95": [
+            -0.6,
+            -0.06666666666666667
+          ],
+          "wilcoxon_p": 0.02551562972378756,
+          "wins": 5,
+          "ties": 25,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.20412503779030047
+        },
+        "random": {
+          "mean_diff": -0.2777777777777778,
+          "ci95": [
+            -0.5333333333333333,
+            -0.07777777777777778
+          ],
+          "wilcoxon_p": 0.01446711016778162,
+          "wins": 6,
+          "ties": 24,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.1302039915100346
+        }
+      },
+      "curve_true": {
+        "aopt": [
+          0.0,
+          0.2,
+          0.23333333333333334,
+          0.43333333333333335,
+          0.5333333333333333,
+          0.5666666666666667
+        ],
+        "dopt": [
+          0.0,
+          0.2,
+          0.3,
+          0.43333333333333335,
+          0.5333333333333333,
+          0.7666666666666667
+        ],
+        "eig_diag": [
+          0.0,
+          0.16666666666666666,
+          0.36666666666666664,
+          0.5,
+          0.6,
+          0.6666666666666666
+        ],
+        "eig_full": [
+          0.0,
+          0.23333333333333334,
+          0.3333333333333333,
+          0.5333333333333333,
+          0.5666666666666667,
+          0.6
+        ],
+        "eopt": [
+          0.0,
+          0.2,
+          0.36666666666666664,
+          0.4,
+          0.43333333333333335,
+          0.5666666666666667
+        ],
+        "fixed": [
+          0.0,
+          0.13333333333333333,
+          0.3,
+          0.4666666666666667,
+          0.5666666666666667,
+          0.5666666666666667
+        ],
+        "gradient": [
+          0.0,
+          0.13333333333333333,
+          0.3,
+          0.4,
+          0.6,
+          0.6666666666666666
+        ],
+        "max_angle": [
+          0.0,
+          0.1,
+          0.13333333333333333,
+          0.2,
+          0.26666666666666666,
+          0.3333333333333333
+        ],
+        "minimax": [
+          0.0,
+          0.06666666666666667,
+          0.26666666666666666,
+          0.36666666666666664,
+          0.4666666666666667,
+          0.6
+        ],
+        "random": [
+          0.0,
+          0.10000000000000002,
+          0.25555555555555554,
+          0.3666666666666666,
+          0.45555555555555555,
+          0.5111111111111111
+        ]
+      },
+      "curve_cert": {
+        "aopt": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.06666666666666667,
+          0.13333333333333333,
+          0.16666666666666666
+        ],
+        "dopt": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.06666666666666667,
+          0.13333333333333333,
+          0.13333333333333333
+        ],
+        "eig_diag": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.06666666666666667,
+          0.1,
+          0.1
+        ],
+        "eig_full": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.06666666666666667,
+          0.13333333333333333,
+          0.13333333333333333
+        ],
+        "eopt": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.06666666666666667,
+          0.13333333333333333,
+          0.16666666666666666
+        ],
+        "fixed": [
+          0.0,
+          0.0,
+          0.03333333333333333,
+          0.06666666666666667,
+          0.1,
+          0.1
+        ],
+        "gradient": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.1,
+          0.13333333333333333,
+          0.13333333333333333
+        ],
+        "max_angle": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.06666666666666667
+        ],
+        "minimax": [
+          0.0,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.06666666666666667,
+          0.16666666666666666,
+          0.2
+        ],
+        "random": [
+          0.0,
+          0.02222222222222222,
+          0.03333333333333333,
+          0.03333333333333333,
+          0.05555555555555555,
+          0.07777777777777777
+        ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 112,
+        "n_false_registrations": 1,
+        "n_violating_bodies": 1,
+        "n_violating_gross_gt5mm": 0,
+        "violating_true_over_bound_median": 1.8390012388916053,
+        "false_registrations_not_stable": 0
+      },
+      "body_shots_to_true_by_volume": {
+        "[0.0, 15.0)": {
+          "n_bodies": 20,
+          "n_cases": 16,
+          "mean_shots_to_true": {
+            "aopt": 4.28125,
+            "dopt": 3.6875,
+            "eig_diag": 4.052083333333333,
+            "eig_full": 4.208333333333333,
+            "eopt": 4.416666666666667,
+            "fixed": 4.09375,
+            "gradient": 4.322916666666667,
+            "max_angle": 5.354166666666667,
+            "minimax": 4.208333333333333,
+            "random": 4.333333333333334
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": -0.07291666666666669,
+              "ci95": [
+                -0.84375,
+                0.625
+              ],
+              "wilcoxon_p": 0.9786400086184555,
+              "wins": 5,
+              "ties": 6,
+              "losses": 5,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.5208333333333333,
+              "ci95": [
+                -0.2916666666666667,
+                1.2291666666666665
+              ],
+              "wilcoxon_p": 0.08175011954462653,
+              "wins": 2,
+              "ties": 6,
+              "losses": 8,
+              "n_cases": 16,
+              "holm_p": 0.6540009563570123
+            },
+            "eig_diag": {
+              "mean_diff": 0.15625,
+              "ci95": [
+                -0.75,
+                1.0007812499999886
+              ],
+              "wilcoxon_p": 0.5386072171405107,
+              "wins": 4,
+              "ties": 6,
+              "losses": 6,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": 0.0,
+              "ci95": [
+                -1.0625,
+                0.9375
+              ],
+              "wilcoxon_p": 0.5314036099663639,
+              "wins": 3,
+              "ties": 7,
+              "losses": 6,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": -0.20833333333333337,
+              "ci95": [
+                -1.0833333333333335,
+                0.6875
+              ],
+              "wilcoxon_p": 0.6635756393284191,
+              "wins": 5,
+              "ties": 7,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": 0.11458333333333331,
+              "ci95": [
+                -0.6354166666666667,
+                0.90625
+              ],
+              "wilcoxon_p": 0.911255038520203,
+              "wins": 4,
+              "ties": 8,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": -0.11458333333333337,
+              "ci95": [
+                -1.1458333333333335,
+                0.9375
+              ],
+              "wilcoxon_p": 0.9566462112179164,
+              "wins": 4,
+              "ties": 7,
+              "losses": 5,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": -1.1458333333333335,
+              "ci95": [
+                -2.1145833333333335,
+                -0.19791666666666674
+              ],
+              "wilcoxon_p": 0.03712675904919374,
+              "wins": 9,
+              "ties": 5,
+              "losses": 2,
+              "n_cases": 16,
+              "holm_p": 0.33414083144274365
+            },
+            "random": {
+              "mean_diff": -0.125,
+              "ci95": [
+                -0.8958333333333333,
+                0.6041666666666666
+              ],
+              "wilcoxon_p": 0.7143961475834681,
+              "wins": 6,
+              "ties": 4,
+              "losses": 6,
+              "n_cases": 16,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[15.0, 35.0)": {
+          "n_bodies": 34,
+          "n_cases": 25,
+          "mean_shots_to_true": {
+            "aopt": 3.2,
+            "dopt": 3.0333333333333337,
+            "eig_diag": 3.0266666666666664,
+            "eig_full": 3.286666666666666,
+            "eopt": 3.2,
+            "fixed": 3.62,
+            "gradient": 3.5666666666666664,
+            "max_angle": 4.133333333333333,
+            "minimax": 3.3666666666666663,
+            "random": 3.4911111111111115
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.16666666666666669,
+              "ci95": [
+                -0.3,
+                0.6333333333333333
+              ],
+              "wilcoxon_p": 0.5399033883125673,
+              "wins": 5,
+              "ties": 13,
+              "losses": 7,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.33333333333333337,
+              "ci95": [
+                -0.25333333333333335,
+                0.98
+              ],
+              "wilcoxon_p": 0.3782651381567368,
+              "wins": 6,
+              "ties": 10,
+              "losses": 9,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eig_diag": {
+              "mean_diff": 0.34,
+              "ci95": [
+                -0.18,
+                0.9
+              ],
+              "wilcoxon_p": 0.45768859009720786,
+              "wins": 7,
+              "ties": 10,
+              "losses": 8,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": 0.08,
+              "ci95": [
+                -0.44,
+                0.64
+              ],
+              "wilcoxon_p": 0.977095141017409,
+              "wins": 7,
+              "ties": 12,
+              "losses": 6,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.1666666666666667,
+              "ci95": [
+                -0.5401666666666666,
+                0.86
+              ],
+              "wilcoxon_p": 0.5498725919959043,
+              "wins": 5,
+              "ties": 13,
+              "losses": 7,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": -0.2533333333333333,
+              "ci95": [
+                -0.6733333333333333,
+                0.16666666666666669
+              ],
+              "wilcoxon_p": 0.1311539397342888,
+              "wins": 11,
+              "ties": 10,
+              "losses": 4,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": -0.2,
+              "ci95": [
+                -0.78,
+                0.42
+              ],
+              "wilcoxon_p": 0.3459871110741911,
+              "wins": 10,
+              "ties": 9,
+              "losses": 6,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": -0.7666666666666667,
+              "ci95": [
+                -1.48,
+                -0.08
+              ],
+              "wilcoxon_p": 0.027651389989087408,
+              "wins": 15,
+              "ties": 6,
+              "losses": 4,
+              "n_cases": 25,
+              "holm_p": 0.24886250990178665
+            },
+            "random": {
+              "mean_diff": -0.12444444444444444,
+              "ci95": [
+                -0.6511111111111112,
+                0.3866666666666667
+              ],
+              "wilcoxon_p": 0.5617211895353736,
+              "wins": 14,
+              "ties": 3,
+              "losses": 8,
+              "n_cases": 25,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[35.0, 100.0)": {
+          "n_bodies": 18,
+          "n_cases": 18,
+          "mean_shots_to_true": {
+            "aopt": 4.166666666666667,
+            "dopt": 3.6666666666666665,
+            "eig_diag": 3.9444444444444446,
+            "eig_full": 3.7222222222222223,
+            "eopt": 4.666666666666667,
+            "fixed": 3.888888888888889,
+            "gradient": 3.5,
+            "max_angle": 5.222222222222222,
+            "minimax": 4.388888888888889,
+            "random": 4.555555555555556
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.2222222222222222,
+              "ci95": [
+                -0.2777777777777778,
+                0.7222222222222222
+              ],
+              "wilcoxon_p": 0.44690635129915157,
+              "wins": 4,
+              "ties": 8,
+              "losses": 6,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.7222222222222222,
+              "ci95": [
+                -0.16666666666666666,
+                1.5555555555555556
+              ],
+              "wilcoxon_p": 0.07637818136995658,
+              "wins": 3,
+              "ties": 5,
+              "losses": 10,
+              "n_cases": 18,
+              "holm_p": 0.5346472695896961
+            },
+            "eig_diag": {
+              "mean_diff": 0.4444444444444444,
+              "ci95": [
+                -0.2222222222222222,
+                1.1666666666666667
+              ],
+              "wilcoxon_p": 0.26211624910650966,
+              "wins": 4,
+              "ties": 6,
+              "losses": 8,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": 0.6666666666666666,
+              "ci95": [
+                -0.1111111111111111,
+                1.3888888888888888
+              ],
+              "wilcoxon_p": 0.09291856194432849,
+              "wins": 4,
+              "ties": 3,
+              "losses": 11,
+              "n_cases": 18,
+              "holm_p": 0.557511371665971
+            },
+            "eopt": {
+              "mean_diff": -0.2777777777777778,
+              "ci95": [
+                -1.0,
+                0.3888888888888889
+              ],
+              "wilcoxon_p": 0.5929800980174267,
+              "wins": 7,
+              "ties": 5,
+              "losses": 6,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": 0.5,
+              "ci95": [
+                -0.2777777777777778,
+                1.2777777777777777
+              ],
+              "wilcoxon_p": 0.24439740390993225,
+              "wins": 4,
+              "ties": 6,
+              "losses": 8,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.8888888888888888,
+              "ci95": [
+                -0.05555555555555555,
+                1.8333333333333333
+              ],
+              "wilcoxon_p": 0.05231132576614394,
+              "wins": 2,
+              "ties": 7,
+              "losses": 9,
+              "n_cases": 18,
+              "holm_p": 0.47080193189529546
+            },
+            "max_angle": {
+              "mean_diff": -0.8333333333333334,
+              "ci95": [
+                -1.6666666666666667,
+                0.05555555555555555
+              ],
+              "wilcoxon_p": 0.05492554998834913,
+              "wins": 9,
+              "ties": 7,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 0.47080193189529546
+            },
+            "random": {
+              "mean_diff": -0.1666666666666667,
+              "ci95": [
+                -1.0555555555555558,
+                0.7592592592592591
+              ],
+              "wilcoxon_p": 0.6466497769584776,
+              "wins": 9,
+              "ties": 2,
+              "losses": 7,
+              "n_cases": 18,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[100.0, inf)": {
+          "n_bodies": 31,
+          "n_cases": 30,
+          "mean_shots_to_true": {
+            "aopt": 1.9166666666666667,
+            "dopt": 1.9833333333333334,
+            "eig_diag": 1.9166666666666667,
+            "eig_full": 1.8833333333333333,
+            "eopt": 1.9166666666666667,
+            "fixed": 2.183333333333333,
+            "gradient": 1.85,
+            "max_angle": 2.05,
+            "minimax": 2.0166666666666666,
+            "random": 2.055555555555556
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.1,
+              "ci95": [
+                -0.06666666666666667,
+                0.26666666666666666
+              ],
+              "wilcoxon_p": 0.25683925795785656,
+              "wins": 2,
+              "ties": 23,
+              "losses": 5,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.03333333333333333,
+              "ci95": [
+                -0.26666666666666666,
+                0.26666666666666666
+              ],
+              "wilcoxon_p": 0.28786942228666657,
+              "wins": 2,
+              "ties": 23,
+              "losses": 5,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "eig_diag": {
+              "mean_diff": 0.1,
+              "ci95": [
+                -0.1,
+                0.26666666666666666
+              ],
+              "wilcoxon_p": 0.11935667021099726,
+              "wins": 1,
+              "ties": 24,
+              "losses": 5,
+              "n_cases": 30,
+              "holm_p": 0.8354966914769808
+            },
+            "eig_full": {
+              "mean_diff": 0.13333333333333333,
+              "ci95": [
+                0.03333333333333333,
+                0.26666666666666666
+              ],
+              "wilcoxon_p": 0.04550026389635839,
+              "wins": 0,
+              "ties": 26,
+              "losses": 4,
+              "n_cases": 30,
+              "holm_p": 0.40950237506722553
+            },
+            "eopt": {
+              "mean_diff": 0.1,
+              "ci95": [
+                -0.1,
+                0.3
+              ],
+              "wilcoxon_p": 0.11935667021099726,
+              "wins": 1,
+              "ties": 24,
+              "losses": 5,
+              "n_cases": 30,
+              "holm_p": 0.8354966914769808
+            },
+            "fixed": {
+              "mean_diff": -0.16666666666666666,
+              "ci95": [
+                -0.43333333333333335,
+                0.1
+              ],
+              "wilcoxon_p": 0.31855421304186127,
+              "wins": 7,
+              "ties": 19,
+              "losses": 4,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.16666666666666666,
+              "ci95": [
+                0.0,
+                0.3333333333333333
+              ],
+              "wilcoxon_p": 0.05878172135535886,
+              "wins": 1,
+              "ties": 23,
+              "losses": 6,
+              "n_cases": 30,
+              "holm_p": 0.4702537708428709
+            },
+            "max_angle": {
+              "mean_diff": -0.03333333333333333,
+              "ci95": [
+                -0.3333333333333333,
+                0.23333333333333334
+              ],
+              "wilcoxon_p": 0.5670215141595232,
+              "wins": 3,
+              "ties": 22,
+              "losses": 5,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "random": {
+              "mean_diff": -0.038888888888888896,
+              "ci95": [
+                -0.26111111111111107,
+                0.15
+              ],
+              "wilcoxon_p": 0.6827953713298378,
+              "wins": 7,
+              "ties": 18,
+              "losses": 5,
+              "n_cases": 30,
+              "holm_p": 1.0
+            }
+          }
+        }
+      }
+    },
+    "t=3.0_stable": {
+      "aopt": {
+        "mean_shots_to_cert": 4.2,
+        "false_cert_shots": 3,
+        "cert_shots": 79,
+        "false_cert_trajectory_rate": 0.1
+      },
+      "dopt": {
+        "mean_shots_to_cert": 3.966666666666667,
+        "false_cert_shots": 0,
+        "cert_shots": 88,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eig_diag": {
+        "mean_shots_to_cert": 4.1,
+        "false_cert_shots": 0,
+        "cert_shots": 87,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eig_full": {
+        "mean_shots_to_cert": 4.066666666666666,
+        "false_cert_shots": 0,
+        "cert_shots": 86,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "eopt": {
+        "mean_shots_to_cert": 4.2,
+        "false_cert_shots": 1,
+        "cert_shots": 81,
+        "false_cert_trajectory_rate": 0.03333333333333333
+      },
+      "fixed": {
+        "mean_shots_to_cert": 4.6,
+        "false_cert_shots": 1,
+        "cert_shots": 44,
+        "false_cert_trajectory_rate": 0.03333333333333333
+      },
+      "gradient": {
+        "mean_shots_to_cert": 4.166666666666667,
+        "false_cert_shots": 0,
+        "cert_shots": 83,
+        "false_cert_trajectory_rate": 0.0
+      },
+      "max_angle": {
+        "mean_shots_to_cert": 5.033333333333333,
+        "false_cert_shots": 2,
+        "cert_shots": 53,
+        "false_cert_trajectory_rate": 0.06666666666666667
+      },
+      "minimax": {
+        "mean_shots_to_cert": 4.2,
+        "false_cert_shots": 3,
+        "cert_shots": 81,
+        "false_cert_trajectory_rate": 0.06666666666666667
+      },
+      "random": {
+        "mean_shots_to_cert": 4.455555555555555,
+        "false_cert_shots": 5,
+        "cert_shots": 215,
+        "false_cert_trajectory_rate": 0.05555555555555555
+      }
+    },
+    "t=3.0": {
+      "per_policy": {
+        "aopt": {
+          "mean_shots_to_true": 2.533333333333333,
+          "reached_within_budget": 1.0,
+          "mean_shots_to_cert": 3.0,
+          "certified_within_budget": 0.9,
+          "false_cert_per_cert_shot": 0.075,
+          "false_cert_shots": 9,
+          "cert_shots": 120,
+          "false_cert_trajectory_rate": 0.23333333333333334,
+          "median_true_at_cert": 1.8426370771559426
+        },
+        "dopt": {
+          "mean_shots_to_true": 2.2333333333333334,
+          "reached_within_budget": 0.9666666666666667,
+          "mean_shots_to_cert": 3.1333333333333333,
+          "certified_within_budget": 0.9,
+          "false_cert_per_cert_shot": 0.008620689655172414,
+          "false_cert_shots": 1,
+          "cert_shots": 116,
+          "false_cert_trajectory_rate": 0.03333333333333333,
+          "median_true_at_cert": 1.4936089666058905
+        },
+        "eig_diag": {
+          "mean_shots_to_true": 2.3,
+          "reached_within_budget": 1.0,
+          "mean_shots_to_cert": 3.3,
+          "certified_within_budget": 0.8666666666666667,
+          "false_cert_per_cert_shot": 0.009009009009009009,
+          "false_cert_shots": 1,
+          "cert_shots": 111,
+          "false_cert_trajectory_rate": 0.03333333333333333,
+          "median_true_at_cert": 1.425417112115883
+        },
+        "eig_full": {
+          "mean_shots_to_true": 2.3666666666666667,
+          "reached_within_budget": 1.0,
+          "mean_shots_to_cert": 3.2333333333333334,
+          "certified_within_budget": 0.9,
+          "false_cert_per_cert_shot": 0.008849557522123894,
+          "false_cert_shots": 1,
+          "cert_shots": 113,
+          "false_cert_trajectory_rate": 0.03333333333333333,
+          "median_true_at_cert": 1.4240002409966894
+        },
+        "eopt": {
+          "mean_shots_to_true": 2.2666666666666666,
+          "reached_within_budget": 1.0,
+          "mean_shots_to_cert": 3.5,
+          "certified_within_budget": 0.8,
+          "false_cert_per_cert_shot": 0.0380952380952381,
+          "false_cert_shots": 4,
+          "cert_shots": 105,
+          "false_cert_trajectory_rate": 0.13333333333333333,
+          "median_true_at_cert": 1.2803129202919785
+        },
+        "fixed": {
+          "mean_shots_to_true": 2.6,
+          "reached_within_budget": 0.9,
+          "mean_shots_to_cert": 3.7666666666666666,
+          "certified_within_budget": 0.8333333333333334,
+          "false_cert_per_cert_shot": 0.09722222222222222,
+          "false_cert_shots": 7,
+          "cert_shots": 72,
+          "false_cert_trajectory_rate": 0.16666666666666666,
+          "median_true_at_cert": 1.2983064586006758
+        },
+        "gradient": {
+          "mean_shots_to_true": 2.066666666666667,
+          "reached_within_budget": 1.0,
+          "mean_shots_to_cert": 3.9,
+          "certified_within_budget": 0.8666666666666667,
+          "false_cert_per_cert_shot": 0.0,
+          "false_cert_shots": 0,
+          "cert_shots": 93,
+          "false_cert_trajectory_rate": 0.0,
+          "median_true_at_cert": 1.0901217865958683
+        },
+        "max_angle": {
+          "mean_shots_to_true": 3.3666666666666667,
+          "reached_within_budget": 0.8666666666666667,
+          "mean_shots_to_cert": 4.1,
+          "certified_within_budget": 0.8,
+          "false_cert_per_cert_shot": 0.12643678160919541,
+          "false_cert_shots": 11,
+          "cert_shots": 87,
+          "false_cert_trajectory_rate": 0.26666666666666666,
+          "median_true_at_cert": 1.92294146622288
+        },
+        "minimax": {
+          "mean_shots_to_true": 2.6666666666666665,
+          "reached_within_budget": 0.9666666666666667,
+          "mean_shots_to_cert": 3.066666666666667,
+          "certified_within_budget": 0.9,
+          "false_cert_per_cert_shot": 0.06779661016949153,
+          "false_cert_shots": 8,
+          "cert_shots": 118,
+          "false_cert_trajectory_rate": 0.16666666666666666,
+          "median_true_at_cert": 1.5836452177256437
+        },
+        "random": {
+          "mean_shots_to_true": 2.3666666666666663,
+          "reached_within_budget": 0.9777777777777777,
+          "mean_shots_to_cert": 4.011111111111111,
+          "certified_within_budget": 0.8444444444444444,
+          "false_cert_per_cert_shot": 0.04460966542750929,
+          "false_cert_shots": 12,
+          "cert_shots": 269,
+          "false_cert_trajectory_rate": 0.08888888888888889,
+          "median_true_at_cert": 1.3736224374763375
+        }
+      },
+      "paired_shots_to_true": {
+        "aopt": {
+          "mean_diff": 0.13333333333333333,
+          "ci95": [
+            -0.36666666666666664,
+            0.6333333333333333
+          ],
+          "wilcoxon_p": 0.5750905691167378,
+          "wins": 5,
+          "ties": 18,
+          "losses": 7,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "dopt": {
+          "mean_diff": 0.43333333333333335,
+          "ci95": [
+            0.13333333333333333,
+            0.8
+          ],
+          "wilcoxon_p": 0.017536406567013323,
+          "wins": 1,
+          "ties": 21,
+          "losses": 8,
+          "n_cases": 30,
+          "holm_p": 0.14782290127420727
+        },
+        "eig_diag": {
+          "mean_diff": 0.36666666666666664,
+          "ci95": [
+            0.03333333333333333,
+            0.7333333333333333
+          ],
+          "wilcoxon_p": 0.14896971330724781,
+          "wins": 3,
+          "ties": 20,
+          "losses": 7,
+          "n_cases": 30,
+          "holm_p": 0.8640076044969719
+        },
+        "eig_full": {
+          "mean_diff": 0.3,
+          "ci95": [
+            -0.13333333333333333,
+            0.7666666666666667
+          ],
+          "wilcoxon_p": 0.529259617004984,
+          "wins": 6,
+          "ties": 17,
+          "losses": 7,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "eopt": {
+          "mean_diff": 0.4,
+          "ci95": [
+            -0.13333333333333333,
+            0.9666666666666667
+          ],
+          "wilcoxon_p": 0.14400126741616198,
+          "wins": 3,
+          "ties": 19,
+          "losses": 8,
+          "n_cases": 30,
+          "holm_p": 0.8640076044969719
+        },
+        "fixed": {
+          "mean_diff": 0.06666666666666667,
+          "ci95": [
+            -0.3,
+            0.4666666666666667
+          ],
+          "wilcoxon_p": 0.9452441138414205,
+          "wins": 7,
+          "ties": 17,
+          "losses": 6,
+          "n_cases": 30,
+          "holm_p": 1.0
+        },
+        "gradient": {
+          "mean_diff": 0.6,
+          "ci95": [
+            0.2,
+            1.1
+          ],
+          "wilcoxon_p": 0.016424766808245252,
+          "wins": 1,
+          "ties": 21,
+          "losses": 8,
+          "n_cases": 30,
+          "holm_p": 0.14782290127420727
+        },
+        "max_angle": {
+          "mean_diff": -0.7,
+          "ci95": [
+            -1.3,
+            -0.13333333333333333
+          ],
+          "wilcoxon_p": 0.019904615520698086,
+          "wins": 15,
+          "ties": 11,
+          "losses": 4,
+          "n_cases": 30,
+          "holm_p": 0.14782290127420727
+        },
+        "random": {
+          "mean_diff": 0.29999999999999993,
+          "ci95": [
+            -0.1333333333333334,
+            0.7999999999999999
+          ],
+          "wilcoxon_p": 0.9746401413039583,
+          "wins": 11,
+          "ties": 11,
+          "losses": 8,
+          "n_cases": 30,
+          "holm_p": 1.0
+        }
+      },
+      "paired_shots_to_cert": {
+        "aopt": {
+          "mean_diff": 0.06666666666666667,
+          "ci95": [
+            0.0,
+            0.16666666666666666
+          ],
+          "wilcoxon_p": 0.15729920705028516,
+          "wins": 0,
+          "ties": 28,
+          "losses": 2,
+          "n_cases": 30,
+          "holm_p": 0.3464687265910624
+        },
+        "dopt": {
+          "mean_diff": -0.06666666666666667,
+          "ci95": [
+            -0.23333333333333334,
+            0.1
+          ],
+          "wilcoxon_p": 0.4142161782425252,
+          "wins": 4,
+          "ties": 24,
+          "losses": 2,
+          "n_cases": 30,
+          "holm_p": 0.4142161782425252
+        },
+        "eig_diag": {
+          "mean_diff": -0.23333333333333334,
+          "ci95": [
+            -0.5,
+            0.0
+          ],
+          "wilcoxon_p": 0.0866171816477656,
+          "wins": 7,
+          "ties": 21,
+          "losses": 2,
+          "n_cases": 30,
+          "holm_p": 0.3464687265910624
+        },
+        "eig_full": {
+          "mean_diff": -0.16666666666666666,
+          "ci95": [
+            -0.36666666666666664,
+            0.03333333333333333
+          ],
+          "wilcoxon_p": 0.0955807045456294,
+          "wins": 7,
+          "ties": 21,
+          "losses": 2,
+          "n_cases": 30,
+          "holm_p": 0.3464687265910624
+        },
+        "eopt": {
+          "mean_diff": -0.43333333333333335,
+          "ci95": [
+            -0.7666666666666667,
+            -0.13333333333333333
+          ],
+          "wilcoxon_p": 0.010257638147550227,
+          "wins": 9,
+          "ties": 20,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.051288190737751135
+        },
+        "fixed": {
+          "mean_diff": -0.7,
+          "ci95": [
+            -1.0,
+            -0.4
+          ],
+          "wilcoxon_p": 0.00027674024620202755,
+          "wins": 16,
+          "ties": 13,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.0016604414772121653
+        },
+        "gradient": {
+          "mean_diff": -0.8333333333333334,
+          "ci95": [
+            -1.1666666666666667,
+            -0.5
+          ],
+          "wilcoxon_p": 0.00010528167011125293,
+          "wins": 18,
+          "ties": 11,
+          "losses": 1,
+          "n_cases": 30,
+          "holm_p": 0.0007369716907787704
+        },
+        "max_angle": {
+          "mean_diff": -1.0333333333333334,
+          "ci95": [
+            -1.4,
+            -0.7
+          ],
+          "wilcoxon_p": 1.409772665250549e-05,
+          "wins": 20,
+          "ties": 10,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 0.00011278181322004392
+        },
+        "random": {
+          "mean_diff": -0.9444444444444445,
+          "ci95": [
+            -1.2555555555555558,
+            -0.6444444444444446
+          ],
+          "wilcoxon_p": 4.308466875444825e-06,
+          "wins": 24,
+          "ties": 6,
+          "losses": 0,
+          "n_cases": 30,
+          "holm_p": 3.8776201879003426e-05
+        }
+      },
+      "curve_true": {
+        "aopt": [
+          0.13333333333333333,
+          0.6333333333333333,
+          0.8,
+          0.9,
+          1.0,
+          1.0
+        ],
+        "dopt": [
+          0.13333333333333333,
+          0.8,
+          0.9333333333333333,
+          0.9666666666666667,
+          0.9666666666666667,
+          0.9666666666666667
+        ],
+        "eig_diag": [
+          0.13333333333333333,
+          0.7333333333333333,
+          0.8666666666666667,
+          0.9666666666666667,
+          1.0,
+          1.0
+        ],
+        "eig_full": [
+          0.13333333333333333,
+          0.6333333333333333,
+          0.9,
+          0.9666666666666667,
+          1.0,
+          1.0
+        ],
+        "eopt": [
+          0.13333333333333333,
+          0.8,
+          0.9,
+          0.9333333333333333,
+          0.9666666666666667,
+          1.0
+        ],
+        "fixed": [
+          0.13333333333333333,
+          0.7333333333333333,
+          0.8333333333333334,
+          0.9,
+          0.9,
+          0.9
+        ],
+        "gradient": [
+          0.13333333333333333,
+          0.8,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_angle": [
+          0.13333333333333333,
+          0.4,
+          0.6333333333333333,
+          0.8,
+          0.8,
+          0.8666666666666667
+        ],
+        "minimax": [
+          0.13333333333333333,
+          0.6666666666666666,
+          0.7666666666666667,
+          0.8666666666666667,
+          0.9333333333333333,
+          0.9666666666666667
+        ],
+        "random": [
+          0.13333333333333333,
+          0.7,
+          0.9111111111111111,
+          0.9444444444444444,
+          0.9666666666666667,
+          0.9777777777777777
+        ]
+      },
+      "curve_cert": {
+        "aopt": [
+          0.03333333333333333,
+          0.6333333333333333,
+          0.7333333333333333,
+          0.8,
+          0.9,
+          0.9
+        ],
+        "dopt": [
+          0.03333333333333333,
+          0.5,
+          0.7333333333333333,
+          0.8,
+          0.9,
+          0.9
+        ],
+        "eig_diag": [
+          0.03333333333333333,
+          0.4666666666666667,
+          0.7333333333333333,
+          0.8,
+          0.8,
+          0.8666666666666667
+        ],
+        "eig_full": [
+          0.03333333333333333,
+          0.43333333333333335,
+          0.7333333333333333,
+          0.8,
+          0.8666666666666667,
+          0.9
+        ],
+        "eopt": [
+          0.03333333333333333,
+          0.43333333333333335,
+          0.7,
+          0.7333333333333333,
+          0.8,
+          0.8
+        ],
+        "fixed": [
+          0.03333333333333333,
+          0.13333333333333333,
+          0.6333333333333333,
+          0.7666666666666667,
+          0.8333333333333334,
+          0.8333333333333334
+        ],
+        "gradient": [
+          0.03333333333333333,
+          0.16666666666666666,
+          0.5,
+          0.7,
+          0.8333333333333334,
+          0.8666666666666667
+        ],
+        "max_angle": [
+          0.03333333333333333,
+          0.16666666666666666,
+          0.5333333333333333,
+          0.6333333333333333,
+          0.7333333333333333,
+          0.8
+        ],
+        "minimax": [
+          0.03333333333333333,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          0.9
+        ],
+        "random": [
+          0.03333333333333333,
+          0.17777777777777776,
+          0.4888888888888889,
+          0.6666666666666666,
+          0.7777777777777778,
+          0.8444444444444444
+        ]
+      },
+      "false_cert_anatomy": {
+        "n_certified_registrations": 1148,
+        "n_false_registrations": 50,
+        "n_violating_bodies": 51,
+        "n_violating_gross_gt5mm": 14,
+        "violating_true_over_bound_median": 2.002345066313582,
+        "false_registrations_not_stable": 35
+      },
+      "body_shots_to_true_by_volume": {
+        "[0.0, 15.0)": {
+          "n_bodies": 20,
+          "n_cases": 16,
+          "mean_shots_to_true": {
+            "aopt": 2.208333333333333,
+            "dopt": 2.114583333333333,
+            "eig_diag": 1.8958333333333333,
+            "eig_full": 1.8333333333333333,
+            "eopt": 1.7083333333333333,
+            "fixed": 2.270833333333333,
+            "gradient": 1.7083333333333333,
+            "max_angle": 2.645833333333333,
+            "minimax": 2.427083333333333,
+            "random": 1.7604166666666667
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.21875,
+              "ci95": [
+                -0.1875,
+                0.6875
+              ],
+              "wilcoxon_p": 0.3355754112373357,
+              "wins": 1,
+              "ties": 12,
+              "losses": 3,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.3125,
+              "ci95": [
+                0.0,
+                0.6875
+              ],
+              "wilcoxon_p": 0.08360713919661718,
+              "wins": 0,
+              "ties": 13,
+              "losses": 3,
+              "n_cases": 16,
+              "holm_p": 0.7524642527695546
+            },
+            "eig_diag": {
+              "mean_diff": 0.53125,
+              "ci95": [
+                -0.03125,
+                1.21875
+              ],
+              "wilcoxon_p": 0.2712525429650521,
+              "wins": 1,
+              "ties": 12,
+              "losses": 3,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": 0.59375,
+              "ci95": [
+                -0.09375,
+                1.4375
+              ],
+              "wilcoxon_p": 0.4723261110450564,
+              "wins": 3,
+              "ties": 9,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.71875,
+              "ci95": [
+                0.0,
+                1.5625
+              ],
+              "wilcoxon_p": 0.14364661189987396,
+              "wins": 1,
+              "ties": 11,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": 0.15625,
+              "ci95": [
+                -0.3125,
+                0.6875
+              ],
+              "wilcoxon_p": 0.9178259719878269,
+              "wins": 2,
+              "ties": 12,
+              "losses": 2,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.71875,
+              "ci95": [
+                0.09375,
+                1.5
+              ],
+              "wilcoxon_p": 0.14364661189987396,
+              "wins": 1,
+              "ties": 11,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": -0.21875,
+              "ci95": [
+                -0.71875,
+                0.25
+              ],
+              "wilcoxon_p": 0.40035424080249515,
+              "wins": 4,
+              "ties": 10,
+              "losses": 2,
+              "n_cases": 16,
+              "holm_p": 1.0
+            },
+            "random": {
+              "mean_diff": 0.6666666666666666,
+              "ci95": [
+                -2.7755575615628914e-17,
+                1.4791666666666665
+              ],
+              "wilcoxon_p": 0.656162173224558,
+              "wins": 4,
+              "ties": 8,
+              "losses": 4,
+              "n_cases": 16,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[15.0, 35.0)": {
+          "n_bodies": 34,
+          "n_cases": 25,
+          "mean_shots_to_true": {
+            "aopt": 1.4933333333333332,
+            "dopt": 1.5333333333333332,
+            "eig_diag": 1.633333333333333,
+            "eig_full": 1.613333333333333,
+            "eopt": 1.5333333333333332,
+            "fixed": 1.5733333333333333,
+            "gradient": 1.4933333333333332,
+            "max_angle": 1.666666666666667,
+            "minimax": 1.5333333333333332,
+            "random": 1.5333333333333334
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.04,
+              "ci95": [
+                0.0,
+                0.12
+              ],
+              "wilcoxon_p": 0.31731050786291415,
+              "wins": 0,
+              "ties": 24,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                -0.12,
+                0.12
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 1,
+              "ties": 23,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eig_diag": {
+              "mean_diff": -0.1,
+              "ci95": [
+                -0.3,
+                0.04
+              ],
+              "wilcoxon_p": 0.5319046746202467,
+              "wins": 2,
+              "ties": 22,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": -0.08,
+              "ci95": [
+                -0.28,
+                0.08
+              ],
+              "wilcoxon_p": 0.5477429651186954,
+              "wins": 2,
+              "ties": 22,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                -0.12,
+                0.12
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 1,
+              "ties": 23,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": -0.04,
+              "ci95": [
+                -0.16,
+                0.08
+              ],
+              "wilcoxon_p": 0.5637028616507731,
+              "wins": 2,
+              "ties": 22,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.04,
+              "ci95": [
+                0.0,
+                0.12
+              ],
+              "wilcoxon_p": 0.31731050786291415,
+              "wins": 0,
+              "ties": 24,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": -0.13333333333333333,
+              "ci95": [
+                -0.29333333333333333,
+                0.02666666666666666
+              ],
+              "wilcoxon_p": 0.06692045272262188,
+              "wins": 6,
+              "ties": 18,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 0.602284074503597
+            },
+            "random": {
+              "mean_diff": 0.0,
+              "ci95": [
+                -0.07999999999999999,
+                0.07999999999999999
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 1,
+              "ties": 23,
+              "losses": 1,
+              "n_cases": 25,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[35.0, 100.0)": {
+          "n_bodies": 18,
+          "n_cases": 18,
+          "mean_shots_to_true": {
+            "aopt": 2.0,
+            "dopt": 1.7222222222222223,
+            "eig_diag": 1.7222222222222223,
+            "eig_full": 1.7777777777777777,
+            "eopt": 1.7222222222222223,
+            "fixed": 2.111111111111111,
+            "gradient": 1.7222222222222223,
+            "max_angle": 2.0,
+            "minimax": 2.0555555555555554,
+            "random": 1.8888888888888888
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.05555555555555555,
+              "ci95": [
+                -0.3888888888888889,
+                0.6111111111111112
+              ],
+              "wilcoxon_p": 0.6964664857117763,
+              "wins": 3,
+              "ties": 13,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.3333333333333333,
+              "ci95": [
+                -0.1111111111111111,
+                0.9444444444444444
+              ],
+              "wilcoxon_p": 0.5192312561406813,
+              "wins": 1,
+              "ties": 15,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "eig_diag": {
+              "mean_diff": 0.3333333333333333,
+              "ci95": [
+                0.0,
+                0.8333333333333334
+              ],
+              "wilcoxon_p": 0.15729920705028516,
+              "wins": 0,
+              "ties": 16,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": 0.2777777777777778,
+              "ci95": [
+                0.0,
+                0.7222222222222222
+              ],
+              "wilcoxon_p": 0.15746860409931085,
+              "wins": 0,
+              "ties": 16,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.3333333333333333,
+              "ci95": [
+                0.0,
+                0.8333333333333334
+              ],
+              "wilcoxon_p": 0.15729920705028516,
+              "wins": 0,
+              "ties": 16,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": -0.05555555555555555,
+              "ci95": [
+                -0.4444444444444444,
+                0.3888888888888889
+              ],
+              "wilcoxon_p": 0.3642913030897019,
+              "wins": 3,
+              "ties": 14,
+              "losses": 1,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.3333333333333333,
+              "ci95": [
+                0.0,
+                0.8333333333333334
+              ],
+              "wilcoxon_p": 0.15729920705028516,
+              "wins": 0,
+              "ties": 16,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": 0.05555555555555555,
+              "ci95": [
+                -0.2777777777777778,
+                0.4444444444444444
+              ],
+              "wilcoxon_p": 0.7804802770694985,
+              "wins": 3,
+              "ties": 13,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            },
+            "random": {
+              "mean_diff": 0.16666666666666663,
+              "ci95": [
+                -0.24074074074074078,
+                0.7222222222222221
+              ],
+              "wilcoxon_p": 0.26722270998536424,
+              "wins": 6,
+              "ties": 10,
+              "losses": 2,
+              "n_cases": 18,
+              "holm_p": 1.0
+            }
+          }
+        },
+        "[100.0, inf)": {
+          "n_bodies": 31,
+          "n_cases": 30,
+          "mean_shots_to_true": {
+            "aopt": 1.2333333333333334,
+            "dopt": 1.2333333333333334,
+            "eig_diag": 1.2333333333333334,
+            "eig_full": 1.2333333333333334,
+            "eopt": 1.2333333333333334,
+            "fixed": 1.2333333333333334,
+            "gradient": 1.2333333333333334,
+            "max_angle": 1.2333333333333334,
+            "minimax": 1.2333333333333334,
+            "random": 1.2333333333333334
+          },
+          "paired_shots_to_true": {
+            "aopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "dopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "eig_diag": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "eig_full": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "eopt": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "fixed": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "gradient": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "max_angle": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            },
+            "random": {
+              "mean_diff": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "wilcoxon_p": 1.0,
+              "wins": 0,
+              "ties": 30,
+              "losses": 0,
+              "n_cases": 30,
+              "holm_p": 1.0
+            }
+          }
+        }
+      }
+    },
+    "bodies": {
+      "n_body_registrations": 5988,
+      "coverage_unflagged": 0.8769205076820308,
+      "coverage_all": 0.8769205076820308,
+      "coverage_unflagged_by_shot": {
+        "1": 1.0,
+        "2": 0.8729582577132486,
+        "3": 0.8687290969899666,
+        "4": 0.8745928338762216,
+        "5": 0.8692120227457352,
+        "6": 0.8891843971631206
+      },
+      "coverage_unflagged_nongross": 0.8936608830097922,
+      "gross_rate_unflagged": 0.027889111556446227,
+      "coverage_unflagged_by_volume": {
+        "[0.0, 15.0)": {
+          "n": 1175,
+          "coverage": 0.894468085106383,
+          "coverage_nongross": 0.9524253731343284,
+          "gross_rate": 0.0876595744680851
+        },
+        "[15.0, 35.0)": {
+          "n": 1973,
+          "coverage": 0.9462747085656361,
+          "coverage_nongross": 0.9537512846865365,
+          "gross_rate": 0.013684744044602128
+        },
+        "[35.0, 100.0)": {
+          "n": 1046,
+          "coverage": 0.7982791586998088,
+          "coverage_nongross": 0.8188118811881188,
+          "gross_rate": 0.03441682600382409
+        },
+        "[100.0, inf)": {
+          "n": 1794,
+          "coverage": 0.835005574136009,
+          "coverage_nongross": 0.8354712771890686,
+          "gross_rate": 0.0005574136008918618
+        }
+      },
+      "flag_rate": 0.0,
+      "gross_gt5mm_rate": 0.027889111556446227,
+      "gross_flagged": 0,
+      "n_gross": 167,
+      "true_median_by_shot_and_volume": {
+        "[0.0, 15.0)": {
+          "1": 4.052954422559439,
+          "2": 1.5775891488461258,
+          "3": 1.3582950307789456,
+          "4": 1.0741076893056198,
+          "5": 1.0111213857647325,
+          "6": 0.9531737956187996
+        },
+        "[15.0, 35.0)": {
+          "1": 2.9611759747366007,
+          "2": 1.0660535737784729,
+          "3": 0.8567547341114915,
+          "4": 0.7475053018919569,
+          "5": 0.6404496859709813,
+          "6": 0.5544390181664777
+        },
+        "[35.0, 100.0)": {
+          "1": 4.380330275718583,
+          "2": 1.587236977654032,
+          "3": 1.1727750656488247,
+          "4": 0.9653019915603217,
+          "5": 0.8174290900822632,
+          "6": 0.7563421328444766
+        },
+        "[100.0, inf)": {
+          "1": 1.9272358229082516,
+          "2": 0.5288575599927937,
+          "3": 0.39709057399820097,
+          "4": 0.3322399123679767,
+          "5": 0.29169592020830026,
+          "6": 0.27685937513687364
+        }
+      },
+      "frac_gt2mm_by_shot_and_volume": {
+        "[0.0, 15.0)": {
+          "1": 0.65,
+          "2": 0.36771300448430494,
+          "3": 0.2936170212765957,
+          "4": 0.22594142259414227,
+          "5": 0.21338912133891214,
+          "6": 0.1461187214611872
+        },
+        "[15.0, 35.0)": {
+          "1": 0.6176470588235294,
+          "2": 0.17597765363128492,
+          "3": 0.0810126582278481,
+          "4": 0.04187192118226601,
+          "5": 0.0343980343980344,
+          "6": 0.0160857908847185
+        },
+        "[35.0, 100.0)": {
+          "1": 0.8888888888888888,
+          "2": 0.3865979381443299,
+          "3": 0.20192307692307693,
+          "4": 0.14485981308411214,
+          "5": 0.09767441860465116,
+          "6": 0.04060913705583756
+        },
+        "[100.0, inf)": {
+          "1": 0.41935483870967744,
+          "2": 0.012232415902140673,
+          "3": 0.002793296089385475,
+          "4": 0.0,
+          "5": 0.002702702702702703,
+          "6": 0.0
+        }
+      }
+    }
+  }
+}

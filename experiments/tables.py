@@ -208,6 +208,7 @@ def oracle_run_macros(res: Path, M: Macros, pre: str) -> tuple[dict, dict]:
     M.add(f"{pre}DepCertRegs", fd["n_certified_registrations"], csrc, "{:d}")
     M.add(f"{pre}DepFalseRegs", fd["n_false_registrations"], csrc, "{:d}")
     M.add(f"{pre}DepFalsePct", pct(fd["n_false_registrations"] / fd["n_certified_registrations"]), csrc)
+    M.add(f"{pre}DepFalseViolRatio", fd["violating_true_over_bound_median"], csrc, "{:.1f}")
     return s, c
 
 

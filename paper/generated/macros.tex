@@ -54,15 +54,268 @@
 \newcommand{\MCCrbTraceMax}{3.3}
 \newcommand{\MCCrbTraceMin}{1.9}
 \newcommand{\MCPlainTraceMin}{0.69}
+\newcommand{\ObAoptCert}{4.40}
+\newcommand{\ObAoptCertOneMm}{6.57}
+\newcommand{\ObAoptTrue}{3.03}
+\newcommand{\ObAoptTrueOneMm}{5.03}
+\newcommand{\ObCases}{30}
+\newcommand{\ObCertRegs}{715}
+\newcommand{\ObCostAopt}{1.63}
+\newcommand{\ObCostAoptOneMm}{0.33}
+\newcommand{\ObCostDopt}{1.33}
+\newcommand{\ObCostDoptOneMm}{-0.07}
+\newcommand{\ObCostEigDiag}{0.90}
+\newcommand{\ObCostEigDiagOneMm}{0.53}
+\newcommand{\ObCostEigFull}{1.03}
+\newcommand{\ObCostEigFullOneMm}{0.43}
+\newcommand{\ObCostEopt}{1.13}
+\newcommand{\ObCostEoptOneMm}{0.13}
+\newcommand{\ObCostFixed}{1.00}
+\newcommand{\ObCostFixedOneMm}{0.27}
+\newcommand{\ObCostGradient}{0.47}
+\newcommand{\ObCostGradientOneMm}{0.17}
+\newcommand{\ObCostMax}{1.80}
+\newcommand{\ObCostMaxAngle}{1.80}
+\newcommand{\ObCostMaxAngleOneMm}{0.30}
+\newcommand{\ObCostMaxOneMm}{0.53}
+\newcommand{\ObCostMin}{0.47}
+\newcommand{\ObCostMinOneMm}{-0.07}
+\newcommand{\ObCostMinimax}{1.03}
+\newcommand{\ObCostMinimaxOneMm}{0.07}
+\newcommand{\ObCostRandom}{1.12}
+\newcommand{\ObCostRandomOneMm}{0.22}
+\newcommand{\ObCovNongross}{89\%}
+\newcommand{\ObCovUnflagged}{88\%}
+\newcommand{\ObDepAoptTrue}{4.67}
+\newcommand{\ObDepAoptTrueOneMm}{5.37}
+\newcommand{\ObDepCertRegs}{656}
+\newcommand{\ObDepDoptTrue}{3.93}
+\newcommand{\ObDepDoptTrueOneMm}{4.70}
+\newcommand{\ObDepEigDiagTrue}{3.83}
+\newcommand{\ObDepEigDiagTrueOneMm}{5.23}
+\newcommand{\ObDepEigFullTrue}{4.13}
+\newcommand{\ObDepEigFullTrueOneMm}{5.17}
+\newcommand{\ObDepEoptTrue}{3.83}
+\newcommand{\ObDepEoptTrueOneMm}{5.17}
+\newcommand{\ObDepFalsePct}{13\%}
+\newcommand{\ObDepFalseRegs}{88}
+\newcommand{\ObDepFalseViolRatio}{6.4}
+\newcommand{\ObDepFixedTrue}{4.17}
+\newcommand{\ObDepFixedTrueOneMm}{5.23}
+\newcommand{\ObDepGradientTrue}{3.33}
+\newcommand{\ObDepGradientTrueOneMm}{5.07}
+\newcommand{\ObDepGrossRate}{18\%}
+\newcommand{\ObDepGrossShotOne}{39\%}
+\newcommand{\ObDepGrossShotSix}{10\%}
+\newcommand{\ObDepGrossShotThree}{20\%}
+\newcommand{\ObDepGrossShotTwo}{26\%}
+\newcommand{\ObDepMaxAngleTrue}{5.80}
+\newcommand{\ObDepMaxAngleTrueOneMm}{6.27}
+\newcommand{\ObDepMinimaxTrue}{4.20}
+\newcommand{\ObDepMinimaxTrueOneMm}{5.30}
+\newcommand{\ObDepRandomTrue}{4.28}
+\newcommand{\ObDepRandomTrueOneMm}{5.53}
+\newcommand{\ObDiffCertAopt}{+0.03}
+\newcommand{\ObDiffCertAoptCI}{[$-$0.17, 0.23]}
+\newcommand{\ObDiffCertAoptHolm}{1.000}
+\newcommand{\ObDiffCertAoptOneMm}{$-$0.07}
+\newcommand{\ObDiffCertAoptOneMmCI}{[$-$0.17, 0.00]}
+\newcommand{\ObDiffCertAoptOneMmHolm}{0.944}
+\newcommand{\ObDiffCertDopt}{$-$0.03}
+\newcommand{\ObDiffCertDoptCI}{[$-$0.27, 0.17]}
+\newcommand{\ObDiffCertDoptHolm}{1.000}
+\newcommand{\ObDiffCertDoptOneMm}{$-$0.10}
+\newcommand{\ObDiffCertDoptOneMmCI}{[$-$0.30, 0.03]}
+\newcommand{\ObDiffCertDoptOneMmHolm}{0.944}
+\newcommand{\ObDiffCertEigDiag}{$-$0.20}
+\newcommand{\ObDiffCertEigDiagCI}{[$-$0.43, 0.03]}
+\newcommand{\ObDiffCertEigDiagHolm}{0.494}
+\newcommand{\ObDiffCertEigDiagOneMm}{$-$0.17}
+\newcommand{\ObDiffCertEigDiagOneMmCI}{[$-$0.40, 0.00]}
+\newcommand{\ObDiffCertEigDiagOneMmHolm}{0.944}
+\newcommand{\ObDiffCertEigFull}{$-$0.07}
+\newcommand{\ObDiffCertEigFullCI}{[$-$0.23, 0.10]}
+\newcommand{\ObDiffCertEigFullHolm}{1.000}
+\newcommand{\ObDiffCertEigFullOneMm}{$-$0.10}
+\newcommand{\ObDiffCertEigFullOneMmCI}{[$-$0.27, 0.07]}
+\newcommand{\ObDiffCertEigFullOneMmHolm}{0.944}
+\newcommand{\ObDiffCertEopt}{$-$0.53}
+\newcommand{\ObDiffCertEoptCI}{[$-$0.90, $-$0.20]}
+\newcommand{\ObDiffCertEoptHolm}{0.029}
+\newcommand{\ObDiffCertEoptOneMm}{$-$0.07}
+\newcommand{\ObDiffCertEoptOneMmCI}{[$-$0.17, 0.00]}
+\newcommand{\ObDiffCertEoptOneMmHolm}{0.944}
+\newcommand{\ObDiffCertFixed}{$-$0.73}
+\newcommand{\ObDiffCertFixedCI}{[$-$1.03, $-$0.43]}
+\newcommand{\ObDiffCertFixedHolm}{$<$0.001}
+\newcommand{\ObDiffCertFixedOneMm}{$-$0.20}
+\newcommand{\ObDiffCertFixedOneMmCI}{[$-$0.43, $-$0.03]}
+\newcommand{\ObDiffCertFixedOneMmHolm}{0.319}
+\newcommand{\ObDiffCertGradient}{$-$0.70}
+\newcommand{\ObDiffCertGradientCI}{[$-$1.03, $-$0.37]}
+\newcommand{\ObDiffCertGradientHolm}{0.004}
+\newcommand{\ObDiffCertGradientOneMm}{$-$0.07}
+\newcommand{\ObDiffCertGradientOneMmCI}{[$-$0.23, 0.07]}
+\newcommand{\ObDiffCertGradientOneMmHolm}{0.944}
+\newcommand{\ObDiffCertMaxAngle}{$-$1.03}
+\newcommand{\ObDiffCertMaxAngleCI}{[$-$1.40, $-$0.70]}
+\newcommand{\ObDiffCertMaxAngleHolm}{$<$0.001}
+\newcommand{\ObDiffCertMaxAngleOneMm}{$-$0.30}
+\newcommand{\ObDiffCertMaxAngleOneMmCI}{[$-$0.60, $-$0.07]}
+\newcommand{\ObDiffCertMaxAngleOneMmHolm}{0.204}
+\newcommand{\ObDiffCertRandom}{$-$0.81}
+\newcommand{\ObDiffCertRandomCI}{[$-$1.07, $-$0.56]}
+\newcommand{\ObDiffCertRandomHolm}{$<$0.001}
+\newcommand{\ObDiffCertRandomOneMm}{$-$0.28}
+\newcommand{\ObDiffCertRandomOneMmCI}{[$-$0.53, $-$0.08]}
+\newcommand{\ObDiffCertRandomOneMmHolm}{0.130}
+\newcommand{\ObDiffTrueAopt}{+0.13}
+\newcommand{\ObDiffTrueAoptCI}{[$-$0.40, 0.63]}
+\newcommand{\ObDiffTrueAoptHolm}{1.000}
+\newcommand{\ObDiffTrueAoptOneMm}{+0.20}
+\newcommand{\ObDiffTrueAoptOneMmCI}{[$-$0.27, 0.73]}
+\newcommand{\ObDiffTrueAoptOneMmHolm}{1.000}
+\newcommand{\ObDiffTrueDopt}{+0.57}
+\newcommand{\ObDiffTrueDoptCI}{[0.13, 1.03]}
+\newcommand{\ObDiffTrueDoptHolm}{0.150}
+\newcommand{\ObDiffTrueDoptOneMm}{+0.47}
+\newcommand{\ObDiffTrueDoptOneMmCI}{[$-$0.20, 1.10]}
+\newcommand{\ObDiffTrueDoptOneMmHolm}{1.000}
+\newcommand{\ObDiffTrueEigDiag}{+0.23}
+\newcommand{\ObDiffTrueEigDiagCI}{[$-$0.10, 0.60]}
+\newcommand{\ObDiffTrueEigDiagHolm}{1.000}
+\newcommand{\ObDiffTrueEigDiagOneMm}{+0.53}
+\newcommand{\ObDiffTrueEigDiagOneMmCI}{[$-$0.07, 1.13]}
+\newcommand{\ObDiffTrueEigDiagOneMmHolm}{1.000}
+\newcommand{\ObDiffTrueEigFull}{+0.07}
+\newcommand{\ObDiffTrueEigFullCI}{[$-$0.33, 0.53]}
+\newcommand{\ObDiffTrueEigFullHolm}{1.000}
+\newcommand{\ObDiffTrueEigFullOneMm}{+0.50}
+\newcommand{\ObDiffTrueEigFullOneMmCI}{[$-$0.07, 1.10]}
+\newcommand{\ObDiffTrueEigFullOneMmHolm}{1.000}
+\newcommand{\ObDiffTrueEopt}{+0.47}
+\newcommand{\ObDiffTrueEoptCI}{[0.00, 0.93]}
+\newcommand{\ObDiffTrueEoptHolm}{0.572}
+\newcommand{\ObDiffTrueEoptOneMm}{+0.20}
+\newcommand{\ObDiffTrueEoptOneMmCI}{[$-$0.50, 0.90]}
+\newcommand{\ObDiffTrueEoptOneMmHolm}{1.000}
+\newcommand{\ObDiffTrueFixed}{+0.00}
+\newcommand{\ObDiffTrueFixedCI}{[$-$0.67, 0.67]}
+\newcommand{\ObDiffTrueFixedHolm}{1.000}
+\newcommand{\ObDiffTrueFixedOneMm}{+0.27}
+\newcommand{\ObDiffTrueFixedOneMmCI}{[$-$0.33, 0.93]}
+\newcommand{\ObDiffTrueFixedOneMmHolm}{1.000}
+\newcommand{\ObDiffTrueGradient}{+0.30}
+\newcommand{\ObDiffTrueGradientCI}{[$-$0.20, 0.80]}
+\newcommand{\ObDiffTrueGradientHolm}{1.000}
+\newcommand{\ObDiffTrueGradientOneMm}{+0.33}
+\newcommand{\ObDiffTrueGradientOneMmCI}{[$-$0.33, 1.00]}
+\newcommand{\ObDiffTrueGradientOneMmHolm}{1.000}
+\newcommand{\ObDiffTrueMaxAngle}{$-$0.83}
+\newcommand{\ObDiffTrueMaxAngleCI}{[$-$1.43, $-$0.30]}
+\newcommand{\ObDiffTrueMaxAngleHolm}{0.062}
+\newcommand{\ObDiffTrueMaxAngleOneMm}{$-$0.73}
+\newcommand{\ObDiffTrueMaxAngleOneMmCI}{[$-$1.30, $-$0.13]}
+\newcommand{\ObDiffTrueMaxAngleOneMmHolm}{0.143}
+\newcommand{\ObDiffTrueRandom}{+0.01}
+\newcommand{\ObDiffTrueRandomCI}{[$-$0.43, 0.50]}
+\newcommand{\ObDiffTrueRandomHolm}{1.000}
+\newcommand{\ObDiffTrueRandomOneMm}{$-$0.08}
+\newcommand{\ObDiffTrueRandomOneMmCI}{[$-$0.73, 0.60]}
+\newcommand{\ObDiffTrueRandomOneMmHolm}{1.000}
+\newcommand{\ObDoptCert}{4.47}
+\newcommand{\ObDoptCertOneMm}{6.60}
+\newcommand{\ObDoptTrue}{2.60}
+\newcommand{\ObDoptTrueOneMm}{4.77}
+\newcommand{\ObEigDiagCert}{4.63}
+\newcommand{\ObEigDiagCertOneMm}{6.67}
+\newcommand{\ObEigDiagTrue}{2.93}
+\newcommand{\ObEigDiagTrueOneMm}{4.70}
+\newcommand{\ObEigFullCert}{4.50}
+\newcommand{\ObEigFullCertOneMm}{6.60}
+\newcommand{\ObEigFullTrue}{3.10}
+\newcommand{\ObEigFullTrueOneMm}{4.73}
+\newcommand{\ObEoptCert}{4.97}
+\newcommand{\ObEoptCertOneMm}{6.57}
+\newcommand{\ObEoptTrue}{2.70}
+\newcommand{\ObEoptTrueOneMm}{5.03}
+\newcommand{\ObFalseNotStable}{58\%}
+\newcommand{\ObFalsePct}{5\%}
+\newcommand{\ObFalseRegs}{36}
+\newcommand{\ObFalseViolBodies}{37}
+\newcommand{\ObFalseViolGross}{5}
+\newcommand{\ObFalseViolRatio}{1.6}
+\newcommand{\ObFixedCert}{5.17}
+\newcommand{\ObFixedCertOneMm}{6.70}
+\newcommand{\ObFixedTrue}{3.17}
+\newcommand{\ObFixedTrueOneMm}{4.97}
+\newcommand{\ObGradientCert}{5.13}
+\newcommand{\ObGradientCertOneMm}{6.57}
+\newcommand{\ObGradientTrue}{2.87}
+\newcommand{\ObGradientTrueOneMm}{4.90}
+\newcommand{\ObGrossRate}{3\%}
+\newcommand{\ObGrossRateCmp}{3\%}
+\newcommand{\ObGrossShotOne}{23\%}
+\newcommand{\ObGrossShotSix}{1\%}
+\newcommand{\ObGrossShotThree}{2\%}
+\newcommand{\ObGrossShotTwo}{6\%}
+\newcommand{\ObMaxAngleCert}{5.47}
+\newcommand{\ObMaxAngleCertOneMm}{6.80}
+\newcommand{\ObMaxAngleTrue}{4.00}
+\newcommand{\ObMaxAngleTrueOneMm}{5.97}
+\newcommand{\ObMinimaxCert}{4.43}
+\newcommand{\ObMinimaxCertOneMm}{6.50}
+\newcommand{\ObMinimaxTrue}{3.17}
+\newcommand{\ObMinimaxTrueOneMm}{5.23}
+\newcommand{\ObPredAoptTrueRatio}{1.13}
+\newcommand{\ObPredDoptTrueRatio}{0.94}
+\newcommand{\ObPredEigDiagTrueRatio}{0.90}
+\newcommand{\ObPredEigFullTrueRatio}{0.97}
+\newcommand{\ObPredEoptTrueRatio}{0.98}
+\newcommand{\ObPredMinimaxCenterTrueRatio}{1.13}
+\newcommand{\ObPredMinimaxEdgeFrac}{37\%}
+\newcommand{\ObPredMinimaxEdgeTrueRatio}{1.26}
+\newcommand{\ObPredMinimaxShotTwoTrueRatio}{1.17}
+\newcommand{\ObPredMinimaxTrueRatio}{1.16}
+\newcommand{\ObRandomCert}{5.24}
+\newcommand{\ObRandomCertOneMm}{6.78}
+\newcommand{\ObRandomTrue}{3.16}
+\newcommand{\ObRandomTrueOneMm}{5.31}
 \newcommand{\OrcAoptCert}{4.33}
 \newcommand{\OrcAoptCertOneMm}{6.53}
 \newcommand{\OrcAoptTrue}{4.50}
 \newcommand{\OrcAoptTrueOneMm}{5.47}
 \newcommand{\OrcCases}{30}
 \newcommand{\OrcCertRegs}{712}
+\newcommand{\OrcCostAopt}{0.17}
+\newcommand{\OrcCostAoptOneMm}{-0.10}
+\newcommand{\OrcCostDopt}{-0.33}
+\newcommand{\OrcCostDoptOneMm}{-0.23}
+\newcommand{\OrcCostEigDiag}{-0.50}
+\newcommand{\OrcCostEigDiagOneMm}{-0.10}
+\newcommand{\OrcCostEigFull}{-0.20}
+\newcommand{\OrcCostEigFullOneMm}{-0.03}
+\newcommand{\OrcCostEopt}{-0.30}
+\newcommand{\OrcCostEoptOneMm}{-0.40}
+\newcommand{\OrcCostFixed}{-0.03}
+\newcommand{\OrcCostFixedOneMm}{-0.03}
+\newcommand{\OrcCostGradient}{-0.70}
+\newcommand{\OrcCostGradientOneMm}{-0.20}
+\newcommand{\OrcCostMax}{0.17}
+\newcommand{\OrcCostMaxAngle}{0.07}
+\newcommand{\OrcCostMaxAngleOneMm}{-0.10}
+\newcommand{\OrcCostMaxOneMm}{-0.03}
+\newcommand{\OrcCostMin}{-0.70}
+\newcommand{\OrcCostMinOneMm}{-0.40}
+\newcommand{\OrcCostMinimax}{-0.37}
+\newcommand{\OrcCostMinimaxOneMm}{-0.30}
+\newcommand{\OrcCostRandom}{-0.19}
+\newcommand{\OrcCostRandomOneMm}{-0.08}
 \newcommand{\OrcCovNongross}{89\%}
+\newcommand{\OrcCovUnflagged}{72\%}
 \newcommand{\OrcDepAoptTrue}{4.67}
 \newcommand{\OrcDepAoptTrueOneMm}{5.37}
+\newcommand{\OrcDepCertRegs}{656}
 \newcommand{\OrcDepDoptTrue}{3.93}
 \newcommand{\OrcDepDoptTrueOneMm}{4.70}
 \newcommand{\OrcDepEigDiagTrue}{3.83}
@@ -71,12 +324,18 @@
 \newcommand{\OrcDepEigFullTrueOneMm}{5.17}
 \newcommand{\OrcDepEoptTrue}{3.83}
 \newcommand{\OrcDepEoptTrueOneMm}{5.17}
+\newcommand{\OrcDepFalsePct}{13\%}
+\newcommand{\OrcDepFalseRegs}{88}
+\newcommand{\OrcDepFalseViolRatio}{6.4}
 \newcommand{\OrcDepFixedTrue}{4.17}
 \newcommand{\OrcDepFixedTrueOneMm}{5.23}
 \newcommand{\OrcDepGradientTrue}{3.33}
 \newcommand{\OrcDepGradientTrueOneMm}{5.07}
 \newcommand{\OrcDepGrossRate}{18\%}
+\newcommand{\OrcDepGrossShotOne}{39\%}
 \newcommand{\OrcDepGrossShotSix}{10\%}
+\newcommand{\OrcDepGrossShotThree}{20\%}
+\newcommand{\OrcDepGrossShotTwo}{26\%}
 \newcommand{\OrcDepMaxAngleTrue}{5.80}
 \newcommand{\OrcDepMaxAngleTrueOneMm}{6.27}
 \newcommand{\OrcDepMinimaxTrue}{4.20}
@@ -207,9 +466,12 @@
 \newcommand{\OrcEoptCertOneMm}{6.57}
 \newcommand{\OrcEoptTrue}{4.13}
 \newcommand{\OrcEoptTrueOneMm}{5.57}
+\newcommand{\OrcFalseNotStable}{89\%}
+\newcommand{\OrcFalsePct}{24\%}
 \newcommand{\OrcFalseRegs}{174}
 \newcommand{\OrcFalseViolBodies}{192}
 \newcommand{\OrcFalseViolGross}{158}
+\newcommand{\OrcFalseViolRatio}{7.1}
 \newcommand{\OrcFixedCert}{5.20}
 \newcommand{\OrcFixedCertOneMm}{6.70}
 \newcommand{\OrcFixedTrue}{4.20}
@@ -220,7 +482,10 @@
 \newcommand{\OrcGradientTrueOneMm}{5.27}
 \newcommand{\OrcGrossRate}{20\%}
 \newcommand{\OrcGrossRateCmp}{20\%}
+\newcommand{\OrcGrossShotOne}{40\%}
 \newcommand{\OrcGrossShotSix}{13\%}
+\newcommand{\OrcGrossShotThree}{22\%}
+\newcommand{\OrcGrossShotTwo}{28\%}
 \newcommand{\OrcMaxAngleCert}{5.50}
 \newcommand{\OrcMaxAngleCertOneMm}{6.80}
 \newcommand{\OrcMaxAngleTrue}{5.73}
@@ -229,10 +494,16 @@
 \newcommand{\OrcMinimaxCertOneMm}{6.50}
 \newcommand{\OrcMinimaxTrue}{4.57}
 \newcommand{\OrcMinimaxTrueOneMm}{5.60}
+\newcommand{\OrcPredAoptTrueRatio}{2.05}
+\newcommand{\OrcPredDoptTrueRatio}{1.34}
+\newcommand{\OrcPredEigDiagTrueRatio}{1.43}
+\newcommand{\OrcPredEigFullTrueRatio}{1.56}
+\newcommand{\OrcPredEoptTrueRatio}{1.79}
 \newcommand{\OrcPredMinimaxCenterTrueRatio}{1.70}
 \newcommand{\OrcPredMinimaxEdgeFrac}{44\%}
 \newcommand{\OrcPredMinimaxEdgeTrueRatio}{3.90}
 \newcommand{\OrcPredMinimaxShotTwoTrueRatio}{3.65}
+\newcommand{\OrcPredMinimaxTrueRatio}{2.21}
 \newcommand{\OrcRandomCert}{5.23}
 \newcommand{\OrcRandomCertOneMm}{6.78}
 \newcommand{\OrcRandomTrue}{4.47}
