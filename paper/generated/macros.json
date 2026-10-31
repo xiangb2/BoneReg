@@ -55,6 +55,102 @@
   "value": "0.41",
   "source": "results/m8_deepfluoro"
  },
+ "DiagDepCases": {
+  "value": "28",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepCertN": {
+  "value": "10",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepCertOptClear": {
+  "value": "7",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepEstClear": {
+  "value": "21",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepEstClearEarly": {
+  "value": "13",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepEstClearPct": {
+  "value": "38\\%",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepN": {
+  "value": "56",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepOptClear": {
+  "value": "26",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepOptClearPct": {
+  "value": "46\\%",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepTie": {
+  "value": "9",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepTiePct": {
+  "value": "16\\%",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagDepTrueBasinMedian": {
+  "value": "1.9",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcCases": {
+  "value": "29",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcCertN": {
+  "value": "10",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcCertOptClear": {
+  "value": "8",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcEstClear": {
+  "value": "4",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcEstClearEarly": {
+  "value": "3",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcEstClearPct": {
+  "value": "7\\%",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcN": {
+  "value": "56",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcOptClear": {
+  "value": "34",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcOptClearPct": {
+  "value": "61\\%",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcTie": {
+  "value": "18",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcTiePct": {
+  "value": "32\\%",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
+ "DiagOrcTrueBasinMedian": {
+  "value": "1.6",
+  "source": "results/m7_oracle_failure_diagnostic"
+ },
  "FigTwoBoundAP": {
   "value": "23.7",
   "source": "results/fig2_identifiability"

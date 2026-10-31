@@ -302,3 +302,38 @@ Planning on the real views (S4, `results/m7_deepfluoro_planning`; 4 start draws 
 - No false certification in any specimen or policy (0 of 76 certified shots for minimax). Landmark max TRE at the first certified shot: median 0.61 mm (minimax), 0.54 (A-opt), 0.73 (D-opt), 0.83 (random), 1.11 (PolyPose pairs); over all registrations it drops from 3.7 mm after the first (near-AP) shot to 1.0 mm after two shots and 0.58 mm after five.
 
 Caveats for the paper: DeepFluoro has no fracture fragments (Protocol B tests identifiability of rigidly connected hemipelves with zero true displacement); the calibration is leave-one-specimen-out over 6 specimens; S4's M7 registration misses 3 large-body basins that M5's translation-grid starts find (DECISIONS 2026-10-29).
+
+## 2026-10-31 — Oracle-start ablation: reading (b), ties on the true error while minimax still certifies sooner; wrong-basin diagnostic: about half of the failures are optimization failures
+Oracle-start ablation (DECISIONS 2026-10-30, fixed before the run): `results/m7_oracle` (commit 959fd89, clean; first 30 S1 test cases, 10 policies, random x 3; local RTX 5070, 20.6 h). Analysis `results/m7_analysis_oracle`; oracle vs S1 on the same cases `results/m7_oracle_compare`; prediction check `results/m7_prediction_check_oracle`.
+- Mean shots to a true worst-body mTRE <= 2 mm, oracle / deployable (same 30 cases): minimax 4.57 / 4.20, fixed 4.20 / 4.17, D-opt 4.27 / 3.93, E-opt 4.13 / 3.83, gradient 4.03 / 3.33, random 4.47 / 4.28, max-angle 5.73 / 5.80.
+  - Minimax - fixed: +0.37 [-0.20, 1.00], Holm 1.000; at 1 mm +0.33, Holm 1.000.
+  - Minimax vs D-opt +0.30, vs E-opt +0.43, vs gradient +0.53 [0.00, 1.10] (Holm 1.000, 1.000, 0.807).
+  - Only max-angle is worse: -1.17 [-1.80, -0.60], Holm 0.009.
+- Certification at 2 mm: minimax 4.47 vs fixed 5.20 (-0.73 [-1.00, -0.47], Holm < 0.001). Minimax is also sooner than random (-0.77), gradient (-0.70), max-angle (-1.03) and E-opt (-0.50, Holm 0.005); tied with D-opt (-0.03).
+- Starting at the truth did not prevent wrong basins:
+  - 20% of body registrations ended > 5 mm off (deployable 18% on the same cases); 13% after six shots (deployable 10%).
+  - 79% of gross body registrations at shots >= 2 were already gross at the previous shot (S1: 81%), although every oracle shot restarts at the truth.
+  - Non-gross coverage 89%.
+  - False certifications: 174 of 712 certified registrations (24%). S1 over all 60 cases had 187 of 1559 (12%); not paired. With one start the ambiguity flag has no alternatives to compare.
+- Prediction check: minimax's edge views (44% of its views) have a median true/predicted RMS of 3.90 (centre 1.70); deployable 1.54 / 1.18.
+- Reading: (b), the pre-registered tie; the paper is framed on certification, as fixed. Caveat from the diagnostic below: the oracle start left the true basin in most failures, so it is a weaker control than intended (DECISIONS 2026-10-31).
+
+Wrong-basin diagnostic (exploratory, defined after the oracle results): `experiments/m7_oracle_failure_diagnostic.py`, `results/m7_oracle_failure_diagnostic` (commit e67a5d3, clean; 1.3 h).
+- Sample: two random failing registrations (worst body > 5 mm at shot >= 2) per case and study, 56 per study (oracle 29 cases, S1 28).
+- Objective O = sum_v (1 - gmNCC_v)/tau + prior, with the logged tempered tau. Evaluated at the estimate, the truth, and the true basin's optimum (the pipeline's 128 px stage and polish started at the truth: `plan.loop.local_fine_config`).
+- Classes by the gap O(true basin) - O(estimate) in calibrated units (alpha 2.411, temper 4), with the ambiguity threshold ln 20 as margin:
+
+| | true basin clearly better (optimization) | near-tie | estimate clearly better (estimator) | certified failures (of them optimization) |
+|---|---|---|---|---|
+| oracle start | 34 (61%) | 18 (32%) | 4 (7%) | 10 (8) |
+| deployable (S1) | 26 (46%) | 9 (16%) | 21 (38%) | 10 (7) |
+
+- Under the oracle start the registration left the basin it started in during its coarse stages, the only part it does not share with the true-basin optimization.
+- S1: the estimator failures came mostly with 2-3 views (13 of 21). 29 of the 56 failures had a flagged body; under the oracle start none did (one start).
+- The true basin's optimum has a median worst body of 1.6 mm (oracle) and 1.9 mm (S1), <= 5 mm in 45 and 47 of 56: some failures stay > 5 mm even in the truth's basin. The unpolished truth beats the estimate in 20 and 19 of 56.
+- The sign split without a margin (summary.json `kind`) gives optimization 43/56 (oracle) and 31/56 (S1). The paper uses the margin split (`experiments/tables.py`, `Diag*` macros).
+- The first attempt stopped at pengwin051 (the TRE check's tolerance was below the logged pose rounding). Fixed (e67a5d3) and re-run from scratch; the attempt is kept in `cache/stopped_runs/m7_oracle_failure_diagnostic_partial`.
+
+Paper: oracle subsection, Table `tab_oracle`, introduction, discussion and conclusion updated (numbers only through macros).
+
+Open: the oracle-basin ablation (DECISIONS 2026-10-31; post hoc; needs the human's go-ahead for the GPU time).

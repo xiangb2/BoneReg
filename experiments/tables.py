@@ -197,25 +197,26 @@ def oracle_tables(res: Path, out: Path, M: Macros) -> None:
         M.add(f"{pre}MinimaxShotTwoTrueRatio", pc["minimax_by_shot"]["2"]["true_over_predicted"]["median"], f"results/{run}")
     dg = res / "m7_oracle_failure_diagnostic" / "summary.json"
     if dg.exists():  # wrong-basin diagnostic: does the objective prefer the truth's basin?
-        g = json.loads(dg.read_text(encoding="utf-8"))
+        # Three classes by the calibrated objective gap dO = O(true-basin optimum) - O(estimate), in the planner's
+        # calibrated units, with its ambiguity threshold as the margin: the true basin clearly better (an
+        # optimization failure), a near-tie, or the estimate clearly better (an error of the estimator).
+        amb = json.loads((res / "m7_calibration_analysis" / "summary.json").read_text(encoding="utf-8"))["chosen"]["ambiguity_nats"]
         dsrc = "results/m7_oracle_failure_diagnostic"
+        pr_all = pd.read_csv(res / "m7_oracle_failure_diagnostic" / "per_registration.csv")
         for st, pre in (("m7_oracle", "DiagOrc"), ("m7_s1", "DiagDep")):
-            v = g[st]
-            n_opt = int(v["kind_counts"].get("optimization", 0))
-            n_est = int(v["kind_counts"].get("estimator", 0))
-            M.add(f"{pre}N", v["n_registrations"], dsrc, "{:d}")
-            M.add(f"{pre}Opt", n_opt, dsrc, "{:d}")
-            M.add(f"{pre}Est", n_est, dsrc, "{:d}")
-            M.add(f"{pre}OptShare", pct(v["optimization_share"]), dsrc)
-            M.add(f"{pre}TrueBasinMedian", v["true_basin_worst_mtre_median"], dsrc, "{:.1f}")
-            M.add(f"{pre}CertN", v["certified_failures"], dsrc, "{:d}")
-            M.add(f"{pre}CertOpt", v["certified_optimization"], dsrc, "{:d}")
-            M.add(f"{pre}EstNearTie", v["estimator_within_ln20_calibrated"], dsrc, "{:d}")
-            M.add(f"{pre}EstDataPrefers", v["estimator_data_prefers_estimate"], dsrc, "{:d}")
-            pr = pd.read_csv(res / "m7_oracle_failure_diagnostic" / "per_registration.csv")
-            pr = pr[pr.study == st]
-            M.add(f"{pre}EstShotTwo", int(((pr.kind == "estimator") & (pr.shot == 2)).sum()), dsrc, "{:d}")
-            M.add(f"{pre}OptLaterShots", int(((pr.kind == "optimization") & (pr.shot >= 4)).sum()), dsrc, "{:d}")
+            pr = pr_all[pr_all.study == st]
+            n = len(pr)
+            opt, est = pr.dO_calibrated < -amb, pr.dO_calibrated > amb
+            tie = ~opt & ~est
+            M.add(f"{pre}N", n, dsrc, "{:d}")
+            M.add(f"{pre}Cases", pr.case.nunique(), dsrc, "{:d}")
+            for name, m in (("OptClear", opt), ("Tie", tie), ("EstClear", est)):
+                M.add(f"{pre}{name}", int(m.sum()), dsrc, "{:d}")
+                M.add(f"{pre}{name}Pct", pct(m.mean()), dsrc)
+            M.add(f"{pre}EstClearEarly", int((est & (pr.shot <= 3)).sum()), dsrc, "{:d}")
+            M.add(f"{pre}CertN", int(pr.certified.sum()), dsrc, "{:d}")
+            M.add(f"{pre}CertOptClear", int((pr.certified & opt).sum()), dsrc, "{:d}")
+            M.add(f"{pre}TrueBasinMedian", pr.worst_true_basin.median(), dsrc, "{:.1f}")
     # table: deployable vs oracle start, same 30 cases, 2 mm
     T, C = s["t=2.0"], c["t=2.0"]["per_policy"]
     lines = [r"\begin{tabular}{lrrrrlr}", r"\toprule",

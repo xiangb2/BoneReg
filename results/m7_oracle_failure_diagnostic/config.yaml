@@ -1,0 +1,12 @@
+studies:
+- results/m7_oracle
+- results/m7_s1
+out: results/m7_oracle_failure_diagnostic
+fail_mm: 5.0
+min_shot: 2
+per_case: 2
+seed: 0
+n_registrations: 112
+study_commits:
+  m7_oracle: 959fd8973824575a42993c2972d9b8e86059cd65
+  m7_s1: dbd2f9158b84ff5fc6ea01c14d8bdc832ff38f2b

@@ -1,0 +1,43 @@
+{
+  "n_registrations": 112,
+  "fail_mm": 5.0,
+  "min_shot": 2,
+  "m7_oracle": {
+    "n_registrations": 56,
+    "kind_counts": {
+      "optimization": 43,
+      "estimator": 13
+    },
+    "optimization_share": 0.7678571428571429,
+    "truth_beats_estimate": 20,
+    "true_basin_worst_mtre_median": 1.5987987498505447,
+    "true_basin_worst_below_2mm": 0.625,
+    "dO_median": -5.600362629499614,
+    "estimator_data_prefers_estimate": 11,
+    "estimator_within_ln20_calibrated": 9,
+    "certified_failures": 10,
+    "certified_optimization": 9,
+    "n_failing_bodies": 71,
+    "bodies_swap_improves": 53,
+    "failing_body_volume_median": 26.99
+  },
+  "m7_s1": {
+    "n_registrations": 56,
+    "kind_counts": {
+      "optimization": 31,
+      "estimator": 25
+    },
+    "optimization_share": 0.5535714285714286,
+    "truth_beats_estimate": 19,
+    "true_basin_worst_mtre_median": 1.9029775999380187,
+    "true_basin_worst_below_2mm": 0.5,
+    "dO_median": -1.6771426407949548,
+    "estimator_data_prefers_estimate": 24,
+    "estimator_within_ln20_calibrated": 4,
+    "certified_failures": 10,
+    "certified_optimization": 7,
+    "n_failing_bodies": 76,
+    "bodies_swap_improves": 39,
+    "failing_body_volume_median": 26.62
+  }
+}
