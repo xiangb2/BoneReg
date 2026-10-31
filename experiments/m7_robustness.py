@@ -6,7 +6,8 @@ stated). They answer points the pre-specified analysis (experiments/m7_analysis.
    other policies get a sixth shot. Here every trajectory is truncated at H = 5 shots and censored at 6
    (S1-S3 and the oracle ablations): minimax minus each baseline (as m7_analysis), both endpoints, local and
    stable certification.
-   Also at H: shots to a correct certification (see 3) and the stop statistics of 3.
+   Also at H: shots to a correct certification (see 3) and the stop statistics of 3. Curves over the full budget
+   (fraction of cases reaching each endpoint by each shot) for the figures.
 2. Every policy against the fixed protocol (policy - fixed, Holm over the policies), at H = 5, true error and
    certification (local rule): which criteria reach the endpoints sooner than the clinical protocol.
 3. Stop decisions (both rules, full budget): among trajectories that certify, the fraction whose first
@@ -70,7 +71,7 @@ def stop_stats(tr: pd.DataFrame, t: float) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", default=["results/m7_s1", "results/m7_s2", "results/m7_s3", "results/m7_oracle",
-                                                  "results/m7_oracle_basin"])
+                                                  "results/m7_oracle_basin", "results/m7_deepfluoro_planning"])
     ap.add_argument("--real", default="results/m7_deepfluoro_planning")
     ap.add_argument("--out", default="results/m7_robustness")
     ap.add_argument("--horizon", type=int, default=5)
@@ -87,7 +88,7 @@ def main() -> None:
         d = load(run)
         res: dict = {"budget": budget, "horizon": H}
         # 1-2: common horizon
-        dh = d[d.shot <= H]
+        dh = d[d.shot <= H]  # (S4: budget 5 = H, nothing truncated)
         for rule in ("local", "stable"):
             tr = with_correct(trajectories(dh, t, H, rule), t, H)
             pc = per_case(tr)
@@ -104,9 +105,17 @@ def main() -> None:
                     r["vs_fixed_true"] = versus(pc, "fixed", "shots_to_true", args.n_boot, rng)
                     r["vs_fixed_cert"] = versus(pc, "fixed", "shots_to_cert", args.n_boot, rng)
             res[f"horizon_{rule}"] = r
+        # curves over the full budget: fraction of cases (random: mean over seeds) whose endpoint is reached by
+        # each shot, drawn up to each policy's last acquired shot (fixed protocol 5, PolyPose pairs 2)
+        res["n_shots"] = {p: int(g.shot.max()) for p, g in d.groupby("policy")}
+        res["curves"] = {}
         # 3: stop decisions over the full budget
         for rule in ("local", "stable"):
             tr = with_correct(trajectories(d, t, budget, rule), t, budget)
+            for col, name in ((("shots_to_true", "true"),) if rule == "local" else ()) + (("shots_to_cert", f"cert_{rule}"),
+                                                                                            ("shots_to_correct", f"correct_{rule}")):
+                res["curves"][name] = {p: [float((g[col] <= s).groupby(g.case).mean().mean()) for s in range(1, budget + 1)]
+                                       for p, g in tr.groupby("policy")}
             pc = per_case(tr)
             res[f"stop_{rule}"] = {"per_policy": stop_stats(tr, t),
                                    "mean_shots_to_correct": {p: float(g.shots_to_correct.mean()) for p, g in pc.groupby("policy")},
@@ -124,6 +133,15 @@ def main() -> None:
         res["gross"] = {"shot1": float((g.true[g.shot == 1] > 5).mean()), "shot2plus": float((g.true[g.shot >= 2] > 5).mean()),
                         "n_shot1": int((g.shot == 1).sum()), "n_shot2plus": int((g.shot >= 2).sum())}
         summary[run.name] = res
+    # oracle ablations: S1 (deployable) on the same cases at the common horizon, and the failure cost per policy
+    s1 = load(Path("results/m7_s1"))
+    for name in [k for k in summary if k.startswith("m7_oracle")]:
+        cases = set(load(Path("results") / name).case.unique())
+        tr = trajectories(s1[s1.case.isin(cases) & (s1.shot <= H)], t, H)
+        dep = per_case(with_correct(tr, t, H)).groupby("policy").shots_to_true.mean()
+        orc = summary[name]["horizon_local"]["mean"]
+        summary[name]["deployable_same_cases"] = {p: {"deployable_true": float(dep[p]), "oracle_true": orc[p]["true"],
+                                                      "failure_cost": float(dep[p] - orc[p]["true"])} for p in orc}
     # 6: real images
     run = Path(args.real)
     budget = int(yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))["budget"])

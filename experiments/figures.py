@@ -38,7 +38,7 @@ LABEL = {"minimax": "Minimax (ours)", "fixed": "Fixed protocol", "random": "Rand
          "gradient": "Gradient", "polypose": "PolyPose pairs"}
 OTHER = "#b4b3ad"
 BLUES = LinearSegmentedColormap.from_list("blues", ["#fcfcfb", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"])
-SETTINGS = [("m7_s1", "S1 tracked"), ("m7_s2", "S2 untracked C-arm"), ("m7_s3", "S3 noise A = 0.5"), ("m7_deepfluoro_planning", "S4 real images")]
+SETTINGS = [("m7_s1", "S1 tracked"), ("m7_s2", "S2 untracked C-arm"), ("m7_s3", "S3 lower noise"), ("m7_deepfluoro_planning", "S4 real images")]
 
 
 def style() -> None:
@@ -203,26 +203,28 @@ def fig2(res: Path, out: Path) -> list[str]:
 
 
 def fig3(res: Path, out: Path, t: float = 2.0) -> list[str]:
-    """Sources: results/m7_analysis/summary.json (curve_cert, curve_true at t; local certification rule)."""
-    s = json.loads((res / "m7_analysis" / "summary.json").read_text(encoding="utf-8"))
+    """Sources: results/m7_robustness/summary.json (curves at 2 mm: correct certification under the stable rule,
+    true worst-fragment mTRE <= 2 mm; each policy drawn up to its last acquired shot: fixed protocol 5, PolyPose
+    pairs 2); case counts from results/m7_analysis/summary.json."""
+    s = json.loads((res / "m7_robustness" / "summary.json").read_text(encoding="utf-8"))
+    n = json.loads((res / "m7_analysis" / "summary.json").read_text(encoding="utf-8"))
     fig, axes = plt.subplots(2, 4, figsize=(7.16, 3.5), sharey=True)
     for j, (run, title) in enumerate(SETTINGS):
         r = s[run]
-        T = r[f"t={t}"]
-        for i, key in enumerate(("curve_cert", "curve_true")):
+        for i, key in enumerate(("correct_stable", "true")):
             ax = axes[i, j]
-            curves = T[key]
-            order = sorted(curves, key=lambda p: (p in SLOT, p == "minimax"))  # gray first, minimax on top
+            curves = r["curves"][key]
+            order = sorted(curves, key=lambda p: (p in SLOT, p == "minimax"))  # grey first, minimax on top
             for p in order:
-                y = curves[p]
+                y = curves[p][: r["n_shots"][p]]
                 policy_line(ax, np.arange(1, len(y) + 1), y, p)
             ax.set_ylim(0, 1.02)
-            ax.set_xticks(range(1, len(curves[order[0]]) + 1))
+            ax.set_xticks(range(1, r["budget"] + 1))
             if i == 0:
-                ax.set_title(f"{title} (n = {r['n_cases']})")
+                ax.set_title(f"{title} (n = {n[run]['n_cases']})")
             if i == 1:
                 ax.set_xlabel("Shots")
-        axes[0, 0].set_ylabel(f"Certified (bound ≤ {t:g} mm)")
+        axes[0, 0].set_ylabel(f"Correctly certified ({t:g} mm)")
         axes[1, 0].set_ylabel(f"True worst error ≤ {t:g} mm")
     handles = [plt.Line2D([], [], color=SLOT[p], lw=1.5, marker="o", ms=3.5, mec="white", mew=0.7, label=LABEL[p]) for p in SLOT]
     handles.append(plt.Line2D([], [], color=OTHER, lw=0.9, label="Other policies"))
@@ -304,9 +306,10 @@ def fig5(res: Path, out: Path) -> list[str]:
     ax.set_ylim(0.5, 1.0)
     ax.set_xticks(range(1, 7))
     ax.set_xlabel("Shots")
-    ax.set_ylabel("Coverage (unflagged fragments)")
+    ax.set_ylabel("Coverage")
+    ax.set_title("Unflagged fragments")
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5))
-    fig.tight_layout()
+    fig.tight_layout(w_pad=1.5)
     return save(fig, out, "fig5_calibration")
 
 
