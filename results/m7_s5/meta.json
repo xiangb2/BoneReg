@@ -1,0 +1,210 @@
+{
+  "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+  "dirty": false,
+  "dirty_files": [],
+  "code_dirty": false,
+  "timestamp": "2026-11-01T07:13:08",
+  "seed": 0,
+  "host": "A",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "parts": {
+    "results/m7_segerror_parts/pengwin019": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T01:21:22",
+      "finished": "2026-11-01T01:56:15",
+      "resumes": null,
+      "cases": [
+        "pengwin019"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin031": {
+      "commit": "d140444135a71c1cc8e92a7cc4f172c1729c6d50",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T23:10:31",
+      "finished": "2026-11-01T00:51:06",
+      "resumes": null,
+      "cases": [
+        "pengwin031"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin034": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T05:09:46",
+      "finished": "2026-11-01T06:14:26",
+      "resumes": null,
+      "cases": [
+        "pengwin034"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin051": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T03:12:26",
+      "finished": "2026-11-01T04:38:40",
+      "resumes": null,
+      "cases": [
+        "pengwin051"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin055": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T04:38:45",
+      "finished": "2026-11-01T06:06:37",
+      "resumes": null,
+      "cases": [
+        "pengwin055"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin058": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T01:56:19",
+      "finished": "2026-11-01T03:16:10",
+      "resumes": null,
+      "cases": [
+        "pengwin058"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin062": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T01:55:49",
+      "finished": "2026-11-01T01:50:58",
+      "resumes": null,
+      "cases": [
+        "pengwin062"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin070": {
+      "commit": "d140444135a71c1cc8e92a7cc4f172c1729c6d50",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-10-31T23:10:34",
+      "finished": "2026-11-01T00:13:20",
+      "resumes": null,
+      "cases": [
+        "pengwin070"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin074": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T00:51:10",
+      "finished": "2026-11-01T01:55:44",
+      "resumes": null,
+      "cases": [
+        "pengwin074"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin079": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T03:16:15",
+      "finished": "2026-11-01T05:09:40",
+      "resumes": null,
+      "cases": [
+        "pengwin079"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin083": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T01:51:03",
+      "finished": "2026-11-01T03:12:21",
+      "resumes": null,
+      "cases": [
+        "pengwin083"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin090": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T00:13:25",
+      "finished": "2026-11-01T01:25:54",
+      "resumes": null,
+      "cases": [
+        "pengwin090"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin092": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T06:06:42",
+      "finished": "2026-11-01T06:55:51",
+      "resumes": null,
+      "cases": [
+        "pengwin092"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin093": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T01:25:59",
+      "finished": "2026-11-01T01:21:17",
+      "resumes": null,
+      "cases": [
+        "pengwin093"
+      ]
+    },
+    "results/m7_segerror_parts/pengwin097": {
+      "commit": "03403b165ed4778ef98ad9ad7c209736eaea79d7",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "host": "A",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "timestamp": "2026-11-01T06:14:31",
+      "finished": "2026-11-01T07:12:37",
+      "resumes": null,
+      "cases": [
+        "pengwin097"
+      ]
+    }
+  },
+  "finished": "2026-11-01T07:13:10"
+}
