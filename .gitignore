@@ -48,3 +48,5 @@ results/*_parts/
 # Compiled paper (embeds figures derived from patient CT); rebuild with tectonic
 paper/main.pdf
 paper/supplement.pdf
+# local job queues (tools/cloud/queue.py run on this machine)
+jobs_local/

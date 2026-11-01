@@ -21,6 +21,12 @@ Ablation --oracle-basin (tracked only): every shot runs the registration's fines
 ground truth (`LoopConfig.oracle_basin`, `local_fine_config`): the truth's basin at every shot, which the
 oracle start did not guarantee (its coarse stages left it). Not a deployable method.
 
+Sensitivity --seg-error-mm S (study S5, DECISIONS 2026-11-01): the registration model (renderers, hence every
+fit, Jacobian and bound) is built from a segmentation whose moving-body boundaries are displaced by a smooth
+random field (x1nbv.scene.seg_error; SD S mm, correlation length --seg-corr-mm), while the measured images are
+rendered from the true segmentation: a model error that is the same in every view. Ground truth, targets,
+prior and the measurement are unchanged.
+
 Resumable: each finished case writes cases/<case>_shots.csv, cases/<case>_traj.csv and cases/<case>.json;
 with --resume, finished cases are skipped. Resuming requires the same commit and configuration (the
 run's meta.json records every resume).
@@ -56,6 +62,8 @@ from x1nbv.render.multibody import MultiBodyRenderer
 from x1nbv.render.realistic_noise import NoisyMeasurement, RealisticNoise
 from x1nbv.runlog import finish_run, run_metadata, start_run
 from x1nbv.scene.carm import CLINICAL_VIEWS
+from x1nbv.scene.fragments import decompose
+from x1nbv.scene.seg_error import perturb_segmentation
 from x1nbv.scene.synth import PENGWIN_INTR, build_pengwin_scene
 
 DEV = torch.device("cuda")
@@ -141,6 +149,8 @@ def main() -> None:
     ap.add_argument("--calib-summary", default=None, help="m7_calibration_analysis summary: its chosen ambiguity threshold overrides --ambiguity-nats")
     ap.add_argument("--oracle-start", action="store_true", help="ablation: register every shot from the ground truth alone")
     ap.add_argument("--oracle-basin", action="store_true", help="ablation: the finest registration stage alone, from the ground truth")
+    ap.add_argument("--seg-error-mm", type=float, default=0.0, help="S5: model-side boundary error SD (mm); 0 = none")
+    ap.add_argument("--seg-corr-mm", type=float, default=10.0, help="S5: correlation length of the boundary error (mm)")
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
     if args.calib_summary:
@@ -184,6 +194,14 @@ def main() -> None:
         hu, mu, lab = load_hu_mu(cid)
         scene = build_pengwin_scene(cid, CLINICAL_VIEWS, args.sid, rng_scene, n_targets=args.n_targets, target_seed=args.seed,
                                     volume_labels=(mu, lab))
+        seg_stats = None
+        if scene is not None and args.seg_error_mm > 0:  # the registration model from a perturbed segmentation
+            lab_m, seg_stats = perturb_segmentation(lab, scene.plan, mu.spacing, args.seg_error_mm, args.seg_corr_mm,
+                                                    np.random.default_rng([args.seed, cid, 7]))
+            dec_model = decompose(mu, lab_m, scene.plan, soft_value=scene.dec.soft_value)
+            del lab_m
+        else:
+            dec_model = scene.dec if scene is not None else None
         del hu, mu, lab
         if scene is None:
             (case_dir / f"{name}.json").write_text(json.dumps({"skipped": "no moving body visible in enough views"}), encoding="utf-8")
@@ -204,8 +222,9 @@ def main() -> None:
         del moved
         if noise is not None:
             meas = NoisyMeasurement(meas, noise, seed=args.seed * 1000 + cid)
-        r32 = MultiBodyRenderer(scene.dec, PENGWIN_INTR.resized(128), device=DEV, backend="triton", supersample=2)
-        r64 = MultiBodyRenderer(scene.dec, PENGWIN_INTR.resized(128), device=DEV, dtype=torch.float64, backend="torch", supersample=2)
+        r32 = MultiBodyRenderer(dec_model, PENGWIN_INTR.resized(128), device=DEV, backend="triton", supersample=2)
+        r64 = MultiBodyRenderer(dec_model, PENGWIN_INTR.resized(128), device=DEV, dtype=torch.float64, backend="torch", supersample=2)
+        del dec_model
         I = torch.eye(4, dtype=torch.float64, device=DEV).repeat(K, 1, 1)
         prior = PosePrior(I.clone(), torch.from_numpy(scene.pivots).to(DEV), math.radians(args.sigma_rot_deg), args.sigma_trans_mm)
         cam_prior = CameraPrior(math.radians(args.cam_sigma_rot_deg), args.cam_sigma_trans_mm, iso_t) if args.setting == "untracked" else None
@@ -231,7 +250,7 @@ def main() -> None:
                 print(f"  {pol} seed {s}: cert at {t['shots_to_certified']}, true<{args.threshold_mm} at {t['shots_to_true_below']}, "
                       f"false {t['n_false_certified']}, final true max {t['final_true_max']:.2f} ({t['seconds']:.0f} s)", flush=True)
         info = {"bodies": scene.names, "volumes_cm3": scene.volumes_cm3, "frozen": scene.frozen, "xi_gt": scene.xi_gt.tolist(),
-                "isocenter": scene.isocenter.tolist(), "cache_hits": cache.hits, "cache_misses": cache.misses,
+                "isocenter": scene.isocenter.tolist(), "cache_hits": cache.hits, "cache_misses": cache.misses, "seg_error": seg_stats,
                 "seconds": time.perf_counter() - t_case}
         # write the trajectories last: their presence marks the case as finished
         (case_dir / f"{name}.json").write_text(json.dumps(info, indent=1), encoding="utf-8")

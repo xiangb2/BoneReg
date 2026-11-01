@@ -11,6 +11,8 @@ Studies and case positions (1-based, in the test split order of configs/splits/p
     s2  untracked, repositioning error 1 deg / 10 mm per axis, 5 policies, random x 3   (--s2, 1-15)
     s3  tracked, A = 0.5, 5 policies, random x 3   (--s3, 1-15)
     hw  the S1 command on cases already run locally (hardware reproducibility check)   (--hw, e.g. 1)
+    s5  persistent model error (DECISIONS 2026-11-01): S1's noise, registration model from a segmentation with
+        2 mm boundary error, 5 policies, random x 3   (--s5, 1-15)
     ob  oracle-basin ablation (DECISIONS 2026-10-31): the oracle-start run's options (results/m7_oracle:
         S1 policies, random x 3) with --oracle-basin instead of --oracle-start   (--ob, 1-30)
 Estimated minutes order the queue (longest first); they are rough per-study averages.
@@ -34,6 +36,8 @@ STUDIES = {
     "s3": ("results/m7_noise05_parts", "--policies minimax aopt fixed max_angle random --random-seeds 3 --budget 6 --noise-amplitude 0.5", 55),
     "hw": ("results/m7_hwcheck_parts", S1, 95),
     "ob": ("results/m7_oracle_basin_parts", S1.replace("--random-seeds 5", "--random-seeds 3") + " --oracle-basin", 35),
+    "s5": ("results/m7_segerror_parts", "--policies minimax aopt fixed max_angle random --random-seeds 3 --budget 6 --noise-amplitude 1.0 "
+           "--seg-error-mm 2 --seg-corr-mm 10", 65),
 }
 
 

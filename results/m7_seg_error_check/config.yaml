@@ -1,0 +1,7 @@
+out: results/m7_seg_error_check
+sigmas:
+- 0.5
+- 1.0
+- 2.0
+corr_mm: 10.0
+seed: 0
