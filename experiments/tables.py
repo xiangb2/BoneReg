@@ -1076,6 +1076,152 @@ def alpha_scaling_macros(res: Path, M: Macros) -> None:
     M.add("AsCovScaledNongross", f"{100 * x['coverage']['sqrt_scaled']['unflagged_nongross']:.1f}\\%", src)
 
 
+def s5_tables(res: Path, out: Path, M: Macros) -> None:
+    """S5, persistent model error, against S1 on the same cases (results/m7_s5_compare, pre-stated) and on identical
+    acquired views (results/m7_s5_paired, post hoc): macros SFive*, table tab_s5.tex."""
+    pc, pp = res / "m7_s5_compare" / "summary.json", res / "m7_s5_paired" / "summary.json"
+    if not (pc.exists() and pp.exists()):
+        return
+    c, p = json.loads(pc.read_text(encoding="utf-8")), json.loads(pp.read_text(encoding="utf-8"))
+    srcc, srcp = "results/m7_s5_compare", "results/m7_s5_paired"
+
+    def p1(x: float) -> str:
+        return f"{100 * x:.1f}\\%"
+
+    M.add("SFiveCases", c["s5"]["n_cases"], srcc, "{:d}")
+    M.add("SFiveTraj", c["s5"]["n_trajectories"], srcc, "{:d}")
+    M.add("SFiveReading", "(a)" if c["reading"].startswith("a") else "(b)", srcc)
+    seg = p["segmentation"]
+    M.add("SFiveDiceMedian", seg["dice_median"], srcp)
+    M.add("SFiveDicePTen", seg["dice_p10"], srcp)
+    M.add("SFiveDiceMin", seg["dice_min"], srcp)
+    for key, tag in (("s1_same", "SFiveRef"), ("s5", "SFive")):
+        x = c[key]
+        M.add(f"{tag}CovUnflagged", p1(x["coverage"]["coverage_unflagged"]), srcc)
+        M.add(f"{tag}CovNongross", p1(x["coverage"]["coverage_unflagged_nongross"]), srcc)
+        M.add(f"{tag}GrossRate", pct(x["coverage"]["gross_rate_shot2plus"]), srcc)
+        for r, rt in (("local", "Local"), ("stable", "Stable")):
+            q, mm = x["stop"][r]["pooled"], x["stop"][r]["minimax"]
+            M.add(f"{tag}{rt}Correct", q["n_correct"], srcc, "{:d}")
+            M.add(f"{tag}{rt}False", q["n_false"], srcc, "{:d}")
+            M.add(f"{tag}{rt}Cert", q["n_certified"], srcc, "{:d}")
+            M.add(f"{tag}{rt}FalseMid", q["n_false_t_to_gross"], srcc, "{:d}")
+            M.add(f"{tag}{rt}FalseGross", q["n_false_gross"], srcc, "{:d}")
+            M.add(f"{tag}{rt}None", q["n_none"], srcc, "{:d}")
+            M.add(f"{tag}{rt}FalsePct", pct(q["false_share"]), srcc)
+            M.add(f"{tag}{rt}FalsePctCI", f"{100 * q['false_share_ci95'][0]:.0f}--{100 * q['false_share_ci95'][1]:.0f}\\%", srcc)
+            M.add(f"{tag}{rt}MinimaxCFN", f"{mm['n_correct']}/{mm['n_false']}/{mm['n_none']}", srcc)
+        d = x["detection"]
+        M.add(f"{tag}ShiftAuc", d["auc"]["shift"], srcc)
+        M.add(f"{tag}BoundAuc", d["auc"]["local_bound"], srcc)
+        M.add(f"{tag}StratShiftAuc", d["stratum_auc"]["shift"], srcc)
+        M.add(f"{tag}StratBoundAuc", d["stratum_auc"]["local_bound"], srcc)
+    for r, rt in (("stable", "Stable"), ("local", "Local")):
+        fd = p["false_share_difference"][r]
+        M.add(f"SFive{rt}DiffPts", f"${100 * fd['diff']:+.0f}$", srcp)
+        M.add(f"SFive{rt}DiffCI", f"${100 * fd['diff_ci95'][0]:+.0f}$ to ${100 * fd['diff_ci95'][1]:+.0f}$", srcp)
+        cl = p["false_certificates"][r]["classes"]
+        M.add(f"SFive{rt}ClassPresent", cl.get("present in S1", 0), srcp, "{:d}")
+        M.add(f"SFive{rt}ClassPath", cl.get("path differs", 0), srcp, "{:d}")
+        M.add(f"SFive{rt}ClassNewMid", cl.get("new, t-5 mm", 0), srcp, "{:d}")
+        M.add(f"SFive{rt}ClassNewGross", cl.get("new, > 5 mm", 0), srcp, "{:d}")
+    fl = p["false_certificates"]["stable"]["list"]
+    present = [f for f in fl if f["class"] == "present in S1"]
+    M.add("SFiveStablePresentCaughtInRef", sum(f["s1_first_certificate_true_mm"] is None or f["s1_first_certificate_true_mm"] <= 2.0
+                                                for f in present), srcp, "{:d}")
+    new = [f for f in fl if f["class"] == "new, t-5 mm"]
+    if len(new) == 1:
+        M.add("SFiveStableNewRefErr", new[0]["s1_error_same_fragment_mm"], srcp)
+        M.add("SFiveStableNewErr", new[0]["error_mm"], srcp)
+        M.add("SFiveStableNewDice", new[0]["dice"], srcp)
+    a = p["paired"]
+    w = a["within_gross_both"]
+    M.add("SFivePairN", a["n_fragment_registrations"], srcp, "{:d}")
+    M.add("SFivePairNongrossN", w["n"], srcp, "{:d}")
+    M.add("SFiveRefPairGross", p1(a["gross_s1"]), srcp)
+    M.add("SFivePairGross", p1(a["gross_s5"]), srcp)
+    M.add("SFivePairToGross", a["to_gross"], srcp, "{:d}")
+    M.add("SFivePairFromGross", a["from_gross"], srcp, "{:d}")
+    M.add("SFiveRefPairMedian", w["median_s1"], srcp)
+    M.add("SFivePairMedian", w["median_s5"], srcp)
+    M.add("SFiveRefPairBeyond", p1(w["beyond_t_s1"]), srcp)
+    M.add("SFivePairBeyond", p1(w["beyond_t_s5"]), srcp)
+    M.add("SFiveRefPairCov", p1(w["coverage_s1"]), srcp)
+    M.add("SFivePairCov", p1(w["coverage_s5"]), srcp)
+    bs = a["by_shot"]
+    gaps = {int(s): 100 * (b["coverage_s1"] - b["coverage_s5"]) for s, b in bs.items()}
+    M.add("SFiveCovGapShotTwo", f"{gaps[2]:.0f}", srcp)
+    late = [g for s, g in gaps.items() if s >= 4]
+    M.add("SFiveCovGapLate", f"{min(late):.0f}--{max(late):.0f}", srcp)
+    # table
+    s1, s5 = c["s1_same"], c["s5"]
+
+    def stop(x, r):
+        q = x["stop"][r]["pooled"]
+        return (f"{q['n_correct']} / {q['n_false']} ({q['n_false_t_to_gross']}, {q['n_false_gross']}) / {q['n_none']}",
+                f"{100 * q['false_share']:.0f}\\% [{100 * q['false_share_ci95'][0]:.0f}, {100 * q['false_share_ci95'][1]:.0f}]")
+
+    def cov_shots(side):
+        return " / ".join(f"{100 * bs[str(s)][f'coverage_{side}']:.0f}" for s in (2, 4, 6))
+
+    lines = [r"\begin{tabular}{lll}", r"\toprule", r" & S1 & S5 \\", r"\midrule",
+             rf"\multicolumn{{3}}{{l}}{{\emph{{Whole trajectories ({s5['n_cases']} cases, {s5['n_trajectories']} trajectories per setting)}}}} \\",
+             rf"Coverage, unflagged & {p1(s1['coverage']['coverage_unflagged'])} & {p1(s5['coverage']['coverage_unflagged'])} \\",
+             rf"\quad within 5\,mm & {p1(s1['coverage']['coverage_unflagged_nongross'])} & {p1(s5['coverage']['coverage_unflagged_nongross'])} \\",
+             rf"Gross ($>$5\,mm), shot $\ge$2 & {pct(s1['coverage']['gross_rate_shot2plus'])} & {pct(s5['coverage']['gross_rate_shot2plus'])} \\"]
+    for r, name in (("local", "Local rule"), ("stable", "Stable rule")):
+        a1, b1 = stop(s1, r)
+        a5, b5 = stop(s5, r)
+        lines += [rf"{name}: c / f (2--5, $>$5) / n & {a1} & {a5} \\", rf"\quad false share [95\% CI] & {b1} & {b5} \\"]
+    lines += [rf"AUC of the shift / the bound & {s1['detection']['auc']['shift']:.2f} / {s1['detection']['auc']['local_bound']:.2f} & "
+              rf"{s5['detection']['auc']['shift']:.2f} / {s5['detection']['auc']['local_bound']:.2f} \\",
+              rf"\quad bound $\le$2\,mm & {s1['detection']['stratum_auc']['shift']:.2f} / {s1['detection']['stratum_auc']['local_bound']:.2f} & "
+              rf"{s5['detection']['stratum_auc']['shift']:.2f} / {s5['detection']['stratum_auc']['local_bound']:.2f} \\",
+              r"\midrule",
+              rf"\multicolumn{{3}}{{l}}{{\emph{{Identical acquired views ({a['n_fragment_registrations']} fragment registrations, shot $\ge$2)}}}} \\",
+              rf"Gross ($>$5\,mm) & {p1(a['gross_s1'])} & {p1(a['gross_s5'])} \\",
+              rf"\multicolumn{{3}}{{l}}{{Within 5\,mm in both ({w['n']}):}} \\",
+              rf"\quad median error (mm) & {w['median_s1']:.2f} & {w['median_s5']:.2f} \\",
+              rf"\quad error $>$2\,mm & {p1(w['beyond_t_s1'])} & {p1(w['beyond_t_s5'])} \\",
+              rf"\quad coverage & {p1(w['coverage_s1'])} & {p1(w['coverage_s5'])} \\",
+              rf"\quad coverage at shots 2 / 4 / 6 (\%) & {cov_shots('s1')} & {cov_shots('s5')} \\",
+              r"\bottomrule", r"\end{tabular}"]
+    _write(out, "tab_s5.tex", lines)
+    # supplement: every false first certificate of S5, and the identical-view comparison by Dice and volume
+    pname = {"minimax": "Minimax", "aopt": "A-optimal", "fixed": "Protocol", "max_angle": "Max angle", "random": "Random"}
+
+    def f2(v) -> str:
+        return "--" if v is None else f"{v:.2f}"
+
+    lines = [r"\begin{tabular}{lllrrrrrrrl}", r"\toprule",
+             r"Rule & Case & Policy & Shot & cm$^3$ & Dice & Error & Bound & Shift & S1 error & Class \\", r"\midrule"]
+    for r, name in (("stable", "Stable"), ("local", "Local")):
+        for i, f in enumerate(p["false_certificates"][r]["list"]):
+            pol = pname.get(f["policy"], f["policy"]) + (f" ({f['seed'] + 1})" if f["policy"] == "random" else "")
+            cls = f["class"].replace("t-5 mm", "2--5\\,mm").replace("> 5 mm", "$>$5\\,mm")
+            lines.append(f"{name if i == 0 else ''} & {f['case'].replace('pengwin', '')} & {pol} & {f['shot']} & {f['volume_cm3']:.0f} & "
+                         f"{f['dice']:.2f} & {f['error_mm']:.2f} & {f['bound_mm']:.2f} & {f2(f['shift_mm'])} & {f2(f['s1_error_same_fragment_mm'])} & {cls} \\\\")
+        if r == "stable":
+            lines.append(r"\midrule")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "supp_s5_false.tex", lines)
+    lines = [r"\begin{tabular}{lrrrrrrr}", r"\toprule",
+             r" & & \multicolumn{2}{c}{median error (mm)} & \multicolumn{2}{c}{error $>$2\,mm} & \multicolumn{2}{c}{coverage} \\",
+             r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+             r"Fragments & $n$ & S1 & S5 & S1 & S5 & S1 & S5 \\", r"\midrule"]
+    for key, title, lab in (("by_dice", "Dice", lambda k: k), ("by_volume_cm3", "Volume (cm$^3$)", lambda k: k.replace("inf", r"$\infty$"))):
+        lines.append(rf"\multicolumn{{8}}{{l}}{{\emph{{{title}}}}} \\")
+        for k, b in a[key].items():
+            lines.append(f"\\quad {lab(k)} & {b['n']} & {b['median_s1']:.2f} & {b['median_s5']:.2f} & {100 * b['beyond_t_s1']:.1f}\\% & "
+                         f"{100 * b['beyond_t_s5']:.1f}\\% & {100 * b['coverage_s1']:.1f}\\% & {100 * b['coverage_s5']:.1f}\\% \\\\")
+    lines.append(r"\multicolumn{8}{l}{\emph{Shot}} \\")
+    for k, b in a["by_shot"].items():
+        lines.append(f"\\quad {k} & {b['n']} & {b['median_s1']:.2f} & {b['median_s5']:.2f} & {100 * b['beyond_t_s1']:.1f}\\% & "
+                     f"{100 * b['beyond_t_s5']:.1f}\\% & {100 * b['coverage_s1']:.1f}\\% & {100 * b['coverage_s5']:.1f}\\% \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "supp_s5_paired.tex", lines)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
@@ -1095,6 +1241,7 @@ def main() -> None:
     detection_2mm_macros(res, M)
     alpha_scaling_macros(res, M)
     seg_error_macros(res, M)
+    s5_tables(res, out, M)
     M.write(out)
     print(f"{len(M.m)} macros, tables in {out}")
 

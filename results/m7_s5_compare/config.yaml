@@ -1,0 +1,8 @@
+s5: results/m7_s5
+s1: results/m7_s1
+out: results/m7_s5_compare
+horizon: 5
+t: 2.0
+gross_mm: 5.0
+n_boot: 2000
+seed: 0

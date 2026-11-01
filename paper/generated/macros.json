@@ -8271,6 +8271,350 @@
   "value": "0.19",
   "source": "results/m7_realism_check_temper4"
  },
+ "SFiveBoundAuc": {
+  "value": "0.81",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveCases": {
+  "value": "15",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveCovGapLate": {
+  "value": "3--4",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveCovGapShotTwo": {
+  "value": "2",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveCovNongross": {
+  "value": "86.4\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveCovUnflagged": {
+  "value": "76.7\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveDiceMedian": {
+  "value": "0.89",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveDiceMin": {
+  "value": "0.66",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveDicePTen": {
+  "value": "0.83",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveGrossRate": {
+  "value": "18\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalCert": {
+  "value": "40",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalClassNewGross": {
+  "value": "1",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveLocalClassNewMid": {
+  "value": "1",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveLocalClassPath": {
+  "value": "3",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveLocalClassPresent": {
+  "value": "7",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveLocalCorrect": {
+  "value": "28",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalDiffCI": {
+  "value": "$+1$ to $+25$",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveLocalDiffPts": {
+  "value": "$+11$",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveLocalFalse": {
+  "value": "12",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalFalseGross": {
+  "value": "8",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalFalseMid": {
+  "value": "4",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalFalsePct": {
+  "value": "30\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalFalsePctCI": {
+  "value": "17--45\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalMinimaxCFN": {
+  "value": "6/2/7",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveLocalNone": {
+  "value": "65",
+  "source": "results/m7_s5_compare"
+ },
+ "SFivePairBeyond": {
+  "value": "8.2\\%",
+  "source": "results/m7_s5_paired"
+ },
+ "SFivePairCov": {
+  "value": "88.7\\%",
+  "source": "results/m7_s5_paired"
+ },
+ "SFivePairFromGross": {
+  "value": "41",
+  "source": "results/m7_s5_paired"
+ },
+ "SFivePairGross": {
+  "value": "20.1\\%",
+  "source": "results/m7_s5_paired"
+ },
+ "SFivePairMedian": {
+  "value": "0.69",
+  "source": "results/m7_s5_paired"
+ },
+ "SFivePairN": {
+  "value": "1384",
+  "source": "results/m7_s5_paired"
+ },
+ "SFivePairNongrossN": {
+  "value": "1065",
+  "source": "results/m7_s5_paired"
+ },
+ "SFivePairToGross": {
+  "value": "39",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveReading": {
+  "value": "(b)",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefBoundAuc": {
+  "value": "0.80",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefCovNongross": {
+  "value": "90.1\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefCovUnflagged": {
+  "value": "80.0\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefGrossRate": {
+  "value": "19\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalCert": {
+  "value": "43",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalCorrect": {
+  "value": "35",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalFalse": {
+  "value": "8",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalFalseGross": {
+  "value": "7",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalFalseMid": {
+  "value": "1",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalFalsePct": {
+  "value": "19\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalFalsePctCI": {
+  "value": "5--35\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalMinimaxCFN": {
+  "value": "8/1/6",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefLocalNone": {
+  "value": "62",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefPairBeyond": {
+  "value": "6.1\\%",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveRefPairCov": {
+  "value": "91.5\\%",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveRefPairGross": {
+  "value": "20.2\\%",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveRefPairMedian": {
+  "value": "0.63",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveRefShiftAuc": {
+  "value": "0.88",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableCert": {
+  "value": "31",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableCorrect": {
+  "value": "28",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableFalse": {
+  "value": "3",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableFalseGross": {
+  "value": "3",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableFalseMid": {
+  "value": "0",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableFalsePct": {
+  "value": "10\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableFalsePctCI": {
+  "value": "0--26\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableMinimaxCFN": {
+  "value": "7/0/8",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStableNone": {
+  "value": "74",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStratBoundAuc": {
+  "value": "0.76",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveRefStratShiftAuc": {
+  "value": "0.92",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveShiftAuc": {
+  "value": "0.88",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableCert": {
+  "value": "28",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableClassNewGross": {
+  "value": "0",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableClassNewMid": {
+  "value": "1",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableClassPath": {
+  "value": "2",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableClassPresent": {
+  "value": "3",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableCorrect": {
+  "value": "22",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableDiffCI": {
+  "value": "$-1$ to $+28$",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableDiffPts": {
+  "value": "$+12$",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableFalse": {
+  "value": "6",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableFalseGross": {
+  "value": "2",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableFalseMid": {
+  "value": "4",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableFalsePct": {
+  "value": "21\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableFalsePctCI": {
+  "value": "9--39\\%",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableMinimaxCFN": {
+  "value": "5/2/8",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStableNewDice": {
+  "value": "0.77",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableNewErr": {
+  "value": "2.06",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableNewRefErr": {
+  "value": "1.16",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStableNone": {
+  "value": "77",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStablePresentCaughtInRef": {
+  "value": "2",
+  "source": "results/m7_s5_paired"
+ },
+ "SFiveStratBoundAuc": {
+  "value": "0.78",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveStratShiftAuc": {
+  "value": "0.91",
+  "source": "results/m7_s5_compare"
+ },
+ "SFiveTraj": {
+  "value": "105",
+  "source": "results/m7_s5_compare"
+ },
  "SFourAoptCert": {
   "value": "2.20",
   "source": "results/m7_analysis/summary.json"

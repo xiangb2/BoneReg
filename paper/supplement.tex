@@ -113,6 +113,27 @@ Table~\ref{tab:suppdetection} repeats the main paper's detection analysis (explo
 \input{generated/supp_detection}
 \end{table}
 
+\section{Model error shared by all views (S5)}
+\label{sec:s5}
+Table~\ref{tab:supps5false} lists every false first certificate of S5 at 2\,mm (five-shot horizon) with the violating fragment's volume, the Dice of its perturbed segmentation, its true error, calibrated bound and shift when the newest view was added, and its error in S1 when S1 acquired the same views. Classes: present in S1 (above 2\,mm in S1 on the same views), new (at most 2\,mm in S1; 2--5\,mm or above 5\,mm in S5), path differs (planner paths that differed from S1's). Table~\ref{tab:supps5paired} compares the errors of S1 and S5 where both acquired the same views (post hoc, exploratory), for fragments within 5\,mm in both settings.
+
+\begin{table}[ht]
+\centering
+\caption{S5: false first certificates at 2\,mm under the stable and the local rule (errors, bounds and shifts in mm).}
+\label{tab:supps5false}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/supp_s5_false}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{S1 against S5 on identical acquired views (fragment registrations from the second view on, within 5\,mm in both settings), by the Dice of the fragment's perturbed segmentation, by fragment volume and by shot.}
+\label{tab:supps5paired}
+\footnotesize
+\input{generated/supp_s5_paired}
+\end{table}
+
 \section{Real images}
 \label{sec:real}
 Fig.~\ref{fig:deepfluoro} shows the shots to certification per specimen.

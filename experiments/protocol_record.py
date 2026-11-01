@@ -4,8 +4,8 @@
    (git log -S, earliest) and that commit's time in UTC.
 2. Split use: for every run folder with a meta.json under results/ and cache/ (pilots, stopped runs), its start time
    (UTC) and the PENGWIN cases it used, found as "pengwinNNN" in its config, CSV and JSON files plus the config's
-   split / cases fields, classified by configs/splits/pengwin.yaml. Local runs (host "A") log local time (UTC-5 in
-   October 2026); rented pods log UTC.
+   split / cases fields, classified by configs/splits/pengwin.yaml. Local runs (host "A") log local time (America/Chicago:
+   UTC-5 until 2026-11-01 02:00, UTC-6 after); rented pods log UTC.
 3. Checks: the first run on the calibration and on the test split, and every run that used test cases before the
    first test-split study run (results/m7_main).
 
@@ -18,7 +18,8 @@ import argparse
 import json
 import re
 import subprocess
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -43,9 +44,10 @@ DECISIONS = [
     ("Oracle-start ablation (pre-specified)", "Oracle-start ablation (brief 8.2)"),
     ("Oracle-basin ablation (post hoc)", "Oracle-basin ablation: designed"),
     ("Common five-shot horizon; false stops (post hoc)", "Reporting corrected after an internal review"),
+    ("S5 persistent model error: design and readings", "S5: persistent model error (segmentation), fixed before running"),
 ]
 CASE_RE = re.compile(r"pengwin(\d{3})")
-LOCAL_UTC_OFFSET = timedelta(hours=5)  # America/Chicago, CDT, until 2026-11-01
+LOCAL_TZ = ZoneInfo("America/Chicago")  # local runs (host A) log wall-clock time
 
 
 def git(*args: str) -> str:
@@ -70,7 +72,7 @@ def run_start_utc(meta: dict) -> datetime | None:
         return None
     t = datetime.fromisoformat(ts)
     if meta.get("host") == "A":
-        t = t + LOCAL_UTC_OFFSET
+        return t.replace(tzinfo=LOCAL_TZ).astimezone(timezone.utc)
     return t.replace(tzinfo=timezone.utc)
 
 
