@@ -1,6 +1,34 @@
 \section{Results}
 \label{sec:results}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_calibration}
+\caption{Calibration ($\alpha=\CalibAlpha$; S4: leave-one-specimen-out). Left, middle: true fragment mTRE against the calibrated 95\% bound for fragment registrations not flagged as implausible or ambiguous (S1, S4); points far above the diagonal are wrong basins. Right: coverage of the bounds per shot (line: 95\%).}
+\label{fig:calib}
+\end{figure*}
+
+\subsection{Calibrated bounds and wrong basins}
+The calibrated 95\% bounds covered \SOneCovUnflagged{} of unflagged fragment registrations in S1, \SThreeCovUnflagged{} in S3, \STwoCovUnflagged{} in S2 and \SFourCovUnflagged{} on real images (Fig.~\ref{fig:calib}); H3's coverage range was met at lower noise and on real images. The shortfall in S1 comes from gross failures: \SOneGrossRate{} of fragment registrations ended more than 5\,mm off (\GrossSOneShotOne{} after the first view, whose depth only the prior constrains; \GrossSOneShotTwoPlus{} later), and the bounds covered \SOneCovNongross{} of the others. A wrong basin is not an honest but wide posterior. From the second view on, \FdSOneConfPct{} of the gross failures had a calibrated bound of at most 2\,mm (\emph{confident failures}): the fit in the wrong basin was as well determined as a correct one, and no calibration factor covers such errors without inflating every correct bound.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig9_failure_detection}
+\caption{Detecting wrong basins (exploratory; fragment registrations from the second view on). (a) ROC curves of six run-time signals for a gross failure ($>$5\,mm) in S1, with the operating points of the rules used by the run: the flags, the stability check (shift $>$ bound) and either. (b) Confident failures (gross, calibrated bound $\le$2\,mm) caught by each rule in S1, S3 and S2.}
+\label{fig:detection}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Detecting wrong basins (exploratory): fragment registrations from the second view on, each case and set of acquired views once; gross = true mTRE $>$5\,mm. AUC with a case-bootstrap 95\% confidence interval; sensitivity and specificity of the operating rules of the run, overall and by shot; confident failures and the share of them each rule caught. S1: 60 cases, tracked C-arm; S3: lower noise, 15 cases; S2: untracked C-arm, the same 15 cases.}
+\label{tab:detection}
+\footnotesize
+\input{generated/tab_detection}
+\end{table*}
+
+\subsection{Detecting wrong registrations (exploratory)}
+All six run-time signals separated gross failures from correct fragment registrations to a similar degree (Fig.~\ref{fig:detection}a, Table~\ref{tab:detection}; S1 AUC \FdSOneAucMin--\FdSOneAucMax, local image misfit \FdSOneLocalMisfitAuc), and so in S3 and S2. They differ at the operating rules of the run. The flags caught \FdSOneFlagsSens{} of gross failures at \FdSOneFlagsSpec{} specificity: when the optimiser found a competing optimum or an implausible pose, the fragment was nearly always wrong, but most wrong basins showed neither. The stability check caught \FdSOneInstabSens{} at \FdSOneInstabSpec{} specificity, and caught the confident failures that the bound passes by construction: \FdSOneConfInstab{} of them in S1, against \FdSOneConfFlags{} for the flags (either rule: \FdSOneConfEither; Fig.~\ref{fig:detection}b). Most of its alarms on correct fragments (\FdSOneInstabFaShotTwo) came at the second shot, when the previous estimate rested on the AP view alone (specificity \FdSOneInstabSpecShotTwo{} at shot 2, \FdSOneInstabSpecLater{} later), and \FdSOneInstabFaPrevOff{} of them followed a previous estimate that had been off by more than the current bound: such an alarm delays the stop by a shot rather than rejecting a correct result. From the third shot on, flags or instability caught \FdSOneEitherSensLater{} of gross failures at \FdSOneEitherSpecLater{} specificity. Of the \FdSOneBpN{} S1 registrations whose bounds were all at most 2\,mm, \FdSOneBpGross{} contained a gross fragment, and flags or instability caught \FdSOneBpCaught{} of these registrations. In S2, where an implausible camera estimate flags every fragment of the shot, the flags were more sensitive and both rules less specific.
+
 \begin{table*}[t]
 \centering
 \caption{Shots per policy at a 2\,mm threshold on a common five-shot horizon (mean over cases, random views averaged over seeds within a case; unreached endpoints count as 6). True: until the true worst-fragment mTRE is $\le$2\,mm. Local, stable: until certification under the two rules; false stops: trajectories whose first certificate was false, over those that certified; correct: until a correct certificate under the stable rule (a false first certificate counts as none; exploratory). S1: 60 synthetic cases, tracked C-arm; S2: untracked C-arm, 15 cases; S3: lower noise ($\eta=0.5$), the same 15 cases; S4: real images, 5 specimens $\times$ 4 starting poses. PolyPose's two-view pairs are compared in the text.}
@@ -25,31 +53,10 @@
 \label{fig:main}
 \end{figure*}
 
-\subsection{Accuracy}
-On the primary endpoint the policies differed little (Fig.~\ref{fig:main}, Tables~\ref{tab:main} and~\ref{tab:paired}). In S1 minimax brought the true worst-fragment error below 2\,mm after \HzSOneMinimaxTrue{} shots and the clinical protocol after \HzSOneFixedTrue{} (difference \HzSOneDiffTrueFixed{} \HzSOneDiffTrueFixedCI, Holm $p$ \HzSOneDiffTrueFixedHolm); only maximal angular separation was clearly worse. H1 is thus supported against maximal angular separation, not against the protocol. H2 is not supported: no whole-model criterion was significantly behind minimax, and the gradient heuristic (\HzSOneGradientTrue) and D-optimal design (\HzSOneDoptTrue) were numerically ahead. No criterion reached the endpoint significantly sooner than the protocol (exploratory, Holm $p\ge$ \HzSOneVsFixedTrueMinHolm; gradient heuristic \HzSOneVsFixedTrueGradient{} shots, unadjusted CI \HzSOneVsFixedTrueGradientCI). In S2 and S3, minimax minus the protocol was \HzSTwoDiffTrueFixed{} and \HzSThreeDiffTrueFixed{} shots.
+\subsection{Stopping on the certificate}
+A certificate matters when the system stops on it (Tables~\ref{tab:main} and~\ref{tab:paired}, Fig.~\ref{fig:main}). Under the local rule, \HzSOnePooledFalseStop{} first certificates of the S1 trajectories of all policies were false (\HzSOnePooledFalseStopPct; minimax \HzSOneMinimaxFalseStop, protocol \HzSOneFixedFalseStop), and the true error at minimax's stops reached \HzSOneMinimaxTrueAtStopPNinety\,mm (90th percentile). These were wrong basins, not slightly too narrow bounds: of \SOneCertRegs{} certified registrations, \SOneFalseRegs{} were false, and \SOneFalseViolGross{} of their \SOneFalseViolBodies{} violating fragments were more than 5\,mm off, a median \SOneFalseViolRatio{} times their bound. The flags had blocked \FlagsSOneBlocked{} certifications, \FlagsSOneBlockedFalse{} of them false, and \SOneFalseNotStable{} of the remaining false certifications had moved a fragment beyond its bound with the newest view. Under the stable rule \HzSOnePooledFalseStopStable{} first certificates were false (\HzSOnePooledFalseStopStablePct; minimax \HzSOneMinimaxFalseStopStable, protocol \HzSOneFixedFalseStopStable), in S3 \HzSThreePooledFalseStopStablePct{} and in S2 \HzSTwoPooledFalseStopStablePct{} (local rule: \HzSThreePooledFalseStopPct{} and \HzSTwoPooledFalseStopPct); on real images no certificate was false under either rule.
 
-Small and overlapped fragments dominate the worst-fragment error (Fig.~\ref{fig:volume}). Among fragments under 15\,cm$^3$, the shots until a fragment's own error was below 2\,mm were \SOneVolAMinimax{} for minimax and \SOneVolADopt{} for D-optimal design (\SOneVolDMinimax{} and \SOneVolDDopt{} from 100\,cm$^3$). We measured a fragment's projected overlap as the share of other bone in its footprint in the AP view. Fragments in the most overlapped third failed grossly in \SuppOvHighGross{} of registrations, against \SuppOvLowGross{} in the least overlapped third (\SuppOvLargeGrossHigh{} and \SuppOvLargeGrossLow{} from 35\,cm$^3$), and minimax did not bring them below 2\,mm sooner than D-optimal design (\SuppOvHighDiffDopt{} shots, Holm $p$ \SuppOvHighDiffDoptHolm; exploratory, supplementary material). The worst-fragment criterion thus did not help small or overlapped fragments most, as H2 predicted.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig4_fragment_error_by_volume}
-\caption{True fragment mTRE after each shot by fragment volume (S1; median and interquartile range over fragments). Horizontal line: 2\,mm.}
-\label{fig:volume}
-\end{figure*}
-
-\subsection{Certification and its reliability}
-Under the local rule minimax certified after \HzSOneMinimaxCert{} shots against \HzSOneFixedCert{} for the protocol (\HzSOneDiffCertFixed{} \HzSOneDiffCertFixedCI, Holm $p$ \HzSOneDiffCertFixedHolm), sooner also than random views, maximal separation, the gradient heuristic, E-optimal design and diagonal information gain; it tied A- and D-optimal design and full information gain. In S2 and S3 the differences to the protocol were \HzSTwoDiffCertFixed{} (Holm $p$ \HzSTwoDiffCertFixedHolm) and \HzSThreeDiffCertFixed{} (\HzSThreeDiffCertFixedHolm).
-
-A certificate matters when the system stops on it. Under the local rule the first certificate was false in \HzSOneMinimaxFalseStop{} minimax trajectories (protocol \HzSOneFixedFalseStop, D-optimal design \HzSOneDoptFalseStop, gradient heuristic \HzSOneGradientFalseStop), and the true error at minimax's stops reached \HzSOneMinimaxTrueAtStopPNinety\,mm (90th percentile). These were wrong basins, not slightly too narrow bounds: of \SOneCertRegs{} certified registrations, \SOneFalseRegs{} were false, and \SOneFalseViolGross{} of their \SOneFalseViolBodies{} violating fragments were more than 5\,mm off, a median \SOneFalseViolRatio{} times their bound. The flags blocked \FlagsSOneBlocked{} certifications, \FlagsSOneBlockedFalse{} of them false. The stable rule caught most of the rest (\SOneFalseNotStable{} of false certifications had moved a fragment beyond its bound with the newest view): \HzSOneMinimaxFalseStopStable{} minimax trajectories (protocol \HzSOneFixedFalseStopStable) stopped falsely. Counting false stops as failures, minimax reached a correct certificate after \HzSOneMinimaxCorrect{} shots against \HzSOneFixedCorrect{} for the protocol (\HzSOneDiffCorrectFixed{} \HzSOneDiffCorrectFixedCI, Holm $p$ \HzSOneDiffCorrectFixedHolm; exploratory), sooner also than random views, maximal separation and E-optimal design, and tied the other criteria; under the local rule this difference was \HzSOneDiffCorrectLocalFixed{} (Holm $p$ \HzSOneDiffCorrectLocalFixedHolm). In S2 and S3 the stable-rule differences to the protocol (\HzSTwoDiffCorrectFixed{} and \HzSThreeDiffCorrectFixed{} shots) were not significant. In the pre-specified analysis (\ref{app:prespec}), minimax minus the protocol in S1 was \SOneDiffCertFixed{} (local) and \SuppSOneStableDiffFixed{} shots (stable; Holm $p$ \SOneDiffCertFixedHolm{} and \SuppSOneStableDiffFixedHolm), against \HzSOneDiffCertStableFixed{} (Holm $p$ \HzSOneDiffCertStableFixedHolm) for the stable rule on the common horizon.
-
-The calibrated 95\% bounds covered \SOneCovUnflagged{} of unflagged fragment registrations in S1, \SThreeCovUnflagged{} in S3, \STwoCovUnflagged{} in S2 and \SFourCovUnflagged{} on real images (Fig.~\ref{fig:calib}); H3's coverage range was met at lower noise and on real images, and false stops were rare only under the stable rule. The shortfall comes from gross failures: \SOneGrossRate{} of fragment registrations in S1 ended more than 5\,mm off (\GrossSOneShotOne{} after the first view, whose depth only the prior constrains; \GrossSOneShotTwoPlus{} later), the flags caught \SOneGrossFlagged{} of them, and the bounds covered \SOneCovNongross{} of the others.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig5_calibration}
-\caption{Calibration ($\alpha=\CalibAlpha$; S4: leave-one-specimen-out). Left, middle: true fragment mTRE against the calibrated 95\% bound for fragment registrations not flagged as implausible or ambiguous (S1, S4). Right: coverage of the bounds per shot (line: 95\%).}
-\label{fig:calib}
-\end{figure*}
+Planning shortened the way to a certificate. Under the local rule minimax certified after \HzSOneMinimaxCert{} shots against \HzSOneFixedCert{} for the protocol (\HzSOneDiffCertFixed{} \HzSOneDiffCertFixedCI, Holm $p$ \HzSOneDiffCertFixedHolm), sooner also than random views, maximal separation, the gradient heuristic, E-optimal design and diagonal information gain; it tied A- and D-optimal design and full information gain. Under the stable rule the difference to the protocol was \HzSOneDiffCertStableFixed{} (Holm $p$ \HzSOneDiffCertStableFixedHolm). Counting false stops as failures, minimax reached a correct certificate after \HzSOneMinimaxCorrect{} shots against \HzSOneFixedCorrect{} for the protocol (\HzSOneDiffCorrectFixed{} \HzSOneDiffCorrectFixedCI, Holm $p$ \HzSOneDiffCorrectFixedHolm; exploratory), sooner also than random views, maximal separation and E-optimal design, and tied the other criteria; under the local rule this difference was \HzSOneDiffCorrectLocalFixed{} (Holm $p$ \HzSOneDiffCorrectLocalFixedHolm). In S2 and S3 the local-rule differences to the protocol were \HzSTwoDiffCertFixed{} (Holm $p$ \HzSTwoDiffCertFixedHolm) and \HzSThreeDiffCertFixed{} (\HzSThreeDiffCertFixedHolm), and the differences in correct certification (\HzSTwoDiffCorrectFixed{} and \HzSThreeDiffCorrectFixed{} shots) were not significant. In the pre-specified analysis (\ref{app:prespec}), minimax minus the protocol in S1 was \SOneDiffCertFixed{} (local) and \SuppSOneStableDiffFixed{} shots (stable; Holm $p$ \SOneDiffCertFixedHolm{} and \SuppSOneStableDiffFixedHolm).
 
 \subsection{Components of the certificate (exploratory)}
 Table~\ref{tab:predictors} compares five error predictors on the calibration split, each calibrated by the planner's rule: the sandwich~\eqref{eq:sandwich} with three noise models and the Bayesian Cram\'er--Rao bound $(F+P)^{-1}$ with Gaussian Fisher information $F$ for two. Without calibration the planner's predictor covered only \PredSpecCovAlphaOne{} of the correctly registered fragments. After calibration every predictor covered 93--94\% of held-out fragments; the residual-spectrum sandwich gave the narrowest bounds at that coverage (median \PredSpecMedianBound\,mm) and the most certifications (\PredSpecCert, \PredSpecFalseCert{} false), the Cram\'er--Rao bounds were wider (\PredCrbWhiteMedianBound{} and \PredCrbKappaMedianBound\,mm) and certified fewer registrations (\PredCrbWhiteCert{} and \PredCrbKappaCert). The calibration factor, not the covariance form, made the bounds valid; the form set their sharpness.
@@ -74,20 +81,26 @@ On the S1 registrations (Table~\ref{tab:cabl}) we recomputed the posterior at ev
 \end{table*}
 }{}
 
-\subsection{Real images}
-On real images every policy but random views certified every trajectory within the budget (random views: \RealRandomCertified{} of trajectories), and no certification was false (Tables~\ref{tab:main} and~\ref{tab:deepfluoro}). Minimax certified after \HzSFourMinimaxCert{} shots (stable rule \HzSFourMinimaxCertStable), random views after \HzSFourRandomCert; minimax needed fewer shots than random views on \RealSpecRandomFewer{} of \RealSpecN{} specimens, fewer than maximal separation and D-optimal design on \RealSpecMaxAngleFewer{} and \RealSpecDoptFewer, and more than a baseline on none. By the second shot, minimax had certified \RealTwoShotMinimaxCert{} of trajectories and PolyPose's two-view pairs \RealTwoShotPolyPoseCert{} (true error $\le$2\,mm: \RealTwoShotMinimaxTrue{} and \RealTwoShotPolyPoseTrue). The intact hemipelves were mostly within 2\,mm after the first, frontal view (\HzSFourMinimaxTrue{} shots on average for the information policies), so certification was the bottleneck. With the two-start registration of the planning studies, three of the real-image calibration registrations left a hemipelvis 35--63\,mm from the truth; the four-start registration with a translation grid of our earlier experiments recovered all three (supplementary material).
+\subsection{Accuracy and the choice of views}
+On the pre-specified primary endpoint the policies differed little (Fig.~\ref{fig:main}, Tables~\ref{tab:main} and~\ref{tab:paired}). In S1 minimax brought the true worst-fragment error below 2\,mm after \HzSOneMinimaxTrue{} shots and the clinical protocol after \HzSOneFixedTrue{} (difference \HzSOneDiffTrueFixed{} \HzSOneDiffTrueFixedCI, Holm $p$ \HzSOneDiffTrueFixedHolm); only maximal angular separation was clearly worse. H1 is thus supported against maximal angular separation, not against the protocol. H2 is not supported: no whole-model criterion was significantly behind minimax, and the gradient heuristic (\HzSOneGradientTrue) and D-optimal design (\HzSOneDoptTrue) were numerically ahead. No criterion reached the endpoint significantly sooner than the protocol (exploratory, Holm $p\ge$ \HzSOneVsFixedTrueMinHolm; gradient heuristic \HzSOneVsFixedTrueGradient{} shots, unadjusted CI \HzSOneVsFixedTrueGradientCI). In S2 and S3, minimax minus the protocol was \HzSTwoDiffTrueFixed{} and \HzSThreeDiffTrueFixed{} shots.
 
-\begin{table*}[t]
+\begin{figure*}[t]
 \centering
-\caption{Real images (DeepFluoro) per specimen: registration of 2--3 real views (median fragment mTRE, median of the per-registration maximum landmark error), held-out coverage of the leave-one-specimen-out bounds, and mean shots to certification at 2\,mm in S4 (specimen 03 excluded from planning; PolyPose pairs: 6 = not certified).}
-\label{tab:deepfluoro}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\input{generated/tab_deepfluoro}
-\end{table*}
+\includegraphics[width=\textwidth]{fig4_fragment_error_by_volume}
+\caption{True fragment mTRE after each shot by fragment volume (S1; median and interquartile range over fragments). Horizontal line: 2\,mm.}
+\label{fig:volume}
+\end{figure*}
 
-\subsection{Predicted and true error, and the second view (exploratory)}
-After a chosen view was acquired, the posterior's worst-fragment RMS error was within a few percent of its prediction (median ratio \PredMinimaxPostRatio{} for minimax, \PredDoptPostRatio{} for D-optimal design): the prediction is self-consistent. The true error, however, exceeded the prediction more for minimax (median true/predicted \PredMinimaxTrueRatio) and A-optimal design (\PredAoptTrueRatio) than for D-optimal design (\PredDoptTrueRatio). Minimax chose \PredMinimaxEdgeFrac{} of its views at shots 2--6 at the edge of the candidate range ($\pm45^\circ$; Fig.~\ref{fig:views}), where the ratio was \PredMinimaxEdgeTrueRatio{} against \PredMinimaxCenterTrueRatio{} elsewhere (in the true basin: \ObPredMinimaxEdgeTrueRatio{} and \ObPredMinimaxCenterTrueRatio).
+Small and overlapped fragments dominate the worst-fragment error (Fig.~\ref{fig:volume}). Among fragments under 15\,cm$^3$, the shots until a fragment's own error was below 2\,mm were \SOneVolAMinimax{} for minimax and \SOneVolADopt{} for D-optimal design (\SOneVolDMinimax{} and \SOneVolDDopt{} from 100\,cm$^3$). We measured a fragment's projected overlap as the share of other bone in its footprint in the AP view. Fragments in the most overlapped third failed grossly in \SuppOvHighGross{} of registrations, against \SuppOvLowGross{} in the least overlapped third (\SuppOvLargeGrossHigh{} and \SuppOvLargeGrossLow{} from 35\,cm$^3$), and minimax did not bring them below 2\,mm sooner than D-optimal design (\SuppOvHighDiffDopt{} shots, Holm $p$ \SuppOvHighDiffDoptHolm; exploratory, supplementary material). The worst-fragment criterion thus did not help small or overlapped fragments most, as H2 predicted.
+
+After a chosen view was acquired, the posterior's worst-fragment RMS error was within a few percent of its prediction (median ratio \PredMinimaxPostRatio{} for minimax, \PredDoptPostRatio{} for D-optimal design): the prediction is self-consistent. The true error, however, exceeded the prediction more for minimax (median true/predicted \PredMinimaxTrueRatio) and A-optimal design (\PredAoptTrueRatio) than for D-optimal design (\PredDoptTrueRatio; exploratory). Minimax chose \PredMinimaxEdgeFrac{} of its views at shots 2--6 at the edge of the candidate range ($\pm45^\circ$; Fig.~\ref{fig:views}), where the ratio was \PredMinimaxEdgeTrueRatio{} against \PredMinimaxCenterTrueRatio{} elsewhere (in the true basin: \ObPredMinimaxEdgeTrueRatio{} and \ObPredMinimaxCenterTrueRatio).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_selected_views}
+\caption{Views acquired at shots 2--6 in S1 per policy (orbital and angular angle, 5$^\circ$ bins; mean number per trajectory). Circles: the protocol's views (AP, inlet, outlet, LAO and RAO 45$^\circ$).}
+\label{fig:views}
+\end{figure*}
 
 Every trajectory starts with AP, so each case has many registered two-view sets, one per policy and random seed (median \SvPerCase{} distinct second views). After AP and its second view, the worst fragment was within 2\,mm in \SvMinimax{} of cases for minimax, \SvFixed{} for the protocol's inlet view and \SvGradient{} for the gradient heuristic (Table~\ref{tab:secondview}). Over all registered second views, those 15--30$^\circ$ from AP reached 2\,mm in \SvSepMid{} of registrations and those $45^\circ$ or more away in \SvSepFar. The best registered second view of a case reached 2\,mm in \SvBest{} of cases, but the best of the five random draws, chosen with the truth, already did in \SvBestRandom: a single registration's outcome depends much on chance, so the best of several outcomes is an optimistic bound on what view choice can achieve.
 
@@ -100,14 +113,19 @@ Every trajectory starts with AP, so each case has many registered two-view sets,
 \input{generated/supp_second_view}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig6_selected_views}
-\caption{Views acquired at shots 2--6 in S1 per policy (orbital and angular angle, 5$^\circ$ bins; mean number per trajectory). Circles: the protocol's views (AP, inlet, outlet, LAO and RAO 45$^\circ$).}
-\label{fig:views}
-\end{figure*}
+\subsection{Real images}
+On real images every policy but random views certified every trajectory within the budget (random views: \RealRandomCertified{} of trajectories), and no certification was false (Tables~\ref{tab:main} and~\ref{tab:deepfluoro}). Minimax certified after \HzSFourMinimaxCert{} shots (stable rule \HzSFourMinimaxCertStable), random views after \HzSFourRandomCert; minimax needed fewer shots than random views on \RealSpecRandomFewer{} of \RealSpecN{} specimens, fewer than maximal separation and D-optimal design on \RealSpecMaxAngleFewer{} and \RealSpecDoptFewer, and more than a baseline on none. By the second shot, minimax had certified \RealTwoShotMinimaxCert{} of trajectories and PolyPose's two-view pairs \RealTwoShotPolyPoseCert{} (true error $\le$2\,mm: \RealTwoShotMinimaxTrue{} and \RealTwoShotPolyPoseTrue). The intact hemipelves were mostly within 2\,mm after the first, frontal view (\HzSFourMinimaxTrue{} shots on average for the information policies), so certification was the bottleneck. With the two-start registration of the planning studies, three of the real-image calibration registrations left a hemipelvis 35--63\,mm from the truth; the four-start registration with a translation grid of our earlier experiments recovered all three (supplementary material).
 
-\subsection{Oracle ablations}
+\begin{table*}[t]
+\centering
+\caption{Real images (DeepFluoro) per specimen: registration of 2--3 real views (median fragment mTRE, median of the per-registration maximum landmark error), held-out coverage of the leave-one-specimen-out bounds, and mean shots to certification at 2\,mm in S4 (specimen 03 excluded from planning; PolyPose pairs: 6 = not certified).}
+\label{tab:deepfluoro}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{generated/tab_deepfluoro}
+\end{table*}
+
+\subsection{Why registrations fail: oracle ablations}
 Starting every registration at the truth did not keep it there: under the oracle start \OrcGrossRate{} of fragment registrations ended more than 5\,mm off (deployable: \OrcDepGrossRate). The oracle basin did (\ObGrossShotTwo{} gross at shot 2 and \ObGrossShotThree{} at shot 3, against \ObDepGrossShotTwo{} and \ObDepGrossShotThree{} deployable) and brought every policy to a true error of 2\,mm sooner, by \HzObCostMin{} to \HzObCostMax{} shots (minimax \HzObCostMinimax, protocol \HzObCostFixed), but the policies still did not differ significantly (Table~\ref{tab:oracle}): minimax needed \HzObMinimaxTrue{} shots and the protocol \HzObFixedTrue{} (\HzObDiffTrueFixed{} \HzObDiffTrueFixedCI, Holm $p$ \HzObDiffTrueFixedHolm), and D-optimal design was numerically fastest (\HzObDoptTrue; Holm $p$ \HzObDiffTrueDoptHolm{} against minimax, \HzObVsFixedTrueDoptHolm{} against the protocol). False certifications became rare (\ObFalsePct{} of certified registrations, deployable \ObDepFalsePct), yet the bounds covered only \ObCovUnflagged{} of unflagged fragment registrations.
 
 To see why registrations fail (exploratory), we compared objective~\eqref{eq:map} at the estimate and at the true basin's optimum (the oracle-basin registration) for up to two random gross failures per case from shot two on. With the deployable starts the true basin was better by more than $\ln 20$ in \DiagDepOptClear{} of \DiagDepN{} failures (an optimisation failure), within $\ln 20$ in \DiagDepTie{} and worse in \DiagDepEstClear{} (the estimator preferred the wrong pose; \DiagDepEstClearEarly{} of these with two or three views); under the oracle start the split was \DiagOrcOptClear, \DiagOrcTie{} and \DiagOrcEstClear: the coarse stages had left the basin they started in. Optimisation failures caused \DiagDepCertOptClear{} of the \DiagDepCertN{} sampled false certifications.

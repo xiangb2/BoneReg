@@ -299,8 +299,16 @@
   "value": "86\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSOneEitherSensLater": {
+  "value": "83\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSOneEitherSpec": {
   "value": "79\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneEitherSpecLater": {
+  "value": "89\\%",
   "source": "results/m7_failure_detection"
  },
  "FdSOneFlagsPpv": {
@@ -319,6 +327,14 @@
   "value": "14\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSOneInstabFaPrevOff": {
+  "value": "93\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabFaShotTwo": {
+  "value": "56\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSOneInstabPpv": {
   "value": "39\\%",
   "source": "results/m7_failure_detection"
@@ -327,8 +343,24 @@
   "value": "78\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSOneInstabSensLater": {
+  "value": "75\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabSensShotTwo": {
+  "value": "85\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSOneInstabSpec": {
   "value": "79\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabSpecLater": {
+  "value": "89\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabSpecShotTwo": {
+  "value": "31\\%",
   "source": "results/m7_failure_detection"
  },
  "FdSOneInstabilityAuc": {
@@ -419,8 +451,16 @@
   "value": "82\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSThreeEitherSensLater": {
+  "value": "76\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSThreeEitherSpec": {
   "value": "82\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeEitherSpecLater": {
+  "value": "93\\%",
   "source": "results/m7_failure_detection"
  },
  "FdSThreeFlagsPpv": {
@@ -439,6 +479,14 @@
   "value": "9\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSThreeInstabFaPrevOff": {
+  "value": "93\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabFaShotTwo": {
+  "value": "67\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSThreeInstabPpv": {
   "value": "31\\%",
   "source": "results/m7_failure_detection"
@@ -447,8 +495,24 @@
   "value": "76\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSThreeInstabSensLater": {
+  "value": "69\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabSensShotTwo": {
+  "value": "90\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSThreeInstabSpec": {
   "value": "83\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabSpecLater": {
+  "value": "93\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabSpecShotTwo": {
+  "value": "36\\%",
   "source": "results/m7_failure_detection"
  },
  "FdSThreeInstabilityAuc": {
@@ -539,8 +603,16 @@
   "value": "95\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSTwoEitherSensLater": {
+  "value": "94\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSTwoEitherSpec": {
   "value": "57\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoEitherSpecLater": {
+  "value": "61\\%",
   "source": "results/m7_failure_detection"
  },
  "FdSTwoFlagsPpv": {
@@ -559,6 +631,14 @@
   "value": "28\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSTwoInstabFaPrevOff": {
+  "value": "89\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabFaShotTwo": {
+  "value": "31\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSTwoInstabPpv": {
   "value": "54\\%",
   "source": "results/m7_failure_detection"
@@ -567,8 +647,24 @@
   "value": "87\\%",
   "source": "results/m7_failure_detection"
  },
+ "FdSTwoInstabSensLater": {
+  "value": "84\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabSensShotTwo": {
+  "value": "94\\%",
+  "source": "results/m7_failure_detection"
+ },
  "FdSTwoInstabSpec": {
   "value": "71\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabSpecLater": {
+  "value": "77\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabSpecShotTwo": {
+  "value": "43\\%",
   "source": "results/m7_failure_detection"
  },
  "FdSTwoInstabilityAuc": {
@@ -2603,6 +2699,22 @@
   "value": "0.8",
   "source": "results/m7_robustness"
  },
+ "HzSFourPooledFalseStop": {
+  "value": "0/140",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourPooledFalseStopPct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourPooledFalseStopStable": {
+  "value": "0/140",
+  "source": "results/m7_robustness"
+ },
+ "HzSFourPooledFalseStopStablePct": {
+  "value": "0\\%",
+  "source": "results/m7_robustness"
+ },
  "HzSFourRandomCert": {
   "value": "4.32",
   "source": "results/m7_robustness"
@@ -3623,6 +3735,22 @@
   "value": "18.6",
   "source": "results/m7_robustness"
  },
+ "HzSOnePooledFalseStop": {
+  "value": "106/468",
+  "source": "results/m7_robustness"
+ },
+ "HzSOnePooledFalseStopPct": {
+  "value": "23\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSOnePooledFalseStopStable": {
+  "value": "23/368",
+  "source": "results/m7_robustness"
+ },
+ "HzSOnePooledFalseStopStablePct": {
+  "value": "6\\%",
+  "source": "results/m7_robustness"
+ },
  "HzSOneRandomCert": {
   "value": "4.92",
   "source": "results/m7_robustness"
@@ -4323,6 +4451,22 @@
   "value": "1.4",
   "source": "results/m7_robustness"
  },
+ "HzSThreePooledFalseStop": {
+  "value": "7/68",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreePooledFalseStopPct": {
+  "value": "10\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreePooledFalseStopStable": {
+  "value": "2/62",
+  "source": "results/m7_robustness"
+ },
+ "HzSThreePooledFalseStopStablePct": {
+  "value": "3\\%",
+  "source": "results/m7_robustness"
+ },
  "HzSThreeRandomCert": {
   "value": "4.56",
   "source": "results/m7_robustness"
@@ -4901,6 +5045,22 @@
  },
  "HzSTwoMinimaxTrueAtStopPNinety": {
   "value": "2.5",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoPooledFalseStop": {
+  "value": "6/29",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoPooledFalseStopPct": {
+  "value": "21\\%",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoPooledFalseStopStable": {
+  "value": "2/22",
+  "source": "results/m7_robustness"
+ },
+ "HzSTwoPooledFalseStopStablePct": {
+  "value": "9\\%",
   "source": "results/m7_robustness"
  },
  "HzSTwoRandomCert": {

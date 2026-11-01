@@ -1216,6 +1216,18 @@
         "n": 14864
       }
     },
+    "instability_false_alarms": {
+      "n": 2606,
+      "n_prev_known": 2606,
+      "specificity_shot2": 0.3089967027790862,
+      "specificity_later": 0.8924253872308273,
+      "sensitivity_shot2": 0.8467374810318664,
+      "sensitivity_later": 0.7543507362784472,
+      "either_sensitivity_later": 0.8326639892904953,
+      "either_specificity_later": 0.8854363430298451,
+      "fraction_at_shot2": 0.5629316960859555,
+      "fraction_previous_off": 0.9278587874136608
+    },
     "confident_failures": {
       "n": 679,
       "fraction_of_gross": 0.31537389688806317,
@@ -2468,6 +2480,18 @@
         "n_positive": 169,
         "n": 1788
       }
+    },
+    "instability_false_alarms": {
+      "n": 281,
+      "n_prev_known": 281,
+      "specificity_shot2": 0.3614864864864865,
+      "specificity_later": 0.9304610733182161,
+      "sensitivity_shot2": 0.9019607843137255,
+      "sensitivity_later": 0.6949152542372882,
+      "either_sensitivity_later": 0.7627118644067796,
+      "either_specificity_later": 0.9259259259259259,
+      "fraction_at_shot2": 0.6725978647686833,
+      "fraction_previous_off": 0.9323843416370107
     },
     "confident_failures": {
       "n": 63,
@@ -3757,6 +3781,18 @@
         "n_positive": 495,
         "n": 1790
       }
+    },
+    "instability_false_alarms": {
+      "n": 370,
+      "n_prev_known": 370,
+      "specificity_shot2": 0.427860696517413,
+      "specificity_later": 0.7669104204753199,
+      "sensitivity_shot2": 0.9411764705882353,
+      "sensitivity_later": 0.8391812865497076,
+      "either_sensitivity_later": 0.9415204678362573,
+      "either_specificity_later": 0.6124314442413163,
+      "fraction_at_shot2": 0.3108108108108108,
+      "fraction_previous_off": 0.8945945945945946
     },
     "confident_failures": {
       "n": 153,

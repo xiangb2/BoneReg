@@ -599,9 +599,9 @@ def pct_txt(x: float) -> str:
 
 
 def graphical_abstract(res: Path, out: Path) -> list[str]:
-    """Medical Image Analysis graphical abstract (13 x 5 cm; >= 1328 x 531 px). Left: the loop; right: S1, minimax
-    vs the clinical protocol, correct certification (stable rule) and true worst error <= 2 mm by shot. Sources:
-    results/m7_robustness/summary.json (curves), results/m7_analysis/summary.json (case count)."""
+    """Medical Image Analysis graphical abstract (13 x 5 cm; >= 1328 x 531 px). Left: the loop; right: S1, first
+    2 mm certificates that were false, pooled over all policies, without and with the stability check. Sources:
+    results/m7_robustness/summary.json (false stops), results/m7_analysis/summary.json (case count)."""
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
     s = json.loads((res / "m7_robustness" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
@@ -611,8 +611,9 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
     ax.set_xlim(0, 50)
     ax.set_ylim(0, 40)
     ax.axis("off")
-    steps = [(12, 31, "Acquire a view"), (38, 31, "Register all\nfragments"), (38, 10, "Calibrated 95%\nbound per fragment"),
-             (12, 10, "Certified?\nelse plan the view\nminimising the\nworst bound")]
+    steps = [(12, 31, "Acquire a view"), (38, 31, "Register all\nfragments"),
+             (38, 10, "Calibrated bound,\nflags, stability\nunder the new view"),
+             (12, 10, "Trusted: stop.\nElse plan the view\nminimising the\nworst bound")]
     for i, (x, y, t) in enumerate(steps):
         ax.add_patch(FancyBboxPatch((x - 10, y - 7), 20, 14, boxstyle="round,pad=0.3,rounding_size=1.5", fc="white",
                                     ec=SLOT["minimax"] if i in (2, 3) else BASE, lw=1.1))
@@ -622,21 +623,27 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
         p = (xa + (10.6 if xb > xa else -10.6 if xb < xa else 0), ya + (-7.6 if yb < ya else 7.6 if yb > ya else 0))
         q = (xb - (10.6 if xb > xa else -10.6 if xb < xa else 0), yb - (-7.6 if yb < ya else 7.6 if yb > ya else 0))
         ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, lw=0.8, color=INK2))
-    a2 = fig.add_axes([0.6, 0.2, 0.37, 0.65])
-    x = np.arange(1, s["budget"] + 1)
-    for p, ls in (("minimax", "-"), ("fixed", "-")):
-        k = s["n_shots"][p]
-        a2.plot(x[:k], s["curves"]["correct_stable"][p][:k], color=SLOT[p], lw=1.3, ls="-", marker="o", ms=2.5)
-        a2.plot(x[:k], s["curves"]["true"][p][:k], color=SLOT[p], lw=1.0, ls="--")
-    a2.set_ylim(0, 1)
-    a2.set_xticks(x)
-    a2.set_xlabel("Shots", fontsize=6)
-    a2.set_ylabel("Fraction of cases", fontsize=6)
+    a2 = fig.add_axes([0.62, 0.2, 0.33, 0.62])
+    bars = []
+    for rule, label, col in (("horizon_local", "bound + flags", BASE), ("horizon_stable", "+ stability\ncheck", SLOT["minimax"])):
+        st = s[rule]["stop"]
+        pols = [p for p in st if p != "polypose"]
+        nf, nc = sum(st[p]["n_false_at_stop"] for p in pols), sum(st[p]["n_certified"] for p in pols)
+        bars.append((label, nf / nc, f"{nf}/{nc}", col))
+    xs = np.arange(len(bars))
+    a2.set_axisbelow(True)
+    a2.bar(xs, [b[1] for b in bars], width=0.55, color=[b[3] for b in bars])
+    for x0, (_, v, cnt, _) in zip(xs, bars):
+        a2.text(x0, v + 0.012, f"{v:.0%}", ha="center", va="bottom", fontsize=7, color=INK)
+        a2.text(x0, v + 0.055, cnt, ha="center", va="bottom", fontsize=5, color=INK2)
+    a2.set_xticks(xs)
+    a2.set_xticklabels([b[0] for b in bars], fontsize=6)
+    a2.set_xlim(-0.6, len(bars) - 0.4)
+    a2.set_ylim(0, 0.32)
+    a2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     a2.tick_params(labelsize=5.5)
-    a2.set_title(f"{n} synthetic fracture cases", fontsize=6.2)
-    handles = [plt.Line2D([], [], color=SLOT["minimax"], lw=1.3, label="planner"), plt.Line2D([], [], color=SLOT["fixed"], lw=1.3, label="protocol"),
-               plt.Line2D([], [], color=INK2, lw=1.3, label="correctly certified"), plt.Line2D([], [], color=INK2, lw=1.0, ls="--", label="true error $\\leq$ 2 mm")]
-    a2.legend(handles=handles, fontsize=5, loc="upper left", frameon=False, handlelength=1.6)
+    a2.set_ylabel("False stops (first\n2 mm certificate wrong)", fontsize=5.8)
+    a2.set_title(f"{n} fracture cases, all view policies", fontsize=6.2)
     paths = []
     for ext in ("pdf", "png"):
         p = out / f"graphical_abstract.{ext}"

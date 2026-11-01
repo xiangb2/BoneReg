@@ -1,6 +1,6 @@
 Highlights
-- Sequential C-arm view planning driven by a calibrated multi-fragment posterior
-- Calibrated per-fragment error bounds certify when the acquired views suffice
-- A stability check under the next view makes false stopping decisions rare
-- No view criterion reached 2 mm accuracy sooner than the clinical protocol
-- Registrations ending in wrong basins, not view choice, limit accuracy
+- A closed loop registers fracture fragments, bounds their errors and stops or plans
+- Calibrated sandwich covariances bound each fragment's error in correct basins
+- A third of wrong-basin registrations had bounds below 2 mm, invisible locally
+- Stability under the next view cut false stops from 23% to 6% of certificates
+- Planning certified sooner than the clinical protocol but was not more accurate
