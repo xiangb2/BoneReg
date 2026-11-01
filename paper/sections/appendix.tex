@@ -3,14 +3,13 @@
 \setcounter{table}{0}
 All design decisions were recorded, with their reasons, in a dated decision log under version control, and every experiment records the code commit, configuration, seeds and start time. Table~\ref{tab:protocol} lists the decisions that define the evaluation with the commit that introduced each. The study protocol (settings, policies, endpoints, statistical analysis and readings), the amended calibration rule and the stable certification rule were committed before the first run on the test split (\SuppFirstTestRun{} UTC, commit \SuppFirstTestCommit). Of all \SuppRunsScanned{} logged runs, including pilots and stopped runs, \SuppTestUseBefore{} used a test case before that time.
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Protocol record: decisions defining the evaluation, by the commit of the decision log that introduced them. Rows above the marked line were fixed before any test case was used.}
 \label{tab:protocol}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
+\small
 \input{generated/supp_protocol}
-\end{table*}
+\end{table}
 
 Besides fitting $\alpha$ and the ambiguity threshold, the 30 calibration cases served two earlier development checks, the registration accuracy across simulators and the calibration of the error predictor across simulators. The first attempt of the registration check was stopped after one calibration case showed a failure mode not seen on the development cases (a small fragment moved away by the coarse translation search under the physics-based simulator); the registration was revised, the revision checked on development cases, and the check re-run from scratch.
 
@@ -18,48 +17,44 @@ Deviations from the original study design: (i)~it planned, besides the PENGWIN f
 
 The ambiguity threshold is the largest value on a fixed grid ($\ln 20$, 4, 5, 6, 8, 10, 12, 15, 20, 30 nats) whose rate of flagging correctly registered calibration fragments ($\le$5\,mm) is at most 2\%, and $\ln 20$ if none qualifies; none did ($\ln 20$ flagged \SuppCalibNonGrossFlag).
 
-\FloatBarrier
 \section{Pre-specified analysis}
 \label{app:prespec}
 \setcounter{table}{0}
 Tables~\ref{tab:prespec}--\ref{tab:stable} give the main comparisons on the pre-specified horizon (the budget, unreached endpoints counted as budget plus one). Because the clinical protocol has five views, this counts its unreached endpoints as 7 while the other policies get a sixth shot, so minimax's certification advantages over the protocol are larger here than on the common horizon; the stable-rule advantage in S1 is significant here but not on the common horizon. On the true-error endpoint both analyses agree.
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Pre-specified horizon, 2\,mm: shots until the true worst-fragment mTRE is $\le$2\,mm; to certification under the local rule with false certifications over certified shots and the fraction of trajectories with a false certification; and under the stable rule.}
 \label{tab:prespec}
 \footnotesize
 \input{generated/supp_prespec_main}
-\end{table*}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Pre-specified horizon, 2\,mm: minimax minus each baseline (S1 and S4; S4 treats the 20 starting poses as cases).}
 \label{tab:prespecpaired}
 \footnotesize
 \input{generated/supp_prespec_paired}
-\end{table*}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering
 \caption{Pre-specified horizon, 2\,mm: shots to certification under the stable rule, means and minimax minus each baseline.}
 \label{tab:stable}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
+\footnotesize
 \input{generated/supp_stable}
-\end{table*}
+\end{table}
 
-\FloatBarrier
 \section{Study configuration}
 \label{app:config}
 \setcounter{table}{0}
 Table~\ref{tab:config} lists the settings of the planning studies.
 
-\begin{table}[!ht]
+\begin{table}[H]
 \centering
 \caption{Registration, certification and simulator settings of the planning studies (S1; S2--S4 differ where stated in Section~\ref{sec:experiments}).}
 \label{tab:config}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
+\small
 \input{generated/supp_config}
 \end{table}

@@ -79,40 +79,6 @@ def fragment_tags(volumes) -> dict[int, int]:
     return {int(k): i + 1 for i, k in enumerate(order)}
 
 
-def _shaded_mesh(ax, parts, light=(0.25, 1.0, 0.55)):
-    """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
-    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-
-    L = np.asarray(light, dtype=float)
-    L /= np.linalg.norm(L)
-    tris, cols = [], []
-    for v, f, c in parts:
-        tri = v[f]
-        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
-        s = 0.42 + 0.58 * np.abs(n @ L)
-        tris.append(tri)
-        cols.append(np.clip(s[:, None] * np.asarray(matplotlib.colors.to_rgb(c))[None], 0, 1))
-    tri, col = np.concatenate(tris), np.concatenate(cols)
-    ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors="none", linewidths=0))
-    V = tri.reshape(-1, 3)
-    mid, r = (V.max(0) + V.min(0)) / 2, (V.max(0) - V.min(0)).max() / 2
-    ax.set_xlim(mid[0] - r, mid[0] + r)
-    ax.set_ylim(mid[1] - r, mid[1] + r)
-    ax.set_zlim(mid[2] - r, mid[2] + r)
-    ax.set_box_aspect((1, 1, 1))
-
-
-FRAG_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442"]  # Okabe-Ito, by fragment tag F1..
-STATIC_BONE = "#d9d6cc"
-
-
-def fragment_tags(volumes) -> dict[int, int]:
-    """Fragment index -> tag number (1 = largest), as in figures 1 and 2."""
-    order = np.argsort(-np.asarray(volumes, dtype=float))
-    return {int(k): i + 1 for i, k in enumerate(order)}
-
-
 def _shaded_mesh(ax, parts, light=(0.25, -1.0, 0.55)):
     """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
@@ -141,115 +107,13 @@ def _bound_bars(ax, values, colors, labels, title):
     x = np.arange(len(values))
     ax.bar(x, values, width=0.62, color=colors, edgecolor="white", linewidth=0.5)
     ax.axhline(2.0, color=INK, lw=0.9, ls=(0, (3, 2)))
-    ax.text(len(values) - 0.45, 2.0 * 1.12, "$\\delta$ = 2 mm", fontsize=6, color=INK, ha="right", va="bottom")
     ax.set_yscale("log")
     ax.set_yticks([1, 2, 5, 10, 20])
-    ax.set_yticklabels(["1", "2", "5", "10", "20"])
+    ax.set_yticklabels(["1", "$\\delta$=2", "5", "10", "20"])  # the threshold labelled on the axis, clear of the bars
     ax.minorticks_off()
     ax.set_ylim(0.4, 40)
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=6.2)
-    ax.set_ylabel("bound (mm)", fontsize=6.2, labelpad=1)
-    ax.tick_params(labelsize=6)
-
-
-FRAG_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442"]  # Okabe-Ito, by fragment tag F1..
-STATIC_BONE = "#d9d6cc"
-
-
-def fragment_tags(volumes) -> dict[int, int]:
-    """Fragment index -> tag number (1 = largest), as in figures 1 and 2."""
-    order = np.argsort(-np.asarray(volumes, dtype=float))
-    return {int(k): i + 1 for i, k in enumerate(order)}
-
-
-def _shaded_mesh(ax, parts, light=(0.25, -1.0, 0.55)):
-    """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
-    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-
-    L = np.asarray(light, dtype=float)
-    L /= np.linalg.norm(L)
-    tris, cols = [], []
-    for v, f, c in parts:
-        tri = v[f]
-        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
-        s = 0.42 + 0.58 * np.abs(n @ L)
-        tris.append(tri)
-        cols.append(np.clip(s[:, None] * np.asarray(matplotlib.colors.to_rgb(c))[None], 0, 1))
-    tri, col = np.concatenate(tris), np.concatenate(cols)
-    ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors="none", linewidths=0))
-    V = tri.reshape(-1, 3)
-    mid, r = (V.max(0) + V.min(0)) / 2, (V.max(0) - V.min(0)).max() / 2
-    ax.set_xlim(mid[0] - r, mid[0] + r)
-    ax.set_ylim(mid[1] - r, mid[1] + r)
-    ax.set_zlim(mid[2] - r, mid[2] + r)
-    ax.set_box_aspect((1, 1, 1))
-
-
-def _bound_bars(ax, values, colors, labels, title):
-    x = np.arange(len(values))
-    ax.bar(x, values, width=0.62, color=colors, edgecolor="white", linewidth=0.5)
-    ax.axhline(2.0, color=INK, lw=0.9, ls=(0, (3, 2)))
-    ax.text(len(values) - 0.45, 2.0 * 1.12, "$\\delta$ = 2 mm", fontsize=6, color=INK, ha="right", va="bottom")
-    ax.set_yscale("log")
-    ax.set_yticks([1, 2, 5, 10, 20])
-    ax.set_yticklabels(["1", "2", "5", "10", "20"])
-    ax.minorticks_off()
-    ax.set_ylim(0.4, 40)
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=6.2)
-    ax.set_ylabel("bound (mm)", fontsize=6.2, labelpad=1)
-    ax.tick_params(labelsize=6)
-
-
-FRAG_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442"]  # Okabe-Ito, by fragment tag F1..
-STATIC_BONE = "#d9d6cc"
-
-
-def fragment_tags(volumes) -> dict[int, int]:
-    """Fragment index -> tag number (1 = largest), as in figures 1 and 2."""
-    order = np.argsort(-np.asarray(volumes, dtype=float))
-    return {int(k): i + 1 for i, k in enumerate(order)}
-
-
-def _shaded_mesh(ax, parts, light=(0.25, -1.0, 0.55)):
-    """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
-    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-
-    L = np.asarray(light, dtype=float)
-    L /= np.linalg.norm(L)
-    tris, cols = [], []
-    for v, f, c in parts:
-        tri = v[f]
-        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
-        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
-        s = 0.42 + 0.58 * np.abs(n @ L)
-        tris.append(tri)
-        cols.append(np.clip(s[:, None] * np.asarray(matplotlib.colors.to_rgb(c))[None], 0, 1))
-    tri, col = np.concatenate(tris), np.concatenate(cols)
-    ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors="none", linewidths=0))
-    V = tri.reshape(-1, 3)
-    mid, r = (V.max(0) + V.min(0)) / 2, (V.max(0) - V.min(0)).max() / 2
-    ax.set_xlim(mid[0] - r, mid[0] + r)
-    ax.set_ylim(mid[1] - r, mid[1] + r)
-    ax.set_zlim(mid[2] - r, mid[2] + r)
-    ax.set_box_aspect((1, 1, 1))
-
-
-def _bound_bars(ax, values, colors, labels, title):
-    x = np.arange(len(values))
-    ax.bar(x, values, width=0.62, color=colors, edgecolor="white", linewidth=0.5)
-    ax.axhline(2.0, color=INK, lw=0.9, ls=(0, (3, 2)))
-    ax.text(len(values) - 0.45, 2.0 * 1.12, "$\\delta$ = 2 mm", fontsize=6, color=INK, ha="right", va="bottom")
-    ax.set_yscale("log")
-    ax.set_yticks([1, 2, 5, 10, 20])
-    ax.set_yticklabels(["1", "2", "5", "10", "20"])
-    ax.minorticks_off()
-    ax.set_ylim(0.4, 40)
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=6.2)
-    ax.set_ylabel("bound (mm)", fontsize=6.2, labelpad=1)
     ax.tick_params(labelsize=6)
 
 
@@ -320,7 +184,7 @@ def fig1(res: Path, out: Path) -> list[str]:
                                  lw=0.9, color=SLOT["minimax"]))
     ax.text(1.2, 0.05, "orbital", fontsize=6, color=SLOT["minimax"], ha="left", va="center", rotation=90)
     ax.text(0.0, -1.14, "X-ray source", fontsize=5.8, color=INK2, ha="center", va="top")
-    ax.text(0.0, 1.02, "detector", fontsize=5.8, color=INK2, ha="center", va="bottom")
+    ax.text(0.0, 0.8, "detector", fontsize=5.8, color=INK2, ha="center", va="top")
     ax.text(-1.52, 0.72, "angular:\ncranial/caudal\ntilt", fontsize=5.8, color=INK2, ha="left", va="top", linespacing=1.15)
 
     # (c) register all fragments to all views
@@ -340,10 +204,10 @@ def fig1(res: Path, out: Path) -> list[str]:
     ax.set_yticks([])
     for sp in ax.spines.values():
         sp.set_visible(False)
-    ax.text(0.03, 0.03, "AP shot", transform=ax.transAxes, color="white", fontsize=6.2, fontweight="bold", va="bottom")
+    ax.text(0.03, 0.97, "AP shot", transform=ax.transAxes, color="white", fontsize=6.2, fontweight="bold", va="top")
 
     # (d) calibrated 95% bound per fragment, after the AP shot
-    title(0.74, top, "(d) Calibrated 95% bounds", "per fragment, after the AP shot")
+    title(0.74, top, "(d) Calibrated 95% bounds", "per fragment (mm), after the AP shot")
     ax = fig.add_axes([0.79, 0.52, 0.2, 0.33])
     _bound_bars(ax, [frag.bound_after_ap[k] for k in order], [col[k] for k in order], [f"F{tag[k]}" for k in order], "")
 
@@ -367,7 +231,7 @@ def fig1(res: Path, out: Path) -> list[str]:
     vmax = float(np.nanpercentile(H, 95))
     im = ax.imshow(H, origin="lower", extent=[-47.5, 47.5, -47.5, 47.5], cmap=BLUES, vmin=float(np.nanmin(H)), vmax=vmax, interpolation="nearest")
     ch = s2["choices"]["minimax"]
-    ax.plot(*ch, marker="*", ms=9, mfc=SLOT["minimax"], mec="white", mew=0.8, ls="none", zorder=4)
+    ax.plot(*ch, marker="*", ms=9, mfc=SLOT["minimax"], mec="white", mew=0.8, ls="none", zorder=4, clip_on=False)
     ax.plot(0, 0, marker="s", ms=4, mfc="white", mec=INK2, mew=0.6, ls="none")
     ax.set_xticks([-45, 0, 45])
     ax.set_yticks([-45, 0, 45])
@@ -382,7 +246,7 @@ def fig1(res: Path, out: Path) -> list[str]:
 
     # (g) predicted bounds after the planned (minimax) view
     title(0.255, bot, "(g) After the planned view",
-          f"predicted bounds; $\\bigstar$ view at\norbital {ch[0]:+.0f}$^\\circ$, angular {ch[1]:+.0f}$^\\circ$")
+          f"predicted bounds (mm); $\\bigstar$ view at\norbital {ch[0]:+.0f}$^\\circ$, angular {ch[1]:+.0f}$^\\circ$")
     ax = fig.add_axes([0.295, 0.075, 0.15, 0.235])
     _bound_bars(ax, [frag.bound_after_minimax[k] for k in order], [col[k] for k in order], [f"F{tag[k]}" for k in order], "")
 
@@ -395,7 +259,7 @@ def fig1(res: Path, out: Path) -> list[str]:
     fig.text(0.731, 0.2, "no", fontsize=6.2, color=INK2, ha="center", va="bottom")
     farrow((bx - 0.004, 0.19), (0.71, 0.19))
     farrow((0.488, 0.19), (0.455, 0.19))
-    fig.lines.append(plt.Line2D([0.262, 0.236], [0.19, 0.19], transform=T, color=INK2, lw=1.0))
+    fig.lines.append(plt.Line2D([0.258, 0.236], [0.19, 0.19], transform=T, color=INK2, lw=1.0))
     farrow((0.236, 0.19), (0.236, 0.475))
     fig.text(0.242, 0.33, "next shot", fontsize=6.2, color=INK2, ha="left", va="center", rotation=90)
     return save(fig, out, "fig1_overview")
@@ -451,14 +315,14 @@ def fig2(res: Path, out: Path) -> list[str]:
     marks = [("minimax", "*", 9, SLOT["minimax"], "Minimax"), ("fixed", "o", 5, SLOT["fixed"], "Fixed (inlet)"),
              ("max_angle", "D", 4.5, SLOT["max_angle"], "Max angle"), ("dopt", "^", 5, INK2, "D-/A-opt")]
     for p, m, ms, col, lab in marks:
-        ax.plot(*ch[p], marker=m, ms=ms, mfc=col, mec="white", mew=0.8, ls="none", label=lab, zorder=4)
+        ax.plot(*ch[p], marker=m, ms=ms, mfc=col, mec="white", mew=0.8, ls="none", label=lab, zorder=4, clip_on=False)
     ax.set_xlabel("Orbital (deg, + LAO)")
     ax.set_ylabel("Angular (deg, + cranial)")
     ax.set_xticks([-45, 0, 45])
     ax.set_yticks([-45, 0, 45])
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, handletextpad=0.2, columnspacing=0.8, fontsize=6.5)
     cb = fig.colorbar(im, ax=ax, shrink=0.82, pad=0.03, extend="max")
-    cb.set_label("Predicted worst-fragment 95% bound (mm)", color=INK2, fontsize=6.5)
+    cb.set_label("Worst-fragment bound (mm)", color=INK2, fontsize=6.5)
     cb.outline.set_visible(False)
     ax.set_title("(b) Value of each second view")
     # (c) per-fragment bound after AP and after each policy's second view
@@ -469,17 +333,16 @@ def fig2(res: Path, out: Path) -> list[str]:
     w = 0.26
     for i, (c, lab, col) in enumerate(cols):
         ax.bar(x + (i - 1) * w, frag[c].to_numpy()[order], width=w * 0.92, color=col, edgecolor="white", linewidth=0.5, label=lab)
-    ax.axhline(2.0, color=INK2, lw=0.8, ls=(0, (3, 2)))
-    ax.text(-0.55, 2.0 * 1.06, "2 mm", color=INK2, fontsize=6.5, ha="left", va="bottom")
+    ax.axhline(2.0, color=INK2, lw=0.8, ls=(0, (3, 2)), label="2 mm")
     ax.set_yscale("log")
     ax.set_yticks([0.5, 1, 2, 5, 10, 20])
     ax.set_yticklabels(["0.5", "1", "2", "5", "10", "20"])
     ax.minorticks_off()
     ax.set_xticks(x)
     ax.set_xticklabels([f"{tag[int(k)]}\n{frag.volume_cm3[int(k)]:.0f} cm$^3$" for k in order], fontsize=6.5)
-    ax.set_ylabel("95% bound on fragment mTRE (mm)")
+    ax.set_ylabel("95% bound on mTRE (mm)")
     ax.set_xlim(-0.6, len(x) - 0.4)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=3, fontsize=6.5, handlelength=1.0, columnspacing=0.8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2, fontsize=6.5, handlelength=1.4, columnspacing=0.8)
     ax.set_title("(c) Per-fragment bounds")
     fig.tight_layout(w_pad=1.2)
     return save(fig, out, "fig2_identifiability")

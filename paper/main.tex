@@ -9,6 +9,8 @@
 \usepackage{siunitx}
 \usepackage{xcolor}
 \usepackage{placeins}
+\usepackage{float}
+\usepackage{balance}
 \usepackage[hidelinks]{hyperref}
 
 \input{generated/macros}
@@ -66,6 +68,7 @@
 \input{sections/discussion}
 
 \FloatBarrier
+\balance % balance the two columns of the last main-text page before the one-column appendices
 
 \section*{Data and code availability}
 PENGWIN \citep{sang2024pengwin} and DeepFluoro \citep{grupp2020automatic} are publicly available. The code, configurations and logged results that regenerate every number, table and figure of this paper will be made publicly available.
@@ -82,9 +85,10 @@ During the preparation of this work the authors used Claude (Anthropic) to write
 \section*{Funding}
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
+\onecolumn
 \appendix
 \input{sections/appendix}
-\FloatBarrier
+\twocolumn
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{refs}
