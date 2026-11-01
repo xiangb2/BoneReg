@@ -20,6 +20,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 RUNS = {"SOne": "m7_s1", "STwo": "m7_s2", "SThree": "m7_s3", "SFour": "m7_deepfluoro_planning"}
@@ -731,7 +732,7 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
     if cp.exists():
         ca = json.loads(cp.read_text(encoding="utf-8"))
         csrc = "results/m7_certificate_ablation"
-        names = {"full": "Full (as in the paper)", "alpha1": "No calibration ($\\alpha=1$)", "blockdiag": "No coupling (block-diagonal)"}
+        names = {"full": "Full (recomputed)", "alpha1": "No calibration ($\\alpha=1$)", "blockdiag": "No coupling (block-diagonal)"}
         tags = {"full": "Full", "alpha1": "AlphaOne", "blockdiag": "Block"}
         lines = [r"\begin{tabular}{lrrrllrr}", r"\toprule",
                  r" & \multicolumn{3}{c}{Unflagged fragments} & \multicolumn{2}{c}{Minimax false stops} & \multicolumn{2}{c}{Correctly certified (stable)} \\",
@@ -751,6 +752,15 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
             M.add(f"Cab{t}FalseStopStable", f"{ss['n_false_at_stop']}/{ss['n_certified']}", csrc)
             M.add(f"Cab{t}MinimaxCorrect", v["stable"]["mean_correct"]["minimax"], csrc)
         _write(out, "supp_cert_ablation.tex", lines + [r"\bottomrule", r"\end{tabular}"])
+        # per-fragment bound ratios: block-diagonal vs full (how much the coupling matters), alpha = 1 vs full
+        P = pd.read_csv(res / "m7_certificate_ablation" / "per_registration.csv")
+        fb = np.concatenate([json.loads(x) for x in P.full_bound])
+        bb = np.concatenate([json.loads(x) for x in P.blockdiag_bound])
+        ab = np.concatenate([json.loads(x) for x in P.alpha1_bound])
+        rel = np.abs(bb - fb) / fb
+        M.add("CabBlockRelMax", f"{100 * rel.max():.1f}\\%", csrc)
+        M.add("CabBlockRelPNinetyNine", f"{100 * np.quantile(rel, 0.99):.1f}\\%", csrc)
+        M.add("CabAlphaOneRatio", float(np.median(ab / fb)), csrc)
         va = ca["validation"]
         M.add("CabValMedian", f"{100 * va['bound_rel_diff_median']:.2f}\\%", csrc)
         M.add("CabValPNinetyNine", f"{100 * va['bound_rel_diff_p99']:.1f}\\%", csrc)

@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrllrr}
+\toprule
+ & \multicolumn{3}{c}{Unflagged fragments} & \multicolumn{2}{c}{Minimax false stops} & \multicolumn{2}{c}{Correctly certified (stable)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Bound & coverage & non-gross & median (mm) & local & stable & minimax & fixed \\
+\midrule
+Full (recomputed) & 83\% & 91\% & 1.24 & 11/38 & 1/29 & 4.88 & 5.23 \\
+No calibration ($\alpha=1$) & 65\% & 72\% & 0.82 & 25/52 & 3/37 & 4.87 & 5.05 \\
+No coupling (block-diagonal) & 83\% & 91\% & 1.24 & 11/38 & 1/29 & 4.88 & 5.23 \\
+\bottomrule
+\end{tabular}

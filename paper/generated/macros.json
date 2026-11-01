@@ -1,4 +1,100 @@
 {
+ "CabAlphaOneCov": {
+  "value": "65\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabAlphaOneCovNongross": {
+  "value": "72\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabAlphaOneFalseStop": {
+  "value": "25/52",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabAlphaOneFalseStopStable": {
+  "value": "3/37",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabAlphaOneMedianBound": {
+  "value": "0.82",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabAlphaOneMinimaxCorrect": {
+  "value": "4.87",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabAlphaOneRatio": {
+  "value": "0.66",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockCov": {
+  "value": "83\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockCovNongross": {
+  "value": "91\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockFalseStop": {
+  "value": "11/38",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockFalseStopStable": {
+  "value": "1/29",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockMedianBound": {
+  "value": "1.24",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockMinimaxCorrect": {
+  "value": "4.88",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockRelMax": {
+  "value": "6.3\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabBlockRelPNinetyNine": {
+  "value": "3.0\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabFullCov": {
+  "value": "83\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabFullCovNongross": {
+  "value": "91\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabFullFalseStop": {
+  "value": "11/38",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabFullFalseStopStable": {
+  "value": "1/29",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabFullMedianBound": {
+  "value": "1.24",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabFullMinimaxCorrect": {
+  "value": "4.88",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabRegs": {
+  "value": "4086",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabValMedian": {
+  "value": "0.04\\%",
+  "source": "results/m7_certificate_ablation"
+ },
+ "CabValPNinetyNine": {
+  "value": "1.3\\%",
+  "source": "results/m7_certificate_ablation"
+ },
  "CalibAlpha": {
   "value": "2.41",
   "source": "results/m7_calibration_analysis/summary.json"
