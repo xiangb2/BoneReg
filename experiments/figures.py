@@ -218,7 +218,7 @@ def fig1(res: Path, out: Path) -> list[str]:
                                       fc="white", ec=SLOT["minimax"], lw=1.1))
     fig.text(bx + 0.012, by + bh - 0.05, "(e) Certified?", fontsize=7.2, fontweight="bold", color=INK, va="bottom")
     fig.text(bx + 0.012, by + bh - 0.065,
-             "every fragment's bound $\\leq\\delta$, no\nimplausible or ambiguous fragment,\nand no fragment moved beyond\nits bound by the newest view",
+             "95% bound on the worst fragment's\nerror $\\leq\\delta$, no implausible or\nambiguous fragment and, for the\nstable rule, no fragment moved\nbeyond its bound",
              fontsize=6.1, color=INK2, va="top", linespacing=1.25)
     fig.text(bx + 0.012, by + 0.02, "yes: stop with the fragment\nposes and their certified bounds", fontsize=6.1, color=INK, va="bottom",
              fontweight="bold", linespacing=1.25)

@@ -9871,6 +9871,22 @@
   "value": "2.13",
   "source": "results/m7_analysis/summary.json"
  },
+ "SegDiceMedian": {
+  "value": "0.88",
+  "source": "results/m7_seg_error_check"
+ },
+ "SegDicePTen": {
+  "value": "0.82",
+  "source": "results/m7_seg_error_check"
+ },
+ "SegRealRelVar": {
+  "value": "0.146",
+  "source": "results/m7_seg_error_check"
+ },
+ "SegRelVarFootprint": {
+  "value": "0.004",
+  "source": "results/m7_seg_error_check"
+ },
  "SrSFourFromThreeCert": {
   "value": "140",
   "source": "results/m7_stop_rules"
@@ -11007,6 +11023,10 @@
   "value": "840",
   "source": "results/m7_stop_rules"
  },
+ "SrSOneMOtherRange": {
+  "value": "10--15\\%",
+  "source": "results/m7_stop_rules"
+ },
  "SrSOneMPriorDistanceCert": {
   "value": "368",
   "source": "results/m7_stop_rules"
@@ -11317,6 +11337,10 @@
  },
  "SrSOneMStartDisagreementTraj": {
   "value": "840",
+  "source": "results/m7_stop_rules"
+ },
+ "SrSOneRandomTraj": {
+  "value": "300",
   "source": "results/m7_stop_rules"
  },
  "SrSOneStableCert": {

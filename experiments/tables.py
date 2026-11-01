@@ -131,7 +131,10 @@ def main_tables(res: Path, out: Path, M: Macros, t: float = 2.0) -> None:
             a, c = T["paired_shots_to_true"][p], T["paired_shots_to_cert"][p]
             f = lambda v: f"{v['mean_diff']:+.2f}".replace("-", "$-$")
             ci = lambda v: f"[{v['ci95'][0]:.2f}, {v['ci95'][1]:.2f}]".replace("-", "$-$")
-            lines.append(f"{SETTING[key] if first else ''} & {POL[p]} & {f(a)} & {ci(a)} & {pval(a['holm_p'])} & {f(c)} & {ci(c)} & {pval(c['holm_p'])} \\\\")
+            if key == "SFour":  # 4 starting poses per specimen: not independent cases, no interval or p-value
+                lines.append(f"{SETTING[key] if first else ''} & {POL[p]} & {f(a)} & -- & -- & {f(c)} & -- & -- \\\\")
+            else:
+                lines.append(f"{SETTING[key] if first else ''} & {POL[p]} & {f(a)} & {ci(a)} & {pval(a['holm_p'])} & {f(c)} & {ci(c)} & {pval(c['holm_p'])} \\\\")
             first = False
         lines.append(r"\midrule" if key == "SOne" else r"\bottomrule")
     lines.append(r"\end{tabular}")
@@ -482,12 +485,15 @@ def _write(out: Path, name: str, lines: list[str]) -> None:
     (out / name).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def _paired_rows(T: dict, label: str, ep: str = "both") -> list[str]:
+def _paired_rows(T: dict, label: str, ep: str = "both", inference: bool = True) -> list[str]:
+    """inference=False (S4: starting poses of a specimen are not independent cases): differences only."""
     rows, first = [], True
+    ci = CI if inference else (lambda v: "--")
+    pv = pval if inference else (lambda v: "--")
     for p in [q for q in POL if q in T["paired_shots_to_true"]]:
         a, c = T["paired_shots_to_true"][p], T["paired_shots_to_cert"][p]
-        rows.append(f"{label if first else ''} & {POL[p]} & {SIGN(a['mean_diff'])} & {CI(a['ci95'])} & {pval(a['holm_p'])} & "
-                    f"{SIGN(c['mean_diff'])} & {CI(c['ci95'])} & {pval(c['holm_p'])} \\\\")
+        rows.append(f"{label if first else ''} & {POL[p]} & {SIGN(a['mean_diff'])} & {ci(a['ci95'])} & {pv(a['holm_p'])} & "
+                    f"{SIGN(c['mean_diff'])} & {ci(c['ci95'])} & {pv(c['holm_p'])} \\\\")
         first = False
     return rows
 
@@ -546,7 +552,7 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
     for t, nm in ((1.0, "1mm"), (3.0, "3mm")):
         lines = list(PAIRED_HEAD)
         for i, key in enumerate(RUNS):
-            lines += _paired_rows(s[RUNS[key]][f"t={t}"], SHORT[key]) + [r"\midrule" if i < len(RUNS) - 1 else r"\bottomrule"]
+            lines += _paired_rows(s[RUNS[key]][f"t={t}"], SHORT[key], inference=key != "SFour") + [r"\midrule" if i < len(RUNS) - 1 else r"\bottomrule"]
         _write(out, f"supp_paired_{nm}.tex", lines + [r"\end{tabular}"])
     for key in RUNS:
         for t, sfx in ((1.0, "OneMm"), (3.0, "ThreeMm")):
@@ -565,8 +571,9 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
         first_row = True
         for p in [q for q in POL if q in T["paired_shots_to_cert"]]:
             v = T["paired_shots_to_cert"][p]
+            inf = key != "SFour"  # S4: starting poses of a specimen are not independent cases
             lines.append(f"{SHORT[key] if first_row else ''} & {POL[p]} & {T['mean_shots_to_cert']['minimax']:.2f} & "
-                         f"{T['mean_shots_to_cert'][p]:.2f} & {SIGN(v['mean_diff'])} & {CI(v['ci95'])} & {pval(v['holm_p'])} \\\\")
+                         f"{T['mean_shots_to_cert'][p]:.2f} & {SIGN(v['mean_diff'])} & {CI(v['ci95']) if inf else '--'} & {pval(v['holm_p']) if inf else '--'} \\\\")
             M.add(f"Supp{key}StableDiff{POLMAC[p]}", SIGN(v["mean_diff"]), ssrc)
             M.add(f"Supp{key}StableDiff{POLMAC[p]}CI", CI(v["ci95"]), ssrc)
             M.add(f"Supp{key}StableDiff{POLMAC[p]}Holm", pval(v["holm_p"]), ssrc)
@@ -997,12 +1004,18 @@ def stop_rule_macros(res: Path, out: Path, M: Macros) -> None:
                     M.add(f"Sr{key}{tag}{ptag}CorrectShots", pp["mean_shots_to_correct"], src)
                     if pp["false_share_cp95"][0] is not None:
                         M.add(f"Sr{key}{tag}{ptag}FalseCP", f"{100 * pp['false_share_cp95'][0]:.1f}--{100 * pp['false_share_cp95'][1]:.1f}\\%", src)
-    # table: S1 first certificates under every rule, pooled over all policies and for minimax and the protocol
     x = s["m7_s1"]["rules"]
+    other = [x[r]["pooled"]["false_share"] for r in ("matched_ambiguity", "matched_prior_distance", "matched_start_disagreement", "matched_local_misfit") if r in x]
+    if other:
+        M.add("SrSOneMOtherRange", f"{100 * min(other):.0f}--{100 * max(other):.0f}\\%", src)
+    M.add("SrSOneRandomTraj", s["m7_s1"]["rules"]["local"]["per_policy"]["random"]["n_traj"], src, "{:d}")
+    # table: S1 first certificates under every rule, pooled over all policies and for minimax and the protocol
     lines = [r"\begin{tabular}{lrrrrlrrlr}", r"\toprule",
              r" & \multicolumn{5}{c}{All policies (840 trajectories)} & \multicolumn{2}{c}{Minimax (60)} & \multicolumn{2}{c}{Protocol (60)} \\",
              r"\cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
-             r"Stop rule & correct & \multicolumn{2}{c}{false: 2--5 / $>$5\,mm} & none & false share [95\% CI] & c / f / n & false [exact CI] & c / f / n & false \\",
+             r" & & \multicolumn{2}{c}{false} & & & & & & \\",
+             r"\cmidrule(lr){3-4}",
+             r"Stop rule & correct & 2--5\,mm & $>$5\,mm & none & false share [95\% CI] & c / f / n & false [exact CI] & c / f / n & false \\",
              r"\midrule"]
     order = ["local", "local_from3", "local_twice", "stable", None, "matched_shift", "matched_ambiguity", "matched_prior_distance",
              "matched_start_disagreement", "matched_local_misfit"]
@@ -1033,6 +1046,20 @@ def detection_2mm_macros(res: Path, M: Macros) -> None:
         M.add(f"FdTSOneStrat{tag}Auc", x["confident_stratum"]["signals"][sig]["auc"], src)
     M.add("FdTSOneStratN", x["confident_stratum"]["n"], src, "{:d}")
     M.add("FdTSOneStratFailN", x["confident_stratum"]["n_gross"], src, "{:d}")
+
+
+def seg_error_macros(res: Path, M: Macros, sigma: str = "2.0") -> None:
+    """Size of the S5 segmentation error on development cases (results/m7_seg_error_check): macros Seg*."""
+    p = res / "m7_seg_error_check" / "summary.json"
+    if not p.exists():
+        return
+    x = json.loads(p.read_text(encoding="utf-8"))
+    a = x["aggregate"][sigma]
+    src = "results/m7_seg_error_check"
+    M.add("SegDiceMedian", a["dice_median"], src)
+    M.add("SegDicePTen", a["dice_p10"], src)
+    M.add("SegRelVarFootprint", a["rel_var_footprint_median"], src, "{:.3f}")
+    M.add("SegRealRelVar", x["real_rel_var_median"], src, "{:.3f}")
 
 
 def alpha_scaling_macros(res: Path, M: Macros) -> None:
@@ -1067,6 +1094,7 @@ def main() -> None:
     stop_rule_macros(res, out, M)
     detection_2mm_macros(res, M)
     alpha_scaling_macros(res, M)
+    seg_error_macros(res, M)
     M.write(out)
     print(f"{len(M.m)} macros, tables in {out}")
 

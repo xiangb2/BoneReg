@@ -2,7 +2,9 @@
 \toprule
  & \multicolumn{5}{c}{All policies (840 trajectories)} & \multicolumn{2}{c}{Minimax (60)} & \multicolumn{2}{c}{Protocol (60)} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
-Stop rule & correct & \multicolumn{2}{c}{false: 2--5 / $>$5\,mm} & none & false share [95\% CI] & c / f / n & false [exact CI] & c / f / n & false \\
+ & & \multicolumn{2}{c}{false} & & & & & & \\
+\cmidrule(lr){3-4}
+Stop rule & correct & 2--5\,mm & $>$5\,mm & none & false share [95\% CI] & c / f / n & false [exact CI] & c / f / n & false \\
 \midrule
 Local (bound and flags) & 362 & 28 & 78 & 372 & 23\% [16, 29] & 27 / 11 / 22 & 29\% [15.4, 45.9] & 26 / 9 / 25 & 26\% \\
 \quad no stop before shot 3 & 369 & 25 & 74 & 372 & 21\% [15, 28] & 29 / 9 / 22 & 24\% [11.4, 40.2] & 26 / 9 / 25 & 26\% \\

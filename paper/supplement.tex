@@ -100,6 +100,19 @@ Table~\ref{tab:k} splits the S1 cases by the number $K$ of moving fragments (pre
 \input{generated/supp_k}
 \end{table}
 
+\section{Detecting failed registrations in all settings}
+\label{sec:detection}
+Table~\ref{tab:suppdetection} repeats the main paper's detection analysis (exploratory; fragment registrations from the second view on, gross failure: true mTRE $>$5\,mm) for S1, S3 and S2. In S2 an implausible camera estimate flags every fragment of the shot, which makes the flags more sensitive and both rules less specific.
+
+\begin{table}[ht]
+\centering
+\caption{AUC of each run-time signal and sensitivity / specificity of the rules of the run, for all fragments and for those with a calibrated bound $\le$2\,mm, in S1, S3 and S2 (failure: true mTRE $>$5\,mm).}
+\label{tab:suppdetection}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{generated/supp_detection}
+\end{table}
+
 \section{Real images}
 \label{sec:real}
 Fig.~\ref{fig:deepfluoro} shows the shots to certification per specimen.

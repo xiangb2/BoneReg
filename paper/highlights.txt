@@ -1,6 +1,6 @@
 Highlights
 - Calibrated sandwich bounds came close to nominal coverage in the right basin
-- A third of wrong-basin fragment registrations had bounds of at most 2 mm
-- A fragment's shift between views was the strongest sign of a wrong basin
+- A third of gross fragment failures had bounds of at most 2 mm
+- A fragment's shift between views was the strongest run-time sign of failure
 - A stability check cut false stops from 23% to 6%; stopping later did not
-- View planning certified sooner but did not reach accuracy sooner
+- View planning certified sooner; no criterion reached accuracy significantly sooner
