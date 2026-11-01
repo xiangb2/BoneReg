@@ -1,0 +1,10 @@
+runs:
+- results/m7_s1
+- results/m7_s3
+- results/m7_s2
+- results/m7_deepfluoro_planning
+out: results/m7_stop_rules
+horizon: 5
+t: 2.0
+n_boot: 2000
+seed: 0
