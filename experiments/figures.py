@@ -564,11 +564,10 @@ def fig9(res: Path, out: Path) -> list[str]:
         ax = fig.add_subplot(gs[0, j])
         for sig, lab in names.items():
             v = sig_src[sig]
+            # legend label carries both AUCs (all fragments; bound <= 2 mm)
+            both = f"{lab}  {s['signals'][sig]['auc']:.2f} / {s['confident_stratum']['signals'][sig]['auc']:.2f}"
             ax.plot(v["roc"]["fpr"], v["roc"]["tpr"], color=cols[sig], lw=1.7 if sig == "shift" else 1.0,
-                    ls="--" if sig == "local_bound" else "-", label=lab)
-            ax.text(0.98, 0.04 + 0.075 * list(names).index(sig), f"{v['auc']:.2f}", color=cols[sig], fontsize=5.6, ha="right",
-                    va="bottom", transform=ax.transAxes)
-        ax.text(0.98, 0.04 + 0.075 * len(names), "AUC", color=INK2, fontsize=5.6, ha="right", va="bottom", transform=ax.transAxes)
+                    ls={"local_bound": "--", "local_misfit": ":"}.get(sig, "-"), label=both)
         for rule, m, lab in rules:
             r = rule_src[rule]
             ax.plot(1 - r["specificity"], r["sensitivity"], marker=m, ms=5, mfc="white", mec=INK, mew=1.0, ls="none", zorder=5, label=lab)
@@ -581,11 +580,12 @@ def fig9(res: Path, out: Path) -> list[str]:
         ax.set_title(title)
         if j == 0:
             hs, ls_ = ax.get_legend_handles_labels()
-    sig_h = [h for h, l in zip(hs, ls_) if l in names.values()]
-    op_h = [h for h, l in zip(hs, ls_) if l not in names.values()]
-    fig.legend(handles=sig_h, loc="lower left", bbox_to_anchor=(0.03, 0.0), ncol=4, fontsize=6.0, frameon=False, handlelength=1.6,
-               title="signal", title_fontsize=6.2, columnspacing=1.2)
-    fig.legend(handles=op_h, loc="lower left", bbox_to_anchor=(0.50, 0.0), ncol=1, fontsize=6.0, frameon=False, handletextpad=0.3,
+    op_labels = [lab for _, _, lab in rules]
+    sig_h = [h for h, l in zip(hs, ls_) if l not in op_labels]
+    op_h = [h for h, l in zip(hs, ls_) if l in op_labels]
+    fig.legend(handles=sig_h, loc="lower left", bbox_to_anchor=(0.02, 0.0), ncol=3, fontsize=6.0, frameon=False, handlelength=1.8,
+               title="signal   AUC: all fragments / bound $\\leq$ 2 mm", title_fontsize=6.2, columnspacing=1.4)
+    fig.legend(handles=op_h, loc="lower left", bbox_to_anchor=(0.665, 0.0), ncol=1, fontsize=6.0, frameon=False, handletextpad=0.3,
                title="rule of the run", title_fontsize=6.2)
     ax = fig.add_subplot(gs[0, 2])
     order = [("local", "local"), ("local_from3", "local,\nnot before\nshot 3"), ("local_twice", "local at\ntwo shots\nin a row"),

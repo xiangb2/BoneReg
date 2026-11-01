@@ -1,6 +1,6 @@
 Highlights
-- A closed loop registers fracture fragments, bounds their errors and stops or plans
-- Calibrated sandwich covariances bound each fragment's error in correct basins
-- A third of wrong-basin registrations had bounds below 2 mm, invisible locally
-- Stability under the next view cut false stops from 23% to 6% of certificates
-- Planning certified sooner than the clinical protocol but was not more accurate
+- Calibrated sandwich bounds came close to nominal coverage in the right basin
+- A third of wrong-basin fragment registrations had bounds of at most 2 mm
+- A fragment's shift between views was the strongest sign of a wrong basin
+- A stability check cut false stops from 23% to 6%; stopping later did not
+- View planning certified sooner but did not reach accuracy sooner

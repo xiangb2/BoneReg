@@ -63,10 +63,28 @@
 \newcommand{\DiagOrcTrueBasinMedian}{1.6}
 \newcommand{\FdSOneAmbiguityAuc}{0.85}
 \newcommand{\FdSOneAmbiguityAucCI}{[0.83, 0.87]}
-\newcommand{\FdSOneAucMax}{0.85}
+\newcommand{\FdSOneAtFlagsSpecAmbiguity}{40\%}
+\newcommand{\FdSOneAtFlagsSpecInstability}{18\%}
+\newcommand{\FdSOneAtFlagsSpecLocalBound}{22\%}
+\newcommand{\FdSOneAtFlagsSpecLocalMisfit}{14\%}
+\newcommand{\FdSOneAtFlagsSpecPriorDistance}{45\%}
+\newcommand{\FdSOneAtFlagsSpecShift}{25\%}
+\newcommand{\FdSOneAtFlagsSpecStartDisagreement}{15\%}
+\newcommand{\FdSOneAtInstabSpecAmbiguity}{81\%}
+\newcommand{\FdSOneAtInstabSpecInstability}{78\%}
+\newcommand{\FdSOneAtInstabSpecLocalBound}{69\%}
+\newcommand{\FdSOneAtInstabSpecLocalMisfit}{55\%}
+\newcommand{\FdSOneAtInstabSpecPriorDistance}{70\%}
+\newcommand{\FdSOneAtInstabSpecShift}{86\%}
+\newcommand{\FdSOneAtInstabSpecStartDisagreement}{72\%}
+\newcommand{\FdSOneAucMax}{0.91}
 \newcommand{\FdSOneAucMin}{0.83}
 \newcommand{\FdSOneBpCaught}{90\%}
+\newcommand{\FdSOneBpCorrectN}{1434}
+\newcommand{\FdSOneBpFalseAlarmN}{304}
+\newcommand{\FdSOneBpFalseAlarmPct}{21\%}
 \newcommand{\FdSOneBpGross}{13\%}
+\newcommand{\FdSOneBpGrossN}{218}
 \newcommand{\FdSOneBpN}{1652}
 \newcommand{\FdSOneConfEither}{89\%}
 \newcommand{\FdSOneConfFlags}{32\%}
@@ -74,20 +92,25 @@
 \newcommand{\FdSOneConfPct}{32\%}
 \newcommand{\FdSOneEitherPpv}{41\%}
 \newcommand{\FdSOneEitherSens}{86\%}
+\newcommand{\FdSOneEitherSensCI}{[84, 88]}
 \newcommand{\FdSOneEitherSensLater}{83\%}
 \newcommand{\FdSOneEitherSpec}{79\%}
+\newcommand{\FdSOneEitherSpecCI}{[77, 81]}
 \newcommand{\FdSOneEitherSpecLater}{89\%}
 \newcommand{\FdSOneFlagsPpv}{76\%}
 \newcommand{\FdSOneFlagsSens}{41\%}
+\newcommand{\FdSOneFlagsSensCI}{[38, 44]}
 \newcommand{\FdSOneFlagsSpec}{98\%}
+\newcommand{\FdSOneFlagsSpecCI}{[97, 98]}
 \newcommand{\FdSOneGross}{14\%}
-\newcommand{\FdSOneInstabFaPrevOff}{93\%}
 \newcommand{\FdSOneInstabFaShotTwo}{56\%}
 \newcommand{\FdSOneInstabPpv}{39\%}
 \newcommand{\FdSOneInstabSens}{78\%}
+\newcommand{\FdSOneInstabSensCI}{[76, 81]}
 \newcommand{\FdSOneInstabSensLater}{75\%}
 \newcommand{\FdSOneInstabSensShotTwo}{85\%}
 \newcommand{\FdSOneInstabSpec}{79\%}
+\newcommand{\FdSOneInstabSpecCI}{[78, 81]}
 \newcommand{\FdSOneInstabSpecLater}{89\%}
 \newcommand{\FdSOneInstabSpecShotTwo}{31\%}
 \newcommand{\FdSOneInstabilityAuc}{0.85}
@@ -95,16 +118,75 @@
 \newcommand{\FdSOneLocalBoundAuc}{0.84}
 \newcommand{\FdSOneLocalBoundAucCI}{[0.82, 0.87]}
 \newcommand{\FdSOneLocalMisfitAuc}{0.75}
-\newcommand{\FdSOneLocalMisfitAucCI}{[0.72, 0.79]}
+\newcommand{\FdSOneLocalMisfitAucCI}{[0.71, 0.79]}
+\newcommand{\FdSOneMmAucMax}{0.92}
+\newcommand{\FdSOneMmAucMin}{0.84}
+\newcommand{\FdSOneMmConfFlags}{33\%}
+\newcommand{\FdSOneMmConfInstab}{85\%}
+\newcommand{\FdSOneMmGross}{14\%}
+\newcommand{\FdSOneMmN}{1105}
+\newcommand{\FdSOneMmShiftAuc}{0.92}
 \newcommand{\FdSOneN}{14864}
 \newcommand{\FdSOnePriorDistanceAuc}{0.84}
 \newcommand{\FdSOnePriorDistanceAucCI}{[0.81, 0.86]}
+\newcommand{\FdSOneShiftAuc}{0.91}
+\newcommand{\FdSOneShiftAucCI}{[0.90, 0.92]}
 \newcommand{\FdSOneStartDisagreementAuc}{0.83}
 \newcommand{\FdSOneStartDisagreementAucCI}{[0.81, 0.85]}
+\newcommand{\FdSOneStratAmbiguityAuc}{0.88}
+\newcommand{\FdSOneStratAmbiguityAucCI}{[0.86, 0.90]}
+\newcommand{\FdSOneStratAucMax}{0.94}
+\newcommand{\FdSOneStratAucMin}{0.87}
+\newcommand{\FdSOneStratEitherSens}{89\%}
+\newcommand{\FdSOneStratEitherSensCI}{[87, 91]}
+\newcommand{\FdSOneStratEitherSpec}{84\%}
+\newcommand{\FdSOneStratEitherSpecCI}{[82, 85]}
+\newcommand{\FdSOneStratFlagsSens}{32\%}
+\newcommand{\FdSOneStratFlagsSensCI}{[29, 35]}
+\newcommand{\FdSOneStratFlagsSpec}{100\%}
+\newcommand{\FdSOneStratFlagsSpecCI}{[99, 100]}
+\newcommand{\FdSOneStratGrossN}{679}
+\newcommand{\FdSOneStratInstabSens}{86\%}
+\newcommand{\FdSOneStratInstabSensCI}{[83, 88]}
+\newcommand{\FdSOneStratInstabSpec}{84\%}
+\newcommand{\FdSOneStratInstabSpecCI}{[82, 86]}
+\newcommand{\FdSOneStratInstabilityAuc}{0.92}
+\newcommand{\FdSOneStratInstabilityAucCI}{[0.91, 0.93]}
+\newcommand{\FdSOneStratLocalBoundAuc}{0.81}
+\newcommand{\FdSOneStratLocalBoundAucCI}{[0.78, 0.85]}
+\newcommand{\FdSOneStratLocalMisfitAuc}{0.84}
+\newcommand{\FdSOneStratLocalMisfitAucCI}{[0.81, 0.87]}
+\newcommand{\FdSOneStratN}{10846}
+\newcommand{\FdSOneStratPriorDistanceAuc}{0.91}
+\newcommand{\FdSOneStratPriorDistanceAucCI}{[0.88, 0.94]}
+\newcommand{\FdSOneStratShiftAuc}{0.94}
+\newcommand{\FdSOneStratShiftAucCI}{[0.93, 0.95]}
+\newcommand{\FdSOneStratStartDisagreementAuc}{0.87}
+\newcommand{\FdSOneStratStartDisagreementAucCI}{[0.85, 0.89]}
 \newcommand{\FdSThreeAmbiguityAuc}{0.88}
-\newcommand{\FdSThreeAmbiguityAucCI}{[0.84, 0.91]}
+\newcommand{\FdSThreeAmbiguityAucCI}{[0.83, 0.91]}
+\newcommand{\FdSThreeAtFlagsSpecAmbiguity}{43\%}
+\newcommand{\FdSThreeAtFlagsSpecInstability}{33\%}
+\newcommand{\FdSThreeAtFlagsSpecLocalBound}{24\%}
+\newcommand{\FdSThreeAtFlagsSpecLocalMisfit}{11\%}
+\newcommand{\FdSThreeAtFlagsSpecPriorDistance}{43\%}
+\newcommand{\FdSThreeAtFlagsSpecShift}{44\%}
+\newcommand{\FdSThreeAtFlagsSpecStartDisagreement}{17\%}
+\newcommand{\FdSThreeAtInstabSpecAmbiguity}{83\%}
+\newcommand{\FdSThreeAtInstabSpecInstability}{76\%}
+\newcommand{\FdSThreeAtInstabSpecLocalBound}{67\%}
+\newcommand{\FdSThreeAtInstabSpecLocalMisfit}{43\%}
+\newcommand{\FdSThreeAtInstabSpecPriorDistance}{78\%}
+\newcommand{\FdSThreeAtInstabSpecShift}{79\%}
+\newcommand{\FdSThreeAtInstabSpecStartDisagreement}{73\%}
+\newcommand{\FdSThreeAucMax}{0.91}
+\newcommand{\FdSThreeAucMin}{0.84}
 \newcommand{\FdSThreeBpCaught}{84\%}
+\newcommand{\FdSThreeBpCorrectN}{223}
+\newcommand{\FdSThreeBpFalseAlarmN}{38}
+\newcommand{\FdSThreeBpFalseAlarmPct}{17\%}
 \newcommand{\FdSThreeBpGross}{10\%}
+\newcommand{\FdSThreeBpGrossN}{25}
 \newcommand{\FdSThreeBpN}{248}
 \newcommand{\FdSThreeConfEither}{84\%}
 \newcommand{\FdSThreeConfFlags}{37\%}
@@ -112,20 +194,25 @@
 \newcommand{\FdSThreeConfPct}{37\%}
 \newcommand{\FdSThreeEitherPpv}{32\%}
 \newcommand{\FdSThreeEitherSens}{82\%}
+\newcommand{\FdSThreeEitherSensCI}{[76, 92]}
 \newcommand{\FdSThreeEitherSensLater}{76\%}
 \newcommand{\FdSThreeEitherSpec}{82\%}
+\newcommand{\FdSThreeEitherSpecCI}{[79, 84]}
 \newcommand{\FdSThreeEitherSpecLater}{93\%}
 \newcommand{\FdSThreeFlagsPpv}{71\%}
 \newcommand{\FdSThreeFlagsSens}{41\%}
+\newcommand{\FdSThreeFlagsSensCI}{[35, 49]}
 \newcommand{\FdSThreeFlagsSpec}{98\%}
+\newcommand{\FdSThreeFlagsSpecCI}{[97, 99]}
 \newcommand{\FdSThreeGross}{9\%}
-\newcommand{\FdSThreeInstabFaPrevOff}{93\%}
 \newcommand{\FdSThreeInstabFaShotTwo}{67\%}
 \newcommand{\FdSThreeInstabPpv}{31\%}
 \newcommand{\FdSThreeInstabSens}{76\%}
+\newcommand{\FdSThreeInstabSensCI}{[67, 90]}
 \newcommand{\FdSThreeInstabSensLater}{69\%}
 \newcommand{\FdSThreeInstabSensShotTwo}{90\%}
 \newcommand{\FdSThreeInstabSpec}{83\%}
+\newcommand{\FdSThreeInstabSpecCI}{[80, 85]}
 \newcommand{\FdSThreeInstabSpecLater}{93\%}
 \newcommand{\FdSThreeInstabSpecShotTwo}{36\%}
 \newcommand{\FdSThreeInstabilityAuc}{0.84}
@@ -133,16 +220,75 @@
 \newcommand{\FdSThreeLocalBoundAuc}{0.84}
 \newcommand{\FdSThreeLocalBoundAucCI}{[0.79, 0.89]}
 \newcommand{\FdSThreeLocalMisfitAuc}{0.71}
-\newcommand{\FdSThreeLocalMisfitAucCI}{[0.62, 0.81]}
+\newcommand{\FdSThreeLocalMisfitAucCI}{[0.62, 0.80]}
+\newcommand{\FdSThreeMmAucMax}{0.89}
+\newcommand{\FdSThreeMmAucMin}{0.80}
+\newcommand{\FdSThreeMmConfFlags}{0\%}
+\newcommand{\FdSThreeMmConfInstab}{56\%}
+\newcommand{\FdSThreeMmGross}{9\%}
+\newcommand{\FdSThreeMmN}{270}
+\newcommand{\FdSThreeMmShiftAuc}{0.89}
 \newcommand{\FdSThreeN}{1788}
 \newcommand{\FdSThreePriorDistanceAuc}{0.88}
 \newcommand{\FdSThreePriorDistanceAucCI}{[0.79, 0.94]}
+\newcommand{\FdSThreeShiftAuc}{0.91}
+\newcommand{\FdSThreeShiftAucCI}{[0.89, 0.95]}
 \newcommand{\FdSThreeStartDisagreementAuc}{0.86}
-\newcommand{\FdSThreeStartDisagreementAucCI}{[0.83, 0.90]}
+\newcommand{\FdSThreeStartDisagreementAucCI}{[0.82, 0.90]}
+\newcommand{\FdSThreeStratAmbiguityAuc}{0.86}
+\newcommand{\FdSThreeStratAmbiguityAucCI}{[0.81, 0.90]}
+\newcommand{\FdSThreeStratAucMax}{0.93}
+\newcommand{\FdSThreeStratAucMin}{0.85}
+\newcommand{\FdSThreeStratEitherSens}{84\%}
+\newcommand{\FdSThreeStratEitherSensCI}{[74, 95]}
+\newcommand{\FdSThreeStratEitherSpec}{85\%}
+\newcommand{\FdSThreeStratEitherSpecCI}{[82, 87]}
+\newcommand{\FdSThreeStratFlagsSens}{37\%}
+\newcommand{\FdSThreeStratFlagsSensCI}{[25, 54]}
+\newcommand{\FdSThreeStratFlagsSpec}{99\%}
+\newcommand{\FdSThreeStratFlagsSpecCI}{[99, 100]}
+\newcommand{\FdSThreeStratGrossN}{63}
+\newcommand{\FdSThreeStratInstabSens}{81\%}
+\newcommand{\FdSThreeStratInstabSensCI}{[70, 93]}
+\newcommand{\FdSThreeStratInstabSpec}{85\%}
+\newcommand{\FdSThreeStratInstabSpecCI}{[82, 87]}
+\newcommand{\FdSThreeStratInstabilityAuc}{0.90}
+\newcommand{\FdSThreeStratInstabilityAucCI}{[0.84, 0.96]}
+\newcommand{\FdSThreeStratLocalBoundAuc}{0.78}
+\newcommand{\FdSThreeStratLocalBoundAucCI}{[0.72, 0.84]}
+\newcommand{\FdSThreeStratLocalMisfitAuc}{0.81}
+\newcommand{\FdSThreeStratLocalMisfitAucCI}{[0.68, 0.88]}
+\newcommand{\FdSThreeStratN}{1445}
+\newcommand{\FdSThreeStratPriorDistanceAuc}{0.90}
+\newcommand{\FdSThreeStratPriorDistanceAucCI}{[0.80, 0.96]}
+\newcommand{\FdSThreeStratShiftAuc}{0.93}
+\newcommand{\FdSThreeStratShiftAucCI}{[0.90, 0.96]}
+\newcommand{\FdSThreeStratStartDisagreementAuc}{0.85}
+\newcommand{\FdSThreeStratStartDisagreementAucCI}{[0.79, 0.90]}
 \newcommand{\FdSTwoAmbiguityAuc}{0.80}
-\newcommand{\FdSTwoAmbiguityAucCI}{[0.76, 0.84]}
+\newcommand{\FdSTwoAmbiguityAucCI}{[0.77, 0.84]}
+\newcommand{\FdSTwoAtFlagsSpecAmbiguity}{76\%}
+\newcommand{\FdSTwoAtFlagsSpecInstability}{83\%}
+\newcommand{\FdSTwoAtFlagsSpecLocalBound}{67\%}
+\newcommand{\FdSTwoAtFlagsSpecLocalMisfit}{67\%}
+\newcommand{\FdSTwoAtFlagsSpecPriorDistance}{82\%}
+\newcommand{\FdSTwoAtFlagsSpecShift}{86\%}
+\newcommand{\FdSTwoAtFlagsSpecStartDisagreement}{73\%}
+\newcommand{\FdSTwoAtInstabSpecAmbiguity}{79\%}
+\newcommand{\FdSTwoAtInstabSpecInstability}{87\%}
+\newcommand{\FdSTwoAtInstabSpecLocalBound}{73\%}
+\newcommand{\FdSTwoAtInstabSpecLocalMisfit}{73\%}
+\newcommand{\FdSTwoAtInstabSpecPriorDistance}{85\%}
+\newcommand{\FdSTwoAtInstabSpecShift}{90\%}
+\newcommand{\FdSTwoAtInstabSpecStartDisagreement}{78\%}
+\newcommand{\FdSTwoAucMax}{0.88}
+\newcommand{\FdSTwoAucMin}{0.80}
 \newcommand{\FdSTwoBpCaught}{100\%}
+\newcommand{\FdSTwoBpCorrectN}{98}
+\newcommand{\FdSTwoBpFalseAlarmN}{37}
+\newcommand{\FdSTwoBpFalseAlarmPct}{38\%}
 \newcommand{\FdSTwoBpGross}{14\%}
+\newcommand{\FdSTwoBpGrossN}{16}
 \newcommand{\FdSTwoBpN}{114}
 \newcommand{\FdSTwoConfEither}{95\%}
 \newcommand{\FdSTwoConfFlags}{72\%}
@@ -150,33 +296,77 @@
 \newcommand{\FdSTwoConfPct}{31\%}
 \newcommand{\FdSTwoEitherPpv}{46\%}
 \newcommand{\FdSTwoEitherSens}{95\%}
+\newcommand{\FdSTwoEitherSensCI}{[93, 97]}
 \newcommand{\FdSTwoEitherSensLater}{94\%}
 \newcommand{\FdSTwoEitherSpec}{57\%}
+\newcommand{\FdSTwoEitherSpecCI}{[47, 65]}
 \newcommand{\FdSTwoEitherSpecLater}{61\%}
 \newcommand{\FdSTwoFlagsPpv}{51\%}
 \newcommand{\FdSTwoFlagsSens}{66\%}
+\newcommand{\FdSTwoFlagsSensCI}{[60, 72]}
 \newcommand{\FdSTwoFlagsSpec}{76\%}
+\newcommand{\FdSTwoFlagsSpecCI}{[66, 83]}
 \newcommand{\FdSTwoGross}{28\%}
-\newcommand{\FdSTwoInstabFaPrevOff}{89\%}
 \newcommand{\FdSTwoInstabFaShotTwo}{31\%}
 \newcommand{\FdSTwoInstabPpv}{54\%}
 \newcommand{\FdSTwoInstabSens}{87\%}
+\newcommand{\FdSTwoInstabSensCI}{[84, 90]}
 \newcommand{\FdSTwoInstabSensLater}{84\%}
 \newcommand{\FdSTwoInstabSensShotTwo}{94\%}
 \newcommand{\FdSTwoInstabSpec}{71\%}
+\newcommand{\FdSTwoInstabSpecCI}{[65, 76]}
 \newcommand{\FdSTwoInstabSpecLater}{77\%}
 \newcommand{\FdSTwoInstabSpecShotTwo}{43\%}
 \newcommand{\FdSTwoInstabilityAuc}{0.83}
-\newcommand{\FdSTwoInstabilityAucCI}{[0.79, 0.86]}
+\newcommand{\FdSTwoInstabilityAucCI}{[0.80, 0.86]}
 \newcommand{\FdSTwoLocalBoundAuc}{0.79}
-\newcommand{\FdSTwoLocalBoundAucCI}{[0.76, 0.84]}
+\newcommand{\FdSTwoLocalBoundAucCI}{[0.75, 0.84]}
 \newcommand{\FdSTwoLocalMisfitAuc}{0.78}
-\newcommand{\FdSTwoLocalMisfitAucCI}{[0.71, 0.84]}
+\newcommand{\FdSTwoLocalMisfitAucCI}{[0.72, 0.84]}
+\newcommand{\FdSTwoMmAucMax}{0.91}
+\newcommand{\FdSTwoMmAucMin}{0.86}
+\newcommand{\FdSTwoMmConfFlags}{74\%}
+\newcommand{\FdSTwoMmConfInstab}{89\%}
+\newcommand{\FdSTwoMmGross}{20\%}
+\newcommand{\FdSTwoMmN}{270}
+\newcommand{\FdSTwoMmShiftAuc}{0.91}
 \newcommand{\FdSTwoN}{1790}
 \newcommand{\FdSTwoPriorDistanceAuc}{0.88}
 \newcommand{\FdSTwoPriorDistanceAucCI}{[0.84, 0.91]}
+\newcommand{\FdSTwoShiftAuc}{0.88}
+\newcommand{\FdSTwoShiftAucCI}{[0.84, 0.90]}
 \newcommand{\FdSTwoStartDisagreementAuc}{0.82}
 \newcommand{\FdSTwoStartDisagreementAucCI}{[0.79, 0.85]}
+\newcommand{\FdSTwoStratAmbiguityAuc}{0.83}
+\newcommand{\FdSTwoStratAmbiguityAucCI}{[0.77, 0.89]}
+\newcommand{\FdSTwoStratAucMax}{0.91}
+\newcommand{\FdSTwoStratAucMin}{0.83}
+\newcommand{\FdSTwoStratEitherSens}{95\%}
+\newcommand{\FdSTwoStratEitherSensCI}{[91, 99]}
+\newcommand{\FdSTwoStratEitherSpec}{63\%}
+\newcommand{\FdSTwoStratEitherSpecCI}{[52, 70]}
+\newcommand{\FdSTwoStratFlagsSens}{72\%}
+\newcommand{\FdSTwoStratFlagsSensCI}{[64, 80]}
+\newcommand{\FdSTwoStratFlagsSpec}{79\%}
+\newcommand{\FdSTwoStratFlagsSpecCI}{[69, 86]}
+\newcommand{\FdSTwoStratGrossN}{153}
+\newcommand{\FdSTwoStratInstabSens}{90\%}
+\newcommand{\FdSTwoStratInstabSensCI}{[85, 94]}
+\newcommand{\FdSTwoStratInstabSpec}{76\%}
+\newcommand{\FdSTwoStratInstabSpecCI}{[69, 81]}
+\newcommand{\FdSTwoStratInstabilityAuc}{0.89}
+\newcommand{\FdSTwoStratInstabilityAucCI}{[0.85, 0.93]}
+\newcommand{\FdSTwoStratLocalBoundAuc}{0.71}
+\newcommand{\FdSTwoStratLocalBoundAucCI}{[0.66, 0.78]}
+\newcommand{\FdSTwoStratLocalMisfitAuc}{0.89}
+\newcommand{\FdSTwoStratLocalMisfitAucCI}{[0.82, 0.93]}
+\newcommand{\FdSTwoStratN}{1123}
+\newcommand{\FdSTwoStratPriorDistanceAuc}{0.90}
+\newcommand{\FdSTwoStratPriorDistanceAucCI}{[0.82, 0.96]}
+\newcommand{\FdSTwoStratShiftAuc}{0.91}
+\newcommand{\FdSTwoStratShiftAucCI}{[0.86, 0.94]}
+\newcommand{\FdSTwoStratStartDisagreementAuc}{0.86}
+\newcommand{\FdSTwoStratStartDisagreementAucCI}{[0.82, 0.91]}
 \newcommand{\FigTwoBoundAP}{23.7}
 \newcommand{\FigTwoBoundDopt}{2.6}
 \newcommand{\FigTwoBoundFixed}{4.8}
@@ -1774,6 +1964,8 @@
 \newcommand{\PredCrbWhiteCvCov}{93\%}
 \newcommand{\PredCrbWhiteFalseCert}{5}
 \newcommand{\PredCrbWhiteMedianBound}{1.58}
+\newcommand{\PredCvCovMax}{94\%}
+\newcommand{\PredCvCovMin}{93\%}
 \newcommand{\PredDoptPostRatio}{1.03}
 \newcommand{\PredDoptTrueRatio}{1.07}
 \newcommand{\PredEigDiagPostRatio}{1.02}
@@ -2250,6 +2442,218 @@
 \newcommand{\STwoVolDBodies}{15}
 \newcommand{\STwoVolDFixed}{2.47}
 \newcommand{\STwoVolDMinimax}{2.13}
+\newcommand{\SrSFourFromThreeCert}{140}
+\newcommand{\SrSFourFromThreeCorrect}{140}
+\newcommand{\SrSFourFromThreeFalse}{0}
+\newcommand{\SrSFourFromThreeFalsePct}{0\%}
+\newcommand{\SrSFourFromThreeFalsePctCI}{0--0\%}
+\newcommand{\SrSFourFromThreeMinimaxCorrect}{20}
+\newcommand{\SrSFourFromThreeMinimaxCorrectShots}{3.00}
+\newcommand{\SrSFourFromThreeMinimaxFalse}{0/20}
+\newcommand{\SrSFourFromThreePerTrajFalsePct}{0\%}
+\newcommand{\SrSFourFromThreePolicyRange}{0--0\%}
+\newcommand{\SrSFourFromThreeTraj}{160}
+\newcommand{\SrSFourLocalCert}{140}
+\newcommand{\SrSFourLocalCorrect}{140}
+\newcommand{\SrSFourLocalFalse}{0}
+\newcommand{\SrSFourLocalFalsePct}{0\%}
+\newcommand{\SrSFourLocalFalsePctCI}{0--0\%}
+\newcommand{\SrSFourLocalMinimaxCorrect}{20}
+\newcommand{\SrSFourLocalMinimaxCorrectShots}{2.20}
+\newcommand{\SrSFourLocalMinimaxFalse}{0/20}
+\newcommand{\SrSFourLocalPerTrajFalsePct}{0\%}
+\newcommand{\SrSFourLocalPolicyRange}{0--0\%}
+\newcommand{\SrSFourLocalTraj}{160}
+\newcommand{\SrSFourStableCert}{140}
+\newcommand{\SrSFourStableCorrect}{140}
+\newcommand{\SrSFourStableFalse}{0}
+\newcommand{\SrSFourStableFalsePct}{0\%}
+\newcommand{\SrSFourStableFalsePctCI}{0--0\%}
+\newcommand{\SrSFourStableMinimaxCorrect}{20}
+\newcommand{\SrSFourStableMinimaxCorrectShots}{2.70}
+\newcommand{\SrSFourStableMinimaxFalse}{0/20}
+\newcommand{\SrSFourStablePerTrajFalsePct}{0\%}
+\newcommand{\SrSFourStablePolicyRange}{0--0\%}
+\newcommand{\SrSFourStableTraj}{160}
+\newcommand{\SrSFourTwiceCert}{127}
+\newcommand{\SrSFourTwiceCorrect}{127}
+\newcommand{\SrSFourTwiceFalse}{0}
+\newcommand{\SrSFourTwiceFalsePct}{0\%}
+\newcommand{\SrSFourTwiceFalsePctCI}{0--0\%}
+\newcommand{\SrSFourTwiceMinimaxCorrect}{20}
+\newcommand{\SrSFourTwiceMinimaxCorrectShots}{3.20}
+\newcommand{\SrSFourTwiceMinimaxFalse}{0/20}
+\newcommand{\SrSFourTwicePerTrajFalsePct}{0\%}
+\newcommand{\SrSFourTwicePolicyRange}{0--0\%}
+\newcommand{\SrSFourTwiceTraj}{160}
+\newcommand{\SrSOneFromThreeCert}{468}
+\newcommand{\SrSOneFromThreeCorrect}{369}
+\newcommand{\SrSOneFromThreeFalse}{99}
+\newcommand{\SrSOneFromThreeFalsePct}{21\%}
+\newcommand{\SrSOneFromThreeFalsePctCI}{15--28\%}
+\newcommand{\SrSOneFromThreeFixedCorrect}{26}
+\newcommand{\SrSOneFromThreeFixedCorrectShots}{5.02}
+\newcommand{\SrSOneFromThreeFixedFalse}{9/35}
+\newcommand{\SrSOneFromThreeMinimaxCorrect}{29}
+\newcommand{\SrSOneFromThreeMinimaxCorrectShots}{4.75}
+\newcommand{\SrSOneFromThreeMinimaxFalse}{9/38}
+\newcommand{\SrSOneFromThreePerTrajFalsePct}{12\%}
+\newcommand{\SrSOneFromThreePolicyRange}{11--57\%}
+\newcommand{\SrSOneFromThreeTraj}{840}
+\newcommand{\SrSOneLocalCert}{468}
+\newcommand{\SrSOneLocalCorrect}{362}
+\newcommand{\SrSOneLocalFalse}{106}
+\newcommand{\SrSOneLocalFalsePct}{23\%}
+\newcommand{\SrSOneLocalFalsePctCI}{16--29\%}
+\newcommand{\SrSOneLocalFixedCorrect}{26}
+\newcommand{\SrSOneLocalFixedCorrectShots}{4.92}
+\newcommand{\SrSOneLocalFixedFalse}{9/35}
+\newcommand{\SrSOneLocalMinimaxCorrect}{27}
+\newcommand{\SrSOneLocalMinimaxCorrectShots}{4.65}
+\newcommand{\SrSOneLocalMinimaxFalse}{11/38}
+\newcommand{\SrSOneLocalPerTrajFalsePct}{13\%}
+\newcommand{\SrSOneLocalPolicyRange}{11--57\%}
+\newcommand{\SrSOneLocalTraj}{840}
+\newcommand{\SrSOneStableCert}{368}
+\newcommand{\SrSOneStableCorrect}{345}
+\newcommand{\SrSOneStableFalse}{23}
+\newcommand{\SrSOneStableFalsePct}{6\%}
+\newcommand{\SrSOneStableFalsePctCI}{4--10\%}
+\newcommand{\SrSOneStableFixedCorrect}{21}
+\newcommand{\SrSOneStableFixedCorrectShots}{5.25}
+\newcommand{\SrSOneStableFixedFalse}{3/24}
+\newcommand{\SrSOneStableMinimaxCorrect}{28}
+\newcommand{\SrSOneStableMinimaxCorrectShots}{4.88}
+\newcommand{\SrSOneStableMinimaxFalse}{1/29}
+\newcommand{\SrSOneStablePerTrajFalsePct}{3\%}
+\newcommand{\SrSOneStablePolicyRange}{0--20\%}
+\newcommand{\SrSOneStableTraj}{840}
+\newcommand{\SrSOneTwiceCert}{325}
+\newcommand{\SrSOneTwiceCorrect}{294}
+\newcommand{\SrSOneTwiceFalse}{31}
+\newcommand{\SrSOneTwiceFalsePct}{10\%}
+\newcommand{\SrSOneTwiceFalsePctCI}{6--14\%}
+\newcommand{\SrSOneTwiceFixedCorrect}{18}
+\newcommand{\SrSOneTwiceFixedCorrectShots}{5.42}
+\newcommand{\SrSOneTwiceFixedFalse}{2/20}
+\newcommand{\SrSOneTwiceMinimaxCorrect}{28}
+\newcommand{\SrSOneTwiceMinimaxCorrectShots}{4.95}
+\newcommand{\SrSOneTwiceMinimaxFalse}{2/30}
+\newcommand{\SrSOneTwicePerTrajFalsePct}{4\%}
+\newcommand{\SrSOneTwicePolicyRange}{0--54\%}
+\newcommand{\SrSOneTwiceTraj}{840}
+\newcommand{\SrSThreeFromThreeCert}{68}
+\newcommand{\SrSThreeFromThreeCorrect}{61}
+\newcommand{\SrSThreeFromThreeFalse}{7}
+\newcommand{\SrSThreeFromThreeFalsePct}{10\%}
+\newcommand{\SrSThreeFromThreeFalsePctCI}{3--20\%}
+\newcommand{\SrSThreeFromThreeFixedCorrect}{10}
+\newcommand{\SrSThreeFromThreeFixedCorrectShots}{4.40}
+\newcommand{\SrSThreeFromThreeFixedFalse}{0/10}
+\newcommand{\SrSThreeFromThreeMinimaxCorrect}{10}
+\newcommand{\SrSThreeFromThreeMinimaxCorrectShots}{4.07}
+\newcommand{\SrSThreeFromThreeMinimaxFalse}{1/11}
+\newcommand{\SrSThreeFromThreePerTrajFalsePct}{7\%}
+\newcommand{\SrSThreeFromThreePolicyRange}{0--17\%}
+\newcommand{\SrSThreeFromThreeTraj}{105}
+\newcommand{\SrSThreeLocalCert}{68}
+\newcommand{\SrSThreeLocalCorrect}{61}
+\newcommand{\SrSThreeLocalFalse}{7}
+\newcommand{\SrSThreeLocalFalsePct}{10\%}
+\newcommand{\SrSThreeLocalFalsePctCI}{3--20\%}
+\newcommand{\SrSThreeLocalFixedCorrect}{10}
+\newcommand{\SrSThreeLocalFixedCorrectShots}{4.33}
+\newcommand{\SrSThreeLocalFixedFalse}{0/10}
+\newcommand{\SrSThreeLocalMinimaxCorrect}{10}
+\newcommand{\SrSThreeLocalMinimaxCorrectShots}{3.73}
+\newcommand{\SrSThreeLocalMinimaxFalse}{1/11}
+\newcommand{\SrSThreeLocalPerTrajFalsePct}{7\%}
+\newcommand{\SrSThreeLocalPolicyRange}{0--17\%}
+\newcommand{\SrSThreeLocalTraj}{105}
+\newcommand{\SrSThreeStableCert}{62}
+\newcommand{\SrSThreeStableCorrect}{60}
+\newcommand{\SrSThreeStableFalse}{2}
+\newcommand{\SrSThreeStableFalsePct}{3\%}
+\newcommand{\SrSThreeStableFalsePctCI}{0--8\%}
+\newcommand{\SrSThreeStableFixedCorrect}{10}
+\newcommand{\SrSThreeStableFixedCorrectShots}{4.60}
+\newcommand{\SrSThreeStableFixedFalse}{0/10}
+\newcommand{\SrSThreeStableMinimaxCorrect}{10}
+\newcommand{\SrSThreeStableMinimaxCorrectShots}{4.27}
+\newcommand{\SrSThreeStableMinimaxFalse}{1/11}
+\newcommand{\SrSThreeStablePerTrajFalsePct}{2\%}
+\newcommand{\SrSThreeStablePolicyRange}{0--9\%}
+\newcommand{\SrSThreeStableTraj}{105}
+\newcommand{\SrSThreeTwiceCert}{54}
+\newcommand{\SrSThreeTwiceCorrect}{53}
+\newcommand{\SrSThreeTwiceFalse}{1}
+\newcommand{\SrSThreeTwiceFalsePct}{2\%}
+\newcommand{\SrSThreeTwiceFalsePctCI}{0--7\%}
+\newcommand{\SrSThreeTwiceFixedCorrect}{10}
+\newcommand{\SrSThreeTwiceFixedCorrectShots}{5.00}
+\newcommand{\SrSThreeTwiceFixedFalse}{0/10}
+\newcommand{\SrSThreeTwiceMinimaxCorrect}{11}
+\newcommand{\SrSThreeTwiceMinimaxCorrectShots}{4.33}
+\newcommand{\SrSThreeTwiceMinimaxFalse}{0/11}
+\newcommand{\SrSThreeTwicePerTrajFalsePct}{1\%}
+\newcommand{\SrSThreeTwicePolicyRange}{0--6\%}
+\newcommand{\SrSThreeTwiceTraj}{105}
+\newcommand{\SrSTwoFromThreeCert}{29}
+\newcommand{\SrSTwoFromThreeCorrect}{25}
+\newcommand{\SrSTwoFromThreeFalse}{4}
+\newcommand{\SrSTwoFromThreeFalsePct}{14\%}
+\newcommand{\SrSTwoFromThreeFalsePctCI}{3--33\%}
+\newcommand{\SrSTwoFromThreeFixedCorrect}{3}
+\newcommand{\SrSTwoFromThreeFixedCorrectShots}{5.67}
+\newcommand{\SrSTwoFromThreeFixedFalse}{0/3}
+\newcommand{\SrSTwoFromThreeMinimaxCorrect}{6}
+\newcommand{\SrSTwoFromThreeMinimaxCorrectShots}{5.13}
+\newcommand{\SrSTwoFromThreeMinimaxFalse}{0/6}
+\newcommand{\SrSTwoFromThreePerTrajFalsePct}{4\%}
+\newcommand{\SrSTwoFromThreePolicyRange}{0--50\%}
+\newcommand{\SrSTwoFromThreeTraj}{105}
+\newcommand{\SrSTwoLocalCert}{29}
+\newcommand{\SrSTwoLocalCorrect}{23}
+\newcommand{\SrSTwoLocalFalse}{6}
+\newcommand{\SrSTwoLocalFalsePct}{21\%}
+\newcommand{\SrSTwoLocalFalsePctCI}{9--37\%}
+\newcommand{\SrSTwoLocalFixedCorrect}{3}
+\newcommand{\SrSTwoLocalFixedCorrectShots}{5.67}
+\newcommand{\SrSTwoLocalFixedFalse}{0/3}
+\newcommand{\SrSTwoLocalMinimaxCorrect}{5}
+\newcommand{\SrSTwoLocalMinimaxCorrectShots}{5.33}
+\newcommand{\SrSTwoLocalMinimaxFalse}{1/6}
+\newcommand{\SrSTwoLocalPerTrajFalsePct}{6\%}
+\newcommand{\SrSTwoLocalPolicyRange}{0--50\%}
+\newcommand{\SrSTwoLocalTraj}{105}
+\newcommand{\SrSTwoStableCert}{22}
+\newcommand{\SrSTwoStableCorrect}{20}
+\newcommand{\SrSTwoStableFalse}{2}
+\newcommand{\SrSTwoStableFalsePct}{9\%}
+\newcommand{\SrSTwoStableFalsePctCI}{0--27\%}
+\newcommand{\SrSTwoStableFixedCorrect}{2}
+\newcommand{\SrSTwoStableFixedCorrectShots}{5.80}
+\newcommand{\SrSTwoStableFixedFalse}{0/2}
+\newcommand{\SrSTwoStableMinimaxCorrect}{5}
+\newcommand{\SrSTwoStableMinimaxCorrectShots}{5.47}
+\newcommand{\SrSTwoStableMinimaxFalse}{0/5}
+\newcommand{\SrSTwoStablePerTrajFalsePct}{2\%}
+\newcommand{\SrSTwoStablePolicyRange}{0--20\%}
+\newcommand{\SrSTwoStableTraj}{105}
+\newcommand{\SrSTwoTwiceCert}{17}
+\newcommand{\SrSTwoTwiceCorrect}{17}
+\newcommand{\SrSTwoTwiceFalse}{0}
+\newcommand{\SrSTwoTwiceFalsePct}{0\%}
+\newcommand{\SrSTwoTwiceFalsePctCI}{0--0\%}
+\newcommand{\SrSTwoTwiceFixedCorrect}{1}
+\newcommand{\SrSTwoTwiceFixedCorrectShots}{5.87}
+\newcommand{\SrSTwoTwiceFixedFalse}{0/1}
+\newcommand{\SrSTwoTwiceMinimaxCorrect}{4}
+\newcommand{\SrSTwoTwiceMinimaxCorrectShots}{5.60}
+\newcommand{\SrSTwoTwiceMinimaxFalse}{0/4}
+\newcommand{\SrSTwoTwicePerTrajFalsePct}{0\%}
+\newcommand{\SrSTwoTwicePolicyRange}{0--0\%}
+\newcommand{\SrSTwoTwiceTraj}{105}
 \newcommand{\SuppAlphaDeepdrr}{0.49}
 \newcommand{\SuppAlphaLight}{0.10}
 \newcommand{\SuppAlphaReal}{3.65}
@@ -2307,6 +2711,9 @@
 \newcommand{\SuppRealGridSetMax}{11.5}
 \newcommand{\SuppRealGridSetMedian}{0.44}
 \newcommand{\SuppRealRunSetAlpha}{4.08}
+\newcommand{\SuppRealRunSetGrossMax}{63}
+\newcommand{\SuppRealRunSetGrossMin}{35}
+\newcommand{\SuppRealRunSetGrossN}{3}
 \newcommand{\SuppRealRunSetMax}{62.8}
 \newcommand{\SuppRealRunSetMedian}{0.45}
 \newcommand{\SuppRunsScanned}{322}
