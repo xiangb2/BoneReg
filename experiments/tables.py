@@ -689,6 +689,13 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
         M.add(f"SuppReal{nm}Median", d["true_mtre"]["median"], f"results/{run}")
         M.add(f"SuppReal{nm}Max", d["true_mtre"]["max"], f"results/{run}", "{:.1f}")
         M.add(f"SuppReal{nm}Alpha", d["alpha_real_data"]["map_spectral"], f"results/{run}")
+        if nm == "RunSet":  # hemipelves the run's start set left beyond the larger start set's worst error (recovered by it)
+            gmax = json.loads((res / "m7_deepfluoro_protocolB_search" / "summary.json").read_text(encoding="utf-8"))["true_mtre"]["max"]
+            g = pd.read_csv(res / run / "per_body.csv").true_mtre
+            g = g[g > gmax + 1.0]
+            M.add("SuppRealRunSetGrossN", int(len(g)), f"results/{run}", "{:d}")
+            M.add("SuppRealRunSetGrossMin", float(g.min()), f"results/{run}", "{:.0f}")
+            M.add("SuppRealRunSetGrossMax", float(g.max()), f"results/{run}", "{:.0f}")
     # error predictors on the calibration split (results/m7_predictor_comparison)
     pp = res / "m7_predictor_comparison" / "summary.json"
     if pp.exists():
@@ -710,6 +717,8 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
             M.add(f"Pred{t}MedianBound", v["cv_median_bound_mm"], psrc)
             M.add(f"Pred{t}Cert", v["cv_certified"], psrc, "{:d}")
             M.add(f"Pred{t}FalseCert", v["cv_false_certified"], psrc, "{:d}")
+        M.add("PredCvCovMin", pct(min(v["cv_coverage"] for v in pc.values())), psrc)
+        M.add("PredCvCovMax", pct(max(v["cv_coverage"] for v in pc.values())), psrc)
         _write(out, "supp_predictors.tex", lines + [r"\bottomrule", r"\end{tabular}"])
     # the second view (results/m7_second_view)
     sp = res / "m7_second_view" / "summary.json"
