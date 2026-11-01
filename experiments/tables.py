@@ -794,6 +794,64 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
     _write(out, "supp_config.tex", lines)
 
 
+FD_SIGNALS = {"prior_distance": ("Prior distance", "PriorDistance"), "ambiguity": ("Ambiguity (objective gap)", "Ambiguity"),
+              "instability": ("Instability (shift / bound)", "Instability"), "local_bound": ("Calibrated bound", "LocalBound"),
+              "start_disagreement": ("Start disagreement", "StartDisagreement"), "local_misfit": ("Local image misfit", "LocalMisfit")}
+FD_RUNS = {"SOne": "m7_s1", "SThree": "m7_s3", "STwo": "m7_s2"}
+
+
+def detection_tables(res: Path, out: Path, M: Macros) -> None:
+    """Detecting wrong registrations (results/m7_failure_detection): macros Fd*, tab_detection.tex."""
+    p = res / "m7_failure_detection" / "summary.json"
+    if not p.exists():
+        return
+    s = json.loads(p.read_text(encoding="utf-8"))
+    src = "results/m7_failure_detection"
+    for key, run in FD_RUNS.items():
+        x = s[run]
+        M.add(f"Fd{key}N", x["n_fragments"], src, "{:d}")
+        M.add(f"Fd{key}Gross", pct(x["gross_rate"]), src)
+        for sig, (_, tag) in FD_SIGNALS.items():
+            v = x["signals"][sig]
+            M.add(f"Fd{key}{tag}Auc", v["auc"], src)
+            M.add(f"Fd{key}{tag}AucCI", f"[{v['ci95'][0]:.2f}, {v['ci95'][1]:.2f}]", src)
+        for rule, tag in (("flags", "Flags"), ("instability", "Instab"), ("flags_or_instability", "Either")):
+            v = x["rules"][rule]
+            M.add(f"Fd{key}{tag}Sens", pct(v["sensitivity"]), src)
+            M.add(f"Fd{key}{tag}Spec", pct(v["specificity"]), src)
+            M.add(f"Fd{key}{tag}Ppv", pct(v["ppv"]), src)
+        c = x["confident_failures"]
+        M.add(f"Fd{key}ConfPct", pct(c["fraction_of_gross"]), src)
+        M.add(f"Fd{key}ConfFlags", pct(c["caught_by_flags"]), src)
+        M.add(f"Fd{key}ConfInstab", pct(c["caught_by_instability"]), src)
+        M.add(f"Fd{key}ConfEither", pct(c["caught_by_either"]), src)
+        bp = x["registration_level"]["bound_passing"]
+        M.add(f"Fd{key}BpN", bp["n"], src, "{:d}")
+        M.add(f"Fd{key}BpGross", pct(bp["gross_rate"]), src)
+        M.add(f"Fd{key}BpCaught", pct(bp["flags_or_instability"]["sensitivity"]), src)
+    aucs = [s["m7_s1"]["signals"][g]["auc"] for g in FD_SIGNALS if g != "local_misfit"]
+    M.add("FdSOneAucMin", min(aucs), src)
+    M.add("FdSOneAucMax", max(aucs), src)
+    cols = list(FD_RUNS)
+    lines = [r"\begin{tabular}{l" + "c" * len(cols) + "}", r"\toprule",
+             " & " + " & ".join(f"{SHORT[k]} ($n={s[FD_RUNS[k]]['n_fragments']}$, gross {pct(s[FD_RUNS[k]]['gross_rate'])})" for k in cols) + r" \\",
+             r"\midrule", r"\multicolumn{" + str(len(cols) + 1) + r"}{l}{\emph{AUC of each run-time signal for a gross failure (case-bootstrap 95\% CI)}} \\"]
+    for sig, (name, _) in FD_SIGNALS.items():
+        cells = [f"{s[FD_RUNS[k]]['signals'][sig]['auc']:.2f} [{s[FD_RUNS[k]]['signals'][sig]['ci95'][0]:.2f}, {s[FD_RUNS[k]]['signals'][sig]['ci95'][1]:.2f}]" for k in cols]
+        lines.append(f"{name} & " + " & ".join(cells) + r" \\")
+    lines += [r"\midrule", r"\multicolumn{" + str(len(cols) + 1) + r"}{l}{\emph{Operating rules: sensitivity / specificity}} \\"]
+    for rule, name in (("flags", "Flags (implausible or ambiguous)"), ("instability", "Instability (shift $>$ bound)"),
+                       ("flags_or_instability", "Flags or instability")):
+        cells = [f"{pct(s[FD_RUNS[k]]['rules'][rule]['sensitivity'])} / {pct(s[FD_RUNS[k]]['rules'][rule]['specificity'])}" for k in cols]
+        lines.append(f"{name} & " + " & ".join(cells) + r" \\")
+    lines += [r"\midrule", r"\multicolumn{" + str(len(cols) + 1) + r"}{l}{\emph{Confident failures (gross, bound $\le$ 2\,mm): share of gross; caught by flags / instability / either}} \\"]
+    cells = [f"{pct(s[FD_RUNS[k]]['confident_failures']['fraction_of_gross'])}; {pct(s[FD_RUNS[k]]['confident_failures']['caught_by_flags'])} / "
+             f"{pct(s[FD_RUNS[k]]['confident_failures']['caught_by_instability'])} / {pct(s[FD_RUNS[k]]['confident_failures']['caught_by_either'])}" for k in cols]
+    lines.append("Confident failures & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "tab_detection.tex", lines)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
@@ -808,6 +866,7 @@ def main() -> None:
     other_macros(res, M)
     robust_tables(res, out, M)
     supplement_tables(res, out, M)
+    detection_tables(res, out, M)
     M.write(out)
     print(f"{len(M.m)} macros, tables in {out}")
 

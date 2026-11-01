@@ -542,6 +542,62 @@ def fig8(res: Path, out: Path) -> list[str]:
     return save(fig, out, "fig8_decision_time")
 
 
+def fig9(res: Path, out: Path) -> list[str]:
+    """Detecting wrong registrations. Source: results/m7_failure_detection/summary.json. (a) ROC of the run-time signals
+    for a gross failure (S1, fragment registrations from the second view on) with the operating points of the flags,
+    instability and either; (b) confident failures (gross with a calibrated bound <= 2 mm) caught by each rule."""
+    s = json.loads((res / "m7_failure_detection" / "summary.json").read_text(encoding="utf-8"))
+    x = s["m7_s1"]
+    names = {"ambiguity": "ambiguity", "instability": "instability", "local_bound": "calibrated bound",
+             "prior_distance": "prior distance", "start_disagreement": "start disagreement", "local_misfit": "local misfit"}
+    cols = {"ambiguity": FRAG_COLORS[0], "instability": SLOT["minimax"], "local_bound": INK2, "prior_distance": FRAG_COLORS[1],
+            "start_disagreement": FRAG_COLORS[2], "local_misfit": FRAG_COLORS[3]}
+    fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.55), gridspec_kw={"width_ratios": [1.0, 1.25]})
+    ax = axes[0]
+    for sig, lab in names.items():
+        v = x["signals"][sig]
+        ax.plot(v["roc"]["fpr"], v["roc"]["tpr"], color=cols[sig], lw=1.6 if sig == "instability" else 1.0,
+                ls="--" if sig == "local_bound" else "-", label=f"{lab} ({v['auc']:.2f})")
+    ops = []
+    for rule, m, lab in (("flags", "o", "flags"), ("instability", "^", "shift > bound"), ("flags_or_instability", "s", "either")):
+        r = x["rules"][rule]
+        ops.append(ax.plot(1 - r["specificity"], r["sensitivity"], marker=m, ms=5.5, mfc="white", mec=INK, mew=1.0, ls="none",
+                           zorder=5, label=lab)[0])
+    ax.plot([0, 1], [0, 1], color=BASE, lw=0.6)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel("False-positive rate (correct fragments)")
+    ax.set_ylabel("True-positive rate (gross failures)")
+    sig_handles = [h for h in ax.get_lines() if h not in ops and h.get_label() and not h.get_label().startswith("_")]
+    leg = ax.legend(handles=sig_handles, loc="lower right", fontsize=5.8, title="signal (AUC)", title_fontsize=6, handlelength=1.6, frameon=False)
+    ax.add_artist(leg)
+    # white box: hides the chance diagonal behind the legend (no curve runs there)
+    ax.legend(handles=ops, loc="lower right", bbox_to_anchor=(1.0, 0.505), fontsize=5.8, title="rule of the run", title_fontsize=6,
+              frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, handletextpad=0.3)
+    ax.set_title("(a) Run-time signals, S1")
+    ax = axes[1]
+    runs = [("m7_s1", "S1"), ("m7_s3", "S3"), ("m7_s2", "S2")]
+    rules = [("caught_by_flags", "flags", BASE), ("caught_by_instability", "shift > bound", SLOT["minimax"]), ("caught_by_either", "either", INK2)]
+    w = 0.26
+    for i, (key, lab, c) in enumerate(rules):
+        vals = [s[r]["confident_failures"][key] for r, _ in runs]
+        ax.bar(np.arange(len(runs)) + (i - 1) * w, vals, width=w * 0.92, color=c, edgecolor="white", linewidth=0.5, label=lab)
+    ax.set_xticks(np.arange(len(runs)))
+    ax.set_xticklabels([f"{n}\n({pct_txt(s[r]['confident_failures']['fraction_of_gross'])} of gross\nfailures)" for r, n in runs], fontsize=6.3)
+    ax.set_ylim(0, 1.22)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_yticklabels(["0", "25%", "50%", "75%", "100%"])
+    ax.set_ylabel("Confident failures caught")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=6.2, frameon=False, handlelength=1.0)
+    ax.set_title("(b) Confident failures: gross, bound $\\leq$ 2 mm")
+    fig.tight_layout(w_pad=2.0)
+    return save(fig, out, "fig9_failure_detection")
+
+
+def pct_txt(x: float) -> str:
+    return f"{100 * x:.0f}%"
+
+
 def graphical_abstract(res: Path, out: Path) -> list[str]:
     """Medical Image Analysis graphical abstract (13 x 5 cm; >= 1328 x 531 px). Left: the loop; right: S1, minimax
     vs the clinical protocol, correct certification (stable rule) and true worst error <= 2 mm by shot. Sources:
@@ -591,7 +647,7 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
 
 
 FIGS = {"fig1": fig1, "fig2": fig2, "fig3": fig3, "fig4": fig4, "fig5": fig5, "fig6": fig6, "fig7": fig7, "fig8": fig8,
-        "graphical_abstract": graphical_abstract}
+        "fig9": fig9, "graphical_abstract": graphical_abstract}
 
 
 def main() -> None:

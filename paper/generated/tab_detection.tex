@@ -1,0 +1,21 @@
+\begin{tabular}{lccc}
+\toprule
+ & S1 ($n=14864$, gross 14\%) & S3 ($n=1788$, gross 9\%) & S2 ($n=1790$, gross 28\%) \\
+\midrule
+\multicolumn{4}{l}{\emph{AUC of each run-time signal for a gross failure (case-bootstrap 95\% CI)}} \\
+Prior distance & 0.84 [0.81, 0.86] & 0.88 [0.79, 0.94] & 0.88 [0.84, 0.91] \\
+Ambiguity (objective gap) & 0.85 [0.83, 0.87] & 0.88 [0.84, 0.91] & 0.80 [0.76, 0.84] \\
+Instability (shift / bound) & 0.85 [0.83, 0.87] & 0.84 [0.79, 0.91] & 0.83 [0.79, 0.86] \\
+Calibrated bound & 0.84 [0.82, 0.87] & 0.84 [0.79, 0.89] & 0.79 [0.76, 0.84] \\
+Start disagreement & 0.83 [0.81, 0.85] & 0.86 [0.83, 0.90] & 0.82 [0.79, 0.85] \\
+Local image misfit & 0.75 [0.72, 0.79] & 0.71 [0.62, 0.81] & 0.78 [0.71, 0.84] \\
+\midrule
+\multicolumn{4}{l}{\emph{Operating rules: sensitivity / specificity}} \\
+Flags (implausible or ambiguous) & 41\% / 98\% & 41\% / 98\% & 66\% / 76\% \\
+Instability (shift $>$ bound) & 78\% / 79\% & 76\% / 83\% & 87\% / 71\% \\
+Flags or instability & 86\% / 79\% & 82\% / 82\% & 95\% / 57\% \\
+\midrule
+\multicolumn{4}{l}{\emph{Confident failures (gross, bound $\le$ 2\,mm): share of gross; caught by flags / instability / either}} \\
+Confident failures & 32\%; 32\% / 86\% / 89\% & 37\%; 37\% / 81\% / 84\% & 31\%; 72\% / 90\% / 95\% \\
+\bottomrule
+\end{tabular}

@@ -247,6 +247,374 @@
   "value": "1.6",
   "source": "results/m7_oracle_failure_diagnostic"
  },
+ "FdSOneAmbiguityAuc": {
+  "value": "0.85",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneAmbiguityAucCI": {
+  "value": "[0.83, 0.87]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneAucMax": {
+  "value": "0.85",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneAucMin": {
+  "value": "0.83",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneBpCaught": {
+  "value": "90\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneBpGross": {
+  "value": "13\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneBpN": {
+  "value": "1652",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneConfEither": {
+  "value": "89\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneConfFlags": {
+  "value": "32\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneConfInstab": {
+  "value": "86\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneConfPct": {
+  "value": "32\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneEitherPpv": {
+  "value": "41\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneEitherSens": {
+  "value": "86\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneEitherSpec": {
+  "value": "79\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneFlagsPpv": {
+  "value": "76\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneFlagsSens": {
+  "value": "41\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneFlagsSpec": {
+  "value": "98\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneGross": {
+  "value": "14\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabPpv": {
+  "value": "39\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabSens": {
+  "value": "78\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabSpec": {
+  "value": "79\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabilityAuc": {
+  "value": "0.85",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneInstabilityAucCI": {
+  "value": "[0.83, 0.87]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneLocalBoundAuc": {
+  "value": "0.84",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneLocalBoundAucCI": {
+  "value": "[0.82, 0.87]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneLocalMisfitAuc": {
+  "value": "0.75",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneLocalMisfitAucCI": {
+  "value": "[0.72, 0.79]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneN": {
+  "value": "14864",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOnePriorDistanceAuc": {
+  "value": "0.84",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOnePriorDistanceAucCI": {
+  "value": "[0.81, 0.86]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneStartDisagreementAuc": {
+  "value": "0.83",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSOneStartDisagreementAucCI": {
+  "value": "[0.81, 0.85]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeAmbiguityAuc": {
+  "value": "0.88",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeAmbiguityAucCI": {
+  "value": "[0.84, 0.91]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeBpCaught": {
+  "value": "84\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeBpGross": {
+  "value": "10\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeBpN": {
+  "value": "248",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeConfEither": {
+  "value": "84\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeConfFlags": {
+  "value": "37\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeConfInstab": {
+  "value": "81\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeConfPct": {
+  "value": "37\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeEitherPpv": {
+  "value": "32\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeEitherSens": {
+  "value": "82\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeEitherSpec": {
+  "value": "82\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeFlagsPpv": {
+  "value": "71\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeFlagsSens": {
+  "value": "41\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeFlagsSpec": {
+  "value": "98\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeGross": {
+  "value": "9\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabPpv": {
+  "value": "31\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabSens": {
+  "value": "76\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabSpec": {
+  "value": "83\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabilityAuc": {
+  "value": "0.84",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeInstabilityAucCI": {
+  "value": "[0.79, 0.91]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeLocalBoundAuc": {
+  "value": "0.84",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeLocalBoundAucCI": {
+  "value": "[0.79, 0.89]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeLocalMisfitAuc": {
+  "value": "0.71",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeLocalMisfitAucCI": {
+  "value": "[0.62, 0.81]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeN": {
+  "value": "1788",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreePriorDistanceAuc": {
+  "value": "0.88",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreePriorDistanceAucCI": {
+  "value": "[0.79, 0.94]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeStartDisagreementAuc": {
+  "value": "0.86",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSThreeStartDisagreementAucCI": {
+  "value": "[0.83, 0.90]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoAmbiguityAuc": {
+  "value": "0.80",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoAmbiguityAucCI": {
+  "value": "[0.76, 0.84]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoBpCaught": {
+  "value": "100\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoBpGross": {
+  "value": "14\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoBpN": {
+  "value": "114",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoConfEither": {
+  "value": "95\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoConfFlags": {
+  "value": "72\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoConfInstab": {
+  "value": "90\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoConfPct": {
+  "value": "31\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoEitherPpv": {
+  "value": "46\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoEitherSens": {
+  "value": "95\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoEitherSpec": {
+  "value": "57\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoFlagsPpv": {
+  "value": "51\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoFlagsSens": {
+  "value": "66\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoFlagsSpec": {
+  "value": "76\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoGross": {
+  "value": "28\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabPpv": {
+  "value": "54\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabSens": {
+  "value": "87\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabSpec": {
+  "value": "71\\%",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabilityAuc": {
+  "value": "0.83",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoInstabilityAucCI": {
+  "value": "[0.79, 0.86]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoLocalBoundAuc": {
+  "value": "0.79",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoLocalBoundAucCI": {
+  "value": "[0.76, 0.84]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoLocalMisfitAuc": {
+  "value": "0.78",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoLocalMisfitAucCI": {
+  "value": "[0.71, 0.84]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoN": {
+  "value": "1790",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoPriorDistanceAuc": {
+  "value": "0.88",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoPriorDistanceAucCI": {
+  "value": "[0.84, 0.91]",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoStartDisagreementAuc": {
+  "value": "0.82",
+  "source": "results/m7_failure_detection"
+ },
+ "FdSTwoStartDisagreementAucCI": {
+  "value": "[0.79, 0.85]",
+  "source": "results/m7_failure_detection"
+ },
  "FigTwoBoundAP": {
   "value": "23.7",
   "source": "results/fig2_identifiability"

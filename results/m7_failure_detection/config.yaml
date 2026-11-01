@@ -1,0 +1,9 @@
+runs:
+- results/m7_s1
+- results/m7_s3
+- results/m7_s2
+out: results/m7_failure_detection
+t: 2.0
+gross_mm: 5.0
+n_boot: 2000
+seed: 0
