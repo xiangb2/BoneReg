@@ -1158,33 +1158,34 @@ def s5_tables(res: Path, out: Path, M: Macros) -> None:
 
     def stop(x, r):
         q = x["stop"][r]["pooled"]
-        return (f"{q['n_correct']} / {q['n_false']} ({q['n_false_t_to_gross']}, {q['n_false_gross']}) / {q['n_none']}",
+        return (f"{q['n_correct']} / {q['n_false']} / {q['n_none']}", f"{q['n_false_t_to_gross']} / {q['n_false_gross']}",
                 f"{100 * q['false_share']:.0f}\\% [{100 * q['false_share_ci95'][0]:.0f}, {100 * q['false_share_ci95'][1]:.0f}]")
 
     def cov_shots(side):
         return " / ".join(f"{100 * bs[str(s)][f'coverage_{side}']:.0f}" for s in (2, 4, 6))
 
     lines = [r"\begin{tabular}{lll}", r"\toprule", r" & S1 & S5 \\", r"\midrule",
-             rf"\multicolumn{{3}}{{l}}{{\emph{{Whole trajectories ({s5['n_cases']} cases, {s5['n_trajectories']} trajectories per setting)}}}} \\",
+             rf"\multicolumn{{3}}{{l}}{{\emph{{Whole trajectories ({s5['n_cases']} cases, {s5['n_trajectories']} per setting)}}}} \\",
              rf"Coverage, unflagged & {p1(s1['coverage']['coverage_unflagged'])} & {p1(s5['coverage']['coverage_unflagged'])} \\",
              rf"\quad within 5\,mm & {p1(s1['coverage']['coverage_unflagged_nongross'])} & {p1(s5['coverage']['coverage_unflagged_nongross'])} \\",
              rf"Gross ($>$5\,mm), shot $\ge$2 & {pct(s1['coverage']['gross_rate_shot2plus'])} & {pct(s5['coverage']['gross_rate_shot2plus'])} \\"]
     for r, name in (("local", "Local rule"), ("stable", "Stable rule")):
-        a1, b1 = stop(s1, r)
-        a5, b5 = stop(s5, r)
-        lines += [rf"{name}: c / f (2--5, $>$5) / n & {a1} & {a5} \\", rf"\quad false share [95\% CI] & {b1} & {b5} \\"]
+        a1, m1, b1 = stop(s1, r)
+        a5, m5, b5 = stop(s5, r)
+        lines += [rf"{name}: c / f / n & {a1} & {a5} \\", rf"\quad f 2--5 / $>$5\,mm & {m1} & {m5} \\",
+                  rf"\quad false share [CI] & {b1} & {b5} \\"]
     lines += [rf"AUC of the shift / the bound & {s1['detection']['auc']['shift']:.2f} / {s1['detection']['auc']['local_bound']:.2f} & "
               rf"{s5['detection']['auc']['shift']:.2f} / {s5['detection']['auc']['local_bound']:.2f} \\",
               rf"\quad bound $\le$2\,mm & {s1['detection']['stratum_auc']['shift']:.2f} / {s1['detection']['stratum_auc']['local_bound']:.2f} & "
               rf"{s5['detection']['stratum_auc']['shift']:.2f} / {s5['detection']['stratum_auc']['local_bound']:.2f} \\",
               r"\midrule",
-              rf"\multicolumn{{3}}{{l}}{{\emph{{Identical acquired views ({a['n_fragment_registrations']} fragment registrations, shot $\ge$2)}}}} \\",
+              rf"\multicolumn{{3}}{{l}}{{\emph{{Identical views ({a['n_fragment_registrations']} fragment registrations)}}}} \\",
               rf"Gross ($>$5\,mm) & {p1(a['gross_s1'])} & {p1(a['gross_s5'])} \\",
               rf"\multicolumn{{3}}{{l}}{{Within 5\,mm in both ({w['n']}):}} \\",
               rf"\quad median error (mm) & {w['median_s1']:.2f} & {w['median_s5']:.2f} \\",
               rf"\quad error $>$2\,mm & {p1(w['beyond_t_s1'])} & {p1(w['beyond_t_s5'])} \\",
               rf"\quad coverage & {p1(w['coverage_s1'])} & {p1(w['coverage_s5'])} \\",
-              rf"\quad coverage at shots 2 / 4 / 6 (\%) & {cov_shots('s1')} & {cov_shots('s5')} \\",
+              rf"\quad at shots 2 / 4 / 6 (\%) & {cov_shots('s1')} & {cov_shots('s5')} \\",
               r"\bottomrule", r"\end{tabular}"]
     _write(out, "tab_s5.tex", lines)
     # supplement: every false first certificate of S5, and the identical-view comparison by Dice and volume

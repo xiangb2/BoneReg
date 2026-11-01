@@ -415,3 +415,10 @@ Human requests: a richer Figure 1 with real visualisation; fix appendix tables d
 - S5 sizing on dev cases (`results/m7_seg_error_check`, commit da6e426): boundary SD 2 mm -> median Dice 0.88, persistent residual 0.004 of image variance in the fragments' footprint (real residual 0.146). S5 launched 2026-10-31 23:10 local, `tools/cloud/queue.py jobs_local/s5.tsv --per-gpu 2` (commit d140444), 15 cases into results/m7_segerror_parts.
 - Paper revised (DECISIONS 2026-11-01 "Outside review"); 22 pages; abstract 250 words; novelty statement 298 words.
 
+## 2026-11-01 — S5 finished: reading (b); paper updated
+
+- S5 queue: 15 cases, all rc 0, 35-114 min per case (1068 job-minutes), 2026-10-31 23:10 CDT to 2026-11-01 07:12 CST (9.0 h wall clock), local RTX 5070 with 2 jobs; 13 parts at commit 03403b1 and 2 at d140444 (no study code changed between them); merged into results/m7_s5 (commit 4755dda).
+- results/m7_s5_compare (pre-stated): stable 6/28 false (21%) vs S1 same cases 3/31 (10%); local 12/40 vs 8/43; non-gross coverage 86.4% vs 90.1%; gross 18% vs 19%; shift AUC 0.88 both. Reading (b), degraded.
+- results/m7_s5_paired (post hoc): identical views, gross unchanged (20%), within 5 mm median 0.63 -> 0.69 mm, > 2 mm 6.1% -> 8.2%, coverage 91.5% -> 88.7%; false-share difference stable +12 points (CI -1 to +28).
+- Paper: Results 5.4 "Model error shared by all views (exploratory)" with Table 4; abstract (250 words), introduction, discussion (fourth caution), limitations (i)/(iii), conclusion, appendix deviation (x), supplement section S5 (false certificates; identical-view comparison by Dice, volume, shot); protocol record re-run (S5 decision row; America/Chicago times). Detection table column spacing tightened (it was 28 pt too wide). Main 23 pages, supplement 7; no undefined references.
+

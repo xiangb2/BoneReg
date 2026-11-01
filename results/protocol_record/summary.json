@@ -104,6 +104,13 @@
       "commit": "8202cfc",
       "commit_full": "8202cfcf2b8a77a6a73111f35ba16415989cde1c",
       "utc": "2026-10-31 22:35"
+    },
+    {
+      "label": "S5 persistent model error: design and readings",
+      "heading": "S5: persistent model error (segmentation), fixed before running",
+      "commit": "d140444",
+      "commit_full": "d140444135a71c1cc8e92a7cc4f172c1729c6d50",
+      "utc": "2026-11-01 04:10"
     }
   ],
   "first_calib_run": {
@@ -112,7 +119,7 @@
     "commit": "27a2406"
   },
   "first_test_run": {
-    "run": "cache/pilot/hw_copy",
+    "run": "results/m7_main",
     "start_utc": "2026-10-29 20:04",
     "commit": "b8f2d20"
   },
@@ -123,14 +130,14 @@
   "test_use_before_study": [],
   "test_use_runs": [
     {
-      "run": "cache/pilot/hw_copy",
-      "start_utc": "2026-10-29 20:04",
-      "n_test": 1
-    },
-    {
       "run": "results/m7_main",
       "start_utc": "2026-10-29 20:04",
       "n_test": 3
+    },
+    {
+      "run": "cache/pilot/hw_copy",
+      "start_utc": "2026-10-29 20:04",
+      "n_test": 1
     },
     {
       "run": "cache/pilot/hw_check_test",
@@ -138,7 +145,7 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_untracked_parts/pengwin031",
+      "run": "results/m7_untracked_parts/pengwin074",
       "start_utc": "2026-10-29 23:57",
       "n_test": 1
     },
@@ -148,12 +155,7 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_untracked_parts/pengwin074",
-      "start_utc": "2026-10-29 23:57",
-      "n_test": 1
-    },
-    {
-      "run": "results/m7_untracked_parts/pengwin090",
+      "run": "results/m7_untracked_parts/pengwin031",
       "start_utc": "2026-10-29 23:57",
       "n_test": 1
     },
@@ -163,7 +165,17 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_untracked_parts/pengwin092",
+      "run": "results/m7_untracked_parts/pengwin090",
+      "start_utc": "2026-10-29 23:57",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_main_parts/pengwin074",
+      "start_utc": "2026-10-29 23:58",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_untracked_parts/pengwin062",
       "start_utc": "2026-10-29 23:58",
       "n_test": 1
     },
@@ -173,17 +185,12 @@
       "n_test": 1
     },
     {
+      "run": "results/m7_untracked_parts/pengwin097",
+      "start_utc": "2026-10-29 23:58",
+      "n_test": 1
+    },
+    {
       "run": "results/m7_untracked_parts/pengwin019",
-      "start_utc": "2026-10-29 23:58",
-      "n_test": 1
-    },
-    {
-      "run": "results/m7_main_parts/pengwin074",
-      "start_utc": "2026-10-29 23:58",
-      "n_test": 1
-    },
-    {
-      "run": "results/m7_untracked_parts/pengwin079",
       "start_utc": "2026-10-29 23:58",
       "n_test": 1
     },
@@ -193,12 +200,17 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_untracked_parts/pengwin097",
+      "run": "results/m7_untracked_parts/pengwin092",
       "start_utc": "2026-10-29 23:58",
       "n_test": 1
     },
     {
       "run": "results/m7_untracked_parts/pengwin051",
+      "start_utc": "2026-10-29 23:58",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_untracked_parts/pengwin079",
       "start_utc": "2026-10-29 23:58",
       "n_test": 1
     },
@@ -213,22 +225,17 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_untracked_parts/pengwin062",
-      "start_utc": "2026-10-29 23:58",
-      "n_test": 1
-    },
-    {
       "run": "results/m7_main_parts/pengwin093",
       "start_utc": "2026-10-30 01:00",
       "n_test": 1
     },
     {
-      "run": "results/m7_main_parts/pengwin019",
+      "run": "results/m7_main_parts/pengwin062",
       "start_utc": "2026-10-30 01:25",
       "n_test": 1
     },
     {
-      "run": "results/m7_main_parts/pengwin062",
+      "run": "results/m7_main_parts/pengwin019",
       "start_utc": "2026-10-30 01:25",
       "n_test": 1
     },
@@ -308,12 +315,12 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_main_parts/pengwin035",
+      "run": "results/m7_main_parts/pengwin060",
       "start_utc": "2026-10-30 02:48",
       "n_test": 1
     },
     {
-      "run": "results/m7_main_parts/pengwin060",
+      "run": "results/m7_main_parts/pengwin035",
       "start_utc": "2026-10-30 02:48",
       "n_test": 1
     },
@@ -443,22 +450,7 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_untracked_v2_parts/pengwin031",
-      "start_utc": "2026-10-30 05:35",
-      "n_test": 1
-    },
-    {
       "run": "results/m7_main_parts/pengwin089",
-      "start_utc": "2026-10-30 05:35",
-      "n_test": 1
-    },
-    {
-      "run": "results/m7_untracked_v2_parts/pengwin090",
-      "start_utc": "2026-10-30 05:35",
-      "n_test": 1
-    },
-    {
-      "run": "results/m7_untracked_v2_parts/pengwin074",
       "start_utc": "2026-10-30 05:35",
       "n_test": 1
     },
@@ -468,17 +460,32 @@
       "n_test": 1
     },
     {
+      "run": "results/m7_untracked_v2_parts/pengwin074",
+      "start_utc": "2026-10-30 05:35",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_untracked_v2_parts/pengwin090",
+      "start_utc": "2026-10-30 05:35",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_untracked_v2_parts/pengwin031",
+      "start_utc": "2026-10-30 05:35",
+      "n_test": 1
+    },
+    {
       "run": "results/m7_main_parts/pengwin006",
       "start_utc": "2026-10-30 05:56",
       "n_test": 1
     },
     {
-      "run": "results/m7_untracked_v2_parts/pengwin093",
+      "run": "results/m7_main_parts/pengwin010",
       "start_utc": "2026-10-30 06:20",
       "n_test": 1
     },
     {
-      "run": "results/m7_main_parts/pengwin010",
+      "run": "results/m7_untracked_v2_parts/pengwin093",
       "start_utc": "2026-10-30 06:20",
       "n_test": 1
     },
@@ -603,12 +610,12 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_noise05_parts/pengwin055",
+      "run": "results/m7_noise05_parts/pengwin034",
       "start_utc": "2026-10-30 08:57",
       "n_test": 1
     },
     {
-      "run": "results/m7_noise05_parts/pengwin034",
+      "run": "results/m7_noise05_parts/pengwin055",
       "start_utc": "2026-10-30 08:57",
       "n_test": 1
     },
@@ -658,17 +665,17 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_s2_v1",
-      "start_utc": "2026-10-30 10:44",
-      "n_test": 15
-    },
-    {
       "run": "results/m7_s1",
       "start_utc": "2026-10-30 10:44",
       "n_test": 60
     },
     {
       "run": "results/m7_s3",
+      "start_utc": "2026-10-30 10:44",
+      "n_test": 15
+    },
+    {
+      "run": "results/m7_s2_v1",
       "start_utc": "2026-10-30 10:44",
       "n_test": 15
     },
@@ -713,12 +720,12 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_analysis_oracle",
+      "run": "results/m7_prediction_check_oracle",
       "start_utc": "2026-10-31 10:29",
       "n_test": 30
     },
     {
-      "run": "results/m7_prediction_check_oracle",
+      "run": "results/m7_analysis_oracle",
       "start_utc": "2026-10-31 10:29",
       "n_test": 30
     },
@@ -733,6 +740,11 @@
       "n_test": 29
     },
     {
+      "run": "results/m7_oracle_basin_parts/pengwin062",
+      "start_utc": "2026-10-31 13:46",
+      "n_test": 1
+    },
+    {
       "run": "results/m7_oracle_basin_parts/pengwin070",
       "start_utc": "2026-10-31 13:46",
       "n_test": 1
@@ -743,22 +755,17 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_oracle_basin_parts/pengwin031",
-      "start_utc": "2026-10-31 13:46",
-      "n_test": 1
-    },
-    {
       "run": "results/m7_oracle_basin_parts/pengwin090",
       "start_utc": "2026-10-31 13:46",
       "n_test": 1
     },
     {
-      "run": "results/m7_oracle_basin_parts/pengwin062",
+      "run": "results/m7_oracle_basin_parts/pengwin093",
       "start_utc": "2026-10-31 13:46",
       "n_test": 1
     },
     {
-      "run": "results/m7_oracle_basin_parts/pengwin093",
+      "run": "results/m7_oracle_basin_parts/pengwin031",
       "start_utc": "2026-10-31 13:46",
       "n_test": 1
     },
@@ -773,12 +780,12 @@
       "n_test": 1
     },
     {
-      "run": "results/m7_oracle_basin_parts/pengwin058",
+      "run": "results/m7_oracle_basin_parts/pengwin051",
       "start_utc": "2026-10-31 14:56",
       "n_test": 1
     },
     {
-      "run": "results/m7_oracle_basin_parts/pengwin051",
+      "run": "results/m7_oracle_basin_parts/pengwin058",
       "start_utc": "2026-10-31 14:56",
       "n_test": 1
     },
@@ -888,17 +895,17 @@
       "n_test": 30
     },
     {
-      "run": "results/m7_analysis_oracle_basin",
-      "start_utc": "2026-10-31 20:25",
-      "n_test": 30
-    },
-    {
       "run": "results/m7_prediction_check_oracle_basin",
       "start_utc": "2026-10-31 20:25",
       "n_test": 30
     },
     {
-      "run": "results/m7_oracle_basin_vs_start",
+      "run": "results/m7_analysis_oracle_basin",
+      "start_utc": "2026-10-31 20:25",
+      "n_test": 30
+    },
+    {
+      "run": "results/m7_oracle_basin_compare",
       "start_utc": "2026-10-31 20:38",
       "n_test": 30
     },
@@ -908,7 +915,7 @@
       "n_test": 30
     },
     {
-      "run": "results/m7_oracle_basin_compare",
+      "run": "results/m7_oracle_basin_vs_start",
       "start_utc": "2026-10-31 20:38",
       "n_test": 30
     },
@@ -916,7 +923,107 @@
       "run": "results/m7_overlap",
       "start_utc": "2026-10-31 22:06",
       "n_test": 60
+    },
+    {
+      "run": "results/m7_certificate_ablation",
+      "start_utc": "2026-10-31 23:00",
+      "n_test": 60
+    },
+    {
+      "run": "results/fig1_overview",
+      "start_utc": "2026-11-01 01:00",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin031",
+      "start_utc": "2026-11-01 04:10",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin070",
+      "start_utc": "2026-11-01 04:10",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin090",
+      "start_utc": "2026-11-01 05:13",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin074",
+      "start_utc": "2026-11-01 05:51",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin019",
+      "start_utc": "2026-11-01 06:21",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin093",
+      "start_utc": "2026-11-01 06:25",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin083",
+      "start_utc": "2026-11-01 06:51",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin062",
+      "start_utc": "2026-11-01 06:55",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin058",
+      "start_utc": "2026-11-01 06:56",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin051",
+      "start_utc": "2026-11-01 09:12",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin079",
+      "start_utc": "2026-11-01 09:16",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin055",
+      "start_utc": "2026-11-01 10:38",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin034",
+      "start_utc": "2026-11-01 11:09",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin092",
+      "start_utc": "2026-11-01 12:06",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_segerror_parts/pengwin097",
+      "start_utc": "2026-11-01 12:14",
+      "n_test": 1
+    },
+    {
+      "run": "results/m7_s5",
+      "start_utc": "2026-11-01 13:13",
+      "n_test": 15
+    },
+    {
+      "run": "results/m7_s5_compare",
+      "start_utc": "2026-11-01 13:13",
+      "n_test": 15
+    },
+    {
+      "run": "results/m7_s5_paired",
+      "start_utc": "2026-11-01 13:16",
+      "n_test": 7
     }
   ],
-  "n_runs_scanned": 322
+  "n_runs_scanned": 349
 }
