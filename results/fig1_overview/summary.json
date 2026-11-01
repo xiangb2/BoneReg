@@ -1,0 +1,52 @@
+{
+  "case": "pengwin031",
+  "fragments": [
+    {
+      "name": "left_hip:12",
+      "volume_cm3": 15.43,
+      "labels": [
+        12
+      ],
+      "n_faces": 6722
+    },
+    {
+      "name": "right_hip:21",
+      "volume_cm3": 220.75,
+      "labels": [
+        21
+      ],
+      "n_faces": 48632
+    },
+    {
+      "name": "right_hip:22",
+      "volume_cm3": 9.3,
+      "labels": [
+        22
+      ],
+      "n_faces": 3384
+    },
+    {
+      "name": "right_hip:23",
+      "volume_cm3": 44.61,
+      "labels": [
+        23
+      ],
+      "n_faces": 10900
+    },
+    {
+      "name": "right_hip:24",
+      "volume_cm3": 15.18,
+      "labels": [
+        24
+      ],
+      "n_faces": 5530
+    }
+  ],
+  "static_faces": 42770,
+  "isocenter": [
+    36.03318786621094,
+    -3.125,
+    89.96783447265625
+  ],
+  "cache_file": "cache/fig1_overview/pengwin031_meshes.npz"
+}

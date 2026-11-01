@@ -8,6 +8,7 @@
 \usepackage{multirow}
 \usepackage{siunitx}
 \usepackage{xcolor}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 
 \input{generated/macros}
@@ -22,13 +23,30 @@
 \graphicspath{{../figures/}}
 \journal{Medical Image Analysis}
 
+% keep floats near their first reference (many full-width tables and figures)
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+
 \begin{document}
 
 \begin{frontmatter}
 
 \title{Where to Shoot Next: Uncertainty-Driven Sequential C-arm View Planning with Calibrated Certification for Multi-Fragment 2D/3D Registration}
 
-\author{\todo{authors and affiliations}}
+\author[vu]{Bowen Xiang\corref{cor1}}
+\ead{bowen.xiang@vanderbilt.edu}
+\author[vu]{Michael Miga}
+\cortext[cor1]{Corresponding author.}
+\affiliation[vu]{organization={Department of Biomedical Engineering, Vanderbilt University},
+            city={Nashville},
+            state={TN},
+            country={USA}}
 
 \begin{abstract}
 2D/3D registration of fracture fragments to a pre-operative CT could reduce fluoroscopy in pelvic fracture surgery, but which view to acquire next, and when the views suffice, remain open. We propose sequential C-arm view planning driven by the registration's own uncertainty. After each shot, a tempered maximum-a-posteriori estimator registers all fragments to all views; its sandwich covariance, computed from rendered image derivatives and calibrated on held-out cases, bounds each fragment's target registration error, and implausible or ambiguous fragments are flagged. The case is certified when every bound is below a threshold and, in a stable variant, the newest view moved no fragment beyond its bound; otherwise the planner acquires the view that minimises the worst fragment's predicted error. On \SOneCases{} held-out fracture cases with image uncertainty matched to real fluoroscopy, the planner certified a 2\,mm bound within the clinical protocol's five shots sooner than the protocol (\HzSOneMinimaxCert{} versus \HzSOneFixedCert{} shots, Holm $p$ \HzSOneDiffCertFixedHolm), but \HzSOneMinimaxFalseStopPct{} of these first certificates were false (protocol: \HzSOneFixedFalseStopPct). With the stability check, \HzSOneMinimaxFalseStopStablePct{} were false and the planner reached a correct certificate sooner than the protocol (\HzSOneMinimaxCorrect{} versus \HzSOneFixedCorrect{} shots; exploratory, Holm $p$ \HzSOneDiffCorrectFixedHolm). On real fluoroscopy of five cadavers it certified sooner than random views on every specimen, without false certification. No criterion brought the true worst-fragment error below 2\,mm significantly sooner than the protocol, even with registrations kept in the true basin. Registrations ending in a wrong basin, which a local covariance cannot detect, delayed accuracy and caused most false certifications.
@@ -47,23 +65,26 @@
 \input{sections/results}
 \input{sections/discussion}
 
+\FloatBarrier
+
 \section*{Data and code availability}
-PENGWIN \citep{sang2024pengwin} and DeepFluoro \citep{grupp2020automatic} are publicly available. The code, configurations and logged results that regenerate every number, table and figure of this paper will be released at \todo{repository URL}.
+PENGWIN \citep{sang2024pengwin} and DeepFluoro \citep{grupp2020automatic} are publicly available. The code, configurations and logged results that regenerate every number, table and figure of this paper will be made publicly available.
 
 \section*{Declaration of competing interest}
-\todo{authors}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 \section*{CRediT authorship contribution statement}
-\todo{authors}
+\textbf{Bowen Xiang:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing. \textbf{Michael Miga:} Writing -- review \& editing.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
-\todo{required by Elsevier: name the tool(s) used and for what (e.g.\ drafting, analysis code, editing), and state that the authors reviewed and edited the content and take full responsibility for it}
+During the preparation of this work the authors used Claude (Anthropic) to write analysis and figure code and to draft and edit the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
 
-\section*{Acknowledgments}
-\todo{authors; funding}
+\section*{Funding}
+\todo{funding sources, or: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.}
 
 \appendix
 \input{sections/appendix}
+\FloatBarrier
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{refs}

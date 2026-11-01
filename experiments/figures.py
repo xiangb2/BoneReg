@@ -69,52 +69,335 @@ def policy_line(ax, x, y, pol: str, emphasis=("minimax", "fixed", "random", "max
         ax.plot(x, y, color=OTHER, lw=0.9, zorder=2)
 
 
+FRAG_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442"]  # Okabe-Ito, by fragment tag F1..
+STATIC_BONE = "#d9d6cc"
+
+
+def fragment_tags(volumes) -> dict[int, int]:
+    """Fragment index -> tag number (1 = largest), as in figures 1 and 2."""
+    order = np.argsort(-np.asarray(volumes, dtype=float))
+    return {int(k): i + 1 for i, k in enumerate(order)}
+
+
+def _shaded_mesh(ax, parts, light=(0.25, 1.0, 0.55)):
+    """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    L = np.asarray(light, dtype=float)
+    L /= np.linalg.norm(L)
+    tris, cols = [], []
+    for v, f, c in parts:
+        tri = v[f]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
+        s = 0.42 + 0.58 * np.abs(n @ L)
+        tris.append(tri)
+        cols.append(np.clip(s[:, None] * np.asarray(matplotlib.colors.to_rgb(c))[None], 0, 1))
+    tri, col = np.concatenate(tris), np.concatenate(cols)
+    ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors="none", linewidths=0))
+    V = tri.reshape(-1, 3)
+    mid, r = (V.max(0) + V.min(0)) / 2, (V.max(0) - V.min(0)).max() / 2
+    ax.set_xlim(mid[0] - r, mid[0] + r)
+    ax.set_ylim(mid[1] - r, mid[1] + r)
+    ax.set_zlim(mid[2] - r, mid[2] + r)
+    ax.set_box_aspect((1, 1, 1))
+
+
+FRAG_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442"]  # Okabe-Ito, by fragment tag F1..
+STATIC_BONE = "#d9d6cc"
+
+
+def fragment_tags(volumes) -> dict[int, int]:
+    """Fragment index -> tag number (1 = largest), as in figures 1 and 2."""
+    order = np.argsort(-np.asarray(volumes, dtype=float))
+    return {int(k): i + 1 for i, k in enumerate(order)}
+
+
+def _shaded_mesh(ax, parts, light=(0.25, -1.0, 0.55)):
+    """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    L = np.asarray(light, dtype=float)
+    L /= np.linalg.norm(L)
+    tris, cols = [], []
+    for v, f, c in parts:
+        tri = v[f]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
+        s = 0.42 + 0.58 * np.abs(n @ L)
+        tris.append(tri)
+        cols.append(np.clip(s[:, None] * np.asarray(matplotlib.colors.to_rgb(c))[None], 0, 1))
+    tri, col = np.concatenate(tris), np.concatenate(cols)
+    ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors="none", linewidths=0))
+    V = tri.reshape(-1, 3)
+    mid, r = (V.max(0) + V.min(0)) / 2, (V.max(0) - V.min(0)).max() / 2
+    ax.set_xlim(mid[0] - r, mid[0] + r)
+    ax.set_ylim(mid[1] - r, mid[1] + r)
+    ax.set_zlim(mid[2] - r, mid[2] + r)
+    ax.set_box_aspect((1, 1, 1))
+
+
+def _bound_bars(ax, values, colors, labels, title):
+    x = np.arange(len(values))
+    ax.bar(x, values, width=0.62, color=colors, edgecolor="white", linewidth=0.5)
+    ax.axhline(2.0, color=INK, lw=0.9, ls=(0, (3, 2)))
+    ax.text(len(values) - 0.45, 2.0 * 1.12, "$\\delta$ = 2 mm", fontsize=6, color=INK, ha="right", va="bottom")
+    ax.set_yscale("log")
+    ax.set_yticks([1, 2, 5, 10, 20])
+    ax.set_yticklabels(["1", "2", "5", "10", "20"])
+    ax.minorticks_off()
+    ax.set_ylim(0.4, 40)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=6.2)
+    ax.set_ylabel("bound (mm)", fontsize=6.2, labelpad=1)
+    ax.tick_params(labelsize=6)
+
+
+FRAG_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442"]  # Okabe-Ito, by fragment tag F1..
+STATIC_BONE = "#d9d6cc"
+
+
+def fragment_tags(volumes) -> dict[int, int]:
+    """Fragment index -> tag number (1 = largest), as in figures 1 and 2."""
+    order = np.argsort(-np.asarray(volumes, dtype=float))
+    return {int(k): i + 1 for i, k in enumerate(order)}
+
+
+def _shaded_mesh(ax, parts, light=(0.25, -1.0, 0.55)):
+    """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    L = np.asarray(light, dtype=float)
+    L /= np.linalg.norm(L)
+    tris, cols = [], []
+    for v, f, c in parts:
+        tri = v[f]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
+        s = 0.42 + 0.58 * np.abs(n @ L)
+        tris.append(tri)
+        cols.append(np.clip(s[:, None] * np.asarray(matplotlib.colors.to_rgb(c))[None], 0, 1))
+    tri, col = np.concatenate(tris), np.concatenate(cols)
+    ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors="none", linewidths=0))
+    V = tri.reshape(-1, 3)
+    mid, r = (V.max(0) + V.min(0)) / 2, (V.max(0) - V.min(0)).max() / 2
+    ax.set_xlim(mid[0] - r, mid[0] + r)
+    ax.set_ylim(mid[1] - r, mid[1] + r)
+    ax.set_zlim(mid[2] - r, mid[2] + r)
+    ax.set_box_aspect((1, 1, 1))
+
+
+def _bound_bars(ax, values, colors, labels, title):
+    x = np.arange(len(values))
+    ax.bar(x, values, width=0.62, color=colors, edgecolor="white", linewidth=0.5)
+    ax.axhline(2.0, color=INK, lw=0.9, ls=(0, (3, 2)))
+    ax.text(len(values) - 0.45, 2.0 * 1.12, "$\\delta$ = 2 mm", fontsize=6, color=INK, ha="right", va="bottom")
+    ax.set_yscale("log")
+    ax.set_yticks([1, 2, 5, 10, 20])
+    ax.set_yticklabels(["1", "2", "5", "10", "20"])
+    ax.minorticks_off()
+    ax.set_ylim(0.4, 40)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=6.2)
+    ax.set_ylabel("bound (mm)", fontsize=6.2, labelpad=1)
+    ax.tick_params(labelsize=6)
+
+
+FRAG_COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7", "#D55E00", "#56B4E9", "#F0E442"]  # Okabe-Ito, by fragment tag F1..
+STATIC_BONE = "#d9d6cc"
+
+
+def fragment_tags(volumes) -> dict[int, int]:
+    """Fragment index -> tag number (1 = largest), as in figures 1 and 2."""
+    order = np.argsort(-np.asarray(volumes, dtype=float))
+    return {int(k): i + 1 for i, k in enumerate(order)}
+
+
+def _shaded_mesh(ax, parts, light=(0.25, -1.0, 0.55)):
+    """Draw [(vertices, faces, colour)] as one depth-sorted Poly3DCollection with Lambert shading."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    L = np.asarray(light, dtype=float)
+    L /= np.linalg.norm(L)
+    tris, cols = [], []
+    for v, f, c in parts:
+        tri = v[f]
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
+        s = 0.42 + 0.58 * np.abs(n @ L)
+        tris.append(tri)
+        cols.append(np.clip(s[:, None] * np.asarray(matplotlib.colors.to_rgb(c))[None], 0, 1))
+    tri, col = np.concatenate(tris), np.concatenate(cols)
+    ax.add_collection3d(Poly3DCollection(tri, facecolors=col, edgecolors="none", linewidths=0))
+    V = tri.reshape(-1, 3)
+    mid, r = (V.max(0) + V.min(0)) / 2, (V.max(0) - V.min(0)).max() / 2
+    ax.set_xlim(mid[0] - r, mid[0] + r)
+    ax.set_ylim(mid[1] - r, mid[1] + r)
+    ax.set_zlim(mid[2] - r, mid[2] + r)
+    ax.set_box_aspect((1, 1, 1))
+
+
+def _bound_bars(ax, values, colors, labels, title):
+    x = np.arange(len(values))
+    ax.bar(x, values, width=0.62, color=colors, edgecolor="white", linewidth=0.5)
+    ax.axhline(2.0, color=INK, lw=0.9, ls=(0, (3, 2)))
+    ax.text(len(values) - 0.45, 2.0 * 1.12, "$\\delta$ = 2 mm", fontsize=6, color=INK, ha="right", va="bottom")
+    ax.set_yscale("log")
+    ax.set_yticks([1, 2, 5, 10, 20])
+    ax.set_yticklabels(["1", "2", "5", "10", "20"])
+    ax.minorticks_off()
+    ax.set_ylim(0.4, 40)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=6.2)
+    ax.set_ylabel("bound (mm)", fontsize=6.2, labelpad=1)
+    ax.tick_params(labelsize=6)
+
+
 def fig1(res: Path, out: Path) -> list[str]:
-    """Schematic of the sequential loop (no data)."""
-    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    """Overview of the sequential loop on one S1 test case (the case of figure 2). Sources:
+    results/fig1_overview (experiments/fig1_overview.py; surface meshes in cache/fig1_overview, patient-derived),
+    results/fig2_identifiability (summary.json, fragments.csv, candidates.csv; AP image and fragment footprints in
+    cache/fig2_identifiability)."""
+    from matplotlib.patches import Arc, Ellipse, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 
-    fig = plt.figure(figsize=(7.16, 1.75))
-    ax = fig.add_axes([0, 0, 1, 1])  # 1 unit = 0.0716 in in both directions
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 25)
+    s2 = json.loads((res / "fig2_identifiability" / "summary.json").read_text(encoding="utf-8"))
+    frag = pd.read_csv(res / "fig2_identifiability" / "fragments.csv")
+    cand = pd.read_csv(res / "fig2_identifiability" / "candidates.csv")
+    case = s2["case"]
+    meshes = np.load(Path("cache/fig1_overview") / f"{case}_meshes.npz")
+    c2 = Path("cache/fig2_identifiability")
+    img, foot = np.load(c2 / f"{case}_ap_measured.npy"), np.load(c2 / f"{case}_ap_footprints.npy")
+    K = len(frag)
+    tag = fragment_tags(frag.volume_cm3)
+    col = {k: FRAG_COLORS[tag[k] - 1] for k in range(K)}
+    order = sorted(range(K), key=lambda k: tag[k])
+
+    fig = plt.figure(figsize=(7.16, 3.9))
+    T = fig.transFigure
+
+    def title(x, y, t, sub=None):
+        fig.text(x, y, t, fontsize=7.2, fontweight="bold", color=INK, ha="left", va="bottom")
+        if sub:
+            fig.text(x, y - 0.006, sub, fontsize=6.2, color=INK2, ha="left", va="top", linespacing=1.2)
+
+    def farrow(p, q, conn="arc3"):
+        fig.patches.append(FancyArrowPatch(p, q, transform=T, arrowstyle="-|>", mutation_scale=9, lw=1.0, color=INK2,
+                                           connectionstyle=conn, shrinkA=0, shrinkB=0))
+
+    top, bot = 0.935, 0.425  # title baselines of the two rows
+    # (a) pre-operative CT segmented into fragments (posterior view, as the images: columns run to the patient's right)
+    title(0.005, top, "(a) Pre-operative CT", "segmented into fragments")
+    ax = fig.add_axes([-0.025, 0.50, 0.27, 0.40], projection="3d")
+    parts = [(meshes["static_v"], meshes["static_f"], STATIC_BONE)] + [(meshes[f"frag{k}_v"], meshes[f"frag{k}_f"], col[k]) for k in range(K)]
+    _shaded_mesh(ax, parts)
+    ax.view_init(elev=8, azim=-90)
+    ax.set_axis_off()
+
+    # legend under (a): fragment colours and volumes
+    title(0.005, bot, "Fragments", "posterior view, as the images")
+    for i, k in enumerate(order):
+        y = 0.305 - i * 0.042
+        fig.patches.append(Rectangle((0.012, y), 0.016, 0.026, transform=T, fc=col[k], ec="none"))
+        fig.text(0.034, y + 0.013, f"F{tag[k]}  {frag.volume_cm3[k]:.0f} cm$^3$ (moving)", fontsize=6.2, color=INK, va="center")
+    y = 0.305 - K * 0.042
+    fig.patches.append(Rectangle((0.012, y), 0.016, 0.026, transform=T, fc=STATIC_BONE, ec="none"))
+    fig.text(0.034, y + 0.013, "static bone (anchor)", fontsize=6.2, color=INK, va="center")
+
+    # (b) acquire a view: C-arm geometry (source posterior, detector anterior; orbital and angular rotation)
+    title(0.255, top, "(b) Acquire a view", "AP first, then the planned view")
+    ax = fig.add_axes([0.255, 0.48, 0.19, 0.39])
+    ax.set_xlim(-1.55, 1.45)
+    ax.set_ylim(-1.32, 1.25)
+    ax.set_aspect("equal")
     ax.axis("off")
-    H, Y, YP, HP = 9.0, 17.0, 4.5, 6.0  # main row: height, centre; plan box: centre, height
-    boxes = {  # name: (x centre, width, title, body)
-        "shot": (8.0, 13, "Acquire a view", "AP first, then the\nplanned view"),
-        "reg": (27.0, 15, "Register", "all fragments to\nall views (MAP)"),
-        "post": (50.0, 21, "Calibrated bounds", "rendered derivatives\n$\\to$ 95% bound per fragment"),
-        "cert": (73.0, 15, "Certified?", "worst bound $\\leq \\delta$,\nno fragment flagged"),
-        "stop": (90.5, 10, "Stop", "poses and\nbounds"),
-    }
-    pad = 0.25
+    ax.add_patch(Rectangle((-1.05, -0.33), 2.1, 0.07, fc=BASE, ec="none"))  # table
+    ax.add_patch(Ellipse((0, -0.08), 1.25, 0.42, fc="#f3f1ea", ec=INK2, lw=0.7))  # patient (supine)
+    ax.add_patch(Arc((0, 0.05), 2.1, 2.1, theta1=-125, theta2=125, lw=5.5, color="#b9b7ad"))  # C-arm
+    ax.add_patch(Polygon([(0, -0.9), (-0.4, 0.88), (0.4, 0.88)], closed=True, fc=SLOT["minimax"], alpha=0.16, ec="none"))  # beam
+    ax.add_patch(Rectangle((-0.13, -1.06), 0.26, 0.16, fc=INK2, ec="none"))  # source (posterior)
+    ax.add_patch(Rectangle((-0.42, 0.88), 0.84, 0.1, fc=INK, ec="none"))  # detector (anterior)
+    ax.add_patch(FancyArrowPatch((0.86, -0.72), (0.86, 0.78), connectionstyle="arc3,rad=0.38", arrowstyle="<|-|>", mutation_scale=7,
+                                 lw=0.9, color=SLOT["minimax"]))
+    ax.text(1.2, 0.05, "orbital", fontsize=6, color=SLOT["minimax"], ha="left", va="center", rotation=90)
+    ax.text(0.0, -1.14, "X-ray source", fontsize=5.8, color=INK2, ha="center", va="top")
+    ax.text(0.0, 1.02, "detector", fontsize=5.8, color=INK2, ha="center", va="bottom")
+    ax.text(-1.52, 0.72, "angular:\ncranial/caudal\ntilt", fontsize=5.8, color=INK2, ha="left", va="top", linespacing=1.15)
 
-    def box(x, y, w, h, title, body, accent):
-        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle=f"round,pad={pad},rounding_size=1.2",
-                                    fc="white", ec=accent, lw=1.3 if accent != BASE else 0.9))
-        ax.text(x, y + h / 2 - 2.0, title, ha="center", va="center", fontsize=7, color=INK, fontweight="bold")
-        ax.text(x, y - 1.2, body, ha="center", va="center", fontsize=6.3, color=INK2, linespacing=1.3)
+    # (c) register all fragments to all views
+    title(0.49, top, "(c) Register all fragments", "to all acquired views (tempered MAP)")
+    ax = fig.add_axes([0.49, 0.48, 0.205, 0.39])
+    ax.imshow(img, cmap="gray_r", interpolation="bilinear")
+    for k in range(K):
+        f = foot[k]
+        if f.max() <= 0:
+            continue
+        ax.contour(f, levels=[0.15 * f.max()], colors=[col[k]], linewidths=0.9)
+        w = np.clip(f, 0, None)
+        yy, xx = np.indices(f.shape)
+        cy, cx = float((w * yy).sum() / w.sum()), float((w * xx).sum() / w.sum())
+        ax.text(cx, cy, f"F{tag[k]}", color="white", fontsize=6, ha="center", va="center", fontweight="bold")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.text(0.03, 0.03, "AP shot", transform=ax.transAxes, color="white", fontsize=6.2, fontweight="bold", va="bottom")
 
-    for name, (x, w, title, body) in boxes.items():
-        box(x, Y, w, H, title, body, SLOT["minimax"] if name == "post" else BASE)
-    box(50.0, YP, 52, HP, "Plan the next view",
-        r"predict $\Sigma(v)$ for every candidate view; acquire $\arg\min_v\, \max_k\, e_k(v)$", SLOT["minimax"])
+    # (d) calibrated 95% bound per fragment, after the AP shot
+    title(0.74, top, "(d) Calibrated 95% bounds", "per fragment, after the AP shot")
+    ax = fig.add_axes([0.79, 0.52, 0.2, 0.33])
+    _bound_bars(ax, [frag.bound_after_ap[k] for k in order], [col[k] for k in order], [f"F{tag[k]}" for k in order], "")
 
-    def arrow(p, q):
-        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=8, lw=0.9, color=INK2, shrinkA=0, shrinkB=0))
+    # (e) certified? (local and stable rules)
+    bx, by, bw, bh = 0.755, 0.07, 0.237, 0.33
+    fig.patches.append(FancyBboxPatch((bx, by), bw, bh, boxstyle="round,pad=0.004,rounding_size=0.012", transform=T,
+                                      fc="white", ec=SLOT["minimax"], lw=1.1))
+    fig.text(bx + 0.012, by + bh - 0.05, "(e) Certified?", fontsize=7.2, fontweight="bold", color=INK, va="bottom")
+    fig.text(bx + 0.012, by + bh - 0.065,
+             "every fragment's bound $\\leq\\delta$, no\nimplausible or ambiguous fragment,\nand no fragment moved beyond\nits bound by the newest view",
+             fontsize=6.1, color=INK2, va="top", linespacing=1.25)
+    fig.text(bx + 0.012, by + 0.02, "yes: stop with the fragment\nposes and their certified bounds", fontsize=6.1, color=INK, va="bottom",
+             fontweight="bold", linespacing=1.25)
 
-    names = list(boxes)
-    for a, b in zip(names[:-1], names[1:]):
-        xa, wa = boxes[a][0], boxes[a][1]
-        xb, wb = boxes[b][0], boxes[b][1]
-        arrow((xa + wa / 2 + pad + 0.4, Y), (xb - wb / 2 - pad - 0.4, Y))
-    xc, wc = boxes["cert"][0], boxes["cert"][1]
-    ax.text((xc + wc / 2 + boxes["stop"][0] - boxes["stop"][1] / 2) / 2, Y + 1.6, "yes", fontsize=6.5, color=INK2, ha="center")
-    arrow((xc, Y - H / 2 - pad - 0.3), (xc, YP + HP / 2 + pad + 0.3))
-    ax.text(xc + 1.0, (Y - H / 2 + YP + HP / 2) / 2, "no", fontsize=6.5, color=INK2, ha="left", va="center")
-    xs = boxes["shot"][0]
-    ax.plot([50.0 - 26 - pad - 0.3, xs], [YP, YP], color=INK2, lw=0.9, solid_capstyle="butt")
-    arrow((xs, YP), (xs, Y - H / 2 - pad - 0.3))
-    ax.text((xs + 50.0 - 26) / 2, YP + 1.0, "next shot", fontsize=6.5, color=INK2, ha="center", va="bottom")
+    # (f) plan the next view: predicted worst-fragment bound of every candidate, minimax choice
+    title(0.5, bot, "(f) Plan the next view", "predicted worst-fragment bound\n(mm), 361 candidate views")
+    ax = fig.add_axes([0.535, 0.075, 0.135, 0.235])
+    H = np.full((19, 19), np.nan)
+    for r in cand.itertuples():
+        H[int(round((r.angular + 45) / 5)), int(round((r.orbital + 45) / 5))] = r.case_bound
+    vmax = float(np.nanpercentile(H, 95))
+    im = ax.imshow(H, origin="lower", extent=[-47.5, 47.5, -47.5, 47.5], cmap=BLUES, vmin=float(np.nanmin(H)), vmax=vmax, interpolation="nearest")
+    ch = s2["choices"]["minimax"]
+    ax.plot(*ch, marker="*", ms=9, mfc=SLOT["minimax"], mec="white", mew=0.8, ls="none", zorder=4)
+    ax.plot(0, 0, marker="s", ms=4, mfc="white", mec=INK2, mew=0.6, ls="none")
+    ax.set_xticks([-45, 0, 45])
+    ax.set_yticks([-45, 0, 45])
+    ax.tick_params(labelsize=5.8)
+    ax.set_xlabel("orbital (deg)", fontsize=6, labelpad=1)
+    ax.set_ylabel("angular (deg)", fontsize=6, labelpad=0)
+    ax.grid(False)
+    cax = fig.add_axes([0.675, 0.075, 0.008, 0.235])
+    cb = fig.colorbar(im, cax=cax, extend="max")
+    cb.ax.tick_params(labelsize=5.5)
+    cb.outline.set_visible(False)
+
+    # (g) predicted bounds after the planned (minimax) view
+    title(0.255, bot, "(g) After the planned view",
+          f"predicted bounds; $\\bigstar$ view at\norbital {ch[0]:+.0f}$^\\circ$, angular {ch[1]:+.0f}$^\\circ$")
+    ax = fig.add_axes([0.295, 0.075, 0.15, 0.235])
+    _bound_bars(ax, [frag.bound_after_minimax[k] for k in order], [col[k] for k in order], [f"F{tag[k]}" for k in order], "")
+
+    # flow arrows: a -> b -> c -> d -> e -> f -> g -> b (next shot)
+    ym = 0.68
+    farrow((0.215, ym), (0.252, ym))
+    farrow((0.447, ym), (0.487, ym))
+    farrow((0.698, ym), (0.745, ym))
+    farrow((0.865, 0.475), (0.865, by + bh + 0.006))
+    fig.text(0.731, 0.2, "no", fontsize=6.2, color=INK2, ha="center", va="bottom")
+    farrow((bx - 0.004, 0.19), (0.71, 0.19))
+    farrow((0.488, 0.19), (0.455, 0.19))
+    fig.lines.append(plt.Line2D([0.262, 0.236], [0.19, 0.19], transform=T, color=INK2, lw=1.0))
+    farrow((0.236, 0.19), (0.236, 0.475))
+    fig.text(0.242, 0.33, "next shot", fontsize=6.2, color=INK2, ha="left", va="center", rotation=90)
     return save(fig, out, "fig1_overview")
 
 
@@ -142,7 +425,7 @@ def fig2(res: Path, out: Path) -> list[str]:
             f = foot[k]
             if f.max() <= 0:
                 continue
-            ax.contour(f, levels=[0.15 * f.max()], colors=["#ffd04d"], linewidths=0.7)
+            ax.contour(f, levels=[0.15 * f.max()], colors=[FRAG_COLORS[int(tag[k][1:]) - 1]], linewidths=0.8)
             w = np.clip(f, 0, None)
             yy, xx = np.indices(f.shape)
             cy, cx = float((w * yy).sum() / w.sum()), float((w * xx).sum() / w.sum())
