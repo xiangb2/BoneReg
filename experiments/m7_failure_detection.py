@@ -15,7 +15,9 @@ Target: gross failure, true mTRE > 5 mm. Signals (higher = more suspicious), all
 Reported per signal: AUC (Mann-Whitney) with a case-bootstrap 95% CI and ROC points; at the operating rules of the
 run: sensitivity, specificity and positive predictive value of the flags, of instability (ratio > 1) and of either;
 "confident" failures (gross with a calibrated bound <= the 2 mm threshold) and which rule catches them; the same at
-registration level (any gross fragment). No combination is fitted (this is the test split).
+registration level (any gross fragment); the stability check's alarms on correct fragments (specificity at shot 2 and
+later, and the share whose previous estimate was off by more than the current bound, i.e. a correction). No
+combination is fitted (this is the test split).
 
 Writes results/m7_failure_detection/summary.json.
 """
@@ -35,10 +37,16 @@ from x1nbv.runlog import finish_run, start_run
 SIGNALS = ["prior_distance", "ambiguity", "instability", "local_bound", "start_disagreement", "local_misfit"]
 
 
+def _path_key(p) -> tuple:
+    return tuple(tuple(v) for v in (json.loads(p) if isinstance(p, str) else p))
+
+
 def fragment_table(d: pd.DataFrame) -> pd.DataFrame:
     u = d.drop_duplicates(["case", "path"])
+    true_by_path = {(r.case, _path_key(r.path)): r.true_mtre for _, r in u.iterrows()}
     rows = []
     for _, r in u.iterrows():
+        prev = true_by_path.get((r.case, _path_key(r.path)[:-1]))
         fl = set(r.flagged) if isinstance(r.flagged, list) else set()
         sd = json.loads(r.start_dist) if isinstance(r.start_dist, str) else None
         fp = json.loads(r.fp_corr) if isinstance(r.fp_corr, str) else r.fp_corr
@@ -46,6 +54,7 @@ def fragment_table(d: pd.DataFrame) -> pd.DataFrame:
         for k in range(len(r.true_mtre)):
             gap = r.ambiguity_gap[k] if isinstance(r.ambiguity_gap, list) and len(r.ambiguity_gap) > k else np.inf
             rows.append({"case": r.case, "path": r.path, "shot": int(r.shot), "frag": k, "true": r.true_mtre[k], "bound": r.bound[k],
+                         "prev_true": prev[k] if prev is not None else np.nan,
                          "flagged": k in fl, "case_bound": r.case_bound, "true_max": r.true_max,
                          "prior_distance": r.maha[k], "ambiguity": -min(float(gap), 1e6),
                          "instability": sh[k] / r.bound[k] if r.shot >= 2 else np.nan, "local_bound": r.bound[k],
@@ -94,6 +103,20 @@ def analyse(F: pd.DataFrame, n_boot: int, rng: np.random.Generator, t: float, gr
                              "n": int(ok.sum()), "roc": roc(sc[ok], y[ok])}
     flag, unstable = F.flagged.to_numpy(), (F.instability > 1).to_numpy()
     out["rules"] = {"flags": rule_stats(flag, y), "instability": rule_stats(unstable, y), "flags_or_instability": rule_stats(flag | unstable, y)}
+    # alarms of the stability check on correct fragments: when they occur, and whether the previous estimate was off
+    # by more than the current bound (the move was a correction, which delays certification by a shot)
+    fa, shot2 = ~y & unstable, (F.shot == 2).to_numpy()
+    prev_off = (F.prev_true > F.bound).to_numpy()
+    out["instability_false_alarms"] = {
+        "n": int(fa.sum()), "n_prev_known": int((fa & F.prev_true.notna().to_numpy()).sum()),
+        "specificity_shot2": rule_stats(unstable[shot2], y[shot2])["specificity"],
+        "specificity_later": rule_stats(unstable[~shot2], y[~shot2])["specificity"],
+        "sensitivity_shot2": rule_stats(unstable[shot2], y[shot2])["sensitivity"],
+        "sensitivity_later": rule_stats(unstable[~shot2], y[~shot2])["sensitivity"],
+        "either_sensitivity_later": rule_stats((flag | unstable)[~shot2], y[~shot2])["sensitivity"],
+        "either_specificity_later": rule_stats((flag | unstable)[~shot2], y[~shot2])["specificity"],
+        "fraction_at_shot2": float((fa & shot2).sum() / max(fa.sum(), 1)),
+        "fraction_previous_off": float((fa & prev_off).sum() / max(fa.sum(), 1))}
     conf = y & (F.bound <= t).to_numpy()
     out["confident_failures"] = {"n": int(conf.sum()), "fraction_of_gross": float(conf.sum() / max(y.sum(), 1)),
                                  "caught_by_flags": float((flag & conf).sum() / max(conf.sum(), 1)),
@@ -136,6 +159,7 @@ def main() -> None:
         for k, v in s["rules"].items():
             print(f"   rule {k:22s} sens {v['sensitivity']:.2f} spec {v['specificity']:.3f} ppv {v['ppv']:.2f} ({v['n_detected']}/{v['n_positive']}, false alarms {v['n_false_alarms']})")
         print("   confident:", {k: (round(x, 3) if isinstance(x, float) else x) for k, x in s["confident_failures"].items()})
+        print("   instability false alarms:", {k: (round(x, 3) if isinstance(x, float) else x) for k, x in s["instability_false_alarms"].items()})
         rl = s["registration_level"]
         print("   registrations:", rl["n"], "gross", round(rl["gross_rate"], 3), {k: (round(v["sensitivity"], 2), round(v["specificity"], 3)) for k, v in rl.items() if isinstance(v, dict) and "sensitivity" in v},
               "bound-passing", rl["bound_passing"]["n"], rl["bound_passing"]["gross_rate"], round(rl["bound_passing"]["flags_or_instability"]["sensitivity"], 2))
