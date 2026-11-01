@@ -10,7 +10,8 @@ registration from the second view on.
     true segmentation) and volume;
   - every false first certificate under the stable and the local rule in S5 (five-shot horizon, 2 mm): the
     fragment, its Dice, error, bound and shift, and the same fragment's error in S1 on the same views when S1
-    acquired them (classes: "present in S1" = > 2 mm in S1 too; "bias" = <= 2 mm in S1; "path differs");
+    acquired them (classes: "present in S1" = > 2 mm in S1 too; "new, t-5 mm" = <= 2 mm in S1 and at most 5 mm
+    in S5 (the model error's bias); "new, > 5 mm" = <= 2 mm in S1, gross in S5 (basin change); "path differs");
   - the difference in the pooled false share (S5 - S1) with a case-bootstrap 95% CI (cases resampled, both
     settings together).
 
@@ -89,7 +90,9 @@ def false_certificates(tr5, tr1, s5, s1, cases, rule: str, t: float, gross: floa
         same = _same_views(r5, r1)
         e1 = float(r1.true_mtre[k]) if same else None
         o1 = tr1[(tr1.case == x.case) & (tr1.policy == x.policy) & (tr1.seed == x.seed)].iloc[0]
-        cls = "path differs" if not same else ("present in S1" if e1 > t else "bias")
+        e5 = float(r5.true_mtre[k])
+        cls = ("path differs" if not same else "present in S1" if e1 > t
+               else "new, t-5 mm" if e5 <= gross else "new, > 5 mm")
         sh1 = getattr(o1, f"{rule}_shot")
         out.append({"case": x.case, "policy": x.policy, "seed": int(x.seed), "shot": sh, "fragment": c["bodies"][k],
                     "volume_cm3": c["volumes_cm3"][k], "dice": c["seg_error"].get(c["bodies"][k], {}).get("dice"),
