@@ -1,0 +1,25 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{S1 ($>$ 5\,mm)} & \multicolumn{2}{c}{S3 ($>$ 5\,mm)} & \multicolumn{2}{c}{S2 ($>$ 5\,mm)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & all & bound $\le$ 2\,mm & all & bound $\le$ 2\,mm & all & bound $\le$ 2\,mm \\
+\midrule
+Fragment registrations (failures) & 14864 (2153) & 10846 (679) & 1788 (169) & 1445 (63) & 1790 (495) & 1123 (153) \\
+\midrule
+\multicolumn{7}{l}{\emph{AUC (case-bootstrap 95\% CI)}} \\
+Prior distance & 0.84 & 0.91 & 0.88 & 0.90 & 0.88 & 0.90 \\
+Ambiguity (objective gap) & 0.85 & 0.88 & 0.88 & 0.86 & 0.80 & 0.83 \\
+Start disagreement & 0.83 & 0.87 & 0.86 & 0.85 & 0.82 & 0.86 \\
+Shift (mm) & 0.91 & 0.94 & 0.91 & 0.93 & 0.88 & 0.91 \\
+Shift / bound (instability) & 0.85 & 0.92 & 0.84 & 0.90 & 0.83 & 0.89 \\
+Calibrated bound & 0.84 & 0.81 & 0.84 & 0.78 & 0.79 & 0.71 \\
+Local image misfit & 0.75 & 0.84 & 0.71 & 0.81 & 0.78 & 0.89 \\
+\midrule
+\multicolumn{7}{l}{\emph{Rules of the run: sensitivity / specificity, \%}} \\
+Flags (implausible or ambiguous) & 41 / 98 & 32 / 100 & 41 / 98 & 37 / 99 & 66 / 76 & 72 / 79 \\
+Shift $>$ bound (stability check) & 78 / 79 & 86 / 84 & 76 / 83 & 81 / 85 & 87 / 71 & 90 / 76 \\
+Either & 86 / 79 & 89 / 84 & 82 / 82 & 84 / 85 & 95 / 57 & 95 / 63 \\
+\quad shift $>$ bound at shot 2 & 85 / 31 & -- & 90 / 36 & -- & 94 / 43 & -- \\
+\quad shift $>$ bound from shot 3 & 75 / 89 & -- & 69 / 93 & -- & 84 / 77 & -- \\
+\bottomrule
+\end{tabular}

@@ -6,5 +6,6 @@ runs:
 out: results/m7_stop_rules
 horizon: 5
 t: 2.0
+gross_mm: 5.0
 n_boot: 2000
 seed: 0

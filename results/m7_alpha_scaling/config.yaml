@@ -1,0 +1,5 @@
+ablation: results/m7_certificate_ablation
+run: results/m7_s1
+calib_summary: results/m7_calibration_analysis/summary.json
+out: results/m7_alpha_scaling
+gross_mm: 5.0

@@ -37,6 +37,7 @@ LABEL = {"minimax": "Minimax (ours)", "fixed": "Fixed protocol", "random": "Rand
          "aopt": "A-opt", "dopt": "D-opt", "eopt": "E-opt", "eig_full": "EIG full", "eig_diag": "EIG diag",
          "gradient": "Gradient", "polypose": "PolyPose pairs"}
 OTHER = "#b4b3ad"
+DOPT_COLOR = "#7b3294"  # D-optimal design where it is drawn apart from the other criteria (fig3)
 BLUES = LinearSegmentedColormap.from_list("blues", ["#fcfcfb", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"])
 SETTINGS = [("m7_s1", "S1 tracked"), ("m7_s2", "S2 untracked C-arm"), ("m7_s3", "S3 lower noise"), ("m7_deepfluoro_planning", "S4 real images")]
 
@@ -360,21 +361,25 @@ def fig3(res: Path, out: Path, t: float = 2.0) -> list[str]:
         for i, key in enumerate(("correct_stable", "true")):
             ax = axes[i, j]
             curves = r["curves"][key]
-            order = sorted(curves, key=lambda p: (p in SLOT, p == "minimax"))  # grey first, minimax on top
+            order = sorted(curves, key=lambda p: (p in SLOT, p == "dopt", p == "minimax"))  # grey first, minimax on top
             for p in order:
                 y = curves[p][: r["n_shots"][p]]
-                policy_line(ax, np.arange(1, len(y) + 1), y, p)
+                if p == "dopt":  # the strongest whole-model criterion, drawn apart from the grey ones
+                    ax.plot(np.arange(1, len(y) + 1), y, color=DOPT_COLOR, lw=1.2, ls="--", zorder=3)
+                else:
+                    policy_line(ax, np.arange(1, len(y) + 1), y, p)
             ax.set_ylim(0, 1.02)
             ax.set_xticks(range(1, r["budget"] + 1))
             if i == 0:
-                ax.set_title(f"{title} (n = {n[run]['n_cases']})")
+                ax.set_title("S4 real (5 specimens × 4)" if run == "m7_deepfluoro_planning" else f"{title} (n = {n[run]['n_cases']})")
             if i == 1:
                 ax.set_xlabel("Shots")
         axes[0, 0].set_ylabel(f"Correctly certified ({t:g} mm)")
         axes[1, 0].set_ylabel(f"True worst error ≤ {t:g} mm")
     handles = [plt.Line2D([], [], color=SLOT[p], lw=1.5, marker="o", ms=3.5, mec="white", mew=0.7, label=LABEL[p]) for p in SLOT]
+    handles.append(plt.Line2D([], [], color=DOPT_COLOR, lw=1.2, ls="--", label="D-opt"))
     handles.append(plt.Line2D([], [], color=OTHER, lw=0.9, label="Other policies"))
-    fig.legend(handles=handles, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.06))
+    fig.legend(handles=handles, loc="upper center", ncol=6, bbox_to_anchor=(0.5, 1.06))
     fig.tight_layout()
     return save(fig, out, f"fig3_certified_vs_shots_t{t:g}")
 
@@ -588,27 +593,31 @@ def fig9(res: Path, out: Path) -> list[str]:
     fig.legend(handles=op_h, loc="lower left", bbox_to_anchor=(0.665, 0.0), ncol=1, fontsize=6.0, frameon=False, handletextpad=0.3,
                title="rule of the run", title_fontsize=6.2)
     ax = fig.add_subplot(gs[0, 2])
-    order = [("local", "local"), ("local_from3", "local,\nnot before\nshot 3"), ("local_twice", "local at\ntwo shots\nin a row"),
-             ("stable", "stable\n(shift $\\leq$\nbound)")]
-    x = np.arange(len(order))
-    vals = [sr[r]["pooled"]["false_share"] for r, _ in order]
-    lo = [v - sr[r]["pooled"]["false_share_ci95"][0] for v, (r, _) in zip(vals, order)]
-    hi = [sr[r]["pooled"]["false_share_ci95"][1] - v for v, (r, _) in zip(vals, order)]
+    order = [("local", "local"), ("local_from3", "local, not\nbefore shot 3"), ("local_twice", "local at two\nshots in a row"),
+             ("stable", "stable\n(shift $\\leq$ bound)")]
+    # own colours (not the signal colours of (a), (b)): correct dark grey, false in two reds, no stop light grey
+    segs = [("n_correct", "correct", INK2), ("n_false_t_to_gross", "false, 2-5 mm", "#f4a582"),
+            ("n_false_gross", "false, > 5 mm", "#b2182b"), ("n_none", "no stop in 5 shots", GRID)]
+    y = np.arange(len(order))[::-1]
     ax.set_axisbelow(True)
-    ax.bar(x, vals, width=0.6, color=[BASE, BASE, BASE, SLOT["minimax"]])
-    ax.errorbar(x, vals, yerr=[lo, hi], fmt="none", ecolor=INK2, elinewidth=0.8, capsize=2)
-    for xi, (r, _) in zip(x, order):
-        p_ = sr[r]["pooled"]
-        ax.text(xi, p_["false_share_ci95"][1] + 0.012, f"{p_['n_false']}/{p_['n_certified']}", ha="center", va="bottom", fontsize=5.6, color=INK)
-        ax.text(xi, -0.075, f"{p_['n_correct']}", ha="center", va="top", fontsize=6.0, color=INK2, transform=ax.get_xaxis_transform())
-    ax.text(-0.75, -0.075, "correct:", ha="right", va="top", fontsize=6.0, color=INK2, transform=ax.get_xaxis_transform())
-    ax.set_xticks(x)
-    ax.set_xticklabels([lab for _, lab in order], fontsize=5.8)
-    ax.tick_params(axis="x", pad=13)
-    ax.set_xlim(-0.6, len(order) - 0.4)
-    ax.set_ylim(0, 0.4)
-    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-    ax.set_ylabel("False first certificates")
+    for yi, (r, _) in zip(y, order):
+        q = sr[r]["pooled"]
+        left = 0.0
+        for key, lab, col in segs:
+            w = q[key] / q["n_traj"]
+            ax.barh(yi, w, left=left, height=0.62, color=col, edgecolor="white", linewidth=0.6, label=lab if yi == y[0] else None)
+            left += w
+        ax.text(1.02, yi, f"{100 * q['false_share']:.0f}%", va="center", ha="left", fontsize=6.0, color=INK)
+    ax.text(1.02, len(order) - 0.35, "false\nshare", va="bottom", ha="left", fontsize=5.6, color=INK2)
+    ax.set_yticks(y)
+    ax.set_yticklabels([lab for _, lab in order], fontsize=5.8)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(-0.6, len(order) - 0.1)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel(f"First certificates ({sr['local']['pooled']['n_traj']} trajectories)")
+    hc, lc = ax.get_legend_handles_labels()
+    fig.legend(hc, lc, loc="lower left", bbox_to_anchor=(0.8, 0.0), ncol=1, fontsize=6.0, frameon=False, handlelength=1.0,
+               title="first certificate", title_fontsize=6.2)
     ax.set_title("(c) Stop rules, all policies")
     return save(fig, out, "fig9_failure_detection")
 

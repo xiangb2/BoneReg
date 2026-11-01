@@ -1,0 +1,18 @@
+\begin{tabular}{lrrrrlrrlr}
+\toprule
+ & \multicolumn{5}{c}{All policies (840 trajectories)} & \multicolumn{2}{c}{Minimax (60)} & \multicolumn{2}{c}{Protocol (60)} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Stop rule & correct & \multicolumn{2}{c}{false: 2--5 / $>$5\,mm} & none & false share [95\% CI] & c / f / n & false [exact CI] & c / f / n & false \\
+\midrule
+Local (bound and flags) & 362 & 28 & 78 & 372 & 23\% [16, 29] & 27 / 11 / 22 & 29\% [15.4, 45.9] & 26 / 9 / 25 & 26\% \\
+\quad no stop before shot 3 & 369 & 25 & 74 & 372 & 21\% [15, 28] & 29 / 9 / 22 & 24\% [11.4, 40.2] & 26 / 9 / 25 & 26\% \\
+\quad two local certificates in a row & 294 & 7 & 24 & 515 & 10\% [6, 14] & 28 / 2 / 30 & 7\% [0.8, 22.1] & 18 / 2 / 40 & 10\% \\
+Stable (shift $\le$ bound) & 345 & 8 & 15 & 472 & 6\% [4, 10] & 28 / 1 / 31 & 3\% [0.1, 17.8] & 21 / 3 / 36 & 12\% \\
+\multicolumn{10}{l}{\emph{Local rule plus a threshold on one signal, set to certify as many trajectories as the stable rule}} \\
+\quad shift (mm) & 349 & 6 & 13 & 472 & 5\% [3, 8] & 28 / 0 / 32 & 0\% [0.0, 12.3] & 21 / 2 / 37 & 9\% \\
+\quad ambiguity & 331 & 14 & 23 & 472 & 10\% [6, 15] & 27 / 2 / 31 & 7\% [0.8, 22.8] & 22 / 3 / 35 & 12\% \\
+\quad prior distance & 320 & 25 & 23 & 472 & 13\% [8, 19] & 27 / 4 / 29 & 13\% [3.6, 29.8] & 21 / 3 / 36 & 12\% \\
+\quad start disagreement & 322 & 16 & 30 & 472 & 12\% [8, 18] & 25 / 4 / 31 & 14\% [3.9, 31.7] & 19 / 5 / 36 & 21\% \\
+\quad local image misfit & 314 & 17 & 37 & 472 & 15\% [9, 20] & 24 / 6 / 30 & 20\% [7.7, 38.6] & 23 / 2 / 35 & 8\% \\
+\bottomrule
+\end{tabular}

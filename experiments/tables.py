@@ -781,6 +781,10 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
         M.add("CabValMedian", f"{100 * va['bound_rel_diff_median']:.2f}\\%", csrc)
         M.add("CabValPNinetyNine", f"{100 * va['bound_rel_diff_p99']:.1f}\\%", csrc)
         M.add("CabRegs", ca["n_unique_registrations"], csrc, "{:d}")
+        abr = pd.read_csv(res / "m7_certificate_ablation" / "per_registration.csv")
+        flips = (abr.logged_case_bound <= 2.0) != (abr.full_case_bound <= 2.0)
+        M.add("CabFlips", int(flips.sum()), csrc, "{:d}")
+        M.add("CabFlipMaxMm", float(np.abs(abr.logged_case_bound[flips] - 2.0).max() if flips.any() else 0.0), csrc, "{:.2f}")
     # study configuration (results/m7_s1/config.yaml)
     import yaml  # local: only the supplement needs it
 
@@ -897,51 +901,64 @@ def detection_tables(res: Path, out: Path, M: Macros) -> None:
         M.add(f"Fd{key}AucMax", max(s[run]["signals"][g]["auc"] for g in FD_BEYOND), src)
         M.add(f"Fd{key}StratAucMin", min(s[run]["confident_stratum"]["signals"][g]["auc"] for g in FD_BEYOND), src)
         M.add(f"Fd{key}StratAucMax", max(s[run]["confident_stratum"]["signals"][g]["auc"] for g in FD_BEYOND), src)
-    # table: signal AUCs and rules, all fragments and the confident stratum (bound <= 2 mm), per setting
-    cols = list(FD_RUNS)
-    nc = 1 + 2 * len(cols)
-    hdr1 = " & " + " & ".join(r"\multicolumn{2}{c}{" + f"{SHORT[k]}" + "}" for k in cols) + r" \\"
-    cm = "".join(r"\cmidrule(lr){" + f"{2 + 2 * i}-{3 + 2 * i}" + "}" for i in range(len(cols)))
-    hdr2 = " & " + " & ".join(r"all & bound $\le$ 2\,mm" for _ in cols) + r" \\"
-    cnt = "Fragment registrations (gross) & " + " & ".join(
-        f"{s[FD_RUNS[k]]['n_fragments']} ({s[FD_RUNS[k]]['n_gross']}) & {s[FD_RUNS[k]]['confident_stratum']['n']} ({s[FD_RUNS[k]]['confident_stratum']['n_gross']})"
-        for k in cols) + r" \\"
-    lines = [r"\begin{tabular}{l" + "cc" * len(cols) + "}", r"\toprule", hdr1, cm, hdr2, r"\midrule", cnt, r"\midrule",
-             r"\multicolumn{" + str(nc) + r"}{l}{\emph{AUC for a gross failure (S1: case-bootstrap 95\% CI)}} \\"]
-    for sig, (name, _) in FD_SIGNALS.items():
-        cells = []
-        for k in cols:
-            for part in (s[FD_RUNS[k]]["signals"][sig], s[FD_RUNS[k]]["confident_stratum"]["signals"][sig]):
-                cells.append(f"{part['auc']:.2f} [{part['ci95'][0]:.2f}, {part['ci95'][1]:.2f}]" if k == "SOne" else f"{part['auc']:.2f}")
-        lines.append(f"{name} & " + " & ".join(cells) + r" \\")
-    lines += [r"\midrule", r"\multicolumn{" + str(nc) + r"}{l}{\emph{Rules of the run: sensitivity / specificity, \% (S1: 95\% CI)}} \\"]
-    for rule, _, name in FD_RULES:
-        cells = []
-        for k in cols:
-            x = s[FD_RUNS[k]]
-            for v, ci in ((x["rules"][rule], x["rules_ci95"][rule]), (x["confident_stratum"]["rules"][rule], x["confident_stratum"]["rules_ci95"][rule])):
-                if k == "SOne":
-                    cells.append(f"{100 * v['sensitivity']:.0f} {_ci_pct(ci['sensitivity'])} / {100 * v['specificity']:.0f} {_ci_pct(ci['specificity'])}")
-                else:
-                    cells.append(f"{100 * v['sensitivity']:.0f} / {100 * v['specificity']:.0f}")
-        lines.append(f"{name} & " + " & ".join(cells) + r" \\")
-    for (sk, pk), name in ((("sensitivity_shot2", "specificity_shot2"), r"\quad shift $>$ bound at shot 2"),
-                           (("sensitivity_later", "specificity_later"), r"\quad shift $>$ bound from shot 3")):
-        cells = []
-        for k in cols:
-            fa = s[FD_RUNS[k]]["instability_false_alarms"]
-            cells += [f"{100 * fa[sk]:.0f} / {100 * fa[pk]:.0f}", "--"]
-        lines.append(f"{name} & " + " & ".join(cells) + r" \\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
-    _write(out, "tab_detection.tex", lines)
+    # tables: signal AUCs and rules, all fragments and the confident stratum (bound <= 2 mm)
+    def block(sets: list[tuple[str, dict, bool]]) -> list[str]:
+        """sets: (header, summary of one run, with CIs); two columns each (all, bound <= 2 mm)."""
+        nc = 1 + 2 * len(sets)
+        hdr1 = " & " + " & ".join(r"\multicolumn{2}{c}{" + h + "}" for h, _, _ in sets) + r" \\"
+        cm = "".join(r"\cmidrule(lr){" + f"{2 + 2 * i}-{3 + 2 * i}" + "}" for i in range(len(sets)))
+        hdr2 = " & " + " & ".join(r"all & bound $\le$ 2\,mm" for _ in sets) + r" \\"
+        cnt = "Fragment registrations (failures) & " + " & ".join(
+            f"{x['n_fragments']} ({x['n_gross']}) & {x['confident_stratum']['n']} ({x['confident_stratum']['n_gross']})" for _, x, _ in sets) + r" \\"
+        lines = [r"\begin{tabular}{l" + "cc" * len(sets) + "}", r"\toprule", hdr1, cm, hdr2, r"\midrule", cnt, r"\midrule",
+                 r"\multicolumn{" + str(nc) + r"}{l}{\emph{AUC (case-bootstrap 95\% CI)}} \\"]
+        for sig, (name, _) in FD_SIGNALS.items():
+            cells = []
+            for _, x, ci in sets:
+                for part in (x["signals"][sig], x["confident_stratum"]["signals"][sig]):
+                    cells.append(f"{part['auc']:.2f} [{part['ci95'][0]:.2f}, {part['ci95'][1]:.2f}]" if ci else f"{part['auc']:.2f}")
+            lines.append(f"{name} & " + " & ".join(cells) + r" \\")
+        lines += [r"\midrule", r"\multicolumn{" + str(nc) + r"}{l}{\emph{Rules of the run: sensitivity / specificity, \%" + (r" (95\% CI)" if any(c for _, _, c in sets) else "") + r"}} \\"]
+        for rule, _, name in FD_RULES:
+            cells = []
+            for _, x, ci in sets:
+                for v, c in ((x["rules"][rule], x["rules_ci95"][rule]), (x["confident_stratum"]["rules"][rule], x["confident_stratum"]["rules_ci95"][rule])):
+                    cells.append(f"{100 * v['sensitivity']:.0f} {_ci_pct(c['sensitivity'])} / {100 * v['specificity']:.0f} {_ci_pct(c['specificity'])}" if ci
+                                 else f"{100 * v['sensitivity']:.0f} / {100 * v['specificity']:.0f}")
+            lines.append(f"{name} & " + " & ".join(cells) + r" \\")
+        for (sk, pk), name in ((("sensitivity_shot2", "specificity_shot2"), r"\quad shift $>$ bound at shot 2"),
+                               (("sensitivity_later", "specificity_later"), r"\quad shift $>$ bound from shot 3")):
+            cells = []
+            for _, x, _ in sets:
+                fa = x["instability_false_alarms"]
+                cells += [f"{100 * fa[sk]:.0f} / {100 * fa[pk]:.0f}", "--"]
+            lines.append(f"{name} & " + " & ".join(cells) + r" \\")
+        return lines + [r"\bottomrule", r"\end{tabular}"]
+
+    sets = [(r"S1, failure: error $>$ 5\,mm", s["m7_s1"], True)]
+    p2 = res / "m7_failure_detection_2mm" / "summary.json"
+    if p2.exists():
+        sets.append((r"S1, failure: error $>$ 2\,mm", json.loads(p2.read_text(encoding="utf-8"))["m7_s1"], True))
+    _write(out, "tab_detection.tex", block(sets))
+    _write(out, "supp_detection.tex", block([(f"{SHORT[k]} ($>$ 5\\,mm)", s[FD_RUNS[k]], False) for k in FD_RUNS]))
 
 
-SR_RULES = {"local": "Local", "local_from3": "FromThree", "local_twice": "Twice", "stable": "Stable"}
+SR_RULES = {"local": "Local", "local_from3": "FromThree", "local_twice": "Twice", "stable": "Stable",
+            "matched_shift": "MShift", "matched_ambiguity": "MAmbiguity", "matched_prior_distance": "MPriorDistance",
+            "matched_start_disagreement": "MStartDisagreement", "matched_local_misfit": "MLocalMisfit"}
+SR_NAMES = {"local": "Local (bound and flags)", "local_from3": r"\quad no stop before shot 3", "local_twice": r"\quad two local certificates in a row",
+            "stable": r"Stable (shift $\le$ bound)", "matched_shift": r"\quad shift (mm)", "matched_ambiguity": r"\quad ambiguity",
+            "matched_prior_distance": r"\quad prior distance", "matched_start_disagreement": r"\quad start disagreement",
+            "matched_local_misfit": r"\quad local image misfit"}
 SR_RUNS = {"SOne": "m7_s1", "SThree": "m7_s3", "STwo": "m7_s2", "SFour": "m7_deepfluoro_planning"}
 
 
-def stop_rule_macros(res: Path, M: Macros) -> None:
-    """Stop-rule controls (results/m7_stop_rules): macros Sr{setting}{rule}*."""
+def _cp(v) -> str:
+    return f"[{100 * v[0]:.1f}, {100 * v[1]:.1f}]" if v and v[0] is not None else "--"
+
+
+def stop_rule_macros(res: Path, out: Path, M: Macros) -> None:
+    """Stop-rule controls (results/m7_stop_rules): macros Sr{setting}{rule}*, table tab_stop.tex."""
     p = res / "m7_stop_rules" / "summary.json"
     if not p.exists():
         return
@@ -949,15 +966,24 @@ def stop_rule_macros(res: Path, M: Macros) -> None:
     src = "results/m7_stop_rules"
     for key, run in SR_RUNS.items():
         for r, tag in SR_RULES.items():
+            if r not in s[run]["rules"]:
+                continue
             v = s[run]["rules"][r]
             q = v["pooled"]
             M.add(f"Sr{key}{tag}Traj", q["n_traj"], src, "{:d}")
             M.add(f"Sr{key}{tag}Cert", q["n_certified"], src, "{:d}")
             M.add(f"Sr{key}{tag}False", q["n_false"], src, "{:d}")
+            M.add(f"Sr{key}{tag}FalseMid", q["n_false_t_to_gross"], src, "{:d}")
+            M.add(f"Sr{key}{tag}FalseGross", q["n_false_gross"], src, "{:d}")
             M.add(f"Sr{key}{tag}Correct", q["n_correct"], src, "{:d}")
+            M.add(f"Sr{key}{tag}None", q["n_none"], src, "{:d}")
             M.add(f"Sr{key}{tag}FalsePct", pct(q["false_share"]), src)
             M.add(f"Sr{key}{tag}FalsePctCI", f"{100 * q['false_share_ci95'][0]:.0f}--{100 * q['false_share_ci95'][1]:.0f}\\%", src)
+            M.add(f"Sr{key}{tag}EqFalsePct", pct(q["equal_weight_false_share"]), src)
+            M.add(f"Sr{key}{tag}EqFalsePctCI", f"{100 * q['equal_weight_false_share_ci95'][0]:.0f}--{100 * q['equal_weight_false_share_ci95'][1]:.0f}\\%", src)
             M.add(f"Sr{key}{tag}PerTrajFalsePct", pct(q["per_traj_false"]), src)
+            if q["mean_shot_of_certificate"] is not None:
+                M.add(f"Sr{key}{tag}MeanShot", q["mean_shot_of_certificate"], src)
             if q["policy_false_share_range"]:
                 lo, hi = q["policy_false_share_range"]
                 M.add(f"Sr{key}{tag}PolicyRange", f"{100 * lo:.0f}--{100 * hi:.0f}\\%", src)
@@ -965,8 +991,62 @@ def stop_rule_macros(res: Path, M: Macros) -> None:
                 if pol in v["per_policy"]:
                     pp = v["per_policy"][pol]
                     M.add(f"Sr{key}{tag}{ptag}False", f"{pp['n_false']}/{pp['n_certified']}", src)
+                    M.add(f"Sr{key}{tag}{ptag}FalseN", pp["n_false"], src, "{:d}")
                     M.add(f"Sr{key}{tag}{ptag}Correct", pp["n_correct"], src, "{:d}")
+                    M.add(f"Sr{key}{tag}{ptag}None", pp["n_none"], src, "{:d}")
                     M.add(f"Sr{key}{tag}{ptag}CorrectShots", pp["mean_shots_to_correct"], src)
+                    if pp["false_share_cp95"][0] is not None:
+                        M.add(f"Sr{key}{tag}{ptag}FalseCP", f"{100 * pp['false_share_cp95'][0]:.1f}--{100 * pp['false_share_cp95'][1]:.1f}\\%", src)
+    # table: S1 first certificates under every rule, pooled over all policies and for minimax and the protocol
+    x = s["m7_s1"]["rules"]
+    lines = [r"\begin{tabular}{lrrrrlrrlr}", r"\toprule",
+             r" & \multicolumn{5}{c}{All policies (840 trajectories)} & \multicolumn{2}{c}{Minimax (60)} & \multicolumn{2}{c}{Protocol (60)} \\",
+             r"\cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
+             r"Stop rule & correct & \multicolumn{2}{c}{false: 2--5 / $>$5\,mm} & none & false share [95\% CI] & c / f / n & false [exact CI] & c / f / n & false \\",
+             r"\midrule"]
+    order = ["local", "local_from3", "local_twice", "stable", None, "matched_shift", "matched_ambiguity", "matched_prior_distance",
+             "matched_start_disagreement", "matched_local_misfit"]
+    for r in order:
+        if r is None:
+            lines.append(r"\multicolumn{10}{l}{\emph{Local rule plus a threshold on one signal, set to certify as many trajectories as the stable rule}} \\")
+            continue
+        q, mm, fx = x[r]["pooled"], x[r]["per_policy"]["minimax"], x[r]["per_policy"]["fixed"]
+        lines.append(f"{SR_NAMES[r]} & {q['n_correct']} & {q['n_false_t_to_gross']} & {q['n_false_gross']} & {q['n_none']} & "
+                     f"{100 * q['false_share']:.0f}\\% [{100 * q['false_share_ci95'][0]:.0f}, {100 * q['false_share_ci95'][1]:.0f}] & "
+                     f"{mm['n_correct']} / {mm['n_false']} / {mm['n_none']} & {100 * mm['false_share']:.0f}\\% {_cp(mm['false_share_cp95'])} & "
+                     f"{fx['n_correct']} / {fx['n_false']} / {fx['n_none']} & {100 * fx['false_share']:.0f}\\% \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    _write(out, "tab_stop.tex", lines)
+
+
+def detection_2mm_macros(res: Path, M: Macros) -> None:
+    """Detection with a > 2 mm fragment error as the failure (results/m7_failure_detection_2mm): macros FdT*."""
+    p = res / "m7_failure_detection_2mm" / "summary.json"
+    if not p.exists():
+        return
+    x = json.loads(p.read_text(encoding="utf-8"))["m7_s1"]
+    src = "results/m7_failure_detection_2mm"
+    M.add("FdTSOneN", x["n_fragments"], src, "{:d}")
+    M.add("FdTSOneFail", pct(x["gross_rate"]), src)
+    for sig, (_, tag) in FD_SIGNALS.items():
+        M.add(f"FdTSOne{tag}Auc", x["signals"][sig]["auc"], src)
+        M.add(f"FdTSOneStrat{tag}Auc", x["confident_stratum"]["signals"][sig]["auc"], src)
+    M.add("FdTSOneStratN", x["confident_stratum"]["n"], src, "{:d}")
+    M.add("FdTSOneStratFailN", x["confident_stratum"]["n_gross"], src, "{:d}")
+
+
+def alpha_scaling_macros(res: Path, M: Macros) -> None:
+    """The calibration's sqrt(alpha) assumption vs the deployed bound (results/m7_alpha_scaling): macros As*."""
+    p = res / "m7_alpha_scaling" / "summary.json"
+    if not p.exists():
+        return
+    x = json.loads(p.read_text(encoding="utf-8"))
+    src = "results/m7_alpha_scaling"
+    M.add("AsRatioMedianLater", pct(1 - x["ratio"]["shot2plus"]["median"]), src)
+    M.add("AsRatioPFiveLater", pct(1 - x["ratio"]["shot2plus"]["p05"]), src)
+    M.add("AsRatioMedianShotOne", pct(1 - x["ratio"]["shot1"]["median"]), src)
+    M.add("AsCovDeployedNongross", f"{100 * x['coverage']['deployed']['unflagged_nongross']:.1f}\\%", src)
+    M.add("AsCovScaledNongross", f"{100 * x['coverage']['sqrt_scaled']['unflagged_nongross']:.1f}\\%", src)
 
 
 def main() -> None:
@@ -984,7 +1064,9 @@ def main() -> None:
     robust_tables(res, out, M)
     supplement_tables(res, out, M)
     detection_tables(res, out, M)
-    stop_rule_macros(res, M)
+    stop_rule_macros(res, out, M)
+    detection_2mm_macros(res, M)
+    alpha_scaling_macros(res, M)
     M.write(out)
     print(f"{len(M.m)} macros, tables in {out}")
 

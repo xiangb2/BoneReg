@@ -1,25 +1,25 @@
-\begin{tabular}{lcccccc}
+\begin{tabular}{lcccc}
 \toprule
- & \multicolumn{2}{c}{S1} & \multicolumn{2}{c}{S3} & \multicolumn{2}{c}{S2} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
- & all & bound $\le$ 2\,mm & all & bound $\le$ 2\,mm & all & bound $\le$ 2\,mm \\
+ & \multicolumn{2}{c}{S1, failure: error $>$ 5\,mm} & \multicolumn{2}{c}{S1, failure: error $>$ 2\,mm} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & all & bound $\le$ 2\,mm & all & bound $\le$ 2\,mm \\
 \midrule
-Fragment registrations (gross) & 14864 (2153) & 10846 (679) & 1788 (169) & 1445 (63) & 1790 (495) & 1123 (153) \\
+Fragment registrations (failures) & 14864 (2153) & 10846 (679) & 14864 (2890) & 10846 (840) \\
 \midrule
-\multicolumn{7}{l}{\emph{AUC for a gross failure (S1: case-bootstrap 95\% CI)}} \\
-Prior distance & 0.84 [0.81, 0.86] & 0.91 [0.88, 0.94] & 0.88 & 0.90 & 0.88 & 0.90 \\
-Ambiguity (objective gap) & 0.85 [0.83, 0.87] & 0.88 [0.86, 0.90] & 0.88 & 0.86 & 0.80 & 0.83 \\
-Start disagreement & 0.83 [0.81, 0.85] & 0.87 [0.85, 0.89] & 0.86 & 0.85 & 0.82 & 0.86 \\
-Shift (mm) & 0.91 [0.90, 0.92] & 0.94 [0.93, 0.95] & 0.91 & 0.93 & 0.88 & 0.91 \\
-Shift / bound (instability) & 0.85 [0.83, 0.87] & 0.92 [0.91, 0.93] & 0.84 & 0.90 & 0.83 & 0.89 \\
-Calibrated bound & 0.84 [0.82, 0.87] & 0.81 [0.78, 0.85] & 0.84 & 0.78 & 0.79 & 0.71 \\
-Local image misfit & 0.75 [0.71, 0.79] & 0.84 [0.81, 0.87] & 0.71 & 0.81 & 0.78 & 0.89 \\
+\multicolumn{5}{l}{\emph{AUC (case-bootstrap 95\% CI)}} \\
+Prior distance & 0.84 [0.81, 0.86] & 0.91 [0.88, 0.94] & 0.77 [0.73, 0.80] & 0.87 [0.83, 0.90] \\
+Ambiguity (objective gap) & 0.85 [0.83, 0.87] & 0.88 [0.86, 0.90] & 0.83 [0.81, 0.84] & 0.86 [0.83, 0.88] \\
+Start disagreement & 0.83 [0.81, 0.85] & 0.87 [0.85, 0.89] & 0.82 [0.80, 0.84] & 0.85 [0.83, 0.88] \\
+Shift (mm) & 0.91 [0.90, 0.92] & 0.94 [0.93, 0.95] & 0.90 [0.89, 0.91] & 0.93 [0.92, 0.94] \\
+Shift / bound (instability) & 0.85 [0.83, 0.87] & 0.92 [0.91, 0.93] & 0.82 [0.80, 0.84] & 0.90 [0.88, 0.91] \\
+Calibrated bound & 0.84 [0.82, 0.87] & 0.81 [0.78, 0.85] & 0.87 [0.85, 0.89] & 0.83 [0.79, 0.86] \\
+Local image misfit & 0.75 [0.71, 0.79] & 0.84 [0.81, 0.87] & 0.74 [0.70, 0.78] & 0.83 [0.80, 0.86] \\
 \midrule
-\multicolumn{7}{l}{\emph{Rules of the run: sensitivity / specificity, \% (S1: 95\% CI)}} \\
-Flags (implausible or ambiguous) & 41 [38, 44] / 98 [97, 98] & 32 [29, 35] / 100 [99, 100] & 41 / 98 & 37 / 99 & 66 / 76 & 72 / 79 \\
-Shift $>$ bound (stability check) & 78 [76, 81] / 79 [78, 81] & 86 [83, 88] / 84 [82, 86] & 76 / 83 & 81 / 85 & 87 / 71 & 90 / 76 \\
-Either & 86 [84, 88] / 79 [77, 81] & 89 [87, 91] / 84 [82, 85] & 82 / 82 & 84 / 85 & 95 / 57 & 95 / 63 \\
-\quad shift $>$ bound at shot 2 & 85 / 31 & -- & 90 / 36 & -- & 94 / 43 & -- \\
-\quad shift $>$ bound from shot 3 & 75 / 89 & -- & 69 / 93 & -- & 84 / 77 & -- \\
+\multicolumn{5}{l}{\emph{Rules of the run: sensitivity / specificity, \% (95\% CI)}} \\
+Flags (implausible or ambiguous) & 41 [38, 44] / 98 [97, 98] & 32 [29, 35] / 100 [99, 100] & 34 [31, 37] / 99 [98, 99] & 27 [24, 29] / 100 [100, 100] \\
+Shift $>$ bound (stability check) & 78 [76, 81] / 79 [78, 81] & 86 [83, 88] / 84 [82, 86] & 72 [69, 75] / 81 [80, 83] & 81 [78, 84] / 85 [83, 86] \\
+Either & 86 [84, 88] / 79 [77, 81] & 89 [87, 91] / 84 [82, 85] & 78 [76, 81] / 81 [79, 82] & 84 [81, 87] / 85 [83, 86] \\
+\quad shift $>$ bound at shot 2 & 85 / 31 & -- & 78 / 30 & -- \\
+\quad shift $>$ bound from shot 3 & 75 / 89 & -- & 69 / 91 & -- \\
 \bottomrule
 \end{tabular}
