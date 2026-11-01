@@ -543,54 +543,73 @@ def fig8(res: Path, out: Path) -> list[str]:
 
 
 def fig9(res: Path, out: Path) -> list[str]:
-    """Detecting wrong registrations. Source: results/m7_failure_detection/summary.json. (a) ROC of the run-time signals
-    for a gross failure (S1, fragment registrations from the second view on) with the operating points of the flags,
-    instability and either; (b) confident failures (gross with a calibrated bound <= 2 mm) caught by each rule."""
-    s = json.loads((res / "m7_failure_detection" / "summary.json").read_text(encoding="utf-8"))
-    x = s["m7_s1"]
-    names = {"ambiguity": "ambiguity", "instability": "instability", "local_bound": "calibrated bound",
-             "prior_distance": "prior distance", "start_disagreement": "start disagreement", "local_misfit": "local misfit"}
-    cols = {"ambiguity": FRAG_COLORS[0], "instability": SLOT["minimax"], "local_bound": INK2, "prior_distance": FRAG_COLORS[1],
-            "start_disagreement": FRAG_COLORS[2], "local_misfit": FRAG_COLORS[3]}
-    fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.55), gridspec_kw={"width_ratios": [1.0, 1.25]})
-    ax = axes[0]
-    for sig, lab in names.items():
-        v = x["signals"][sig]
-        ax.plot(v["roc"]["fpr"], v["roc"]["tpr"], color=cols[sig], lw=1.6 if sig == "instability" else 1.0,
-                ls="--" if sig == "local_bound" else "-", label=f"{lab} ({v['auc']:.2f})")
-    ops = []
-    for rule, m, lab in (("flags", "o", "flags"), ("instability", "^", "shift > bound"), ("flags_or_instability", "s", "either")):
-        r = x["rules"][rule]
-        ops.append(ax.plot(1 - r["specificity"], r["sensitivity"], marker=m, ms=5.5, mfc="white", mec=INK, mew=1.0, ls="none",
-                           zorder=5, label=lab)[0])
-    ax.plot([0, 1], [0, 1], color=BASE, lw=0.6)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1.02)
-    ax.set_xlabel("False-positive rate (correct fragments)")
-    ax.set_ylabel("True-positive rate (gross failures)")
-    sig_handles = [h for h in ax.get_lines() if h not in ops and h.get_label() and not h.get_label().startswith("_")]
-    leg = ax.legend(handles=sig_handles, loc="lower right", fontsize=5.8, title="signal (AUC)", title_fontsize=6, handlelength=1.6, frameon=False)
-    ax.add_artist(leg)
-    # white box: hides the chance diagonal behind the legend (no curve runs there)
-    ax.legend(handles=ops, loc="lower right", bbox_to_anchor=(1.0, 0.505), fontsize=5.8, title="rule of the run", title_fontsize=6,
-              frameon=True, facecolor="white", edgecolor="none", framealpha=1.0, handletextpad=0.3)
-    ax.set_title("(a) Run-time signals, S1")
-    ax = axes[1]
-    runs = [("m7_s1", "S1"), ("m7_s3", "S3"), ("m7_s2", "S2")]
-    rules = [("caught_by_flags", "flags", BASE), ("caught_by_instability", "shift > bound", SLOT["minimax"]), ("caught_by_either", "either", INK2)]
-    w = 0.26
-    for i, (key, lab, c) in enumerate(rules):
-        vals = [s[r]["confident_failures"][key] for r, _ in runs]
-        ax.bar(np.arange(len(runs)) + (i - 1) * w, vals, width=w * 0.92, color=c, edgecolor="white", linewidth=0.5, label=lab)
-    ax.set_xticks(np.arange(len(runs)))
-    ax.set_xticklabels([f"{n}\n({pct_txt(s[r]['confident_failures']['fraction_of_gross'])} of gross\nfailures)" for r, n in runs], fontsize=6.3)
-    ax.set_ylim(0, 1.22)
-    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-    ax.set_yticklabels(["0", "25%", "50%", "75%", "100%"])
-    ax.set_ylabel("Confident failures caught")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=6.2, frameon=False, handlelength=1.0)
-    ax.set_title("(b) Confident failures: gross, bound $\\leq$ 2 mm")
-    fig.tight_layout(w_pad=2.0)
+    """Detecting wrong registrations and stopping on the certificate (S1, exploratory). Sources:
+    results/m7_failure_detection/summary.json, results/m7_stop_rules/summary.json. (a) ROC of the run-time signals for
+    a gross failure (fragment registrations from the second view on) with the operating points of the run's rules;
+    (b) the same among fragments whose calibrated bound is <= 2 mm (confident stratum); (c) first 2 mm certificates
+    that were false, pooled over all policies, under four stop rules (case-bootstrap 95% CI), with the number of
+    correct first certificates."""
+    s = json.loads((res / "m7_failure_detection" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
+    sr = json.loads((res / "m7_stop_rules" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["rules"]
+    names = {"shift": "shift (mm)", "instability": "shift / bound", "ambiguity": "ambiguity", "prior_distance": "prior distance",
+             "start_disagreement": "start disagreement", "local_bound": "calibrated bound", "local_misfit": "local misfit"}
+    cols = {"shift": INK, "instability": SLOT["minimax"], "ambiguity": FRAG_COLORS[1], "prior_distance": FRAG_COLORS[2],
+            "start_disagreement": FRAG_COLORS[3], "local_bound": INK2, "local_misfit": FRAG_COLORS[4]}
+    fig = plt.figure(figsize=(7.16, 2.95))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.05], left=0.065, right=0.99, top=0.9, bottom=0.36, wspace=0.42)
+    rules = (("flags", "o", "flags"), ("instability", "^", "shift > bound"), ("flags_or_instability", "s", "either"))
+    for j, (sig_src, rule_src, title) in enumerate(((s["signals"], s["rules"], "(a) All fragments"),
+                                                     (s["confident_stratum"]["signals"], s["confident_stratum"]["rules"],
+                                                      "(b) Bound $\\leq$ 2 mm"))):
+        ax = fig.add_subplot(gs[0, j])
+        for sig, lab in names.items():
+            v = sig_src[sig]
+            ax.plot(v["roc"]["fpr"], v["roc"]["tpr"], color=cols[sig], lw=1.7 if sig == "shift" else 1.0,
+                    ls="--" if sig == "local_bound" else "-", label=lab)
+            ax.text(0.98, 0.04 + 0.075 * list(names).index(sig), f"{v['auc']:.2f}", color=cols[sig], fontsize=5.6, ha="right",
+                    va="bottom", transform=ax.transAxes)
+        ax.text(0.98, 0.04 + 0.075 * len(names), "AUC", color=INK2, fontsize=5.6, ha="right", va="bottom", transform=ax.transAxes)
+        for rule, m, lab in rules:
+            r = rule_src[rule]
+            ax.plot(1 - r["specificity"], r["sensitivity"], marker=m, ms=5, mfc="white", mec=INK, mew=1.0, ls="none", zorder=5, label=lab)
+        ax.plot([0, 1], [0, 1], color=BASE, lw=0.6)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1.02)
+        ax.set_xlabel("False-positive rate")
+        if j == 0:
+            ax.set_ylabel("True-positive rate (gross failures)")
+        ax.set_title(title)
+        if j == 0:
+            hs, ls_ = ax.get_legend_handles_labels()
+    sig_h = [h for h, l in zip(hs, ls_) if l in names.values()]
+    op_h = [h for h, l in zip(hs, ls_) if l not in names.values()]
+    fig.legend(handles=sig_h, loc="lower left", bbox_to_anchor=(0.03, 0.0), ncol=4, fontsize=6.0, frameon=False, handlelength=1.6,
+               title="signal", title_fontsize=6.2, columnspacing=1.2)
+    fig.legend(handles=op_h, loc="lower left", bbox_to_anchor=(0.50, 0.0), ncol=1, fontsize=6.0, frameon=False, handletextpad=0.3,
+               title="rule of the run", title_fontsize=6.2)
+    ax = fig.add_subplot(gs[0, 2])
+    order = [("local", "local"), ("local_from3", "local,\nnot before\nshot 3"), ("local_twice", "local at\ntwo shots\nin a row"),
+             ("stable", "stable\n(shift $\\leq$\nbound)")]
+    x = np.arange(len(order))
+    vals = [sr[r]["pooled"]["false_share"] for r, _ in order]
+    lo = [v - sr[r]["pooled"]["false_share_ci95"][0] for v, (r, _) in zip(vals, order)]
+    hi = [sr[r]["pooled"]["false_share_ci95"][1] - v for v, (r, _) in zip(vals, order)]
+    ax.set_axisbelow(True)
+    ax.bar(x, vals, width=0.6, color=[BASE, BASE, BASE, SLOT["minimax"]])
+    ax.errorbar(x, vals, yerr=[lo, hi], fmt="none", ecolor=INK2, elinewidth=0.8, capsize=2)
+    for xi, (r, _) in zip(x, order):
+        p_ = sr[r]["pooled"]
+        ax.text(xi, p_["false_share_ci95"][1] + 0.012, f"{p_['n_false']}/{p_['n_certified']}", ha="center", va="bottom", fontsize=5.6, color=INK)
+        ax.text(xi, -0.075, f"{p_['n_correct']}", ha="center", va="top", fontsize=6.0, color=INK2, transform=ax.get_xaxis_transform())
+    ax.text(-0.75, -0.075, "correct:", ha="right", va="top", fontsize=6.0, color=INK2, transform=ax.get_xaxis_transform())
+    ax.set_xticks(x)
+    ax.set_xticklabels([lab for _, lab in order], fontsize=5.8)
+    ax.tick_params(axis="x", pad=13)
+    ax.set_xlim(-0.6, len(order) - 0.4)
+    ax.set_ylim(0, 0.4)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_ylabel("False first certificates")
+    ax.set_title("(c) Stop rules, all policies")
     return save(fig, out, "fig9_failure_detection")
 
 

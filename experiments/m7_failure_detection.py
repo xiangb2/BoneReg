@@ -12,12 +12,18 @@ Target: gross failure, true mTRE > 5 mm. Signals (higher = more suspicious), all
   local bound         the calibrated 95% bound itself (local uncertainty)
   start disagreement  largest distance between the selected registration start and the other start
   local misfit        minus the gradient correlation of render and measurement in the fragment's footprint
+  shift               the shift itself in mm (instability without dividing by the bound: a control, since the ratio
+                      fires most easily where bounds are small, i.e. on the confident stratum)
 Reported per signal: AUC (Mann-Whitney) with a case-bootstrap 95% CI and ROC points; at the operating rules of the
 run: sensitivity, specificity and positive predictive value of the flags, of instability (ratio > 1) and of either;
 "confident" failures (gross with a calibrated bound <= the 2 mm threshold) and which rule catches them; the same at
 registration level (any gross fragment); the stability check's alarms on correct fragments (specificity at shot 2 and
 later, and the share whose previous estimate was off by more than the current bound, i.e. a correction). No
 combination is fitted (this is the test split).
+Review controls: within the confident stratum (fragments with a calibrated bound <= t, where the bound itself cannot
+help) the AUC of every signal and the rules' sensitivity / specificity; every signal's sensitivity at the
+specificity of each rule (matched operating points); case-bootstrap CIs for the rules; the same restricted to
+registrations reached by minimax trajectories (planner-chosen views).
 
 Writes results/m7_failure_detection/summary.json.
 """
@@ -34,7 +40,7 @@ import pandas as pd
 from experiments.m7_analysis import load
 from x1nbv.runlog import finish_run, start_run
 
-SIGNALS = ["prior_distance", "ambiguity", "instability", "local_bound", "start_disagreement", "local_misfit"]
+SIGNALS = ["prior_distance", "ambiguity", "instability", "shift", "local_bound", "start_disagreement", "local_misfit"]
 
 
 def _path_key(p) -> tuple:
@@ -58,6 +64,7 @@ def fragment_table(d: pd.DataFrame) -> pd.DataFrame:
                          "flagged": k in fl, "case_bound": r.case_bound, "true_max": r.true_max,
                          "prior_distance": r.maha[k], "ambiguity": -min(float(gap), 1e6),
                          "instability": sh[k] / r.bound[k] if r.shot >= 2 else np.nan, "local_bound": r.bound[k],
+                         "shift": sh[k] if r.shot >= 2 else np.nan,
                          "start_disagreement": max((s[k] for s in sd), default=0.0) if sd else np.nan,
                          "local_misfit": -float(fp[k]) if fp is not None and np.isfinite(fp[k]) else np.nan})
     return pd.DataFrame(rows)
@@ -84,7 +91,40 @@ def rule_stats(pred: np.ndarray, y: np.ndarray) -> dict:
             "ppv": float(tp / max(tp + fp, 1)), "n_detected": tp, "n_false_alarms": fp, "n_positive": int(y.sum()), "n": int(len(y))}
 
 
-def analyse(F: pd.DataFrame, n_boot: int, rng: np.random.Generator, t: float, gross: float) -> dict:
+def sens_at_spec(score: np.ndarray, y: np.ndarray, spec: float) -> dict:
+    """Sensitivity of `score > threshold` with the threshold at the `spec` quantile of the correct fragments' scores
+    (ties: the achieved specificity is reported)."""
+    ok = np.isfinite(score)
+    s, yy = score[ok], y[ok]
+    thr = float(np.quantile(s[~yy], spec))
+    return {"sensitivity": float((s[yy] > thr).mean()), "specificity": float((s[~yy] <= thr).mean())}
+
+
+def auc_ci(sc: np.ndarray, y: np.ndarray, idx: dict, cases, n_boot: int, rng: np.random.Generator) -> dict:
+    ok = np.isfinite(sc)
+    a = auc(sc[ok], y[ok])
+    boots = []
+    for _ in range(n_boot):
+        ii = np.concatenate([idx[c] for c in rng.choice(cases, len(cases))])
+        ii = ii[ok[ii]]
+        boots.append(auc(sc[ii], y[ii]))
+    return {"auc": a, "ci95": [float(np.nanquantile(boots, 0.025)), float(np.nanquantile(boots, 0.975))], "n": int(ok.sum()),
+            "roc": roc(sc[ok], y[ok])}
+
+
+def boot_rules(preds: dict, y: np.ndarray, idx: dict, cases, n_boot: int, rng: np.random.Generator) -> dict:
+    """Case-bootstrap 95% CIs of each rule's sensitivity and specificity."""
+    acc = {k: {"sensitivity": [], "specificity": []} for k in preds}
+    for _ in range(n_boot):
+        ii = np.concatenate([idx[c] for c in rng.choice(cases, len(cases))])
+        for k, v in preds.items():
+            r = rule_stats(v[ii], y[ii])
+            acc[k]["sensitivity"].append(r["sensitivity"])
+            acc[k]["specificity"].append(r["specificity"])
+    return {k: {m: [float(np.quantile(a, 0.025)), float(np.quantile(a, 0.975))] for m, a in v.items()} for k, v in acc.items()}
+
+
+def analyse(F: pd.DataFrame, n_boot: int, rng: np.random.Generator, t: float, gross: float, minimax_keys: set | None = None) -> dict:
     F = F[F.shot >= 2].copy()
     y = (F.true > gross).to_numpy()
     out: dict = {"n_fragments": int(len(F)), "n_gross": int(y.sum()), "gross_rate": float(y.mean()), "signals": {}}
@@ -122,6 +162,34 @@ def analyse(F: pd.DataFrame, n_boot: int, rng: np.random.Generator, t: float, gr
                                  "caught_by_flags": float((flag & conf).sum() / max(conf.sum(), 1)),
                                  "caught_by_instability": float((unstable & conf).sum() / max(conf.sum(), 1)),
                                  "caught_by_either": float(((flag | unstable) & conf).sum() / max(conf.sum(), 1))}
+    preds = {"flags": flag, "instability": unstable, "flags_or_instability": flag | unstable}
+    out["rules_ci95"] = boot_rules(preds, y, idx, cases, n_boot, rng)
+    # matched operating points: every signal's sensitivity at the specificity of each rule
+    out["matched_specificity"] = {}
+    for rule in ("flags", "instability"):
+        spec = out["rules"][rule]["specificity"]
+        out["matched_specificity"][rule] = {"specificity": spec, "sensitivity": {
+            s: sens_at_spec(F[s].to_numpy(dtype=float), y, spec) for s in SIGNALS}}
+    # confident stratum: calibrated bound <= t (the bound cannot separate these)
+    st = (F.bound <= t).to_numpy()
+    ys, idx_s = y[st], {c: np.flatnonzero(F.case.to_numpy()[st] == c) for c in cases}
+    Fs = F[st]
+    out["confident_stratum"] = {"n": int(st.sum()), "n_gross": int(ys.sum()), "gross_rate": float(ys.mean()), "signals": {},
+                                "rules": {k: rule_stats(v[st], ys) for k, v in preds.items()},
+                                "rules_ci95": boot_rules({k: v[st] for k, v in preds.items()}, ys, idx_s, cases, n_boot, rng)}
+    for s in SIGNALS:
+        sc = Fs[s].to_numpy(dtype=float)
+        out["confident_stratum"]["signals"][s] = auc_ci(sc, ys, idx_s, cases, n_boot, rng)
+    # registrations reached by minimax trajectories (planner-chosen views)
+    if minimax_keys is not None:
+        mm = np.array([(c, p) in minimax_keys for c, p in zip(F.case, F.path)])
+        ym = y[mm]
+        out["minimax_paths"] = {"n": int(mm.sum()), "n_gross": int(ym.sum()), "gross_rate": float(ym.mean()),
+                                "auc": {s: auc(F[s].to_numpy(dtype=float)[mm][np.isfinite(F[s].to_numpy(dtype=float)[mm])],
+                                               ym[np.isfinite(F[s].to_numpy(dtype=float)[mm])]) for s in SIGNALS},
+                                "rules": {k: rule_stats(v[mm], ym) for k, v in preds.items()},
+                                "confident_fraction_of_gross": float((ym & st[mm]).sum() / max(ym.sum(), 1)),
+                                "confident_caught": {k: float((v[mm] & ym & st[mm]).sum() / max((ym & st[mm]).sum(), 1)) for k, v in preds.items()}}
     # registration level: any gross fragment; detected if any fragment is flagged or unstable
     R = F.groupby(["case", "path"]).agg(gross=("true", lambda x: bool((x > gross).any())), flag=("flagged", "any"),
                                         unstable=("instability", lambda x: bool((x > 1).any())),
@@ -150,7 +218,9 @@ def main() -> None:
     rng = np.random.default_rng(args.seed)
     summary = {}
     for run in map(Path, args.runs):
-        summary[run.name] = analyse(fragment_table(load(run)), args.n_boot, rng, args.t, args.gross_mm)
+        d = load(run)
+        keys = set(zip(d.case[d.policy == "minimax"], d.path[d.policy == "minimax"]))
+        summary[run.name] = analyse(fragment_table(d), args.n_boot, rng, args.t, args.gross_mm, keys)
     finish_run(out, summary)
     for name, s in summary.items():
         print(f"== {name}: {s['n_fragments']} fragments (shot >= 2), gross {s['n_gross']} ({s['gross_rate']:.1%})")
@@ -159,6 +229,14 @@ def main() -> None:
         for k, v in s["rules"].items():
             print(f"   rule {k:22s} sens {v['sensitivity']:.2f} spec {v['specificity']:.3f} ppv {v['ppv']:.2f} ({v['n_detected']}/{v['n_positive']}, false alarms {v['n_false_alarms']})")
         print("   confident:", {k: (round(x, 3) if isinstance(x, float) else x) for k, x in s["confident_failures"].items()})
+        cs = s["confident_stratum"]
+        print(f"   confident stratum: n {cs['n']} gross {cs['n_gross']}", {k: round(v['auc'], 3) for k, v in cs['signals'].items()},
+              {k: (round(v['sensitivity'], 2), round(v['specificity'], 3)) for k, v in cs['rules'].items()})
+        print("   matched spec:", {r: {k: round(v['sensitivity'], 2) for k, v in m['sensitivity'].items()} for r, m in s['matched_specificity'].items()})
+        if "minimax_paths" in s:
+            mp = s["minimax_paths"]
+            print(f"   minimax paths: n {mp['n']} gross {mp['gross_rate']:.3f}", {k: round(v, 3) for k, v in mp['auc'].items()},
+                  {k: (round(v['sensitivity'], 2), round(v['specificity'], 3)) for k, v in mp['rules'].items()}, mp["confident_caught"])
         print("   instability false alarms:", {k: (round(x, 3) if isinstance(x, float) else x) for k, x in s["instability_false_alarms"].items()})
         rl = s["registration_level"]
         print("   registrations:", rl["n"], "gross", round(rl["gross_rate"], 3), {k: (round(v["sensitivity"], 2), round(v["specificity"], 3)) for k, v in rl.items() if isinstance(v, dict) and "sensitivity" in v},

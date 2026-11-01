@@ -802,9 +802,17 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
 
 
 FD_SIGNALS = {"prior_distance": ("Prior distance", "PriorDistance"), "ambiguity": ("Ambiguity (objective gap)", "Ambiguity"),
-              "instability": ("Instability (shift / bound)", "Instability"), "local_bound": ("Calibrated bound", "LocalBound"),
-              "start_disagreement": ("Start disagreement", "StartDisagreement"), "local_misfit": ("Local image misfit", "LocalMisfit")}
+              "start_disagreement": ("Start disagreement", "StartDisagreement"), "shift": ("Shift (mm)", "Shift"),
+              "instability": ("Shift / bound (instability)", "Instability"), "local_bound": ("Calibrated bound", "LocalBound"),
+              "local_misfit": ("Local image misfit", "LocalMisfit")}
+FD_BEYOND = ["prior_distance", "ambiguity", "start_disagreement", "shift", "instability"]  # evidence beyond the local fit
 FD_RUNS = {"SOne": "m7_s1", "SThree": "m7_s3", "STwo": "m7_s2"}
+FD_RULES = (("flags", "Flags", "Flags (implausible or ambiguous)"), ("instability", "Instab", "Shift $>$ bound (stability check)"),
+            ("flags_or_instability", "Either", "Either"))
+
+
+def _ci_pct(v) -> str:
+    return f"[{100 * v[0]:.0f}, {100 * v[1]:.0f}]"
 
 
 def detection_tables(res: Path, out: Path, M: Macros) -> None:
@@ -822,20 +830,42 @@ def detection_tables(res: Path, out: Path, M: Macros) -> None:
             v = x["signals"][sig]
             M.add(f"Fd{key}{tag}Auc", v["auc"], src)
             M.add(f"Fd{key}{tag}AucCI", f"[{v['ci95'][0]:.2f}, {v['ci95'][1]:.2f}]", src)
-        for rule, tag in (("flags", "Flags"), ("instability", "Instab"), ("flags_or_instability", "Either")):
-            v = x["rules"][rule]
+            v = x["confident_stratum"]["signals"][sig]
+            M.add(f"Fd{key}Strat{tag}Auc", v["auc"], src)
+            M.add(f"Fd{key}Strat{tag}AucCI", f"[{v['ci95'][0]:.2f}, {v['ci95'][1]:.2f}]", src)
+        cs = x["confident_stratum"]
+        M.add(f"Fd{key}StratN", cs["n"], src, "{:d}")
+        M.add(f"Fd{key}StratGrossN", cs["n_gross"], src, "{:d}")
+        for rule, tag, _ in FD_RULES:
+            v, ci = x["rules"][rule], x["rules_ci95"][rule]
             M.add(f"Fd{key}{tag}Sens", pct(v["sensitivity"]), src)
             M.add(f"Fd{key}{tag}Spec", pct(v["specificity"]), src)
             M.add(f"Fd{key}{tag}Ppv", pct(v["ppv"]), src)
+            M.add(f"Fd{key}{tag}SensCI", _ci_pct(ci["sensitivity"]), src)
+            M.add(f"Fd{key}{tag}SpecCI", _ci_pct(ci["specificity"]), src)
+            v, ci = cs["rules"][rule], cs["rules_ci95"][rule]
+            M.add(f"Fd{key}Strat{tag}Sens", pct(v["sensitivity"]), src)
+            M.add(f"Fd{key}Strat{tag}Spec", pct(v["specificity"]), src)
+            M.add(f"Fd{key}Strat{tag}SensCI", _ci_pct(ci["sensitivity"]), src)
+            M.add(f"Fd{key}Strat{tag}SpecCI", _ci_pct(ci["specificity"]), src)
+        for rule, tag in (("flags", "Flags"), ("instability", "Instab")):
+            m = x["matched_specificity"][rule]
+            for sig, (_, stag) in FD_SIGNALS.items():
+                M.add(f"Fd{key}At{tag}Spec{stag}", pct(m["sensitivity"][sig]["sensitivity"]), src)
         c = x["confident_failures"]
         M.add(f"Fd{key}ConfPct", pct(c["fraction_of_gross"]), src)
         M.add(f"Fd{key}ConfFlags", pct(c["caught_by_flags"]), src)
         M.add(f"Fd{key}ConfInstab", pct(c["caught_by_instability"]), src)
         M.add(f"Fd{key}ConfEither", pct(c["caught_by_either"]), src)
         bp = x["registration_level"]["bound_passing"]
+        fe = bp["flags_or_instability"]
         M.add(f"Fd{key}BpN", bp["n"], src, "{:d}")
         M.add(f"Fd{key}BpGross", pct(bp["gross_rate"]), src)
-        M.add(f"Fd{key}BpCaught", pct(bp["flags_or_instability"]["sensitivity"]), src)
+        M.add(f"Fd{key}BpGrossN", fe["n_positive"], src, "{:d}")
+        M.add(f"Fd{key}BpCaught", pct(fe["sensitivity"]), src)
+        M.add(f"Fd{key}BpCorrectN", fe["n"] - fe["n_positive"], src, "{:d}")
+        M.add(f"Fd{key}BpFalseAlarmN", fe["n_false_alarms"], src, "{:d}")
+        M.add(f"Fd{key}BpFalseAlarmPct", pct(fe["n_false_alarms"] / max(fe["n"] - fe["n_positive"], 1)), src)
         fa = x["instability_false_alarms"]
         M.add(f"Fd{key}InstabSensShotTwo", pct(fa["sensitivity_shot2"]), src)
         M.add(f"Fd{key}InstabSpecShotTwo", pct(fa["specificity_shot2"]), src)
@@ -844,33 +874,90 @@ def detection_tables(res: Path, out: Path, M: Macros) -> None:
         M.add(f"Fd{key}EitherSensLater", pct(fa["either_sensitivity_later"]), src)
         M.add(f"Fd{key}EitherSpecLater", pct(fa["either_specificity_later"]), src)
         M.add(f"Fd{key}InstabFaShotTwo", pct(fa["fraction_at_shot2"]), src)
-        M.add(f"Fd{key}InstabFaPrevOff", pct(fa["fraction_previous_off"]), src)
-    aucs =[s["m7_s1"]["signals"][g]["auc"] for g in FD_SIGNALS if g != "local_misfit"]
-    M.add("FdSOneAucMin", min(aucs), src)
-    M.add("FdSOneAucMax", max(aucs), src)
+        mp = x.get("minimax_paths")
+        if mp:
+            M.add(f"Fd{key}MmN", mp["n"], src, "{:d}")
+            M.add(f"Fd{key}MmGross", pct(mp["gross_rate"]), src)
+            M.add(f"Fd{key}MmAucMin", min(mp["auc"][g] for g in FD_BEYOND), src)
+            M.add(f"Fd{key}MmAucMax", max(mp["auc"][g] for g in FD_BEYOND), src)
+            M.add(f"Fd{key}MmShiftAuc", mp["auc"]["shift"], src)
+            M.add(f"Fd{key}MmConfInstab", pct(mp["confident_caught"]["instability"]), src)
+            M.add(f"Fd{key}MmConfFlags", pct(mp["confident_caught"]["flags"]), src)
+    for key, run in FD_RUNS.items():
+        M.add(f"Fd{key}AucMin", min(s[run]["signals"][g]["auc"] for g in FD_BEYOND), src)
+        M.add(f"Fd{key}AucMax", max(s[run]["signals"][g]["auc"] for g in FD_BEYOND), src)
+        M.add(f"Fd{key}StratAucMin", min(s[run]["confident_stratum"]["signals"][g]["auc"] for g in FD_BEYOND), src)
+        M.add(f"Fd{key}StratAucMax", max(s[run]["confident_stratum"]["signals"][g]["auc"] for g in FD_BEYOND), src)
+    # table: signal AUCs and rules, all fragments and the confident stratum (bound <= 2 mm), per setting
     cols = list(FD_RUNS)
-    lines = [r"\begin{tabular}{l" + "c" * len(cols) + "}", r"\toprule",
-             " & " + " & ".join(f"{SHORT[k]} ($n={s[FD_RUNS[k]]['n_fragments']}$, gross {pct(s[FD_RUNS[k]]['gross_rate'])})" for k in cols) + r" \\",
-             r"\midrule", r"\multicolumn{" + str(len(cols) + 1) + r"}{l}{\emph{AUC of each run-time signal for a gross failure (case-bootstrap 95\% CI)}} \\"]
+    nc = 1 + 2 * len(cols)
+    hdr1 = " & " + " & ".join(r"\multicolumn{2}{c}{" + f"{SHORT[k]}" + "}" for k in cols) + r" \\"
+    cm = "".join(r"\cmidrule(lr){" + f"{2 + 2 * i}-{3 + 2 * i}" + "}" for i in range(len(cols)))
+    hdr2 = " & " + " & ".join(r"all & bound $\le$ 2\,mm" for _ in cols) + r" \\"
+    cnt = "Fragment registrations (gross) & " + " & ".join(
+        f"{s[FD_RUNS[k]]['n_fragments']} ({s[FD_RUNS[k]]['n_gross']}) & {s[FD_RUNS[k]]['confident_stratum']['n']} ({s[FD_RUNS[k]]['confident_stratum']['n_gross']})"
+        for k in cols) + r" \\"
+    lines = [r"\begin{tabular}{l" + "cc" * len(cols) + "}", r"\toprule", hdr1, cm, hdr2, r"\midrule", cnt, r"\midrule",
+             r"\multicolumn{" + str(nc) + r"}{l}{\emph{AUC for a gross failure (S1: case-bootstrap 95\% CI)}} \\"]
     for sig, (name, _) in FD_SIGNALS.items():
-        cells = [f"{s[FD_RUNS[k]]['signals'][sig]['auc']:.2f} [{s[FD_RUNS[k]]['signals'][sig]['ci95'][0]:.2f}, {s[FD_RUNS[k]]['signals'][sig]['ci95'][1]:.2f}]" for k in cols]
+        cells = []
+        for k in cols:
+            for part in (s[FD_RUNS[k]]["signals"][sig], s[FD_RUNS[k]]["confident_stratum"]["signals"][sig]):
+                cells.append(f"{part['auc']:.2f} [{part['ci95'][0]:.2f}, {part['ci95'][1]:.2f}]" if k == "SOne" else f"{part['auc']:.2f}")
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
-    lines += [r"\midrule", r"\multicolumn{" + str(len(cols) + 1) + r"}{l}{\emph{Operating rules: sensitivity / specificity}} \\"]
-    for rule, name in (("flags", "Flags (implausible or ambiguous)"), ("instability", "Instability (shift $>$ bound)"),
-                       ("flags_or_instability", "Flags or instability")):
-        cells = [f"{pct(s[FD_RUNS[k]]['rules'][rule]['sensitivity'])} / {pct(s[FD_RUNS[k]]['rules'][rule]['specificity'])}" for k in cols]
+    lines += [r"\midrule", r"\multicolumn{" + str(nc) + r"}{l}{\emph{Rules of the run: sensitivity / specificity, \% (S1: 95\% CI)}} \\"]
+    for rule, _, name in FD_RULES:
+        cells = []
+        for k in cols:
+            x = s[FD_RUNS[k]]
+            for v, ci in ((x["rules"][rule], x["rules_ci95"][rule]), (x["confident_stratum"]["rules"][rule], x["confident_stratum"]["rules_ci95"][rule])):
+                if k == "SOne":
+                    cells.append(f"{100 * v['sensitivity']:.0f} {_ci_pct(ci['sensitivity'])} / {100 * v['specificity']:.0f} {_ci_pct(ci['specificity'])}")
+                else:
+                    cells.append(f"{100 * v['sensitivity']:.0f} / {100 * v['specificity']:.0f}")
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
-    for (sk, pk), name in ((("sensitivity_shot2", "specificity_shot2"), r"\quad instability at shot 2"),
-                           (("sensitivity_later", "specificity_later"), r"\quad instability from shot 3"),
-                           (("either_sensitivity_later", "either_specificity_later"), r"\quad flags or instability from shot 3")):
-        cells = [f"{pct(s[FD_RUNS[k]]['instability_false_alarms'][sk])} / {pct(s[FD_RUNS[k]]['instability_false_alarms'][pk])}" for k in cols]
+    for (sk, pk), name in ((("sensitivity_shot2", "specificity_shot2"), r"\quad shift $>$ bound at shot 2"),
+                           (("sensitivity_later", "specificity_later"), r"\quad shift $>$ bound from shot 3")):
+        cells = []
+        for k in cols:
+            fa = s[FD_RUNS[k]]["instability_false_alarms"]
+            cells += [f"{100 * fa[sk]:.0f} / {100 * fa[pk]:.0f}", "--"]
         lines.append(f"{name} & " + " & ".join(cells) + r" \\")
-    lines += [r"\midrule", r"\multicolumn{" + str(len(cols) + 1) + r"}{l}{\emph{Confident failures (gross, bound $\le$ 2\,mm): share of gross; caught by flags / instability / either}} \\"]
-    cells = [f"{pct(s[FD_RUNS[k]]['confident_failures']['fraction_of_gross'])}; {pct(s[FD_RUNS[k]]['confident_failures']['caught_by_flags'])} / "
-             f"{pct(s[FD_RUNS[k]]['confident_failures']['caught_by_instability'])} / {pct(s[FD_RUNS[k]]['confident_failures']['caught_by_either'])}" for k in cols]
-    lines.append("Confident failures & " + " & ".join(cells) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     _write(out, "tab_detection.tex", lines)
+
+
+SR_RULES = {"local": "Local", "local_from3": "FromThree", "local_twice": "Twice", "stable": "Stable"}
+SR_RUNS = {"SOne": "m7_s1", "SThree": "m7_s3", "STwo": "m7_s2", "SFour": "m7_deepfluoro_planning"}
+
+
+def stop_rule_macros(res: Path, M: Macros) -> None:
+    """Stop-rule controls (results/m7_stop_rules): macros Sr{setting}{rule}*."""
+    p = res / "m7_stop_rules" / "summary.json"
+    if not p.exists():
+        return
+    s = json.loads(p.read_text(encoding="utf-8"))
+    src = "results/m7_stop_rules"
+    for key, run in SR_RUNS.items():
+        for r, tag in SR_RULES.items():
+            v = s[run]["rules"][r]
+            q = v["pooled"]
+            M.add(f"Sr{key}{tag}Traj", q["n_traj"], src, "{:d}")
+            M.add(f"Sr{key}{tag}Cert", q["n_certified"], src, "{:d}")
+            M.add(f"Sr{key}{tag}False", q["n_false"], src, "{:d}")
+            M.add(f"Sr{key}{tag}Correct", q["n_correct"], src, "{:d}")
+            M.add(f"Sr{key}{tag}FalsePct", pct(q["false_share"]), src)
+            M.add(f"Sr{key}{tag}FalsePctCI", f"{100 * q['false_share_ci95'][0]:.0f}--{100 * q['false_share_ci95'][1]:.0f}\\%", src)
+            M.add(f"Sr{key}{tag}PerTrajFalsePct", pct(q["per_traj_false"]), src)
+            if q["policy_false_share_range"]:
+                lo, hi = q["policy_false_share_range"]
+                M.add(f"Sr{key}{tag}PolicyRange", f"{100 * lo:.0f}--{100 * hi:.0f}\\%", src)
+            for pol, ptag in (("minimax", "Minimax"), ("fixed", "Fixed")):
+                if pol in v["per_policy"]:
+                    pp = v["per_policy"][pol]
+                    M.add(f"Sr{key}{tag}{ptag}False", f"{pp['n_false']}/{pp['n_certified']}", src)
+                    M.add(f"Sr{key}{tag}{ptag}Correct", pp["n_correct"], src, "{:d}")
+                    M.add(f"Sr{key}{tag}{ptag}CorrectShots", pp["mean_shots_to_correct"], src)
 
 
 def main() -> None:
@@ -888,6 +975,7 @@ def main() -> None:
     robust_tables(res, out, M)
     supplement_tables(res, out, M)
     detection_tables(res, out, M)
+    stop_rule_macros(res, M)
     M.write(out)
     print(f"{len(M.m)} macros, tables in {out}")
 

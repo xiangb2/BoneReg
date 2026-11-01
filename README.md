@@ -1,11 +1,13 @@
-# Where to Shoot Next
+# When can multi-fragment 2D/3D registration be trusted?
 
-Uncertainty-driven sequential C-arm view planning with calibrated certification for multi-fragment 2D/3D
-registration of pelvic fractures. After every fluoroscopy shot, all fragments of a segmented CT are registered to
-all acquired views (tempered MAP, gradient-correlation loss, differentiable ray marching); a sandwich covariance
-from rendered derivatives, calibrated on held-out cases, bounds each fragment's target registration error; the
-case is certified when every bound is below a threshold, otherwise the next view is chosen to minimise the worst
-fragment's predicted error.
+Project X1 ("Where to Shoot Next"): calibrated certification and uncertainty-driven sequential C-arm view planning
+for multi-fragment 2D/3D registration of pelvic fractures. After every fluoroscopy shot, all fragments of a
+segmented CT are registered to all acquired views (tempered MAP, gradient-correlation loss, differentiable ray
+marching); a sandwich covariance from rendered derivatives, calibrated on held-out cases, bounds each fragment's
+target registration error; flags mark implausible or ambiguous fragments and a stability check requires that the
+newest view moved no fragment beyond its bound. The case is certified when every bound is below a threshold and no
+check fails, otherwise the next view is chosen to minimise the worst fragment's predicted error. The study measures
+when such a certificate can be trusted (wrong-basin registrations, run-time failure detection, false stops).
 
 The paper is in `paper/`: `main.tex` (Medical Image Analysis, Elsevier two-column), `supplement.tex`
 (supplementary material), `highlights.txt`, `novelty_statement.txt`, graphical abstract `figures/graphical_abstract.*`;
