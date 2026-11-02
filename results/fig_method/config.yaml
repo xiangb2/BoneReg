@@ -1,0 +1,6 @@
+study: results/m7_s1
+case: 31
+policy: minimax
+out: results/fig_method
+cache: cache/fig_method
+gpu_mem_fraction: 0.3

@@ -1571,6 +1571,54 @@
   "value": "0.85",
   "source": "results/m7_failure_detection_2mm"
  },
+ "FigMethodCaseBoundShotOne": {
+  "value": "23.7",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodDepthPct": {
+  "value": "0.3\\%",
+  "source": "results/fig_method"
+ },
+ "FigMethodFlagTag": {
+  "value": "F3",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodLocalBound": {
+  "value": "1.93",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodLocalShot": {
+  "value": "3",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodLocalTrue": {
+  "value": "0.87",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodShift": {
+  "value": "2.29",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodShiftBound": {
+  "value": "1.73",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodShiftTag": {
+  "value": "F4",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodStableBound": {
+  "value": "1.68",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodStableShot": {
+  "value": "4",
+  "source": "results/m7_s1/per_shot.csv"
+ },
+ "FigMethodTrueStable": {
+  "value": "0.67",
+  "source": "results/m7_s1/per_shot.csv"
+ },
  "FigTwoBoundAP": {
   "value": "23.7",
   "source": "results/fig2_identifiability"
@@ -1601,6 +1649,10 @@
  },
  "FigTwoFixedWorstMinimax": {
   "value": "2.0",
+  "source": "results/fig2_identifiability"
+ },
+ "FigTwoFixedWorstTag": {
+  "value": "F2",
   "source": "results/fig2_identifiability"
  },
  "FigTwoFixedWorstVol": {

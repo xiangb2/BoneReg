@@ -276,6 +276,40 @@ def oracle_tables(res: Path, out: Path, M: Macros) -> None:
     (out / "supp_prespec_oracle.tex").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
+def method_figure_macros(res: Path, M: Macros, case: str, tags: dict, policy: str = "minimax", t: float = 2.0) -> None:
+    """Figure 2(d, g): the depth derivative (results/fig_method) and the certificate along the case's logged S1
+    trajectory (results/m7_s1/per_shot.csv; the same rules as experiments/m7_analysis.certify): macros FigMethod*."""
+    fm = json.loads((res / "fig_method" / "summary.json").read_text(encoding="utf-8"))
+    M.add("FigMethodDepthPct", f"{100 * fm['depth_over_inplane_translation_energy']:.1f}\\%", "results/fig_method")
+    d = pd.read_csv(res / "m7_s1" / "per_shot.csv")
+    tr = d[(d.case == case) & (d.policy == policy)].sort_values("shot")
+    src = "results/m7_s1/per_shot.csv"
+    B = [json.loads(b) for b in tr.bound]
+    E = [json.loads(e) for e in tr.true_mtre]
+    S = [json.loads(s) if isinstance(s, str) and s.startswith("[") else None for s in tr.shift_from_previous]
+    F = [json.loads(f) if isinstance(f, str) else [] for f in tr.flagged]
+    cb, shots = tr.case_bound.to_numpy(), tr.shot.to_numpy()
+    M.add("FigMethodCaseBoundShotOne", float(cb[0]), src, "{:.1f}")
+    if F[0]:
+        M.add("FigMethodFlagTag", f"F{tags[F[0][0]]}", src)
+    loc = [i for i in range(len(tr)) if cb[i] <= t and not F[i]]
+    stab = [i for i in loc if S[i] is not None and all(s <= b for s, b in zip(S[i], B[i]))]
+    i = loc[0]
+    M.add("FigMethodLocalShot", int(shots[i]), src, "{:d}")
+    M.add("FigMethodLocalBound", float(cb[i]), src)
+    M.add("FigMethodLocalTrue", float(max(E[i])), src)
+    uns = [k for k in range(len(B[i])) if S[i] is not None and S[i][k] > B[i][k]]
+    if uns:
+        k = uns[0]
+        M.add("FigMethodShiftTag", f"F{tags[k]}", src)
+        M.add("FigMethodShift", float(S[i][k]), src)
+        M.add("FigMethodShiftBound", float(B[i][k]), src)
+    j = stab[0]
+    M.add("FigMethodStableShot", int(shots[j]), src, "{:d}")
+    M.add("FigMethodStableBound", float(cb[j]), src)
+    M.add("FigMethodTrueStable", float(max(E[j])), src)
+
+
 def other_macros(res: Path, M: Macros) -> None:
     c = json.loads((res / "m7_calibration_analysis" / "summary.json").read_text(encoding="utf-8"))
     M.add("CalibAlpha", c["chosen"]["alpha"], "results/m7_calibration_analysis/summary.json")
@@ -316,6 +350,9 @@ def other_macros(res: Path, M: Macros) -> None:
     M.add("FigTwoFixedWorstVol", float(w.volume_cm3), "results/fig2_identifiability", "{:.0f}")
     M.add("FigTwoFixedWorstBound", float(w.bound_after_fixed), "results/fig2_identifiability", "{:.1f}")
     M.add("FigTwoFixedWorstMinimax", float(w.bound_after_minimax), "results/fig2_identifiability", "{:.1f}")
+    tags = {int(k): i + 1 for i, k in enumerate(np.argsort(-fr.volume_cm3.to_numpy()))}  # F1 = largest, as in the figures
+    M.add("FigTwoFixedWorstTag", f"F{tags[int(w.name)]}", "results/fig2_identifiability")
+    method_figure_macros(res, M, f2["case"], tags)
     # realism of the noise model (DECISIONS 2026-10-29: large-body error vs real hemipelves, M7 registration)
     rc = json.loads((res / "m7_realism_check_temper4" / "summary.json").read_text(encoding="utf-8"))
     rsrc = "results/m7_realism_check_temper4"

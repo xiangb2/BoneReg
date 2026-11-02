@@ -422,3 +422,7 @@ Human requests: a richer Figure 1 with real visualisation; fix appendix tables d
 - results/m7_s5_paired (post hoc): identical views, gross unchanged (20%), within 5 mm median 0.63 -> 0.69 mm, > 2 mm 6.1% -> 8.2%, coverage 91.5% -> 88.7%; false-share difference stable +12 points (CI -1 to +28).
 - Paper: Results 5.4 "Model error shared by all views (exploratory)" with Table 4; abstract (250 words), introduction, discussion (fourth caution), limitations (i)/(iii), conclusion, appendix deviation (x), supplement section S5 (false certificates; identical-view comparison by Dice, volume, shot); protocol record re-run (S5 decision row; America/Chicago times). Detection table column spacing tightened (it was 28 pt too wide). Main 23 pages, supplement 7; no undefined references.
 
+## 2026-11-01 — Figures 1 and 2 redesigned
+
+- Figure 1 (concept: setting, confidently wrong bounds, evidence across views, loop with Q1-Q3) and Figure 2 (method on case 031: image formation, registration, rendered derivatives, planning, logged certificate trajectory) replace the old overview and planning figures (DECISIONS 2026-11-01 "Figures 1 and 2 redesigned"). Assets: experiments/fig_method_assets.py -> results/fig_method (about 1 min on the RTX 5070). Paper 23 pages; no undefined references; protocol table set in footnotesize (the S5 row had pushed Appendix A to the page edge).
+

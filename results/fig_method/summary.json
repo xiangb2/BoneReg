@@ -1,0 +1,47 @@
+{
+  "case": "pengwin031",
+  "policy": "minimax",
+  "views": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      -45.0,
+      10.0
+    ]
+  ],
+  "fragments": [
+    "left_hip:12",
+    "right_hip:21",
+    "right_hip:22",
+    "right_hip:23",
+    "right_hip:24"
+  ],
+  "volumes_cm3": [
+    15.43,
+    220.75,
+    9.3,
+    44.61,
+    15.18
+  ],
+  "jacobian_fragment": 1,
+  "jacobian_columns": [
+    "omega_x",
+    "omega_y",
+    "omega_z",
+    "t_x",
+    "t_y",
+    "t_z"
+  ],
+  "jacobian_column_energy": [
+    5902.306769160748,
+    39671.21853040233,
+    18338.746554594112,
+    19.803032143006053,
+    0.06123711921712705,
+    7.363774355553042
+  ],
+  "depth_over_inplane_translation_energy": 0.0030923102469817736,
+  "note": "AP beam along world +y (anterior), so t_y is depth in the AP view"
+}

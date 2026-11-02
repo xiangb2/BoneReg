@@ -1,8 +1,9 @@
 """Paper figures (brief 9), generated from results/ only; written to figures/ (not committed: figures may
 show patient-derived data and are regenerated). Each figure lists its sources in its docstring.
 
-  fig2  one S1 case after the AP shot: estimated fragments, predicted worst-fragment bound of every second view,
-        per-fragment bounds after the fixed protocol's and minimax's second view
+  fig1  the question: the setting, confidently wrong bounds, evidence across views, the loop and three questions
+  fig2  the method on one S1 case: image formation, registration, rendered derivatives, planning, the certificate
+        along the case's logged trajectory
   fig3  fraction of cases certified / with true worst-fragment mTRE <= t vs shots, per setting (main result)
   fig4  true per-fragment mTRE vs shot by fragment volume (S1; minimax, fixed protocol, random)
   fig5  calibration: true mTRE vs calibrated 95% bound (S1, S4) and coverage by shot (S1-S4)
@@ -118,235 +119,436 @@ def _bound_bars(ax, values, colors, labels, title):
     ax.tick_params(labelsize=6)
 
 
-def fig1(res: Path, out: Path) -> list[str]:
-    """Overview of the sequential loop on one S1 test case (the case of figure 2). Sources:
-    results/fig1_overview (experiments/fig1_overview.py; surface meshes in cache/fig1_overview, patient-derived),
-    results/fig2_identifiability (summary.json, fragments.csv, candidates.csv; AP image and fragment footprints in
-    cache/fig2_identifiability)."""
-    from matplotlib.patches import Arc, Ellipse, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
+OK_COLOR, BAD_COLOR = "#2a78d6", "#c8402a"  # figure 1: correct and wrong estimates
+Q_COLORS = ("#2a78d6", "#c8402a", "#1a9b6c")  # figure 1: research questions Q1-Q3
+EXAMPLE_CASE, EXAMPLE_POLICY = "pengwin031", "minimax"  # the case of figures 1 and 2 (results/fig2_identifiability)
 
-    s2 = json.loads((res / "fig2_identifiability" / "summary.json").read_text(encoding="utf-8"))
+
+def _thumb(fig, rect, img, cmap="gray_r", clip=(1.0, 99.5), vmin=None, vmax=None):
+    """Image panel without axes; grey images are clipped at percentiles for display."""
+    ax = fig.add_axes(rect)
+    if img.ndim == 2 and vmin is None:
+        vmin, vmax = np.percentile(img, clip)
+    ax.imshow(img, cmap=cmap, vmin=vmin, vmax=vmax, interpolation="bilinear")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.grid(False)
+    for sp in ax.spines.values():
+        sp.set_color(BASE)
+        sp.set_linewidth(0.5)
+    return ax
+
+
+def _outlines(ax, foot, colors, tags=None, lw=0.8, fs=5.2):
+    for k in range(foot.shape[0]):
+        f = foot[k]
+        if f.max() <= 0:
+            continue
+        ax.contour(f, levels=[0.15 * f.max()], colors=[colors[k]], linewidths=lw)
+        if tags is not None:
+            w = np.clip(f, 0, None)
+            yy, xx = np.indices(f.shape)
+            cy, cx = float((w * yy).sum() / w.sum()), float((w * xx).sum() / w.sum())
+            ax.text(cx, cy, f"F{tags[k]}", color="white", fontsize=fs, ha="center", va="center", fontweight="bold")
+
+
+def _colour_composite(frags, colors):
+    """RGB image of the fragment DRRs, each tinted with its fragment colour."""
+    rgb = np.ones(frags.shape[1:] + (3,))
+    for f, c in zip(frags, colors):
+        if f.max() <= 0:
+            continue
+        a = np.clip(f / np.percentile(f[f > 0], 99), 0, 1)[..., None] * 0.92
+        rgb = rgb * (1 - a) + np.asarray(matplotlib.colors.to_rgb(c))[None, None] * a
+    return rgb
+
+
+def _landscape(x, wells, tilt=0.0):
+    y = 1.0 + tilt * (x - 5.0) ** 2
+    for m, depth, width in wells:
+        y = y - depth * np.exp(-((x - m) ** 2) / (2 * width ** 2))
+    return y
+
+
+def _example_case(res: Path):
+    """Fragments of the example case: volumes, tags (1 = largest) and colours."""
     frag = pd.read_csv(res / "fig2_identifiability" / "fragments.csv")
-    cand = pd.read_csv(res / "fig2_identifiability" / "candidates.csv")
-    case = s2["case"]
-    meshes = np.load(Path("cache/fig1_overview") / f"{case}_meshes.npz")
-    c2 = Path("cache/fig2_identifiability")
-    img, foot = np.load(c2 / f"{case}_ap_measured.npy"), np.load(c2 / f"{case}_ap_footprints.npy")
     K = len(frag)
     tag = fragment_tags(frag.volume_cm3)
-    col = {k: FRAG_COLORS[tag[k] - 1] for k in range(K)}
-    order = sorted(range(K), key=lambda k: tag[k])
+    col = [FRAG_COLORS[tag[k] - 1] for k in range(K)]
+    return frag, K, tag, col
 
-    fig = plt.figure(figsize=(7.16, 3.9))
+
+def fig1(res: Path, out: Path) -> list[str]:
+    """Figure 1, the question: (a) the setting on one S1 test case, (b, c) why a calibrated local bound can be
+    confidently wrong and what evidence across views adds (schematic objective, numbers from the S1 results), (d) the
+    loop studied and the three research questions. Sources: cache/fig1_overview (meshes; results/fig1_overview),
+    cache/fig_method and cache/fig2_identifiability (measured images, fragment footprints at the logged estimates;
+    results/fig_method, results/fig2_identifiability), results/m7_failure_detection (S1 gross rate, share of gross
+    failures with bounds <= 2 mm), results/m7_stop_rules (S1 false stops, pooled over policies)."""
+    from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
+
+    frag, K, tag, col = _example_case(res)
+    meshes = np.load(Path("cache/fig1_overview") / f"{EXAMPLE_CASE}_meshes.npz")
+    z = np.load(Path("cache/fig_method") / f"{EXAMPLE_CASE}_{EXAMPLE_POLICY}.npz")
+    foot_ap = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_footprints.npy")
+    fm = json.loads((res / "fig_method" / "summary.json").read_text(encoding="utf-8"))
+    fd = json.loads((res / "m7_failure_detection" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
+    sr = json.loads((res / "m7_stop_rules" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["rules"]
+    gross, conf = fd["gross_rate"], fd["confident_failures"]["fraction_of_gross"]
+    f_loc, f_stab = sr["local"]["pooled"]["false_share"], sr["stable"]["pooled"]["false_share"]
+
+    fig = plt.figure(figsize=(7.16, 3.75))
     T = fig.transFigure
 
     def title(x, y, t, sub=None):
-        fig.text(x, y, t, fontsize=7.2, fontweight="bold", color=INK, ha="left", va="bottom")
+        fig.text(x, y, t, fontsize=7.4, fontweight="bold", color=INK, ha="left", va="bottom")
         if sub:
-            fig.text(x, y - 0.006, sub, fontsize=6.2, color=INK2, ha="left", va="top", linespacing=1.2)
+            fig.text(x, y - 0.008, sub, fontsize=6.2, color=INK2, ha="left", va="top", linespacing=1.2)
 
-    def farrow(p, q, conn="arc3"):
-        fig.patches.append(FancyArrowPatch(p, q, transform=T, arrowstyle="-|>", mutation_scale=9, lw=1.0, color=INK2,
+    def arrow(p, q, conn="arc3", color=INK2, lw=0.9, ms=8, style="-|>"):
+        fig.patches.append(FancyArrowPatch(p, q, transform=T, arrowstyle=style, mutation_scale=ms, lw=lw, color=color,
                                            connectionstyle=conn, shrinkA=0, shrinkB=0))
 
-    top, bot = 0.935, 0.425  # title baselines of the two rows
-    # (a) pre-operative CT segmented into fragments (posterior view, as the images: columns run to the patient's right)
-    title(0.005, top, "(a) Pre-operative CT", "segmented into fragments")
-    ax = fig.add_axes([-0.025, 0.50, 0.27, 0.40], projection="3d")
+    top = 0.955
+    # (a) the setting: segmented CT, the shots acquired so far, the open decision
+    title(0.005, top, "(a) Stop, or acquire another view?", "after every C-arm shot, all fragments are\nregistered to all acquired views")
+    ax = fig.add_axes([-0.05, 0.5, 0.27, 0.4], projection="3d")
     parts = [(meshes["static_v"], meshes["static_f"], STATIC_BONE)] + [(meshes[f"frag{k}_v"], meshes[f"frag{k}_f"], col[k]) for k in range(K)]
     _shaded_mesh(ax, parts)
     ax.view_init(elev=8, azim=-90)
     ax.set_axis_off()
+    fig.text(0.205, 0.72, f"CT segmented\ninto {K} moving\nfragments and\nstatic bone", fontsize=5.9, color=INK2, va="center", linespacing=1.2)
+    tw = 0.079
+    th = tw * 7.16 / 3.75
+    xs = [0.012, 0.106, 0.200]
+    yb = 0.405
+    a1 = _thumb(fig, [xs[0], yb, tw, th], z["measured_ap"])
+    _outlines(a1, foot_ap, col, lw=0.55)
+    a2 = _thumb(fig, [xs[1], yb, tw, th], z["measured_v2"])
+    _outlines(a2, z["footprints_v2"], col, lw=0.55)
+    a3 = fig.add_axes([xs[2], yb, tw, th])
+    a3.set_xticks([])
+    a3.set_yticks([])
+    a3.grid(False)
+    a3.set_facecolor("#f6f5f1")
+    for sp in a3.spines.values():
+        sp.set_color(INK2)
+        sp.set_linestyle((0, (2, 2)))
+        sp.set_linewidth(0.7)
+    a3.text(0.5, 0.5, "?", transform=a3.transAxes, fontsize=15, color=INK2, ha="center", va="center", fontweight="bold")
+    v2 = fm["views"][1]
+    for x0, t in zip(xs, ["shot 1: AP", f"shot 2: {v2[0]:+.0f}$^\\circ$/{v2[1]:+.0f}$^\\circ$", "next view?"]):
+        fig.text(x0 + tw / 2, yb - 0.012, t, fontsize=5.7, color=INK2, ha="center", va="top")
+    for i in range(2):
+        arrow((xs[i] + tw + 0.004, yb + th / 2), (xs[i + 1] - 0.004, yb + th / 2), ms=6, lw=0.7)
 
-    # legend under (a): fragment colours and volumes
-    title(0.005, bot, "Fragments", "posterior view, as the images")
-    for i, k in enumerate(order):
-        y = 0.305 - i * 0.042
-        fig.patches.append(Rectangle((0.012, y), 0.016, 0.026, transform=T, fc=col[k], ec="none"))
-        fig.text(0.034, y + 0.013, f"F{tag[k]}  {frag.volume_cm3[k]:.0f} cm$^3$ (moving)", fontsize=6.2, color=INK, va="center")
-    y = 0.305 - K * 0.042
-    fig.patches.append(Rectangle((0.012, y), 0.016, 0.026, transform=T, fc=STATIC_BONE, ec="none"))
-    fig.text(0.034, y + 0.013, "static bone (anchor)", fontsize=6.2, color=INK, va="center")
+    # (b) a confidently wrong bound: the objective along one fragment's pose (schematic)
+    x = np.linspace(-4.5, 14.5, 600)
+    w1 = [(0.0, 0.9, 1.5), (8.0, 0.82, 1.25)]
+    w2 = [(0.0, 1.0, 1.3), (11.2, 0.42, 1.35)]
+    y1, y2 = _landscape(x, w1, 0.0012), _landscape(x, w2, 0.0012)
+    xa, xb, xb2, half = 0.3, 8.0, 11.2, 1.6
+    floor = -0.32
 
-    # (b) acquire a view: C-arm geometry (source posterior, detector anterior; orbital and angular rotation)
-    title(0.255, top, "(b) Acquire a view", "AP first, then the planned view")
-    ax = fig.add_axes([0.255, 0.48, 0.19, 0.39])
-    ax.set_xlim(-1.55, 1.45)
-    ax.set_ylim(-1.32, 1.25)
-    ax.set_aspect("equal")
-    ax.axis("off")
-    ax.add_patch(Rectangle((-1.05, -0.33), 2.1, 0.07, fc=BASE, ec="none"))  # table
-    ax.add_patch(Ellipse((0, -0.08), 1.25, 0.42, fc="#f3f1ea", ec=INK2, lw=0.7))  # patient (supine)
-    ax.add_patch(Arc((0, 0.05), 2.1, 2.1, theta1=-125, theta2=125, lw=5.5, color="#b9b7ad"))  # C-arm
-    ax.add_patch(Polygon([(0, -0.9), (-0.4, 0.88), (0.4, 0.88)], closed=True, fc=SLOT["minimax"], alpha=0.16, ec="none"))  # beam
-    ax.add_patch(Rectangle((-0.13, -1.06), 0.26, 0.16, fc=INK2, ec="none"))  # source (posterior)
-    ax.add_patch(Rectangle((-0.42, 0.88), 0.84, 0.1, fc=INK, ec="none"))  # detector (anterior)
-    ax.add_patch(FancyArrowPatch((0.86, -0.72), (0.86, 0.78), connectionstyle="arc3,rad=0.38", arrowstyle="<|-|>", mutation_scale=7,
-                                 lw=0.9, color=SLOT["minimax"]))
-    ax.text(1.2, 0.05, "orbital", fontsize=6, color=SLOT["minimax"], ha="left", va="center", rotation=90)
-    ax.text(0.0, -1.14, "X-ray source", fontsize=5.8, color=INK2, ha="center", va="top")
-    ax.text(0.0, 0.8, "detector", fontsize=5.8, color=INK2, ha="center", va="top")
-    ax.text(-1.52, 0.72, "angular:\ncranial/caudal\ntilt", fontsize=5.8, color=INK2, ha="left", va="top", linespacing=1.15)
+    def landscape_axes(rect):
+        ax = fig.add_axes(rect)
+        ax.set_xlim(-4.5, 14.5)
+        ax.set_ylim(floor - 0.2, 1.33)
+        ax.axis("off")
+        ax.axvline(0.0, ymin=0.06, ymax=0.97, color=INK, lw=0.8, ls=(0, (2.5, 2)))
+        ax.text(0.0, 1.31, "truth", fontsize=5.8, color=INK, ha="center", va="bottom")
+        ax.annotate("", xy=(14.5, floor - 0.13), xytext=(-4.5, floor - 0.13), arrowprops=dict(arrowstyle="-|>", color=BASE, lw=0.7))
+        ax.text(14.4, floor - 0.19, "pose of one fragment", fontsize=5.6, color=MUTED, ha="right", va="top")
+        return ax
 
-    # (c) register all fragments to all views
-    title(0.49, top, "(c) Register all fragments", "to all acquired views (tempered MAP)")
-    ax = fig.add_axes([0.49, 0.48, 0.205, 0.39])
-    ax.imshow(img, cmap="gray_r", interpolation="bilinear")
-    for k in range(K):
-        f = foot[k]
-        if f.max() <= 0:
-            continue
-        ax.contour(f, levels=[0.15 * f.max()], colors=[col[k]], linewidths=0.9)
-        w = np.clip(f, 0, None)
-        yy, xx = np.indices(f.shape)
-        cy, cx = float((w * yy).sum() / w.sum()), float((w * xx).sum() / w.sum())
-        ax.text(cx, cy, f"F{tag[k]}", color="white", fontsize=6, ha="center", va="center", fontweight="bold")
-    ax.set_xticks([])
-    ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    ax.text(0.03, 0.97, "AP shot", transform=ax.transAxes, color="white", fontsize=6.2, fontweight="bold", va="top")
+    def bound_bar(ax, xc, color, y=floor, filled=True):
+        ax.plot([xc - half, xc + half], [y, y], color=color, lw=3.2, solid_capstyle="butt", alpha=0.35)
+        ax.plot([xc - half, xc - half], [y - 0.05, y + 0.05], color=color, lw=0.9)
+        ax.plot([xc + half, xc + half], [y - 0.05, y + 0.05], color=color, lw=0.9)
+        ax.plot([xc], [y], marker="o", ms=3.4, mfc=color if filled else "white", mec=color, mew=0.9)
 
-    # (d) calibrated 95% bound per fragment, after the AP shot
-    title(0.74, top, "(d) Calibrated 95% bounds", "per fragment (mm), after the AP shot")
-    ax = fig.add_axes([0.79, 0.52, 0.2, 0.33])
-    _bound_bars(ax, [frag.bound_after_ap[k] for k in order], [col[k] for k in order], [f"F{tag[k]}" for k in order], "")
+    title(0.345, top, "(b) Confidently wrong bounds",
+          "objective along one fragment's pose (schematic):\nthe bound reflects the curvature at the estimate")
+    ax = landscape_axes([0.345, 0.43, 0.30, 0.38])
+    ax.fill_between(x, y1, floor + 0.08, color="#f2f1ec", lw=0)
+    ax.plot(x, y1, color=INK2, lw=1.3)
+    for xc, c in ((xa, OK_COLOR), (xb, BAD_COLOR)):
+        ax.plot([xc], [float(np.interp(xc, x, y1))], marker="o", ms=4.6, mfc=c, mec="white", mew=0.8, zorder=5)
+        bound_bar(ax, xc, c)
+    ax.text(1.9, 0.3, "right basin:\nerror within\nthe bound", fontsize=5.7, color=OK_COLOR, ha="left", va="center", linespacing=1.15)
+    ax.text(xb + 1.9, 0.45, "wrong basin:\nbound as tight,\nerror far larger", fontsize=5.7, color=BAD_COLOR, ha="left", va="center", linespacing=1.15)
+    ax.annotate("", xy=(xb, floor + 0.17), xytext=(0.0, floor + 0.17), arrowprops=dict(arrowstyle="<|-|>", color=BAD_COLOR, lw=0.8, mutation_scale=6))
+    ax.text(xb / 2, floor + 0.21, "error", fontsize=5.7, color=BAD_COLOR, ha="center", va="bottom")
+    ax.text(xb + half + 0.35, floor, "95% bound", fontsize=5.4, color=MUTED, ha="left", va="center")
+    fig.text(0.345, 0.385, f"S1: {pct_txt(gross)} of fragment registrations failed by >5 mm,\n"
+             f"{pct_txt(conf)} of these with a bound of at most 2 mm", fontsize=6.0, color=INK, va="top", linespacing=1.25)
 
-    # (e) certified? (local and stable rules)
-    bx, by, bw, bh = 0.755, 0.07, 0.237, 0.33
-    fig.patches.append(FancyBboxPatch((bx, by), bw, bh, boxstyle="round,pad=0.004,rounding_size=0.012", transform=T,
-                                      fc="white", ec=SLOT["minimax"], lw=1.1))
-    fig.text(bx + 0.012, by + bh - 0.05, "(e) Certified?", fontsize=7.2, fontweight="bold", color=INK, va="bottom")
-    fig.text(bx + 0.012, by + bh - 0.065,
-             "95% bound on the worst fragment's\nerror $\\leq\\delta$, no implausible or\nambiguous fragment and, for the\nstable rule, no fragment moved\nbeyond its bound",
-             fontsize=6.1, color=INK2, va="top", linespacing=1.25)
-    fig.text(bx + 0.012, by + 0.02, "yes: stop with the fragment\nposes and their certified bounds", fontsize=6.1, color=INK, va="bottom",
-             fontweight="bold", linespacing=1.25)
+    # (c) evidence across views: the same objective after one more view
+    title(0.685, top, "(c) Evidence across views",
+          "the same objective after one more view:\nthe truth stays, a wrong basin rarely does")
+    ax = landscape_axes([0.685, 0.43, 0.30, 0.38])
+    ax.plot(x, y1, color=MUTED, lw=0.8, ls=(0, (3, 2)))
+    ax.fill_between(x, y2, floor + 0.08, color="#f2f1ec", lw=0)
+    ax.plot(x, y2, color=INK2, lw=1.3)
+    ax.text(5.2, 1.06, "before", fontsize=5.4, color=MUTED, ha="center")
+    ax.plot([xa - 0.1], [float(np.interp(xa - 0.1, x, y2))], marker="o", ms=4.6, mfc=OK_COLOR, mec="white", mew=0.8, zorder=5)
+    ax.plot([xb2], [float(np.interp(xb2, x, y2))], marker="o", ms=4.6, mfc=BAD_COLOR, mec="white", mew=0.8, zorder=5)
+    bound_bar(ax, xa - 0.1, OK_COLOR)
+    bound_bar(ax, xb2, BAD_COLOR)
+    ax.plot([xb], [floor + 0.17], marker="o", ms=3.4, mfc="white", mec=BAD_COLOR, mew=0.9)
+    ax.annotate("", xy=(xb2 - 0.15, floor + 0.17), xytext=(xb + 0.2, floor + 0.17),
+                arrowprops=dict(arrowstyle="-|>", color=BAD_COLOR, lw=0.9, mutation_scale=7))
+    ax.text((xb + xb2) / 2, floor + 0.21, "shift", fontsize=5.6, color=BAD_COLOR, ha="center", va="bottom")
+    ax.text(1.9, 0.3, "stable:\nshift within\nthe bound", fontsize=5.7, color=OK_COLOR, ha="left", va="center", linespacing=1.15)
+    ax.text(12.4, 0.03, "unstable:\nshift beyond\nthe bound", fontsize=5.7, color=BAD_COLOR, ha="center", va="bottom", linespacing=1.15)
+    fig.text(0.685, 0.385, f"S1: requiring stability cut false stops at 2 mm from\n{pct_txt(f_loc)} to {pct_txt(f_stab)}; "
+             "an error shared by all views shifts\nevery view's objective alike and can pass the check", fontsize=6.0, color=INK, va="top",
+             linespacing=1.25)
 
-    # (f) plan the next view: predicted worst-fragment bound of every candidate, minimax choice
-    title(0.5, bot, "(f) Plan the next view", "predicted worst-fragment bound\n(mm), 361 candidate views")
-    ax = fig.add_axes([0.535, 0.075, 0.135, 0.235])
-    H = np.full((19, 19), np.nan)
-    for r in cand.itertuples():
-        H[int(round((r.angular + 45) / 5)), int(round((r.orbital + 45) / 5))] = r.case_bound
-    vmax = float(np.nanpercentile(H, 95))
-    im = ax.imshow(H, origin="lower", extent=[-47.5, 47.5, -47.5, 47.5], cmap=BLUES, vmin=float(np.nanmin(H)), vmax=vmax, interpolation="nearest")
-    ch = s2["choices"]["minimax"]
-    ax.plot(*ch, marker="*", ms=9, mfc=SLOT["minimax"], mec="white", mew=0.8, ls="none", zorder=4, clip_on=False)
-    ax.plot(0, 0, marker="s", ms=4, mfc="white", mec=INK2, mew=0.6, ls="none")
-    ax.set_xticks([-45, 0, 45])
-    ax.set_yticks([-45, 0, 45])
-    ax.tick_params(labelsize=5.8)
-    ax.set_xlabel("orbital (deg)", fontsize=6, labelpad=1)
-    ax.set_ylabel("angular (deg)", fontsize=6, labelpad=0)
-    ax.grid(False)
-    cax = fig.add_axes([0.675, 0.075, 0.008, 0.235])
-    cb = fig.colorbar(im, cax=cax, extend="max")
-    cb.ax.tick_params(labelsize=5.5)
-    cb.outline.set_visible(False)
+    # (d) the loop studied and the three questions
+    title(0.005, 0.255, "(d) The loop studied, and three questions")
+    ybox, hbox = 0.105, 0.105
 
-    # (g) predicted bounds after the planned (minimax) view
-    title(0.255, bot, "(g) After the planned view",
-          f"predicted bounds (mm); $\\bigstar$ view at\norbital {ch[0]:+.0f}$^\\circ$, angular {ch[1]:+.0f}$^\\circ$")
-    ax = fig.add_axes([0.295, 0.075, 0.15, 0.235])
-    _bound_bars(ax, [frag.bound_after_minimax[k] for k in order], [col[k] for k in order], [f"F{tag[k]}" for k in order], "")
+    def box(x0, x1, y0, h, text, q=None, ec=BASE, bold=False):
+        fig.patches.append(FancyBboxPatch((x0, y0), x1 - x0, h, boxstyle="round,pad=0.003,rounding_size=0.01", transform=T,
+                                          fc="white", ec=ec, lw=0.9))
+        fig.text((x0 + x1) / 2, y0 + h / 2, text, fontsize=6.0, color=INK, ha="center", va="center", linespacing=1.18,
+                 fontweight="bold" if bold else "normal")
+        if q is not None:
+            cx, cy = x1 - 0.002, y0 + h + 0.004
+            fig.patches.append(Circle((cx, cy), 0.0145, transform=T, fc=Q_COLORS[q], ec="white", lw=0.8, zorder=5))
+            fig.text(cx, cy, f"Q{q + 1}", fontsize=5.4, color="white", fontweight="bold", ha="center", va="center", zorder=6)
 
-    # flow arrows: a -> b -> c -> d -> e -> f -> g -> b (next shot)
-    ym = 0.68
-    farrow((0.215, ym), (0.252, ym))
-    farrow((0.447, ym), (0.487, ym))
-    farrow((0.698, ym), (0.745, ym))
-    farrow((0.865, 0.475), (0.865, by + bh + 0.006))
-    fig.text(0.731, 0.2, "no", fontsize=6.2, color=INK2, ha="center", va="bottom")
-    farrow((bx - 0.004, 0.19), (0.71, 0.19))
-    farrow((0.488, 0.19), (0.455, 0.19))
-    fig.lines.append(plt.Line2D([0.258, 0.236], [0.19, 0.19], transform=T, color=INK2, lw=1.0))
-    farrow((0.236, 0.19), (0.236, 0.475))
-    fig.text(0.242, 0.33, "next shot", fontsize=6.2, color=INK2, ha="left", va="center", rotation=90)
-    return save(fig, out, "fig1_overview")
+    B = {"shot": (0.008, 0.085), "reg": (0.107, 0.228), "bound": (0.25, 0.39), "stable": (0.412, 0.512), "stop": (0.55, 0.645)}
+    box(*B["shot"], ybox, hbox, "C-arm shot\n(AP first)")
+    box(*B["reg"], ybox, hbox, "register all\nfragments to\nall views")
+    box(*B["bound"], ybox, hbox, "calibrated 95%\nbound $\\leq\\delta$; no\nflagged fragment", q=0)
+    box(*B["stable"], ybox, hbox, "stable: no\nfragment moved\nbeyond its bound", q=1)
+    box(*B["stop"], ybox, hbox, "stop with the\nfragment poses\nand bounds", ec=OK_COLOR, bold=False)
+    yp, hp = 0.012, 0.062
+    box(B["reg"][0], B["bound"][1], yp, hp, "plan the next view: minimise the predicted\nworst-fragment bound over 361 candidates", q=2)
+    ym = ybox + hbox / 2
+    for a, b in (("shot", "reg"), ("reg", "bound"), ("bound", "stable"), ("stable", "stop")):
+        arrow((B[a][1] + 0.003, ym), (B[b][0] - 0.003, ym), ms=7)
+    fig.text((B["stable"][1] + B["stop"][0]) / 2, ym + 0.008, "yes", fontsize=5.6, color=INK2, ha="center", va="bottom")
+    xb_ = (B["bound"][0] + B["bound"][1]) / 2
+    arrow((xb_, ybox - 0.003), (xb_, yp + hp + 0.003), ms=7)
+    fig.text(xb_ + 0.005, (ybox + yp + hp) / 2, "no", fontsize=5.6, color=INK2, ha="left", va="center")
+    xs_ = (B["stable"][0] + B["stable"][1]) / 2
+    fig.lines.append(plt.Line2D([xs_, xs_], [ybox - 0.003, yp + hp / 2], transform=T, color=INK2, lw=0.9))
+    arrow((xs_, yp + hp / 2), (B["bound"][1] + 0.003, yp + hp / 2), ms=7)
+    fig.text(xs_ + 0.005, (ybox + yp + hp / 2) / 2 + 0.006, "no", fontsize=5.6, color=INK2, ha="left", va="center")
+    xs0 = (B["shot"][0] + B["shot"][1]) / 2
+    fig.lines.append(plt.Line2D([B["reg"][0] - 0.003, xs0], [yp + hp / 2, yp + hp / 2], transform=T, color=INK2, lw=0.9))
+    arrow((xs0, yp + hp / 2), (xs0, ybox - 0.003), ms=7)
+    fig.text(xs0 - 0.006, (ybox + yp + hp / 2) / 2, "next\nshot", fontsize=5.4, color=INK2, ha="right", va="center", linespacing=1.1)
+
+    qs = [("Are the calibrated bounds reliable?", "coverage, and how often registrations fail grossly"),
+          ("How does the certificate fail, and what reveals it?", "wrong basins, run-time evidence, stop rules"),
+          ("Does choosing the views help?", "shots to a certificate and to a true 2 mm error")]
+    for i, (q, s) in enumerate(qs):
+        y0 = 0.2 - i * 0.075
+        fig.patches.append(Circle((0.688, y0), 0.0145, transform=T, fc=Q_COLORS[i], ec="white", lw=0.8))
+        fig.text(0.688, y0, f"Q{i + 1}", fontsize=5.4, color="white", fontweight="bold", ha="center", va="center")
+        fig.text(0.708, y0 + 0.011, q, fontsize=6.3, color=INK, fontweight="bold", va="center")
+        fig.text(0.708, y0 - 0.013, s, fontsize=5.8, color=INK2, va="center")
+    fig.lines.append(plt.Line2D([0.005, 0.995], [0.3, 0.3], transform=T, color=GRID, lw=0.6))
+    return save(fig, out, "fig1_concept")
 
 
 def fig2(res: Path, out: Path) -> list[str]:
-    """Sources: results/fig2_identifiability (candidates.csv, fragments.csv, summary.json; experiments/
-    fig2_identifiability.py) and its cache/fig2_identifiability AP image and fragment footprints (patient-derived,
-    not committed)."""
-    src = res / "fig2_identifiability"
-    if not (src / "summary.json").exists():
-        return []
-    s = json.loads((src / "summary.json").read_text(encoding="utf-8"))
-    cand, frag = pd.read_csv(src / "candidates.csv"), pd.read_csv(src / "fragments.csv")
-    cache = Path("cache/fig2_identifiability")
-    img_f, foot_f = cache / f"{s['case']}_ap_measured.npy", cache / f"{s['case']}_ap_footprints.npy"
-    order = np.argsort(-frag.volume_cm3.to_numpy())  # F1 = largest
-    tag = {int(k): f"F{i + 1}" for i, k in enumerate(order)}
-    fig, axes = plt.subplots(1, 3, figsize=(7.16, 2.35), gridspec_kw={"width_ratios": [1.0, 1.18, 1.35]})
-    # (a) AP image with fragment outlines
-    ax = axes[0]
+    """Figure 2, the method on one S1 test case (the case of figure 1): (a) segmented CT, (b) multi-body image
+    formation, (c) registration of the AP shot, (d) rendered derivatives and the covariance, (e) predicted value of
+    every candidate second view, (f) predicted per-fragment bounds after the second view, (g) the certificate along
+    the case's logged minimax trajectory. Sources: cache/fig1_overview (meshes), cache/fig_method (decomposition,
+    Jacobian; results/fig_method), cache/fig2_identifiability (AP image and footprints) and
+    results/fig2_identifiability (candidates.csv, fragments.csv, summary.json), results/m7_s1/per_shot.csv (the
+    logged trajectory: bounds, true errors, shifts, flags)."""
+    from matplotlib.patches import Rectangle
+
+    frag, K, tag, col = _example_case(res)
+    order = sorted(range(K), key=lambda k: tag[k])
+    s2 = json.loads((res / "fig2_identifiability" / "summary.json").read_text(encoding="utf-8"))
+    cand = pd.read_csv(res / "fig2_identifiability" / "candidates.csv")
+    meshes = np.load(Path("cache/fig1_overview") / f"{EXAMPLE_CASE}_meshes.npz")
+    z = np.load(Path("cache/fig_method") / f"{EXAMPLE_CASE}_{EXAMPLE_POLICY}.npz")
+    fm = json.loads((res / "fig_method" / "summary.json").read_text(encoding="utf-8"))
+    img = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_measured.npy")
+    foot = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_footprints.npy")
+    d = pd.read_csv(res / "m7_s1" / "per_shot.csv")
+    tr = d[(d.case == EXAMPLE_CASE) & (d.policy == EXAMPLE_POLICY)].sort_values("shot")
+
+    fig = plt.figure(figsize=(7.16, 5.0))
+    T = fig.transFigure
+    ar = 7.16 / 5.0
+
+    def title(x, y, t, sub=None):
+        fig.text(x, y, t, fontsize=7.2, fontweight="bold", color=INK, ha="left", va="bottom")
+        if sub:
+            fig.text(x, y - 0.007, sub, fontsize=6.1, color=INK2, ha="left", va="top", linespacing=1.2)
+
+    top, mid = 0.965, 0.49
+    # (a) segmented CT
+    title(0.005, top, "(a) Segmented CT", "moving fragments and static bone\n(posterior view, as the images)")
+    ax = fig.add_axes([-0.035, 0.625, 0.235, 0.29], projection="3d")
+    parts = [(meshes["static_v"], meshes["static_f"], STATIC_BONE)] + [(meshes[f"frag{k}_v"], meshes[f"frag{k}_f"], col[k]) for k in range(K)]
+    _shaded_mesh(ax, parts)
+    ax.view_init(elev=8, azim=-90)
+    ax.set_axis_off()
+    items = [(col[k], f"F{tag[k]} {frag.volume_cm3[k]:.0f} cm$^3$") for k in order] + [(STATIC_BONE, "static")]
+    for i, (c, t) in enumerate(items):
+        x0, y0 = 0.012 + (i // 3) * 0.092, 0.615 - (i % 3) * 0.029
+        fig.patches.append(Rectangle((x0, y0), 0.012, 0.017, transform=T, fc=c, ec="none"))
+        fig.text(x0 + 0.017, y0 + 0.0085, t, fontsize=5.8, color=INK, va="center")
+
+    # (b) multi-body image formation
+    title(0.232, top, "(b) Multi-body image formation",
+          "the DRR is linear in the volumes: each fragment\nis rendered with its own moved camera")
+    tw = 0.078
+    th = tw * ar
+    yb = 0.725
+    xs = [0.235, 0.335, 0.435]
+    _thumb(fig, [xs[0], yb, tw, th], z["background_ap"])
+    _thumb(fig, [xs[1], yb, tw, th], np.clip(_colour_composite(z["fragments_ap"], col), 0, 1))
+    _thumb(fig, [xs[2], yb, tw, th], z["background_ap"] + z["fragments_ap"].sum(0))
+    for xo, s in ((xs[0] + tw + 0.011, "+"), (xs[1] + tw + 0.011, "=")):
+        fig.text(xo, yb + th / 2, s, fontsize=11, color=INK2, ha="center", va="center")
+    labels = ["background\n$\\mathcal{P}(\\mu_0;\\,C_v)$", "fragments\n$\\mathcal{P}(\\mu_k;\\,T_k^{-1}C_v)$", "DRR $x_v(\\xi)$\nat the estimate"]
+    for x0, t in zip(xs, labels):
+        fig.text(x0 + tw / 2, yb - 0.01, t, fontsize=5.8, color=INK2, ha="center", va="top", linespacing=1.25)
+
+    # (c) registration of the AP shot
+    title(0.535, top, "(c) Registration", "to all acquired views\n(gmNCC, tempered MAP)")
+    w = 0.15
+    ax = _thumb(fig, [0.537, 0.595, w, w * ar], img)
+    _outlines(ax, foot, col, tags=tag, lw=0.8, fs=5.6)
+    fig.text(0.537 + w / 2, 0.587, "AP shot (measured); outlines:\nfragments at the estimate", fontsize=5.7, color=INK2, ha="center", va="top",
+             linespacing=1.2)
+
+    # (d) rendered derivatives -> covariance
+    title(0.715, top, "(d) Rendered derivatives", "fragment F1 in the AP view: one translation\nin the image plane, one in depth")
+    J = z["jacobian_ap"]
+    big = int(fm["jacobian_fragment"])
+    f1 = z["fragments_ap"][big]
+    rr, cc = np.nonzero(f1 > 0.05 * f1.max())
+    side = int(min(max(rr.max() - rr.min(), cc.max() - cc.min()) + 10, min(f1.shape)))
+    r0 = int(np.clip((rr.min() + rr.max()) // 2 - side // 2, 0, f1.shape[0] - side))
+    c0 = int(np.clip((cc.min() + cc.max()) // 2 - side // 2, 0, f1.shape[1] - side))
+    crop = (slice(r0, r0 + side), slice(c0, c0 + side))
+    vmax = float(np.percentile(np.abs(J[3][crop]), 99.5))
+    tw2 = 0.1
+    for i, (ci, lab) in enumerate(((3, "$\\partial x/\\partial t_x$ (in plane)"), (4, "$\\partial x/\\partial t_y$ (depth)"))):
+        x0 = 0.717 + i * (tw2 + 0.03)
+        _thumb(fig, [x0, 0.722, tw2, tw2 * ar], J[ci][crop], cmap="RdBu_r", vmin=-vmax, vmax=vmax)
+        fig.text(x0 + tw2 / 2, 0.714, lab, fontsize=5.8, color=INK2, ha="center", va="top")
+    fig.text(0.717, 0.677, f"same colour scale: depth carries {100 * fm['depth_over_inplane_translation_energy']:.1f}%\n"
+             "of the in-plane signal (sum of squares)", fontsize=5.8, color=INK, va="top", linespacing=1.2)
+    fig.text(0.717, 0.628, "$J_v\\rightarrow$ Hessian $H$, gradient covariance $V$\n"
+             "$\\Sigma_\\alpha=G^{-1}(\\alpha V/\\tau^{2}+P)\\,G^{-1}$,  $G=H/\\tau+P$\n"
+             "95% bounds: sample $\\xi\\sim\\mathcal{N}(\\hat\\xi,\\Sigma_\\alpha)$", fontsize=5.9, color=INK, va="top", linespacing=1.5)
+    fig.lines.append(plt.Line2D([0.005, 0.995], [0.535, 0.535], transform=T, color=GRID, lw=0.6))
+
+    # (e) predicted value of every candidate second view
+    title(0.005, mid, "(e) Plan the next view", "predicted worst-fragment 95% bound (mm)\nafter AP plus each candidate view")
+    ax = fig.add_axes([0.05, 0.075, 0.185, 0.185 * ar])
     ax.grid(False)
-    if img_f.exists() and foot_f.exists():
-        img, foot = np.load(img_f), np.load(foot_f)
-        ax.imshow(img, cmap="gray_r", interpolation="bilinear")
-        for k in range(foot.shape[0]):
-            f = foot[k]
-            if f.max() <= 0:
-                continue
-            ax.contour(f, levels=[0.15 * f.max()], colors=[FRAG_COLORS[int(tag[k][1:]) - 1]], linewidths=0.8)
-            w = np.clip(f, 0, None)
-            yy, xx = np.indices(f.shape)
-            cy, cx = float((w * yy).sum() / w.sum()), float((w * xx).sum() / w.sum())
-            ax.text(cx, cy, tag[k], color="white", fontsize=6.5, ha="center", va="center", fontweight="bold")
-    ax.set_xticks([])
-    ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    ax.set_title("(a) AP shot, estimated fragments")
-    # (b) predicted worst-fragment bound for every candidate second view
-    ax = axes[1]
-    ax.grid(False)
-    ang = np.arange(-45, 46, 5)
-    H = np.full((len(ang), len(ang)), np.nan)
+    H = np.full((19, 19), np.nan)
     for r in cand.itertuples():
         H[int(round((r.angular + 45) / 5)), int(round((r.orbital + 45) / 5))] = r.case_bound
-    vmax = float(np.nanpercentile(H, 95))
-    im = ax.imshow(H, origin="lower", extent=[-47.5, 47.5, -47.5, 47.5], cmap=BLUES, vmin=float(np.nanmin(H)), vmax=vmax,
-                   interpolation="nearest")
-    ax.plot(0, 0, marker="s", ms=4.5, mfc="white", mec=INK2, mew=0.7, ls="none")
-    ax.annotate("AP", (0, 0), xytext=(0, -9), textcoords="offset points", fontsize=6.5, color="white", ha="center")
-    ch = s["choices"]
-    marks = [("minimax", "*", 9, SLOT["minimax"], "Minimax"), ("fixed", "o", 5, SLOT["fixed"], "Fixed (inlet)"),
-             ("max_angle", "D", 4.5, SLOT["max_angle"], "Max angle"), ("dopt", "^", 5, INK2, "D-/A-opt")]
-    for p, m, ms, col, lab in marks:
-        ax.plot(*ch[p], marker=m, ms=ms, mfc=col, mec="white", mew=0.8, ls="none", label=lab, zorder=4, clip_on=False)
-    ax.set_xlabel("Orbital (deg, + LAO)")
-    ax.set_ylabel("Angular (deg, + cranial)")
+    im = ax.imshow(H, origin="lower", extent=[-47.5, 47.5, -47.5, 47.5], cmap=BLUES, vmin=float(np.nanmin(H)),
+                   vmax=float(np.nanpercentile(H, 95)), interpolation="nearest")
+    ch = s2["choices"]
+    marks = [("minimax", "*", 8.5, SLOT["minimax"], "minimax"), ("fixed", "o", 4.5, SLOT["fixed"], "protocol (inlet)"),
+             ("max_angle", "D", 4, SLOT["max_angle"], "max angle"), ("dopt", "^", 4.5, INK2, "D-/A-optimal")]
+    for p, m, ms, c, lab in marks:
+        ax.plot(*ch[p], marker=m, ms=ms, mfc=c, mec="white", mew=0.7, ls="none", label=lab, zorder=4, clip_on=False)
+    ax.plot(0, 0, marker="s", ms=3.8, mfc="white", mec=INK2, mew=0.6, ls="none", label="AP (acquired)")
     ax.set_xticks([-45, 0, 45])
     ax.set_yticks([-45, 0, 45])
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, handletextpad=0.2, columnspacing=0.8, fontsize=6.5)
-    cb = fig.colorbar(im, ax=ax, shrink=0.82, pad=0.03, extend="max")
-    cb.set_label("Worst-fragment bound (mm)", color=INK2, fontsize=6.5)
+    ax.tick_params(labelsize=5.8)
+    ax.set_xlabel("orbital (deg, + LAO)", fontsize=6, labelpad=1)
+    ax.set_ylabel("angular (deg, + cranial)", fontsize=6, labelpad=0)
+    cax = fig.add_axes([0.242, 0.075, 0.007, 0.185 * ar])
+    cb = fig.colorbar(im, cax=cax, extend="max")
+    cb.ax.tick_params(labelsize=5.5)
     cb.outline.set_visible(False)
-    ax.set_title("(b) Value of each second view")
-    # (c) per-fragment bound after AP and after each policy's second view
-    ax = axes[2]
-    x = np.arange(len(order))
-    cols = [("bound_after_ap", "AP only", BASE), ("bound_after_fixed", "+ fixed (inlet)", SLOT["fixed"]),
-            ("bound_after_minimax", "+ minimax view", SLOT["minimax"])]
-    w = 0.26
-    for i, (c, lab, col) in enumerate(cols):
-        ax.bar(x + (i - 1) * w, frag[c].to_numpy()[order], width=w * 0.92, color=col, edgecolor="white", linewidth=0.5, label=lab)
-    ax.axhline(2.0, color=INK2, lw=0.8, ls=(0, (3, 2)), label="2 mm")
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.02), ncol=3, fontsize=5.5, handletextpad=0.2, columnspacing=0.6,
+              labelspacing=0.4, borderaxespad=0)
+
+    # (f) predicted per-fragment bounds after the second view
+    title(0.37, mid, "(f) Per-fragment bounds", "predicted after the second view (mm)")
+    ax = fig.add_axes([0.405, 0.075, 0.18, 0.3])
+    xk = np.arange(K)
+    groups = [("bound_after_ap", "AP only", BASE), ("bound_after_fixed", "+ inlet", SLOT["fixed"]), ("bound_after_minimax", "+ minimax view", SLOT["minimax"])]
+    wd = 0.26
+    for i, (c, lab, colr) in enumerate(groups):
+        ax.bar(xk + (i - 1) * wd, frag[c].to_numpy()[order], width=wd * 0.92, color=colr, edgecolor="white", linewidth=0.4, label=lab)
+    ax.axhline(2.0, color=INK, lw=0.8, ls=(0, (3, 2)))
     ax.set_yscale("log")
     ax.set_yticks([0.5, 1, 2, 5, 10, 20])
-    ax.set_yticklabels(["0.5", "1", "2", "5", "10", "20"])
+    ax.set_yticklabels(["0.5", "1", "$\\delta$=2", "5", "10", "20"])
     ax.minorticks_off()
-    ax.set_xticks(x)
-    ax.set_xticklabels([f"{tag[int(k)]}\n{frag.volume_cm3[int(k)]:.0f} cm$^3$" for k in order], fontsize=6.5)
-    ax.set_ylabel("95% bound on mTRE (mm)")
-    ax.set_xlim(-0.6, len(x) - 0.4)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2, fontsize=6.5, handlelength=1.4, columnspacing=0.8)
-    ax.set_title("(c) Per-fragment bounds")
-    fig.tight_layout(w_pad=1.2)
-    return save(fig, out, "fig2_identifiability")
+    ax.set_ylim(0.3, 30)
+    ax.set_xticks(xk)
+    ax.set_xticklabels([f"F{tag[k]}" for k in order], fontsize=6)
+    ax.tick_params(labelsize=5.8)
+    ax.set_xlim(-0.6, K - 0.4)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=5.6, handlelength=1.0, columnspacing=0.7, handletextpad=0.3,
+              borderaxespad=0.2)
+
+    # (g) the certificate along the logged trajectory
+    title(0.635, mid, "(g) Certificate along the planned trajectory",
+          "logged S1 run of this case: 95% bounds by shot (colours:\nfragments; black: case bound; dotted: true worst error)")
+    ax = fig.add_axes([0.672, 0.075, 0.318, 0.3])
+    shots = tr.shot.to_numpy()
+    B = np.array([json.loads(b) for b in tr.bound])
+    E = np.array([json.loads(b) for b in tr.true_mtre])
+    S = [json.loads(s) if isinstance(s, str) and s.startswith("[") else None for s in tr.shift_from_previous]
+    fl = [json.loads(f) if isinstance(f, str) else [] for f in tr.flagged]
+    cbd = tr.case_bound.to_numpy()
+    for k in order:
+        ax.plot(shots, B[:, k], color=col[k], lw=0.9, marker="o", ms=2.4, mec="white", mew=0.4, zorder=3)
+    ax.plot(shots, cbd, color=INK, lw=1.6, zorder=4)
+    ax.plot(shots, E.max(1), color=MUTED, lw=0.9, ls=(0, (1.2, 1.4)), zorder=2)
+    ax.axhline(2.0, color=INK, lw=0.7, ls=(0, (3, 2)))
+    ax.set_yscale("log")
+    ax.set_yticks([0.5, 1, 2, 5, 10, 20, 50])
+    ax.set_yticklabels(["0.5", "1", "$\\delta$=2", "5", "10", "20", "50"])
+    ax.minorticks_off()
+    ax.set_ylim(0.2, 90)
+    ax.set_xticks(shots)
+    ax.set_xlabel("shot", fontsize=6, labelpad=1)
+    ax.tick_params(labelsize=5.8)
+    ax.set_xlim(shots.min() - 0.3, shots.max() + 0.3)
+    s_flag = [i for i, f_ in enumerate(fl) if f_]
+    for i in s_flag:
+        for k in fl[i]:
+            ax.plot(shots[i], B[i, k], marker="x", ms=5, mew=1.1, color=BAD_COLOR, zorder=6)
+    if s_flag:
+        i0, k0 = s_flag[0], fl[s_flag[0]][0]
+        ax.annotate(f"F{tag[k0]} flagged (ambiguous):\nno certificate", (shots[i0], B[i0, k0]), xytext=(9, 7), textcoords="offset points",
+                    fontsize=5.6, color=BAD_COLOR, va="bottom", linespacing=1.1)
+    loc = [i for i, (cb_, f_) in enumerate(zip(cbd, fl)) if cb_ <= 2.0 and not f_]
+    stab = [i for i in loc if S[i] is not None and all(sh <= b for sh, b in zip(S[i], B[i]))]
+    if loc:
+        i = loc[0]
+        ax.plot(shots[i], cbd[i], marker="o", ms=5.5, mfc="white", mec=INK, mew=1.0, zorder=7)
+        uns = [k for k in range(K) if S[i] is not None and S[i][k] > B[i, k]]
+        txt = f"local rule certifies (case bound {cbd[i]:.2f} mm)"
+        if uns:
+            k = uns[0]
+            ax.plot(shots[i], B[i, k], marker="o", ms=6.5, mfc="none", mec=BAD_COLOR, mew=1.0, zorder=7)
+            txt += f";\nbut F{tag[k]} moved {S[i][k]:.2f} mm, beyond its\nbound of {B[i, k]:.2f} mm: the stable rule waits"
+        ax.annotate(txt, (shots[i], cbd[i]), xytext=(shots[i] - 0.15, 9.0), textcoords="data", fontsize=5.6, color=INK, ha="left",
+                    va="bottom", linespacing=1.15, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.5))
+    if stab:
+        i = stab[0]
+        ax.plot(shots[i], cbd[i], marker="*", ms=8.5, mfc=OK_COLOR, mec="white", mew=0.6, zorder=8)
+        ax.annotate(f"stable rule certifies\n(true worst error {E[i].max():.2f} mm)", (shots[i], cbd[i]), xytext=(shots[i] + 0.3, 3.3),
+                    textcoords="data", fontsize=5.6, color=OK_COLOR, ha="left", va="bottom", linespacing=1.1,
+                    arrowprops=dict(arrowstyle="-", color=OK_COLOR, lw=0.5))
+    return save(fig, out, "fig2_method")
 
 
 def fig3(res: Path, out: Path, t: float = 2.0) -> list[str]:
