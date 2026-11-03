@@ -25,7 +25,7 @@ import pandas as pd
 
 RUNS = {"SOne": "m7_s1", "STwo": "m7_s2", "SThree": "m7_s3", "SFour": "m7_deepfluoro_planning"}
 POL = {"minimax": "Minimax (ours)", "aopt": "A-optimal", "dopt": "D-optimal", "eopt": "E-optimal", "eig_full": "EIG (full)",
-       "eig_diag": "EIG (diagonal)", "gradient": "Gradient heuristic", "fixed": "Fixed protocol", "max_angle": "Max angle",
+       "eig_diag": "EIG (diagonal)", "gradient": "Gradient heuristic", "fixed": "Clinical protocol", "max_angle": "Max separation",
        "random": "Random", "polypose": "PolyPose pairs"}
 POLMAC = {"minimax": "Minimax", "aopt": "Aopt", "dopt": "Dopt", "eopt": "Eopt", "eig_full": "EigFull", "eig_diag": "EigDiag",
           "gradient": "Gradient", "fixed": "Fixed", "max_angle": "MaxAngle", "random": "Random", "polypose": "PolyPose"}
@@ -551,7 +551,7 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
     pr = json.loads((res / "protocol_record" / "summary.json").read_text(encoding="utf-8"))
     psrc = "results/protocol_record"
     first = pr["first_test_study_run"]["start_utc"]
-    lines = [r"\begin{tabular}{lll}", r"\toprule", r"Time (UTC) & Commit & Decision (DECISIONS.md) \\", r"\midrule"]
+    lines = [r"\begin{tabular}{lll}", r"\toprule", r"Time (UTC) & Commit & Decision (decision log) \\", r"\midrule"]
     marked = False
     for d in pr["decisions"]:
         if not marked and d["utc"] > first:
@@ -564,7 +564,7 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
     _write(out, "supp_protocol.tex", lines)
     M.add("SuppFirstTestRun", first, psrc)
     M.add("SuppFirstTestCommit", r"\texttt{" + pr["first_test_run"]["commit"] + "}", psrc)
-    M.add("SuppTestUseBefore", len(pr["test_use_before_study"]), psrc, "{:d}")
+    M.add("SuppTestUseBefore", "none" if not pr["test_use_before_study"] else str(len(pr["test_use_before_study"])), psrc)
     M.add("SuppRunsScanned", pr["n_runs_scanned"], psrc, "{:d}")
     # thresholds 1 and 3 mm, all settings
     lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule",
@@ -646,7 +646,7 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
         e = ov["tertile_edges"]
         rng_lbl = {"low": f"low ({e[0]:.2f}--{e[1]:.2f})", "middle": f"middle ({e[1]:.2f}--{e[2]:.2f})", "high": f"high ({e[2]:.2f}--{e[3]:.2f})"}
         lines = [r"\begin{tabular}{lrrrrrlrrr}", r"\toprule",
-                 r"Overlap (AP) & bodies & minimax & D-opt. & A-opt. & \multicolumn{2}{c}{minimax $-$ D-opt.} & gross & \multicolumn{2}{c}{coverage} \\",
+                 r"Overlap (AP) & fragments & minimax & D-opt. & A-opt. & \multicolumn{2}{c}{minimax $-$ D-opt.} & gross & \multicolumn{2}{c}{coverage} \\",
                  r"\cmidrule(lr){6-7}\cmidrule(lr){9-10}", r" & & & & & diff. & Holm $p$ & $>$5\,mm & unflagged & non-gross \\", r"\midrule"]
         T, R = ov["t=2.0"], ov["registrations_by_tertile"]
         for tl in ("low", "middle", "high"):
@@ -669,7 +669,8 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
     # coverage by volume class (unflagged bodies), per setting
     lines = [r"\begin{tabular}{llrrrr}", r"\toprule",
              r"Setting & Volume (cm$^3$) & registrations & gross ($>$5\,mm) & coverage & coverage, non-gross \\", r"\midrule"]
-    for i, key in enumerate(RUNS):
+    keys = [k for k in RUNS if s[RUNS[k]]["bodies"].get("coverage_unflagged_by_volume")]
+    for i, key in enumerate(keys):
         byv = s[RUNS[key]]["bodies"]["coverage_unflagged_by_volume"]
         first_row = True
         for vb, v in byv.items():
@@ -678,11 +679,11 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
             cng = pct(v["coverage_nongross"]) if v["coverage_nongross"] is not None else "--"
             lines.append(f"{SHORT[key] if first_row else ''} & {lbl} & {v['n']} & {pct(v['gross_rate'])} & {pct(v['coverage'])} & {cng} \\\\")
             first_row = False
-        lines.append(r"\midrule" if i < len(RUNS) - 1 else r"\bottomrule")
+        lines.append(r"\midrule" if i < len(keys) - 1 else r"\bottomrule")
     _write(out, "supp_coverage_volume.tex", lines + [r"\end{tabular}"])
     # first S2 run (protocol deviation) against the re-run
     rows = []
-    for run, lbl in (("m7_s2_v1", "first run (deviation)"), ("m7_s2", "re-run (as registered)")):
+    for run, lbl in (("m7_s2_v1", "first run (deviation)"), ("m7_s2", "re-run (as specified)")):
         r = s[run]
         T, b = r["t=2.0"], r["bodies"]
         fs = sum(v["false_cert_shots"] for v in T["per_policy"].values())
@@ -846,13 +847,13 @@ def supplement_tables(res: Path, out: Path, M: Macros) -> None:
             ("Quasi-Newton polish (float64)", f"tolerance {rc['polish_tol_mm']:g}\\,mm, at most {rc['polish_max_iter']} iterations"),
             ("Calibration factor $\\alpha$", f"{cfg['alpha']:.3f}"),
             ("Ambiguity threshold", f"{cfg['ambiguity_nats']:.3f} nats ($\\ln 20$)"),
-            ("Plausibility threshold", f"{cfg['maha_threshold']:g} prior standard deviations"),
+            ("Plausibility threshold", f"{cfg['maha_threshold']:.2f} prior standard deviations"),
             ("Monte-Carlo samples per bound", f"{cfg['n_mc']}"),
             ("Surface targets per fragment", f"{cfg['n_targets']}"),
             ("Simulator: photons per pixel, scatter", f"{lt['n0']:.0f}; {lt['spr']:g} $\\times$ Gaussian blur ($\\sigma={lt['scatter_sigma_mm']:g}$\\,mm) of the primary"),
             ("Simulator: detector blur, electronic noise", f"{lt['detector_blur_px']:g}\\,px, $\\sigma={lt['electronic_sigma']:g}$ counts"),
             ("Simulator: gain, offset, gamma", f"U{lt['gain']}, U{lt['offset']}, U{lt['gamma']}".replace("[", "[").replace("-", "$-$")),
-            ("Realistic noise amplitude $A$", f"{cfg['noise_amplitude']:g} (S3: 0.5)"),
+            ("Realistic noise amplitude $\\eta$", f"{cfg['noise_amplitude']:g} (S3: 0.5)"),
             ("Budget (shots)", f"{cfg['budget']} (S4: 5)")]
     lines = [r"\begin{tabular}{p{0.4\linewidth}p{0.55\linewidth}}", r"\toprule", r"Setting & Value \\", r"\midrule"] + [f"{a} & {b} \\\\" for a, b in rows] + [r"\bottomrule", r"\end{tabular}"]
     _write(out, "supp_config.tex", lines)
@@ -955,7 +956,7 @@ def detection_tables(res: Path, out: Path, M: Macros) -> None:
         cnt = "Fragment registrations (failures) & " + " & ".join(
             f"{x['n_fragments']} ({x['n_gross']}) & {x['confident_stratum']['n']} ({x['confident_stratum']['n_gross']})" for _, x, _ in sets) + r" \\"
         lines = [r"\begin{tabular}{l" + "cc" * len(sets) + "}", r"\toprule", hdr1, cm, hdr2, r"\midrule", cnt, r"\midrule",
-                 r"\multicolumn{" + str(nc) + r"}{l}{\emph{AUC (case-bootstrap 95\% CI)}} \\"]
+                 r"\multicolumn{" + str(nc) + r"}{l}{\emph{AUC}} \\"]
         for sig, (name, _) in FD_SIGNALS.items():
             cells = []
             for _, x, ci in sets:
@@ -1226,7 +1227,7 @@ def s5_tables(res: Path, out: Path, M: Macros) -> None:
               r"\bottomrule", r"\end{tabular}"]
     _write(out, "tab_s5.tex", lines)
     # supplement: every false first certificate of S5, and the identical-view comparison by Dice and volume
-    pname = {"minimax": "Minimax", "aopt": "A-optimal", "fixed": "Protocol", "max_angle": "Max angle", "random": "Random"}
+    pname = {"minimax": "Minimax", "aopt": "A-optimal", "fixed": "Protocol", "max_angle": "Max separation", "random": "Random"}
 
     def f2(v) -> str:
         return "--" if v is None else f"{v:.2f}"
@@ -1247,7 +1248,16 @@ def s5_tables(res: Path, out: Path, M: Macros) -> None:
              r" & & \multicolumn{2}{c}{median error (mm)} & \multicolumn{2}{c}{error $>$2\,mm} & \multicolumn{2}{c}{coverage} \\",
              r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
              r"Fragments & $n$ & S1 & S5 & S1 & S5 & S1 & S5 \\", r"\midrule"]
-    for key, title, lab in (("by_dice", "Dice", lambda k: k), ("by_volume_cm3", "Volume (cm$^3$)", lambda k: k.replace("inf", r"$\infty$"))):
+    def interval(k: str, fmt: str) -> str:
+        """pandas interval string -> 'a--b', '<=b' or '>=a' for the table."""
+        lo_, hi_ = (float(x) for x in k.strip("([])").split(","))
+        if hi_ == float("inf"):
+            return f"$\\ge${lo_:{fmt}}"
+        if lo_ == 0:
+            return f"$\\le${hi_:{fmt}}" if k.endswith("]") else f"$<${hi_:{fmt}}"
+        return f"{lo_:{fmt}}--{hi_:{fmt}}"
+
+    for key, title, lab in (("by_dice", "Dice", lambda k: interval(k, ".2f")), ("by_volume_cm3", "Volume (cm$^3$)", lambda k: interval(k, ".0f"))):
         lines.append(rf"\multicolumn{{8}}{{l}}{{\emph{{{title}}}}} \\")
         for k, b in a[key].items():
             lines.append(f"\\quad {lab(k)} & {b['n']} & {b['median_s1']:.2f} & {b['median_s5']:.2f} & {100 * b['beyond_t_s1']:.1f}\\% & "

@@ -16,7 +16,7 @@
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
-\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesection}{\arabic{section}}
 \graphicspath{{../figures/}}
 
 \title{Supplementary Material\\[0.4em]\large When can multi-fragment 2D/3D registration be trusted? Calibrated certification and uncertainty-driven view planning for pelvic fracture fluoroscopy}
@@ -25,12 +25,12 @@
 \begin{document}
 \maketitle
 
-\noindent Settings S1--S4, policies, endpoints and statistics are as defined in the main paper; the protocol record, the pre-specified analysis and the study configuration are in its appendices. Every number below is generated from a logged run (code version, configuration, seeds and time recorded) by the same table generator as the paper's numbers. ``Minimax $-$ baseline'' differences are means over cases (random views averaged over seeds within a case; negative: minimax needs fewer shots) with case-bootstrap 95\% confidence intervals (unadjusted) and Wilcoxon signed-rank $p$-values Holm-adjusted over the baselines of a setting and endpoint. \emph{Common horizon}: all policies truncated at five shots, unreached endpoints counted as 6 (the paper's analysis). \emph{Pre-specified horizon}: the budget (6; S4: 5), unreached endpoints counted as budget plus one, which counts the five-view clinical protocol's unreached endpoints as 7.
+\noindent Settings S1--S5, policies, endpoints and statistics are as defined in the main paper; the protocol record, the pre-specified analysis and the study configuration are in its appendices. Every number below is generated from a logged run (code version, configuration, seeds and time recorded) by the same table generator as the paper's numbers. ``Minimax $-$ baseline'' differences are means over cases (random views averaged over seeds within a case; negative: minimax needs fewer shots) with case-bootstrap 95\% confidence intervals (unadjusted) and Wilcoxon signed-rank $p$-values Holm-adjusted over the baselines of a setting and endpoint. \emph{Common horizon}: all policies truncated at five shots, unreached endpoints counted as 6 (the paper's analysis). \emph{Pre-specified horizon}: the budget (6; S4: 5), unreached endpoints counted as budget plus one, which counts the five-view clinical protocol's unreached endpoints as 7.
 
 \section{Untracked C-arm and lower noise: paired comparisons}
 \begin{table}[h]
 \centering
-\caption{S2 (untracked C-arm) and S3 (lower noise), 15 cases each, common horizon: minimax minus each baseline. The per-policy means are in the paper's Table~1.}
+\caption{S2 (untracked C-arm) and S3 (lower noise), 15 cases each, common horizon: minimax minus each baseline. The per-policy means are in the paper's Table~2.}
 \label{tab:pairedh5}
 \scriptsize
 \input{generated/supp_paired_h5}
@@ -79,7 +79,7 @@ We define the overlap of a fragment in a view as the share of bone attenuation i
 }{}
 
 \paragraph{Coverage by fragment volume}
-Table~\ref{tab:covvol} gives the coverage of the bounds by fragment volume: gross failures concentrate in small fragments, and among fragments registered within 5\,mm the single calibration factor is slightly optimistic for the largest fragments.
+Table~\ref{tab:covvol} gives the coverage of the bounds by fragment volume: gross failures were most frequent below 15\,cm$^3$ and at 35--100\,cm$^3$ and rare from 100\,cm$^3$, and among fragments registered within 5\,mm the single calibration factor is slightly optimistic for the largest fragments.
 
 \begin{table}[h]
 \centering
@@ -100,7 +100,7 @@ Table~\ref{tab:k} splits the S1 cases by the number $K$ of moving fragments (pre
 \input{generated/supp_k}
 \end{table}
 
-\section{Detecting failed registrations in all settings}
+\section{Detecting failed registrations in the synthetic settings}
 \label{sec:detection}
 Table~\ref{tab:suppdetection} repeats the main paper's detection analysis (exploratory; fragment registrations from the second view on, gross failure: true mTRE $>$5\,mm) for S1, S3 and S2. In S2 an implausible camera estimate flags every fragment of the shot, which makes the flags more sensitive and both rules less specific.
 
@@ -139,7 +139,7 @@ Table~\ref{tab:supps5false} lists every false first certificate of S5 at 2\,mm (
 Fig.~\ref{fig:deepfluoro} shows the shots to certification per specimen.
 
 \paragraph{Start set on real images (post hoc)}
-The planning studies used a registration with two starts (the previous estimate and the prior mean) and a per-fragment translation search, chosen on synthetic development cases. On the 57 real view sets used for the real-data calibration, this registration left three large hemipelves 35--63\,mm from the truth (maximum \SuppRealRunSetMax\,mm; median error \SuppRealRunSetMedian\,mm). The start set of our earlier calibration experiments (four starts including a translation grid search) recovered all three (maximum \SuppRealGridSetMax\,mm, median \SuppRealGridSetMedian\,mm) at about 1.5 times the registration time, and lowered the real-data calibration factor from \SuppRealRunSetAlpha{} to \SuppRealGridSetAlpha. S4 is reported as registered; for deployment we recommend the larger start set.
+The planning studies used a registration with two starts (the previous estimate and the prior mean) and a per-fragment translation search, chosen on synthetic development cases. On the 57 real view sets used for the real-data calibration, this registration left three large hemipelves 35--63\,mm from the truth (maximum \SuppRealRunSetMax\,mm; median error \SuppRealRunSetMedian\,mm). The start set of our earlier calibration experiments (four starts including a translation grid search) recovered all three (maximum \SuppRealGridSetMax\,mm, median \SuppRealGridSetMedian\,mm) at about 1.5 times the registration time, and lowered the real-data calibration factor from \SuppRealRunSetAlpha{} to \SuppRealGridSetAlpha. S4 is reported as specified; for deployment we recommend the larger start set.
 
 \begin{figure}[h]
 \centering
@@ -154,10 +154,10 @@ The planning studies used a registration with two starts (the previous estimate 
 Before the planning studies, the registration was checked on \SuppMFourCases{} calibration cases with three clinical views and measured images from four sources: the registration's own renderer (inverse crime), the light simulator without and with noise, and DeepDRR \citep{unberath2018deepdrr} with label-based bone materials. The median fragment mTRE of converged registrations was \SuppMFourInverseMedian, \SuppMFourLightCleanMedian, \SuppMFourLightNoisyMedian{} and \SuppMFourDeepdrrMedian\,mm, respectively, and \SuppMFourDeepdrrSuccess{} of fragments ended within 2\,mm under DeepDRR (median \SuppMFourSeconds\,s per registration).
 
 \paragraph{Calibration factors and transfer to real images}
-Without the realistic per-view noise, the calibration factor of the error predictor was \SuppAlphaDeepdrr{} for DeepDRR images and \SuppAlphaLight{} for the light simulator, against \SuppAlphaReal{} on real DeepFluoro images; the DeepDRR factor covered only \SuppRealCovSynthAlpha{} of real fragment registrations. Synthetic simulators thus understate the per-view uncertainty of real fluoroscopy several-fold, which motivated the realistic noise model of the planning studies. With the noise at $\eta=1$, the relative residual variance was \RealismRelVar{} (real images \RealismRealRelVar).
+Without the realistic per-view noise, the calibration factor of the error predictor was \SuppAlphaDeepdrr{} for DeepDRR images and \SuppAlphaLight{} for the light simulator, against \SuppAlphaReal{} on real DeepFluoro images (the four-start registration of our earlier experiments, fitted over all specimens; the planning study's leave-one-specimen-out factors are given in the paper); the DeepDRR factor covered only \SuppRealCovSynthAlpha{} of real fragment registrations. Synthetic simulators thus understate the per-view uncertainty of real fluoroscopy several-fold, which motivated the realistic noise model of the planning studies. With the noise at $\eta=1$, the relative residual variance was \RealismRelVar{} (real images \RealismRealRelVar).
 
 \paragraph{Calibration split under realistic noise}
-The planner's calibration used \SuppCalibRegs{} registrations (\SuppCalibBodies{} fragment registrations) of 2--3 views on the 30 calibration cases. \SuppCalibGrossRate{} of fragment registrations were gross failures (by volume: \SuppCalibGrossVolA{} under 10\,cm$^3$, \SuppCalibGrossVolB{} for 10--30, \SuppCalibGrossVolC{} for 30--100 and \SuppCalibGrossVolD{} from 100\,cm$^3$); the flags caught \SuppCalibGrossFlagged{} of them. Cross-validated by case, the calibrated bounds covered \SuppCalibCvCov{} (95\% CI \SuppCalibCvCovCI) of the correctly registered fragments of accepted registrations, with a median bound of \SuppCalibMedianBound\,mm. Of \SuppCalibCert{} registrations certified at 2\,mm, \SuppCalibFalseCert{} were false, which motivated the stable rule.
+The planner's calibration used \SuppCalibRegs{} registrations (\SuppCalibBodies{} fragment registrations) of 2--3 views on the 30 calibration cases. \SuppCalibGrossRate{} of fragment registrations were gross failures (by volume: \SuppCalibGrossVolA{} under 10\,cm$^3$, \SuppCalibGrossVolB{} for 10--30, \SuppCalibGrossVolC{} for 30--100 and \SuppCalibGrossVolD{} from 100\,cm$^3$); the flags caught \SuppCalibGrossFlagged{} of them. Cross-validated by case, the calibrated bounds covered \SuppCalibCvCov{} (95\% CI \SuppCalibCvCovCI) of the correctly registered fragments of accepted registrations, with a median bound of \SuppCalibMedianBound\,mm over all fragments of accepted registrations. Of \SuppCalibCert{} registrations certified at 2\,mm, \SuppCalibFalseCert{} were false, which motivated the stable rule.
 
 \section{First run of the untracked setting}
 Table~\ref{tab:s2v1} compares the first S2 run, which deviated from the protocol (main paper, Appendix~A), with the re-run reported in the paper. The fix reduced false certifications (\SuppSTwoRunOneFalsePct{} to \SuppSTwoRunTwoFalsePct{} of certified shots) and raised the coverage of unflagged fragments (\SuppSTwoRunOneCov{} to \SuppSTwoRunTwoCov); it turned wrong camera estimates into non-certifying shots rather than repairing them.
@@ -171,6 +171,7 @@ Table~\ref{tab:s2v1} compares the first S2 run, which deviated from the protocol
 \end{table}
 
 \section{Oracle ablations on the pre-specified horizon}
+Table~\ref{tab:prespecoracle} repeats the paper's oracle comparison on the pre-specified horizon (budget plus one for unreached endpoints).
 \begin{table}[h]
 \centering
 \caption{Pre-specified horizon: oracle ablations on the first 30 S1 cases (as the paper's oracle table, with shots to certification under the local rule).}

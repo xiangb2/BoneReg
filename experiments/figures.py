@@ -34,7 +34,7 @@ from x1nbv.runlog import finish_run, start_run  # noqa: E402
 
 INK, INK2, MUTED, GRID, BASE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
 SLOT = {"minimax": "#2a78d6", "fixed": "#eb6834", "random": "#1baf7a", "max_angle": "#eda100"}
-LABEL = {"minimax": "Minimax (ours)", "fixed": "Fixed protocol", "random": "Random", "max_angle": "Max angle",
+LABEL = {"minimax": "Minimax (ours)", "fixed": "Clinical protocol", "random": "Random", "max_angle": "Max separation",
          "aopt": "A-opt", "dopt": "D-opt", "eopt": "E-opt", "eig_full": "EIG full", "eig_diag": "EIG diag",
          "gradient": "Gradient", "polypose": "PolyPose pairs"}
 OTHER = "#b4b3ad"
@@ -238,7 +238,8 @@ def fig1(res: Path, out: Path) -> list[str]:
         sp.set_linewidth(0.7)
     a3.text(0.5, 0.5, "?", transform=a3.transAxes, fontsize=15, color=INK2, ha="center", va="center", fontweight="bold")
     v2 = fm["views"][1]
-    for x0, t in zip(xs, ["shot 1: AP", f"shot 2: {v2[0]:+.0f}$^\\circ$/{v2[1]:+.0f}$^\\circ$", "next view?"]):
+    shot2 = f"shot 2: {v2[0]:+.0f}$^\\circ$/{v2[1]:+.0f}$^\\circ$".replace("-", "−")  # true minus signs
+    for x0, t in zip(xs, ["shot 1: AP", shot2, "next view?"]):
         fig.text(x0 + tw / 2, yb - 0.012, t, fontsize=5.7, color=INK2, ha="center", va="top")
     for i in range(2):
         arrow((xs[i] + tw + 0.004, yb + th / 2), (xs[i + 1] - 0.004, yb + th / 2), ms=6, lw=0.7)
@@ -276,7 +277,7 @@ def fig1(res: Path, out: Path) -> list[str]:
     for xc, c in ((xa, OK_COLOR), (xb, BAD_COLOR)):
         ax.plot([xc], [float(np.interp(xc, x, y1))], marker="o", ms=4.6, mfc=c, mec="white", mew=0.8, zorder=5)
         bound_bar(ax, xc, c)
-    ax.text(1.9, 0.3, "right basin:\nerror within\nthe bound", fontsize=5.7, color=OK_COLOR, ha="left", va="center", linespacing=1.15)
+    ax.text(1.9, 0.3, "true basin:\nerror within\nthe bound", fontsize=5.7, color=OK_COLOR, ha="left", va="center", linespacing=1.15)
     ax.text(xb + 1.9, 0.45, "wrong basin:\nbound as tight,\nerror far larger", fontsize=5.7, color=BAD_COLOR, ha="left", va="center", linespacing=1.15)
     ax.annotate("", xy=(xb, floor + 0.17), xytext=(0.0, floor + 0.17), arrowprops=dict(arrowstyle="<|-|>", color=BAD_COLOR, lw=0.8, mutation_scale=6))
     ax.text(xb / 2, floor + 0.21, "error", fontsize=5.7, color=BAD_COLOR, ha="center", va="bottom")
@@ -327,7 +328,7 @@ def fig1(res: Path, out: Path) -> list[str]:
     box(*B["stable"], ybox, hbox, "stable: no\nfragment moved\nbeyond its bound", q=1)
     box(*B["stop"], ybox, hbox, "stop with the\nfragment poses\nand bounds", ec=OK_COLOR, bold=False)
     yp, hp = 0.012, 0.062
-    box(B["reg"][0], B["bound"][1], yp, hp, "plan the next view: minimise the predicted\nworst-fragment bound over 361 candidates", q=2)
+    box(B["reg"][0], B["bound"][1], yp, hp, "plan the next view: minimise the worst\nfragment's predicted error over the candidates", q=2)
     ym = ybox + hbox / 2
     for a, b in (("shot", "reg"), ("reg", "bound"), ("bound", "stable"), ("stable", "stop")):
         arrow((B[a][1] + 0.003, ym), (B[b][0] - 0.003, ym), ms=7)
@@ -460,7 +461,7 @@ def fig2(res: Path, out: Path) -> list[str]:
                    vmax=float(np.nanpercentile(H, 95)), interpolation="nearest")
     ch = s2["choices"]
     marks = [("minimax", "*", 8.5, SLOT["minimax"], "minimax"), ("fixed", "o", 4.5, SLOT["fixed"], "protocol (inlet)"),
-             ("max_angle", "D", 4, SLOT["max_angle"], "max angle"), ("dopt", "^", 4.5, INK2, "D-/A-optimal")]
+             ("max_angle", "D", 4, SLOT["max_angle"], "max separation"), ("dopt", "^", 4.5, INK2, "D-/A-optimal")]
     for p, m, ms, c, lab in marks:
         ax.plot(*ch[p], marker=m, ms=ms, mfc=c, mec="white", mew=0.7, ls="none", label=lab, zorder=4, clip_on=False)
     ax.plot(0, 0, marker="s", ms=3.8, mfc="white", mec=INK2, mew=0.6, ls="none", label="AP (acquired)")
@@ -798,7 +799,7 @@ def fig9(res: Path, out: Path) -> list[str]:
     order = [("local", "local"), ("local_from3", "local, not\nbefore shot 3"), ("local_twice", "local at two\nshots in a row"),
              ("stable", "stable\n(shift $\\leq$ bound)")]
     # own colours (not the signal colours of (a), (b)): correct dark grey, false in two reds, no stop light grey
-    segs = [("n_correct", "correct", INK2), ("n_false_t_to_gross", "false, 2-5 mm", "#f4a582"),
+    segs = [("n_correct", "correct", INK2), ("n_false_t_to_gross", "false, 2\u20135 mm", "#f4a582"),
             ("n_false_gross", "false, > 5 mm", "#b2182b"), ("n_none", "no stop in 5 shots", GRID)]
     y = np.arange(len(order))[::-1]
     ax.set_axisbelow(True)

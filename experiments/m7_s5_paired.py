@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from experiments.m7_analysis import load
+from experiments.m7_analysis import VOLUME_BINS, load
 from experiments.m7_stop_rules import first_certificates
 from x1nbv.runlog import finish_run, start_run
 
@@ -72,9 +72,9 @@ def paired_summary(P: pd.DataFrame, gross: float, t: float) -> dict:
            "to_gross": int(((P.e1 <= gross) & (P.e5 > gross)).sum()), "from_gross": int(((P.e1 > gross) & (P.e5 <= gross)).sum()),
            "both_gross": int(((P.e1 > gross) & (P.e5 > gross)).sum()), "within_gross_both": block(ok)}
     dbins = [0, 0.8, 0.85, 0.9, 0.95, 1.0]
-    vbins = [0, 10, 35, 100, np.inf]
+    vbins = VOLUME_BINS  # the paper's volume classes (experiments.m7_analysis)
     out["by_dice"] = {str(iv): block(g) for iv, g in ok.groupby(pd.cut(ok.dice, dbins), observed=True)}
-    out["by_volume_cm3"] = {str(iv): block(g) for iv, g in ok.groupby(pd.cut(ok.vol, vbins), observed=True)}
+    out["by_volume_cm3"] = {str(iv): block(g) for iv, g in ok.groupby(pd.cut(ok.vol, vbins, right=False), observed=True)}
     out["by_shot"] = {int(s): block(g) for s, g in ok.groupby("shot")}
     return out
 

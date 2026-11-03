@@ -8,4 +8,4 @@ Second, an analysis of how such a certificate fails. Under realistic image uncer
 
 Third, sequential view planning with a worst-fragment criterion, compared with nine alternatives in an evaluation fixed before the test data were used (60 held-out fracture CTs, real cadaver fluoroscopy). Planning certified sooner than the clinical protocol, but no criterion reached the pre-specified accuracy endpoint significantly sooner.
 
-Difference from the authors' earlier work: [TODO: authors; about 25 words remain]
+Difference from the authors' earlier work: see the Statement of Significance, Question 5 (this file is superseded by that statement, Questions 4 and 5).

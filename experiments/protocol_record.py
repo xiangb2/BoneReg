@@ -29,9 +29,9 @@ from x1nbv.runlog import finish_run, start_run
 
 # (short label for the table, heading text as in DECISIONS.md, relation to the test split as stated in the entry)
 DECISIONS = [
-    ("Case split dev/calib/test", "PENGWIN case split (dev / calib / test)"),
+    ("Case split: development, calibration, test", "PENGWIN case split (dev / calib / test)"),
     ("Realistic per-view uncertainty (redesign)", "M7 redesign around realistic per-view uncertainty"),
-    ("Noise amplitude A = 1 (A = 0.5 sensitivity)", "M7 realistic-noise amplitude"),
+    ("Noise amplitude $\\eta=1$ ($\\eta=0.5$ sensitivity)", "M7 realistic-noise amplitude"),
     ("Registration for realistic noise (tempering, search)", "M7 registration and certification revised"),
     ("Study protocol: settings, policies, endpoints, statistics", "M7 protocol (fixed before the calib and test runs)"),
     ("Calibration rule amended", "M7 calibration rule amended"),
