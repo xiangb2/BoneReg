@@ -58,3 +58,6 @@ paper/*.bbl
 paper/*.blg
 paper/*.out
 paper/*.log
+
+# arXiv package (tools/make_arxiv_package.py; contains derived figures)
+arxiv/
