@@ -426,3 +426,8 @@ Human requests: a richer Figure 1 with real visualisation; fix appendix tables d
 
 - Figure 1 (concept: setting, confidently wrong bounds, evidence across views, loop with Q1-Q3) and Figure 2 (method on case 031: image formation, registration, rendered derivatives, planning, logged certificate trajectory) replace the old overview and planning figures (DECISIONS 2026-11-01 "Figures 1 and 2 redesigned"). Assets: experiments/fig_method_assets.py -> results/fig_method (about 1 min on the RTX 5070). Paper 23 pages; no undefined references; protocol table set in footnotesize (the S5 row had pushed Appendix A to the page edge).
 
+## 2026-11-03 — Submission package for Medical Image Analysis
+
+- Guide for Authors checked item by item (DECISIONS 2026-11-03); manuscript revised after an independent proofread; 23 pages, supplement 7, abstract 248 words, no undefined references, tests 125 passed.
+- submission/ (git-ignored): Manuscript.pdf, LaTeX_source.zip (flat, compiles standalone), Figures/Figure_1-7.pdf, Highlights.docx, Graphical_abstract.tif/.pdf, Supplementary_material.pdf, Statement_of_Significance.docx, Vitae.docx, Cover_letter.docx, README_submission.md (upload map and the authors' remaining items: declarations tool, Q1/Q2/Q3 conflicts/Q14/Q16, Miga's vita, funding, AI wording).
+

@@ -1,13 +1,17 @@
 {
-  "commit": "21a5c9167cf56b7ba852270f39dcb5b4359490b1",
-  "dirty": false,
-  "dirty_files": [],
+  "commit": "28f9c633363a0564b6f5a2628b1be67d0f6d434e",
+  "dirty": true,
+  "dirty_files": [
+    "paper/main.tex",
+    "results/m7_s5_paired/meta.json",
+    "results/m7_s5_paired/summary.json"
+  ],
   "code_dirty": false,
-  "timestamp": "2026-11-01T07:26:59",
+  "timestamp": "2026-11-03T12:36:05",
   "seed": 0,
   "host": "A",
   "torch": "2.14.1+cu130",
   "cuda": "13.0",
   "gpu": "NVIDIA GeForce RTX 5070",
-  "finished": "2026-11-01T07:27:42"
+  "finished": "2026-11-03T12:36:48"
 }

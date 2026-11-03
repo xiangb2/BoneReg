@@ -14068,7 +14068,7 @@
   "source": "results/m7_deepfluoro_protocolB"
  },
  "SuppRunsScanned": {
-  "value": "349",
+  "value": "350",
   "source": "results/protocol_record"
  },
  "SuppSFourStableDiffAopt": {
@@ -14460,7 +14460,7 @@
   "source": "results/m7_supplement_analysis"
  },
  "SuppTestUseBefore": {
-  "value": "0",
+  "value": "none",
   "source": "results/protocol_record"
  },
  "SvAopt": {
