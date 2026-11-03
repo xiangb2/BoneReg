@@ -916,7 +916,7 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
             ax.plot([xe, xe], [-0.42, -0.30], color=c, lw=0.6)
         ax.text(xc, -0.5, lab, fontsize=FS, color=c, ha="center", va="top")
     ax.text(14.5, -0.36, "bounds", fontsize=FS - 0.8, color=MUTED, ha="right", va="center")
-    fig.text(0.375, 0.36, f"{pct_txt(gross)} of fragment registrations failed\nby >5 mm, {pct_txt(conf)} of them with a\nbound of at most 2 mm",
+    fig.text(0.375, 0.36, f"From the second view on,\n{pct_txt(gross)} of fragment registrations failed\nby >5 mm, {pct_txt(conf)} of them with a\nbound of at most 2 mm",
              fontsize=FS, color=INK, va="top", linespacing=1.15)
     fig.text(0.375, 0.03, f"Shift between views flags them\n(AUC {auc_shift:.2f}; bound {auc_bound:.2f})", fontsize=FS, color=OK_COLOR,
              va="bottom", linespacing=1.15, fontweight="bold")
