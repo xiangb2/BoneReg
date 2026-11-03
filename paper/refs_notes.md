@@ -53,3 +53,10 @@ One line per entry: key | what it is | how verified | unverified fields and diff
 - `varnavas2015fully` | Varnavas, Carrell, Penney, fully automated vertebra-based CT-to-fluoroscopy registration with automatic verification (similarity features, pose agreement), MedIA 26(1):108-119 | Crossref 10.1016/j.media.2015.08.005 ; PubMed 26387052 | Verified. Companion (not cited): Varnavas et al., IEEE TMI 32(2):387-399, 2013, doi 10.1109/TMI.2012.2227337.
 - `kalal2010forward` | Kalal, Mikolajczyk, Matas, forward-backward error: track forward and backward in time and flag tracking failures by the discrepancy of the two trajectories, ICPR 2010:2756-2759 | DOI 10.1109/ICPR.2010.675 (IEEE record; DBLP conf/icpr/KalalMM10) | Verified 2026-10-31 (web search; CVUT repository lists pages 2756-2760, IEEE/DBLP 2756-2759).
 - `sokooti2019quantitative` | Sokooti, Saygili, Glocker, Lelieveldt, Staring, regression forests predict local registration error (chest CT) for automatic quality control, MedIA 56:110-121 | DOI 10.1016/j.media.2019.05.005 ; arXiv 1905.07624 | Verified 2026-10-31 (TU Delft repository, arXiv).
+
+## Added 2026-11-03 (submission check)
+- grupp2020deepfluorodata: dataset record read on the Johns Hopkins Research Data Repository landing page (doi:10.7281/T1/IFSXNV, version 1.2 shown, citation text "..., 2020, ..., Johns Hopkins Research Data Repository, V1", licence CC BY-NC 4.0). Tagged [dataset] as the MedIA guide asks.
+- heiselman2022registration: Proc. SPIE 12034, 120340Z, doi:10.1117/12.2612938 (SPIE Digital Library record found by web search; title and authors from the SPIE abstract page listing). Cited in Related work (failure detection).
+- sang2024pengwin: tagged [dataset].
+- All journal names abbreviated by ISO 4 / LTWA, as the MedIA guide asks.
+

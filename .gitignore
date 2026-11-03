@@ -50,3 +50,11 @@ paper/main.pdf
 paper/supplement.pdf
 # local job queues (tools/cloud/queue.py run on this machine)
 jobs_local/
+
+# journal submission package (contains figures derived from patient CT; regenerate with tools/make_submission_source.py)
+submission/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.log
