@@ -9,6 +9,8 @@ arXiv compiles the source itself (pdfLaTeX; it does not run BibTeX and publishes
   - inlines the bibliography (.bbl from a fresh build of paper/main.tex) in place of \\bibliography, so no .bib,
     .bst or BibTeX run is needed; the supplement's citations are all in it (checked);
   - keeps only the generated macros the text uses and strips comments (arXiv publishes the source);
+  - sets the journal for the PDF footer ("Preprint submitted to ...") without \\journal, which arXiv's HTML
+    rendering would show as a "Journal:" field;
   - copies the figures (PDF, as submitted) to figures/;
   - writes arxiv_source.tar.gz and metadata.txt (title, authors, abstract as plain text, comments, categories).
 Run from the repo root (WSL):
@@ -193,6 +195,11 @@ def main() -> None:
     assert tex.count(bib_block) == 1
     tex = tex.replace(bib_block, bbl.strip("\n") + "\n" + SUPP_HEADER + supplement_body(paper))
     tex = tex.replace("\\graphicspath{{../figures/}}", "\\graphicspath{{figures/}}")
+    # \journal{...} becomes a "Journal:" field in arXiv's HTML (LaTeXML), which reads as if the paper were published
+    # there; setting the class's internal macro keeps only the PDF footer "Preprint submitted to ...".
+    jm = re.search(r"\\journal\{([^}]*)\}", tex)
+    if jm:
+        tex = tex.replace(jm.group(0), f"\\makeatletter\\def\\@journal{{{jm.group(1)}}}\\makeatother")
     tex, n_def, n_used = prune_macros(strip_comments(tex))
     tex = "\\pdfoutput=1\n" + tex
     if "\\input{" in tex:
