@@ -10,6 +10,7 @@
 \usepackage[authoryear,round]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins} % every table and figure stays in its own section, before the references
 
 \input{generated/macros}
 
@@ -28,7 +29,7 @@
 \noindent Settings S1--S5, policies, endpoints and statistics are as defined in the main paper; the protocol record, the pre-specified analysis and the study configuration are in its appendices. Every number below is generated from a logged run (code version, configuration, seeds and time recorded) by the same table generator as the paper's numbers. ``Minimax $-$ baseline'' differences are means over cases (random views averaged over seeds within a case; negative: minimax needs fewer shots) with case-bootstrap 95\% confidence intervals (unadjusted) and Wilcoxon signed-rank $p$-values Holm-adjusted over the baselines of a setting and endpoint. \emph{Common horizon}: all policies truncated at five shots, unreached endpoints counted as 6 (the paper's analysis). \emph{Pre-specified horizon}: the budget (6; S4: 5), unreached endpoints counted as budget plus one, which counts the five-view clinical protocol's unreached endpoints as 7.
 
 \section{Untracked C-arm and lower noise: paired comparisons}
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{S2 (untracked C-arm) and S3 (lower noise), 15 cases each, common horizon: minimax minus each baseline. The per-policy means are in the paper's Table~2.}
 \label{tab:pairedh5}
@@ -39,7 +40,7 @@
 \section{Results at 1 and 3\,mm}
 Table~\ref{tab:thresholds} gives the endpoints at the 1 and 3\,mm thresholds for every setting and policy, and Tables~\ref{tab:paired1}--\ref{tab:paired3} the paired comparisons, all on the pre-specified horizon. At 1\,mm few cases certify within the budget in the synthetic settings, so most certification endpoints are censored.
 
-\begin{table}[p]
+\begin{table}[!htbp]
 \centering
 \caption{Pre-specified horizon: mean shots until the true worst-fragment mTRE is $\le t$ (``true'') and until certification under the local rule (``certified''), and false certifications over certified shots, at $t=1$ and 3\,mm.}
 \label{tab:thresholds}
@@ -47,7 +48,7 @@ Table~\ref{tab:thresholds} gives the endpoints at the 1 and 3\,mm thresholds for
 \input{generated/supp_thresholds}
 \end{table}
 
-\begin{table}[p]
+\begin{table}[!htbp]
 \centering
 \caption{Pre-specified horizon: minimax minus each baseline at 1\,mm.}
 \label{tab:paired1}
@@ -55,7 +56,7 @@ Table~\ref{tab:thresholds} gives the endpoints at the 1 and 3\,mm thresholds for
 \input{generated/supp_paired_1mm}
 \end{table}
 
-\begin{table}[p]
+\begin{table}[!htbp]
 \centering
 \caption{Pre-specified horizon: minimax minus each baseline at 3\,mm.}
 \label{tab:paired3}
@@ -69,7 +70,7 @@ Table~\ref{tab:thresholds} gives the endpoints at the 1 and 3\,mm thresholds for
 \paragraph{Projected overlap}
 We define the overlap of a fragment in a view as the share of bone attenuation inside its projected footprint (pixels where its own projection exceeds 5\% of its maximum) that belongs to other bone: the other fragments at their true poses and the static bone, without soft tissue. It is 0 when nothing else projects onto the fragment and approaches 1 when the fragment is buried under other bone. Table~\ref{tab:overlap} splits the \SuppOvBodies{} S1 fragments into tertiles of their overlap in the AP view, the first shot of every trajectory. Overlap and volume were correlated (Spearman $\rho=\SuppOvSpearman$): large fragments dominate their own footprints. Gross failures were more frequent for overlapped fragments (\SuppOvHighGross{} in the highest tertile against \SuppOvLowGross{} in the lowest), most clearly among fragments of 35\,cm$^3$ or more (\SuppOvLargeGrossHigh{} against \SuppOvLargeGrossLow; under 35\,cm$^3$: \SuppOvSmallGrossHigh{} against \SuppOvSmallGrossLow). Minimax did not bring overlapped fragments below 2\,mm sooner than D-optimal design (highest tertile: \SuppOvHighDiffDopt{} shots, Holm $p$ \SuppOvHighDiffDoptHolm).
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{S1 fragments by tertile of projected overlap in the AP view: mean shots until the fragment's own true mTRE is $\le$2\,mm (per case the mean over its fragments in the tertile; pre-specified horizon, every listed policy has six shots), minimax minus D-optimal design (Holm over the baselines within the tertile), and over unique registrations the rate of gross failures and the coverage of the calibrated 95\% bounds (unflagged fragments; all, and those within 5\,mm of the truth).}
 \label{tab:overlap}
@@ -81,7 +82,7 @@ We define the overlap of a fragment in a view as the share of bone attenuation i
 \paragraph{Coverage by fragment volume}
 Table~\ref{tab:covvol} gives the coverage of the bounds by fragment volume: gross failures were most frequent below 15\,cm$^3$ and at 35--100\,cm$^3$ and rare from 100\,cm$^3$, and among fragments registered within 5\,mm the single calibration factor is slightly optimistic for the largest fragments.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{Unflagged fragment registrations by volume (unique registrations per case and acquired view set): rate of gross failures and coverage of the calibrated 95\% bounds, all and within 5\,mm of the truth.}
 \label{tab:covvol}
@@ -92,7 +93,7 @@ Table~\ref{tab:covvol} gives the coverage of the bounds by fragment volume: gros
 \paragraph{Number of moving fragments}
 Table~\ref{tab:k} splits the S1 cases by the number $K$ of moving fragments (pre-specified horizon). The certification advantage over the fixed protocol was clear for $K\le4$ (for $K\le3$: \SuppKLowCertDiffFixed{} shots, \SuppKLowCertDiffFixedCI) and smaller for $K\ge5$ (\SuppKHighCertDiffFixed{} shots, \SuppKHighCertDiffFixedCI; \SuppKHighCases{} cases). On the true error no stratum showed a clear difference. The strata are small and were not pre-specified; we draw no conclusion from them.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{S1 by the number of moving fragments $K$ (2\,mm, local rule, pre-specified horizon): mean shots and minimax minus the fixed protocol and minus D-optimal design (case-bootstrap 95\% CI; exploratory, no multiplicity correction).}
 \label{tab:k}
@@ -104,7 +105,7 @@ Table~\ref{tab:k} splits the S1 cases by the number $K$ of moving fragments (pre
 \label{sec:detection}
 Table~\ref{tab:suppdetection} repeats the main paper's detection analysis (exploratory; fragment registrations from the second view on, gross failure: true mTRE $>$5\,mm) for S1, S3 and S2. In S2 an implausible camera estimate flags every fragment of the shot, which makes the flags more sensitive and both rules less specific.
 
-\begin{table}[ht]
+\begin{table}[!htbp]
 \centering
 \caption{AUC of each run-time signal and sensitivity / specificity of the rules of the run, for all fragments and for those with a calibrated bound $\le$2\,mm, in S1, S3 and S2 (failure: true mTRE $>$5\,mm).}
 \label{tab:suppdetection}
@@ -117,7 +118,7 @@ Table~\ref{tab:suppdetection} repeats the main paper's detection analysis (explo
 \label{sec:s5}
 Table~\ref{tab:supps5false} lists every false first certificate of S5 at 2\,mm (five-shot horizon) with the violating fragment's volume, the Dice of its perturbed segmentation, its true error, calibrated bound and shift when the newest view was added, and its error in S1 when S1 acquired the same views. Classes: present in S1 (above 2\,mm in S1 on the same views), new (at most 2\,mm in S1; 2--5\,mm or above 5\,mm in S5), path differs (planner paths that differed from S1's). Table~\ref{tab:supps5paired} compares the errors of S1 and S5 where both acquired the same views (post hoc, exploratory), for fragments within 5\,mm in both settings.
 
-\begin{table}[ht]
+\begin{table}[!htbp]
 \centering
 \caption{S5: false first certificates at 2\,mm under the stable and the local rule (errors, bounds and shifts in mm).}
 \label{tab:supps5false}
@@ -126,7 +127,7 @@ Table~\ref{tab:supps5false} lists every false first certificate of S5 at 2\,mm (
 \input{generated/supp_s5_false}
 \end{table}
 
-\begin{table}[ht]
+\begin{table}[!htbp]
 \centering
 \caption{S1 against S5 on identical acquired views (fragment registrations from the second view on, within 5\,mm in both settings), by the Dice of the fragment's perturbed segmentation, by fragment volume and by shot.}
 \label{tab:supps5paired}
@@ -141,7 +142,7 @@ Fig.~\ref{fig:deepfluoro} shows the shots to certification per specimen.
 \paragraph{Start set on real images (post hoc)}
 The planning studies used a registration with two starts (the previous estimate and the prior mean) and a per-fragment translation search, chosen on synthetic development cases. On the 57 real view sets used for the real-data calibration, this registration left three large hemipelves 35--63\,mm from the truth (maximum \SuppRealRunSetMax\,mm; median error \SuppRealRunSetMedian\,mm). The start set of our earlier calibration experiments (four starts including a translation grid search) recovered all three (maximum \SuppRealGridSetMax\,mm, median \SuppRealGridSetMedian\,mm) at about 1.5 times the registration time, and lowered the real-data calibration factor from \SuppRealRunSetAlpha{} to \SuppRealGridSetAlpha. S4 is reported as specified; for deployment we recommend the larger start set.
 
-\begin{figure}[h]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig7_deepfluoro_per_specimen_t2}
 \caption{Shots to certification at 2\,mm per real specimen and policy (S4; mean over the four starting poses, random views also over seeds; 6: not certified within 5 shots).}
@@ -162,7 +163,7 @@ The planner's calibration used \SuppCalibRegs{} registrations (\SuppCalibBodies{
 \section{First run of the untracked setting}
 Table~\ref{tab:s2v1} compares the first S2 run, which deviated from the protocol (main paper, Appendix~A), with the re-run reported in the paper. The fix reduced false certifications (\SuppSTwoRunOneFalsePct{} to \SuppSTwoRunTwoFalsePct{} of certified shots) and raised the coverage of unflagged fragments (\SuppSTwoRunOneCov{} to \SuppSTwoRunTwoCov); it turned wrong camera estimates into non-certifying shots rather than repairing them.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{S2 (untracked C-arm, 15 cases): first run against the re-run (pre-specified horizon). Gross: fragment registrations more than 5\,mm off; false/cert.: false certifications at 2\,mm over certified shots, all policies; last two columns: minimax's mean shots to certification at 2\,mm and its difference to the fixed protocol.}
 \label{tab:s2v1}
@@ -172,7 +173,7 @@ Table~\ref{tab:s2v1} compares the first S2 run, which deviated from the protocol
 
 \section{Oracle ablations on the pre-specified horizon}
 Table~\ref{tab:prespecoracle} repeats the paper's oracle comparison on the pre-specified horizon (budget plus one for unreached endpoints).
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{Pre-specified horizon: oracle ablations on the first 30 S1 cases (as the paper's oracle table, with shots to certification under the local rule).}
 \label{tab:prespecoracle}
@@ -180,6 +181,7 @@ Table~\ref{tab:prespecoracle} repeats the paper's oracle comparison on the pre-s
 \input{generated/supp_prespec_oracle}
 \end{table}
 
+\FloatBarrier
 \bibliographystyle{elsarticle-harv}
 \bibliography{refs}
 
