@@ -830,7 +830,7 @@ def pct_txt(x: float) -> str:
 
 
 def graphical_abstract(res: Path, out: Path) -> list[str]:
-    """Medical Image Analysis graphical abstract (13 x 5 cm, >= 1328 px wide; drawn by this plotting code, no AI image
+    """Medical Image Analysis graphical abstract (13 cm wide, >= 1328 px; question banner and conclusion strip; drawn by this plotting code, no AI image
     tool). (a) the setting and the loop on the case of figures 1-2, (b) why a calibrated local bound can be confidently
     wrong (schematic) with the S1 failure numbers, (c) S1 results: false stops without and with the stability check,
     and certification vs true accuracy by shot for minimax and the clinical protocol. Sources: cache/fig1_overview,
@@ -852,8 +852,11 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
     loc, stab = sr["local"]["pooled"], sr["stable"]["pooled"]
     H = int(rb["horizon"])
 
-    fig = plt.figure(figsize=(13 / 2.54, 5 / 2.54))
-    T = fig.transFigure
+    # 13 cm wide; question banner, the three panels (5 cm, as before) and the conclusion strip
+    hb, hp, hc = 0.85, 5.0, 1.0
+    full = plt.figure(figsize=(13 / 2.54, (hb + hp + hc) / 2.54))
+    top, fig, bot = full.subfigures(3, 1, height_ratios=[hb, hp, hc])
+    T = fig.transSubfigure
     FS, FT = 5.2, 6.2  # body and title font sizes at the printed 13 cm width
     AR = 13 / 5
 
@@ -861,11 +864,11 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
         fig.text(x, y, t, fontsize=FT, fontweight="bold", color=INK, ha="left", va="top")
 
     def arrow(p, q, color=INK2, ms=5, lw=0.6, conn="arc3"):
-        fig.patches.append(FancyArrowPatch(p, q, transform=T, arrowstyle="-|>", mutation_scale=ms, lw=lw, color=color,
+        fig.add_artist(FancyArrowPatch(p, q, transform=T, arrowstyle="-|>", mutation_scale=ms, lw=lw, color=color,
                                            connectionstyle=conn, shrinkA=0, shrinkB=0))
 
     def chip(x0, x1, y0, h, text, ec):
-        fig.patches.append(FancyBboxPatch((x0, y0), x1 - x0, h, boxstyle="round,pad=0.003,rounding_size=0.012", transform=T,
+        fig.add_artist(FancyBboxPatch((x0, y0), x1 - x0, h, boxstyle="round,pad=0.003,rounding_size=0.012", transform=T,
                                           fc="white", ec=ec, lw=0.7))
         fig.text((x0 + x1) / 2, y0 + h / 2, text, fontsize=FS, color=INK, ha="center", va="center", linespacing=1.05)
 
@@ -894,7 +897,7 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
     fig.text(0.145, 0.0, "no: plan the next view", fontsize=FS - 0.3, color=INK2, ha="center", va="bottom")
 
     # ---- (b) confidently wrong bounds (schematic) and the S1 numbers
-    fig.lines.append(plt.Line2D([0.362, 0.362], [0.03, 0.96], transform=T, color=GRID, lw=0.5))
+    fig.add_artist(plt.Line2D([0.362, 0.362], [0.03, 0.96], transform=T, color=GRID, lw=0.5))
     title(0.375, 0.975, "Tight bounds can be wrong")
     ax = fig.add_axes([0.372, 0.43, 0.275, 0.43])
     x = np.linspace(-4.5, 14.5, 400)
@@ -919,10 +922,10 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
              va="bottom", linespacing=1.15, fontweight="bold")
 
     # ---- (c) results on held-out cases
-    fig.lines.append(plt.Line2D([0.66, 0.66], [0.03, 0.96], transform=T, color=GRID, lw=0.5))
-    title(0.672, 0.975, f"{n_cases} held-out fracture CTs")
+    fig.add_artist(plt.Line2D([0.66, 0.66], [0.03, 0.96], transform=T, color=GRID, lw=0.5))
+    title(0.672, 0.975, f"What helps ({n_cases} held-out CTs)")
     fig.text(0.672, 0.835, "false 2 mm stops", fontsize=FS, color=INK, va="top")
-    ax = fig.add_axes([0.672, 0.2, 0.135, 0.5])
+    ax = fig.add_axes([0.672, 0.28, 0.135, 0.42])
     vals = [(loc["false_share"], BASE), (stab["false_share"], SLOT["minimax"])]
     ax.bar([0, 1], [v[0] for v in vals], width=0.66, color=[v[1] for v in vals])
     for i, (v, _) in enumerate(vals):
@@ -936,7 +939,7 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
     ax.set_xticklabels(["no\ncheck", "stability\ncheck"], fontsize=FS - 0.4, linespacing=1.0)
     ax.tick_params(axis="x", length=0, pad=1.5)
     fig.text(0.835, 0.835, "cases (%) by shot", fontsize=FS, color=INK, va="top")
-    ax2 = fig.add_axes([0.862, 0.2, 0.128, 0.5])
+    ax2 = fig.add_axes([0.862, 0.28, 0.128, 0.42])
     shots = np.arange(1, H + 1)
     cv = rb["curves"]
     for p in ("minimax", "fixed"):
@@ -952,12 +955,32 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
           Line2D([], [], color=INK2, lw=0.9), Line2D([], [], color=INK2, lw=0.8, ls=(0, (2, 1.4)))]
     ax2.legend(hs, ["minimax", "protocol", "certified", "true " + chr(0x2264) + " 2 mm"], loc="upper left", fontsize=FS - 0.9,
                frameon=False, handlelength=1.3, handletextpad=0.3, labelspacing=0.15, borderaxespad=0.1)
+    # takeaways under the two result charts
+    fig.text(0.672, 0.0, "stability check:\nfewer false stops", fontsize=FS - 0.2, color=SLOT["minimax"], va="bottom", fontweight="bold")
+    fig.text(0.85, 0.0, "planning: certified\nsooner, but not\naccurate sooner", fontsize=FS - 0.2, color=INK, va="bottom",
+             fontweight="bold", linespacing=1.05)
+
+    # question banner
+    top.text(0.5, 0.78, "When can a multi-fragment 2D/3D registration be trusted?", fontsize=FT + 1.2, fontweight="bold", color=INK,
+             ha="center", va="center")
+    top.text(0.5, 0.26, "Pelvic fracture fluoroscopy: after every C-arm shot, stop with certified fragment poses or acquire another view",
+             fontsize=FS, color=INK2, ha="center", va="center")
+    top.add_artist(plt.Line2D([0.01, 0.99], [0.02, 0.02], transform=top.transSubfigure, color=GRID, lw=0.6))
+
+    # conclusion strip
+    bot.add_artist(FancyBboxPatch((0.01, 0.1), 0.98, 0.8, boxstyle="round,pad=0.004,rounding_size=0.05", transform=bot.transSubfigure,
+                                  fc="#eaf2fc", ec=SLOT["minimax"], lw=0.7))
+    bot.text(0.025, 0.5, "Conclusion:", fontsize=FS + 0.3, fontweight="bold", color=SLOT["minimax"], ha="left", va="center")
+    bot.text(0.135, 0.5, "a calibrated local bound is necessary but not sufficient. Trust a multi-fragment registration when its bound is small,\n"
+             "no competing pose was found and the estimate holds as views are added.\n"
+             "Planning the views brings certification sooner, but not accuracy.",
+             fontsize=FS, color=INK, ha="left", va="center", linespacing=1.25)
     paths = []
     for ext in ("pdf", "png"):
         p = out / f"graphical_abstract.{ext}"
-        fig.savefig(p, dpi=400)  # 13 x 5 cm at 400 dpi = 2047 x 787 px
+        full.savefig(p, dpi=400)  # 13 cm wide at 400 dpi = 2047 px
         paths.append(str(p))
-    plt.close(fig)
+    plt.close(full)
     return paths
 
 
