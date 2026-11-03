@@ -15,15 +15,14 @@ authors to confirm or complete.
 | `Graphical_abstract.tif` (or `.pdf`) | Graphical Abstract | >= 1328 px wide (2047 px), readable at 13 cm, TIFF/PDF; drawn by plotting code, no AI image tool |
 | `Supplementary_material.pdf` | Supplementary Material | cited in the text; published as received. Caption: "Supplementary material: paired comparisons for the untracked and lower-noise settings, results at 1 and 3 mm, strata by projected overlap, fragment volume and count, failure detection in all settings, the persistent-model-error study (S5), real-image details, validation of the registration and calibration, the first untracked run, and the oracle ablations on the pre-specified horizon." |
 | `Statement_of_Significance.docx` | Statement of Significance | REQUIRED; missing or incomplete answers lead to desk rejection |
-| `Vitae.docx` | Author biographies / Vitae | <= 100 words per author, editable |
 | `Cover_letter.docx` | Cover Letter | optional |
 | Declaration of interest (.docx from Elsevier's declarations tool) | Declaration of Interest Statement | the tool must always be completed; choose "I have nothing to declare" if that is true; upload the Word file it produces |
 
 ## Still to do by the authors
 
 1. Complete Elsevier's declarations tool and upload the resulting .docx.
-2. Statement of Significance: answer Q1 and Q2 (prior submission or publication), check Q3 nominees for any co-authorship with either author, confirm Q5, decide Q14 (release the code now, or on request during review), confirm Q16.
-3. Vitae: verify Bowen Xiang's; complete Michael I. Miga's (at most 100 words).
+2. Statement of Significance: Q1-Q3, Q14 and Q16 are answered as the authors confirmed; check Q5 (prior publications; red note).
+3. Vitae: not required by the guide (only the Statement of Significance, highlights and graphical abstract are marked required); not included. Provide them if the system or the editor asks.
 4. Manuscript: confirm the author name "Michael I. Miga" and the address (2301 Vanderbilt Place, Nashville, TN 37235); confirm the CRediT roles; confirm "no specific funding" (salary or lab support from a grant counts as funding and must be listed with grant numbers); confirm that the generative-AI declaration and the AI-use paragraph in Section 4.8 describe your own review of the work.
-5. In the submission system: enter both authors in the same order as the manuscript, ORCIDs, the data statement (data publicly available, with the PENGWIN and DeepFluoro DOIs; code to be released upon publication), and the funding information.
+5. In the submission system: enter both authors in the same order as the manuscript, ORCIDs, the data statement (data publicly available, with the PENGWIN and DeepFluoro DOIs; code available on request), and the funding information.
 6. Do not upload `paper/novelty_statement.txt`: its content is in Statement of Significance Q4 and Q5.

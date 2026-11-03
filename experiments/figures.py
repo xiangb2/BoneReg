@@ -830,51 +830,128 @@ def pct_txt(x: float) -> str:
 
 
 def graphical_abstract(res: Path, out: Path) -> list[str]:
-    """Medical Image Analysis graphical abstract (13 x 5 cm; >= 1328 x 531 px). Left: the loop; right: S1, first
-    2 mm certificates that were false, pooled over all policies, without and with the stability check. Sources:
-    results/m7_robustness/summary.json (false stops), results/m7_analysis/summary.json (case count)."""
+    """Medical Image Analysis graphical abstract (13 x 5 cm, >= 1328 px wide; drawn by this plotting code, no AI image
+    tool). (a) the setting and the loop on the case of figures 1-2, (b) why a calibrated local bound can be confidently
+    wrong (schematic) with the S1 failure numbers, (c) S1 results: false stops without and with the stability check,
+    and certification vs true accuracy by shot for minimax and the clinical protocol. Sources: cache/fig1_overview,
+    cache/fig2_identifiability (case images; results/fig1_overview, results/fig2_identifiability),
+    results/m7_failure_detection, results/m7_stop_rules, results/m7_robustness, results/m7_analysis."""
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-    s = json.loads((res / "m7_robustness" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
-    n = json.loads((res / "m7_analysis" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["n_cases"]
+    frag, K, tag, col = _example_case(res)
+    meshes = np.load(Path("cache/fig1_overview") / f"{EXAMPLE_CASE}_meshes.npz")
+    img = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_measured.npy")
+    foot = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_footprints.npy")
+    fd = json.loads((res / "m7_failure_detection" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
+    sr = json.loads((res / "m7_stop_rules" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["rules"]
+    rb = json.loads((res / "m7_robustness" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
+    n_cases = json.loads((res / "m7_analysis" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["n_cases"]
+    gross, conf = fd["gross_rate"], fd["confident_failures"]["fraction_of_gross"]
+    auc_shift = fd["confident_stratum"]["signals"]["shift"]["auc"]
+    auc_bound = fd["confident_stratum"]["signals"]["local_bound"]["auc"]
+    loc, stab = sr["local"]["pooled"], sr["stable"]["pooled"]
+    H = int(rb["horizon"])
+
     fig = plt.figure(figsize=(13 / 2.54, 5 / 2.54))
-    ax = fig.add_axes([0.0, 0.0, 0.5, 1.0])
-    ax.set_xlim(0, 50)
-    ax.set_ylim(0, 40)
+    T = fig.transFigure
+    FS, FT = 5.2, 6.2  # body and title font sizes at the printed 13 cm width
+    AR = 13 / 5
+
+    def title(x, y, t):
+        fig.text(x, y, t, fontsize=FT, fontweight="bold", color=INK, ha="left", va="top")
+
+    def arrow(p, q, color=INK2, ms=5, lw=0.6, conn="arc3"):
+        fig.patches.append(FancyArrowPatch(p, q, transform=T, arrowstyle="-|>", mutation_scale=ms, lw=lw, color=color,
+                                           connectionstyle=conn, shrinkA=0, shrinkB=0))
+
+    def chip(x0, x1, y0, h, text, ec):
+        fig.patches.append(FancyBboxPatch((x0, y0), x1 - x0, h, boxstyle="round,pad=0.003,rounding_size=0.012", transform=T,
+                                          fc="white", ec=ec, lw=0.7))
+        fig.text((x0 + x1) / 2, y0 + h / 2, text, fontsize=FS, color=INK, ha="center", va="center", linespacing=1.05)
+
+    # ---- (a) the setting and the loop
+    title(0.01, 0.975, "Closed-loop registration")
+    ax = fig.add_axes([-0.035, 0.38, 0.215, 0.53], projection="3d")
+    parts = [(meshes["static_v"], meshes["static_f"], STATIC_BONE)] + [(meshes[f"frag{k}_v"], meshes[f"frag{k}_f"], col[k]) for k in range(K)]
+    _shaded_mesh(ax, parts)
+    ax.view_init(elev=8, azim=-90)
+    ax.set_axis_off()
+    fig.text(0.072, 0.405, f"CT, {K} fragments", fontsize=FS, color=INK2, ha="center", va="top")
+    tw = 0.115
+    a = _thumb(fig, [0.205, 0.44, tw, tw * AR], img)
+    _outlines(a, foot, col, lw=0.4)
+    fig.text(0.205 + tw / 2, 0.405, "shot + estimate", fontsize=FS, color=INK2, ha="center", va="top")
+    arrow((0.165, 0.62), (0.2, 0.62))
+    y0, h = 0.13, 0.13
+    xs = [(0.01, 0.083, "register", BASE), (0.1, 0.19, "95% bound\n+ flags", SLOT["minimax"]),
+          (0.207, 0.268, "stable?", SLOT["minimax"]), (0.297, 0.348, "stop", OK_COLOR)]
+    for x0, x1, t, ec in xs:
+        chip(x0, x1, y0, h, t, ec)
+    for (_, a1, _, _), (b0, _, _, _) in zip(xs[:-1], xs[1:]):
+        arrow((a1 + 0.003, y0 + h / 2), (b0 - 0.003, y0 + h / 2))
+    fig.text((xs[2][1] + xs[3][0]) / 2, y0 + h + 0.005, "yes", fontsize=FS - 0.4, color=INK2, ha="center", va="bottom")
+    arrow(((xs[2][0] + xs[2][1]) / 2, y0 - 0.005), ((xs[0][0] + xs[0][1]) / 2, y0 - 0.005), conn="arc3,rad=-0.35")
+    fig.text(0.145, 0.0, "no: plan the next view", fontsize=FS - 0.3, color=INK2, ha="center", va="bottom")
+
+    # ---- (b) confidently wrong bounds (schematic) and the S1 numbers
+    fig.lines.append(plt.Line2D([0.362, 0.362], [0.03, 0.96], transform=T, color=GRID, lw=0.5))
+    title(0.375, 0.975, "Tight bounds can be wrong")
+    ax = fig.add_axes([0.372, 0.43, 0.275, 0.43])
+    x = np.linspace(-4.5, 14.5, 400)
+    y = _landscape(x, [(0.0, 0.9, 1.5), (8.0, 0.82, 1.25)], 0.0012)
+    ax.set_xlim(-4.5, 14.5)
+    ax.set_ylim(-0.72, 1.32)
     ax.axis("off")
-    steps = [(12, 31, "Acquire a view"), (38, 31, "Register all\nfragments"),
-             (38, 10, "Calibrated bound,\nflags, stability\nunder the new view"),
-             (12, 10, "Trusted: stop.\nElse plan the view\nminimising the\nworst bound")]
-    for i, (x, y, t) in enumerate(steps):
-        ax.add_patch(FancyBboxPatch((x - 10, y - 7), 20, 14, boxstyle="round,pad=0.3,rounding_size=1.5", fc="white",
-                                    ec=SLOT["minimax"] if i in (2, 3) else BASE, lw=1.1))
-        ax.text(x, y, t, ha="center", va="center", fontsize=6.2, color=INK, linespacing=1.15)
-    for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):
-        (xa, ya, _), (xb, yb, _) = steps[a], steps[b]
-        p = (xa + (10.6 if xb > xa else -10.6 if xb < xa else 0), ya + (-7.6 if yb < ya else 7.6 if yb > ya else 0))
-        q = (xb - (10.6 if xb > xa else -10.6 if xb < xa else 0), yb - (-7.6 if yb < ya else 7.6 if yb > ya else 0))
-        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, lw=0.8, color=INK2))
-    a2 = fig.add_axes([0.62, 0.2, 0.33, 0.62])
-    bars = []
-    for rule, label, col in (("horizon_local", "bound + flags", BASE), ("horizon_stable", "+ stability\ncheck", SLOT["minimax"])):
-        st = s[rule]["stop"]
-        pols = [p for p in st if p != "polypose"]
-        nf, nc = sum(st[p]["n_false_at_stop"] for p in pols), sum(st[p]["n_certified"] for p in pols)
-        bars.append((label, nf / nc, f"{nf}/{nc}", col))
-    xs = np.arange(len(bars))
-    a2.set_axisbelow(True)
-    a2.bar(xs, [b[1] for b in bars], width=0.55, color=[b[3] for b in bars])
-    for x0, (_, v, cnt, _) in zip(xs, bars):
-        a2.text(x0, v + 0.012, f"{v:.0%}", ha="center", va="bottom", fontsize=7, color=INK)
-        a2.text(x0, v + 0.055, cnt, ha="center", va="bottom", fontsize=5, color=INK2)
-    a2.set_xticks(xs)
-    a2.set_xticklabels([b[0] for b in bars], fontsize=6)
-    a2.set_xlim(-0.6, len(bars) - 0.4)
-    a2.set_ylim(0, 0.32)
-    a2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-    a2.tick_params(labelsize=5.5)
-    a2.set_ylabel("False stops (first\n2 mm certificate wrong)", fontsize=5.8)
-    a2.set_title(f"{n} fracture cases, all view policies", fontsize=6.2)
+    ax.fill_between(x, y, -0.2, color="#f2f1ec", lw=0)
+    ax.plot(x, y, color=INK2, lw=0.9)
+    ax.axvline(0, ymin=0.25, ymax=0.95, color=INK, lw=0.6, ls=(0, (2.5, 2)))
+    ax.text(0, 1.24, "truth", fontsize=FS, color=INK, ha="center", va="bottom")
+    for xc, c, lab in ((0.3, OK_COLOR, "correct"), (8.0, BAD_COLOR, "wrong basin")):
+        ax.plot([xc], [float(np.interp(xc, x, y))], marker="o", ms=3.4, mfc=c, mec="white", mew=0.6, zorder=5)
+        ax.plot([xc - 1.4, xc + 1.4], [-0.36, -0.36], color=c, lw=2.4, alpha=0.35, solid_capstyle="butt")
+        for xe in (xc - 1.4, xc + 1.4):
+            ax.plot([xe, xe], [-0.42, -0.30], color=c, lw=0.6)
+        ax.text(xc, -0.5, lab, fontsize=FS, color=c, ha="center", va="top")
+    ax.text(14.5, -0.36, "bounds", fontsize=FS - 0.8, color=MUTED, ha="right", va="center")
+    fig.text(0.375, 0.36, f"{pct_txt(gross)} of fragment registrations failed\nby >5 mm, {pct_txt(conf)} of them with a\nbound of at most 2 mm",
+             fontsize=FS, color=INK, va="top", linespacing=1.15)
+    fig.text(0.375, 0.03, f"Shift between views flags them\n(AUC {auc_shift:.2f}; bound {auc_bound:.2f})", fontsize=FS, color=OK_COLOR,
+             va="bottom", linespacing=1.15, fontweight="bold")
+
+    # ---- (c) results on held-out cases
+    fig.lines.append(plt.Line2D([0.66, 0.66], [0.03, 0.96], transform=T, color=GRID, lw=0.5))
+    title(0.672, 0.975, f"{n_cases} held-out fracture CTs")
+    fig.text(0.672, 0.835, "false 2 mm stops", fontsize=FS, color=INK, va="top")
+    ax = fig.add_axes([0.672, 0.2, 0.135, 0.5])
+    vals = [(loc["false_share"], BASE), (stab["false_share"], SLOT["minimax"])]
+    ax.bar([0, 1], [v[0] for v in vals], width=0.66, color=[v[1] for v in vals])
+    for i, (v, _) in enumerate(vals):
+        ax.text(i, v + 0.01, f"{100 * v:.0f}%", fontsize=FS + 0.8, color=INK, ha="center", va="bottom", fontweight="bold")
+    ax.set_ylim(0, 0.3)
+    ax.set_xlim(-0.6, 1.6)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.grid(False)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["no\ncheck", "stability\ncheck"], fontsize=FS - 0.4, linespacing=1.0)
+    ax.tick_params(axis="x", length=0, pad=1.5)
+    fig.text(0.835, 0.835, "cases (%) by shot", fontsize=FS, color=INK, va="top")
+    ax2 = fig.add_axes([0.862, 0.2, 0.128, 0.5])
+    shots = np.arange(1, H + 1)
+    cv = rb["curves"]
+    for p in ("minimax", "fixed"):
+        ax2.plot(shots, np.asarray(cv["cert_local"][p][:H]) * 100, color=SLOT[p], lw=1.1, marker="o", ms=2.0, mec="white", mew=0.3)
+        ax2.plot(shots, np.asarray(cv["true"][p][:H]) * 100, color=SLOT[p], lw=0.8, ls=(0, (2, 1.4)))
+    ax2.set_ylim(0, 100)
+    ax2.set_yticks([0, 50, 100])
+    ax2.set_xticks(shots)
+    ax2.tick_params(labelsize=FS - 0.7, length=1.5, pad=1)
+    ax2.set_xlabel("shot", fontsize=FS - 0.5, labelpad=0.5)
+    from matplotlib.lines import Line2D
+    hs = [Line2D([], [], color=SLOT["minimax"], lw=1.1), Line2D([], [], color=SLOT["fixed"], lw=1.1),
+          Line2D([], [], color=INK2, lw=0.9), Line2D([], [], color=INK2, lw=0.8, ls=(0, (2, 1.4)))]
+    ax2.legend(hs, ["minimax", "protocol", "certified", "true " + chr(0x2264) + " 2 mm"], loc="upper left", fontsize=FS - 0.9,
+               frameon=False, handlelength=1.3, handletextpad=0.3, labelspacing=0.15, borderaxespad=0.1)
     paths = []
     for ext in ("pdf", "png"):
         p = out / f"graphical_abstract.{ext}"

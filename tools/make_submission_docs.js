@@ -1,6 +1,6 @@
 // Editable submission documents for Medical Image Analysis (Guide for Authors, read 2026-11-03):
 // Highlights.docx, Statement_of_Significance.docx (the 18 required questions, copied from the guide),
-// Vitae.docx and Cover_letter.docx. Numbers are read from paper/generated/macros.json so they match the paper.
+// and Cover_letter.docx (vitae are not required by the guide and are not produced). Numbers are read from paper/generated/macros.json so they match the paper.
 // Text in red marks what only the authors can confirm. Run in WSL from the repo root:
 //   NODE_PATH=~/docxgen/node_modules node tools/make_submission_docs.js submission
 const fs = require("fs");
@@ -62,11 +62,11 @@ async function main() {
   // ---------------------------------------------------------------- Statement of Significance
   const qa = [
     ["Question 1", "Peer-Review: Has this paper been previously submitted to this journal or to another journal? If yes, please provide the journal name and a detailed explanation of what has been done to improve the prior submission to justifying re-submission to MedIA. (300 words maximum). Please note that re-submission to MedIA of papers previously rejected by MedIA is not permitted.",
-      [["No. This manuscript has not been submitted to Medical Image Analysis or to any other journal before. ", "!![Authors: confirm. If a version was submitted elsewhere, name the journal and describe the changes.]"]]],
+      [["No. This manuscript has not been submitted to Medical Image Analysis or to any other journal before."]]],
     ["Question 2", "Has a version of the paper previously been published as a peer-reviewed paper (e.g. conference)? If yes, please upload the article as an attachment on the previous page and briefly outline here the improvements over that article. Please also confirm that the improvements are explicitly mentioned in the introduction. (300 words maximum)",
-      [["No. No part of this work has been published as a peer-reviewed paper (conference or journal). ", "!![Authors: confirm.]"]]],
+      [["No. No part of this work has been published as a peer-reviewed paper (conference or journal)."]]],
     ["Question 3", "Please provide 3 to 5 Associate Editors of this journal whom you consider best suited to judge the contributions of your manuscript, together with your rationale for each selection (https://www.sciencedirect.com/journal/medical-image-analysis/about/editorial-board). Please note that each nominee should be based in countries different from the authors. Please DO NOT select any names with whom any of the listed authors have a conflict of interest, i.e., prior professional collaborations, such as co-authoring publications. If you select an Associate Editor who has previously collaborated with a listed author, please explain why no conflict of interest exists. Please DO NOT propose Executive Committee or Senior Editor names.",
-      [["The authors are based in the USA; all nominees are Associate Editors based elsewhere. ", "!![Authors: check that neither author has co-authored with any nominee; replace any who has.]"],
+      [["The authors are based in the USA; all nominees are Associate Editors based elsewhere, and none has co-authored with either author."],
        ["1. Yoshinobu Sato (Nara Institute of Science and Technology, Japan): intensity-based 2D/3D registration and statistical modelling of the pelvis and hip for computer-assisted orthopaedic surgery, the core technique and anatomy of this paper."],
        ["2. Leo Joskowicz (The Hebrew University of Jerusalem, Israel): computer-aided orthopaedic surgery and fluoroscopy-based navigation, including fracture reduction, and uncertainty in medical image analysis."],
        ["3. Jocelyne Troccaz (TIMC laboratory, Grenoble, France): computer-assisted medical interventions, intra-operative registration and navigation, the clinical setting of the sequential C-arm loop."],
@@ -101,13 +101,11 @@ async function main() {
     ["Question 13", "What are potential biases in the data and how are those biases accounted for in the analysis?",
       [["The fracture displacements are synthetic (one random rigid displacement per fragment, up to 10 degrees and 15 mm), so complete lateral compression injuries are not represented; the fluoroscopy is simulated, with per-view uncertainty matched to real residuals but independent between views; segmentation was exact except in a stress test with a persistent segmentation error (S5); the real images are of intact cadaver pelves without fractures or instruments; PENGWIN reflects the case mix and scanners of its source institutions. We account for these by calibrating on held-out data, by sensitivity settings (untracked C-arm, lower noise, persistent model error), by validating the noise model against real DeepFluoro residuals, by reporting case-bootstrap intervals, and by stating each limitation in the Discussion."]]],
     ["Question 14", "Is the data and code publicly available? If not, please justify.",
-      [["The data are public (PENGWIN and DeepFluoro, cited with persistent identifiers). The code, configurations and logged results that regenerate every number, table and figure will be released publicly upon publication; ", "!![Authors: decide whether to release the code now or provide it to the reviewers on request, and add the repository link if available.]"]]],
+      [["The data are public (PENGWIN and DeepFluoro, cited with persistent identifiers). The code, configurations and logged results that regenerate every number, table and figure are available from the corresponding author upon request."]]],
     ["Question 15", "Please confirm that any information about reproducibility (i.e., Questions 9 to 12) is explicitly described in the manuscript",
       [["Yes: Section 4 (data, splits, simulation, settings, endpoints and analysis, implementation), Appendix A (protocol record and deviations), Appendix C (configuration) and the Data and code availability statement."]]],
     ["Question 16", "Other: Has the manuscript been written with the help of a Large Language Model (such as ChatGPT)? If yes, please specify which ones was used, how it was used, and how you ensured the scientific integrity of the writing (including that the citations provided by the model are correct). Please confirm that this information is included in the manuscript.",
-      [["Yes. Claude (Anthropic; model Claude Opus 5.5, used through Claude Code) was used to write the research software and the analysis and plotting code, and to draft and edit the text. Scientific integrity: every number, table and data figure is generated by version-controlled scripts from the logged experiment runs and inserted through generated macros rather than typed; every reference was checked against its original source and DOI; ",
-        "!![the authors reviewed the methods, results and text and take full responsibility; authors: confirm this describes your review.]",
-        " This is stated in the manuscript (Section 4.8, the caption of Fig. 1, and the declaration of generative AI use before the references)."]]],
+      [["Yes. The authors used Claude (Anthropic) as an AI assistant during the project, to assist with programming the analysis software and with drafting and editing the text. The authors directed the study, checked the code, the analyses and the text, and take full responsibility for the content. To safeguard scientific integrity, every reported number, table and figure is produced from version-controlled code and logged experiment runs rather than entered by hand, and every reference was checked against its original source and DOI. This use is declared in the manuscript (Section 4.8 and the declaration of generative AI use before the references)."]]],
     ["Question 17", "Please confirm that the submission does not include any patient identifying information",
       [["Confirmed. The CTs are de-identified public data (PENGWIN) and cadaver data (DeepFluoro); the figures show renderings and simulated projections only, with no names, dates or identifiers."]]],
     ["Question 18", "Please enter any additional comments you would like to send to the publication office. These comments will not appear directly in your submission.",
@@ -121,15 +119,6 @@ async function main() {
   }
   await save("Statement_of_Significance.docx", ss);
 
-  // ---------------------------------------------------------------- Vitae
-  await save("Vitae.docx", [TITLE("Vitae"),
-    H1("Bowen Xiang"),
-    P(["Bowen Xiang is a postdoctoral researcher in the Department of Biomedical Engineering at Vanderbilt University, Nashville, TN, USA, working with Michael I. Miga. He received the B.S. degree in biomedical engineering from the University of Virginia in 2020 and the Ph.D. degree in biomedical engineering from Vanderbilt University in 2025. His research interests include image-guided surgery, surgical navigation, mixed reality and 2D/3D registration. ",
-      "!![Author: verify and edit; at most 100 words.]"]),
-    H1("Michael I. Miga"),
-    P(["Michael I. Miga is the Harvie Branscomb Professor of Biomedical Engineering at Vanderbilt University, Nashville, TN, USA, and directs the Vanderbilt Institute for Surgery and Engineering. ",
-      "!![Author: complete (degrees, research focus, other appointments); at most 100 words.]"])]);
-
   // ---------------------------------------------------------------- Cover letter
   await save("Cover_letter.docx", [
     P(["!![Date]"]),
@@ -139,7 +128,7 @@ async function main() {
     P(["Intensity-based 2D/3D registration can locate every fragment of a pelvic fracture in intra-operative fluoroscopy, but it can guide surgery only if the system knows when its result is accurate. We study this question in a closed loop that, after each C-arm shot, registers all fragments, bounds each fragment's error with a calibrated covariance computed from rendered image derivatives, flags implausible and ambiguous fragments, and either stops or plans the next view."]),
     P([`On ${M("SOneCases")} held-out fracture CTs with image uncertainty matched to real fluoroscopy, the calibrated bounds came close to nominal coverage for correctly registered fragments, but ${M("FdSOneGross")} of fragment registrations from the second view on failed by more than 5 mm, ${M("FdSOneConfPct")} of them with bounds of at most 2 mm. A fragment's shift when a view was added was the strongest run-time sign of such failures, and requiring stability lowered false stops from ${M("SrSOneLocalFalsePct")} to ${M("SrSOneStableFalsePct")}. View planning certified sooner than the clinical protocol, but no criterion reached the pre-specified accuracy endpoint significantly sooner; we report these negative results, the pre-specified analysis and all protocol deviations alongside the positive ones.`]),
     P(["We believe the work fits the journal's scope in image-guided intervention and registration, and that its message, when a multi-fragment registration can be trusted and which evidence reveals a confident failure, is of interest to the journal's readers beyond orthopaedics."]),
-    P(["The manuscript is original, has not been published and is not under consideration elsewhere, and both authors approved its submission. The authors have no competing interests to declare. Both data sets are public; the code will be released upon publication. The use of generative AI is declared in the manuscript and in the Statement of Significance, which also lists our suggested Associate Editors. ",
+    P(["The manuscript is original, has not been published and is not under consideration elsewhere, and both authors approved its submission. The authors have no competing interests to declare. Both data sets are public; the code is available on request. The use of generative AI is declared in the manuscript and in the Statement of Significance, which also lists our suggested Associate Editors. ",
       "!![Authors: confirm each statement.]"]),
     P(["Sincerely,"]), P(["Bowen Xiang (corresponding author)"]),
     P(["Department of Biomedical Engineering, Vanderbilt University, 2301 Vanderbilt Place, Nashville, TN 37235, USA"]),

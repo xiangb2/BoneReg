@@ -1048,23 +1048,24 @@ def stop_rule_macros(res: Path, out: Path, M: Macros) -> None:
         M.add("SrSOneMOtherRange", f"{100 * min(other):.0f}--{100 * max(other):.0f}\\%", src)
     M.add("SrSOneRandomTraj", s["m7_s1"]["rules"]["local"]["per_policy"]["random"]["n_traj"], src, "{:d}")
     # table: S1 first certificates under every rule, pooled over all policies and for minimax and the protocol
-    lines = [r"\begin{tabular}{lrrrrlrrlr}", r"\toprule",
-             r" & \multicolumn{5}{c}{All policies (840 trajectories)} & \multicolumn{2}{c}{Minimax (60)} & \multicolumn{2}{c}{Protocol (60)} \\",
-             r"\cmidrule(lr){2-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}",
-             r" & & \multicolumn{2}{c}{false} & & & & & & \\",
-             r"\cmidrule(lr){3-4}",
-             r"Stop rule & correct & 2--5\,mm & $>$5\,mm & none & false share [95\% CI] & c / f / n & false [exact CI] & c / f / n & false \\",
+    # share and interval in separate columns (right / left aligned) so that percentages and brackets line up
+    lines = [r"\begin{tabular}{lrrrrr@{\hspace{3pt}}lrr@{\hspace{3pt}}lrr}", r"\toprule",
+             r" & \multicolumn{6}{c}{All policies (840 trajectories)} & \multicolumn{3}{c}{Minimax (60)} & \multicolumn{2}{c}{Protocol (60)} \\",
+             r"\cmidrule(lr){2-7}\cmidrule(lr){8-10}\cmidrule(lr){11-12}",
+             r" & & \multicolumn{2}{c}{false} & & \multicolumn{2}{c}{false share} & & \multicolumn{2}{c}{false share} & & \\",
+             r"\cmidrule(lr){3-4}\cmidrule(lr){6-7}\cmidrule(lr){9-10}",
+             r"Stop rule & correct & 2--5\,mm & $>$5\,mm & none & & [95\% CI] & c / f / n & & [exact CI] & c / f / n & false \\",
              r"\midrule"]
     order = ["local", "local_from3", "local_twice", "stable", None, "matched_shift", "matched_ambiguity", "matched_prior_distance",
              "matched_start_disagreement", "matched_local_misfit"]
     for r in order:
         if r is None:
-            lines.append(r"\multicolumn{10}{l}{\emph{Local rule plus a threshold on one signal, set to certify as many trajectories as the stable rule}} \\")
+            lines.append(r"\multicolumn{12}{l}{\emph{Local rule plus a threshold on one signal, set to certify as many trajectories as the stable rule}} \\")
             continue
         q, mm, fx = x[r]["pooled"], x[r]["per_policy"]["minimax"], x[r]["per_policy"]["fixed"]
         lines.append(f"{SR_NAMES[r]} & {q['n_correct']} & {q['n_false_t_to_gross']} & {q['n_false_gross']} & {q['n_none']} & "
-                     f"{100 * q['false_share']:.0f}\\% [{100 * q['false_share_ci95'][0]:.0f}, {100 * q['false_share_ci95'][1]:.0f}] & "
-                     f"{mm['n_correct']} / {mm['n_false']} / {mm['n_none']} & {100 * mm['false_share']:.0f}\\% {_cp(mm['false_share_cp95'])} & "
+                     f"{100 * q['false_share']:.0f}\\% & [{100 * q['false_share_ci95'][0]:.0f}, {100 * q['false_share_ci95'][1]:.0f}] & "
+                     f"{mm['n_correct']} / {mm['n_false']} / {mm['n_none']} & {100 * mm['false_share']:.0f}\\% & {_cp(mm['false_share_cp95'])} & "
                      f"{fx['n_correct']} / {fx['n_false']} / {fx['n_none']} & {100 * fx['false_share']:.0f}\\% \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     _write(out, "tab_stop.tex", lines)
