@@ -59,8 +59,8 @@ SUPP_HEADER = r"""
 
 README = """# arXiv submission
 
-Built by `tools/make_arxiv_package.py` from commit `{commit}` (the version submitted to Medical Image Analysis),
-with the supplementary material appended after the references.
+Built by `tools/make_arxiv_package.py` from commit `{commit}`, with the supplementary material appended after the
+references.
 
 ## Upload
 - **Files**: `arxiv_source.tar.gz` ({kb} kB: `main.tex` and `figures/`). arXiv compiles it with pdfLaTeX
