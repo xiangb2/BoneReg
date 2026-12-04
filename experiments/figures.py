@@ -829,19 +829,23 @@ def pct_txt(x: float) -> str:
     return f"{100 * x:.0f}%"
 
 
-def graphical_abstract(res: Path, out: Path) -> list[str]:
+def graphical_abstract(res: Path, out: Path, data_images: bool = True, name: str = "graphical_abstract", dpi: int = 400,
+                       exts: tuple = ("pdf", "png")) -> list[str]:
     """Medical Image Analysis graphical abstract (13 cm wide, >= 1328 px; question banner and conclusion strip; drawn by this plotting code, no AI image
     tool). (a) the setting and the loop on the case of figures 1-2, (b) why a calibrated local bound can be confidently
     wrong (schematic) with the S1 failure numbers, (c) S1 results: false stops without and with the stability check,
     and certification vs true accuracy by shot for minimax and the clinical protocol. Sources: cache/fig1_overview,
     cache/fig2_identifiability (case images; results/fig1_overview, results/fig2_identifiability),
-    results/m7_failure_detection, results/m7_stop_rules, results/m7_robustness, results/m7_analysis."""
+    results/m7_failure_detection, results/m7_stop_rules, results/m7_robustness, results/m7_analysis.
+    data_images=False draws a C-arm schematic instead of the case's CT and fluoroscopy shot, so the figure holds no
+    image derived from the datasets (the repository README, `readme_overview`)."""
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-    frag, K, tag, col = _example_case(res)
-    meshes = np.load(Path("cache/fig1_overview") / f"{EXAMPLE_CASE}_meshes.npz")
-    img = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_measured.npy")
-    foot = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_footprints.npy")
+    if data_images:
+        frag, K, tag, col = _example_case(res)
+        meshes = np.load(Path("cache/fig1_overview") / f"{EXAMPLE_CASE}_meshes.npz")
+        img = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_measured.npy")
+        foot = np.load(Path("cache/fig2_identifiability") / f"{EXAMPLE_CASE}_ap_footprints.npy")
     fd = json.loads((res / "m7_failure_detection" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
     sr = json.loads((res / "m7_stop_rules" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]["rules"]
     rb = json.loads((res / "m7_robustness" / "summary.json").read_text(encoding="utf-8"))["m7_s1"]
@@ -874,17 +878,22 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
 
     # ---- (a) the setting and the loop
     title(0.01, 0.975, "Closed-loop registration")
-    ax = fig.add_axes([-0.035, 0.38, 0.215, 0.53], projection="3d")
-    parts = [(meshes["static_v"], meshes["static_f"], STATIC_BONE)] + [(meshes[f"frag{k}_v"], meshes[f"frag{k}_f"], col[k]) for k in range(K)]
-    _shaded_mesh(ax, parts)
-    ax.view_init(elev=8, azim=-90)
-    ax.set_axis_off()
-    fig.text(0.072, 0.405, f"CT, {K} fragments", fontsize=FS, color=INK2, ha="center", va="top")
-    tw = 0.115
-    a = _thumb(fig, [0.205, 0.44, tw, tw * AR], img)
-    _outlines(a, foot, col, lw=0.4)
-    fig.text(0.205 + tw / 2, 0.405, "shot + estimate", fontsize=FS, color=INK2, ha="center", va="top")
-    arrow((0.165, 0.62), (0.2, 0.62))
+    if data_images:
+        ax = fig.add_axes([-0.035, 0.38, 0.215, 0.53], projection="3d")
+        parts = [(meshes["static_v"], meshes["static_f"], STATIC_BONE)] + [(meshes[f"frag{k}_v"], meshes[f"frag{k}_f"], col[k]) for k in range(K)]
+        _shaded_mesh(ax, parts)
+        ax.view_init(elev=8, azim=-90)
+        ax.set_axis_off()
+        fig.text(0.072, 0.405, f"CT, {K} fragments", fontsize=FS, color=INK2, ha="center", va="top")
+        tw = 0.115
+        a = _thumb(fig, [0.205, 0.44, tw, tw * AR], img)
+        _outlines(a, foot, col, lw=0.4)
+        fig.text(0.205 + tw / 2, 0.405, "shot + estimate", fontsize=FS, color=INK2, ha="center", va="top")
+        arrow((0.165, 0.62), (0.2, 0.62))
+    else:
+        _carm_schematic(fig.add_axes([0.02, 0.405, 0.31, 0.53]), FS)
+        fig.text(0.175, 0.385, "segmented fragments, one C-arm view at a time", fontsize=FS - 0.3, color=INK2,
+                 ha="center", va="top")
     y0, h = 0.13, 0.13
     xs = [(0.01, 0.083, "register", BASE), (0.1, 0.19, "95% bound\n+ flags", SLOT["minimax"]),
           (0.207, 0.268, "stable?", SLOT["minimax"]), (0.297, 0.348, "stop", OK_COLOR)]
@@ -976,16 +985,46 @@ def graphical_abstract(res: Path, out: Path) -> list[str]:
              "Planning the views brings certification sooner, but not accuracy.",
              fontsize=FS, color=INK, ha="left", va="center", linespacing=1.25)
     paths = []
-    for ext in ("pdf", "png"):
-        p = out / f"graphical_abstract.{ext}"
-        full.savefig(p, dpi=400)  # 13 cm wide at 400 dpi = 2047 px
+    for ext in exts:
+        p = out / f"{name}.{ext}"
+        full.savefig(p, dpi=dpi)  # 13 cm wide at 400 dpi = 2047 px
         paths.append(str(p))
     plt.close(full)
     return paths
 
 
+def _carm_schematic(ax, fs: float) -> None:
+    """C-arm around a patient whose fracture fragments are drawn as coloured shapes (no image from any dataset)."""
+    from matplotlib.patches import Arc, Ellipse, FancyArrowPatch, Polygon, Rectangle
+
+    ax.set_xlim(-1.75, 1.75)
+    ax.set_ylim(-1.3, 1.25)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.add_patch(Polygon([(0, -0.9), (-0.42, 0.88), (0.42, 0.88)], closed=True, fc=SLOT["minimax"], alpha=0.14, ec="none"))
+    ax.add_patch(Rectangle((-1.1, -0.36), 2.2, 0.07, fc=BASE, ec="none"))  # table
+    ax.add_patch(Ellipse((0, -0.1), 1.4, 0.48, fc="#f3f1ea", ec=INK2, lw=0.5))  # patient, supine
+    shapes = [((-0.36, -0.1), 0.34, 0.2, 25), ((0.33, -0.08), 0.36, 0.18, -30), ((0.02, -0.17), 0.22, 0.1, 0), ((-0.08, 0.02), 0.14, 0.08, 40),
+              ((0.16, 0.03), 0.12, 0.07, -20)]
+    for (c, w, h, ang), colr in zip(shapes, FRAG_COLORS):
+        ax.add_patch(Ellipse(c, w, h, angle=ang, fc=colr, ec="white", lw=0.4))
+    ax.add_patch(Arc((0, 0.05), 2.1, 2.1, theta1=-125, theta2=125, lw=3.5, color="#b9b7ad"))  # C-arm
+    ax.add_patch(Rectangle((-0.13, -1.06), 0.26, 0.16, fc=INK2, ec="none"))  # source, posterior
+    ax.add_patch(Rectangle((-0.44, 0.88), 0.88, 0.1, fc=INK, ec="none"))  # detector, anterior
+    ax.add_patch(FancyArrowPatch((0.9, -0.72), (0.9, 0.78), connectionstyle="arc3,rad=0.38", arrowstyle="<|-|>", mutation_scale=5,
+                                 lw=0.6, color=SLOT["minimax"]))
+    ax.text(1.27, 0.03, "next\nview?", fontsize=fs - 0.5, color=SLOT["minimax"], ha="left", va="center", linespacing=1.05)
+    ax.text(0, -1.12, "X-ray source", fontsize=fs - 0.8, color=INK2, ha="center", va="top")
+    ax.text(0, 1.01, "detector", fontsize=fs - 0.8, color=INK2, ha="center", va="bottom")
+
+
+def readme_overview(res: Path, out: Path) -> list[str]:
+    """The graphical abstract without images derived from the datasets, for the repository README."""
+    return graphical_abstract(res, out, data_images=False, name="readme_overview", dpi=320, exts=("png",))
+
+
 FIGS = {"fig1": fig1, "fig2": fig2, "fig3": fig3, "fig4": fig4, "fig5": fig5, "fig6": fig6, "fig7": fig7, "fig8": fig8,
-        "fig9": fig9, "graphical_abstract": graphical_abstract}
+        "fig9": fig9, "graphical_abstract": graphical_abstract, "readme_overview": readme_overview}
 
 
 def main() -> None:
